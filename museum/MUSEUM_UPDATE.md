@@ -1,6 +1,31 @@
 # Museum content update log
 
-## Flowing water and a faster, responsive presentation — 28 November 2026
+## A simple pinch-off on one water surface — 28 November 2026
+
+The welcome cycle now takes 36 seconds. A rogue wave gathers thickness at
+its upright peak, rounds into a bulb and narrows at the neck until the bubble
+pinches off. The previous curling and twisting silhouette is removed.
+Every bubble remains supported by the same visible water plane, with a
+contact dimple and spreading surface ripples as it moves, collides or pops.
+The water uses calm, rounded ripple fronts inspired by the supplied droplet
+reference. The stage stays free of drawn labels and pointer lines.
+
+The soundtrack retains its original playback speed. Existing narration
+already describes crest pinch-off and surface contact, so its recordings and
+transcript remain unchanged. The guide, AI retrieval descriptions and
+animation-evidence record now describe the simpler formation and 36-second
+viewing pace. These shapes and timings remain conceptual presentation
+choices, without a calculated fluid law, inertia transfer or decay rate.
+
+Validation: all 150 museum Node checks and 13 focused Python checks passed,
+along with TypeScript, focused animation lint and the GitHub Pages build.
+Geometry checks cover the upright gathering contour, continuous neck closure,
+surface contact, incoming entry from outside the view and the parent-to-daughter
+handoff. Production browser review covered formation, collision, daughters,
+popping and coordinated music playback on desktop and a 375px phone layout.
+The production preview had no horizontal overflow or new console errors.
+
+## Flowing water and a faster, responsive presentation — previous revision, 28 November 2026
 
 The welcome surface now reads as flowing water. Its rogue crest curls before
 narrowing and closing into a bubble that continues to ride the surface.
