@@ -15,7 +15,7 @@ const tourStops = [
     caption:
       'Follow a crest into a surface-riding bubble, a collision and daughters returning directly to ripples.',
     narration:
-      'Start with the rippling surface. In this BHSM illustration, overlapping ripples reinforce into a rogue wave. Its crest pinches off into a rounded bubble that stays in contact with the surface. Pilot waves pass through and around it as it glides. A second bubble arrives; they collide, deform and rebound at the surface. Their daughter bubbles wobble, flatten and pop directly into spreading ripples. The remaining disturbance illustrates the proposed return of residual inertia to the surface. This slower cycle is a conceptual picture, not a calculated energy transfer, measured decay channel or prediction of physical rates.',
+      'Start with the rippling surface. In this BHSM illustration, overlapping ripples reinforce into a rogue wave. Its crest pinches off into a rounded bubble that stays in contact with the surface. Pilot waves pass through and around it as it glides. A second bubble arrives; they collide, deform and rebound at the surface. Their daughter bubbles wobble, flatten and pop directly into spreading ripples. The remaining disturbance illustrates the proposed return of residual inertia to the surface. This cycle is a conceptual picture, not a calculated energy transfer, measured decay channel or prediction of physical rates.',
     prompt: 'Follow each bubble’s contact with the surface.',
     href: '#particle-lifecycle-theatre',
     link: 'Explore the bubble cycle',
@@ -56,7 +56,7 @@ const tourStops = [
     link: 'Inspect the evidence guide',
   },
 ] as const;
-const narrationRevision = '20261128-surface';
+const narrationRevision = '20261128-water';
 
 export function MuseumVisitorGuide() {
   const [stopIndex, setStopIndex] = useState(0);

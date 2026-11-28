@@ -1,6 +1,39 @@
-# Museum content update — 24 September 2026
+# Museum content update log
 
-## Fluid crest formation and a clear theatre — 28 November 2026
+## Flowing water and a faster, responsive presentation — 28 November 2026
+
+The welcome surface now reads as flowing water. Its rogue crest curls before
+narrowing and closing into a bubble that continues to ride the surface.
+Collision and daughter pops send more prominent ripple fronts across the
+water. The seven-stage cycle takes 64 seconds, 1.5 times the previous
+presentation speed; it remains independent of the soundtrack. Visitors can
+pause or scrub to inspect formation, contact and the return to ripples.
+
+The museum now uses one vertical document scroll. The active exhibit sets
+the page height, the header and exhibit navigation stay together, and music
+controls follow the content without covering it. Header links wrap at narrow
+widths and internal links reveal their exhibit below the sticky navigation.
+The visual theatre retains its simple playback controls and
+accessible descriptions. Scott Buckley's “Felicity” continues at its original
+playback speed. The first narration and transcript remove the earlier
+description of a "slower" cycle; the other three recordings retain their
+existing audio. The teacher guide, AI retrieval descriptions and animation-evidence
+record now describe the water, curl, ripple fronts and 64-second viewing pace.
+
+The fluid appearance and stronger ripple fronts remain illustrative choices.
+They supply no fluid-dynamics solution, physical energy transfer, measured
+lifetime or decay-rate prediction.
+
+Validation: 149 museum Node checks, 13 focused Python checks, TypeScript,
+focused animation/layout lint and the GitHub Pages build passed. Production
+browser checks covered all 16 exhibits at 375, 768 and 1366 pixels wide
+(48 layout checks), with no horizontal page overflow or nested vertical
+scroll. Deep links, expanded tour content, crest formation, collision,
+water-clipped pop ripples and coordinated music playback were also checked.
+The production preview reported no browser errors or warnings. Earlier
+entries below record the behavior and checks of their own revisions.
+
+## Fluid crest formation and a clear theatre — previous revision, 28 November 2026
 
 The welcome parent bubble now takes shape from the visible rogue-wave
 surface itself: one connected fluid boundary rises into a cap, narrows and
@@ -29,7 +62,7 @@ coordinated music playback. The production preview used the repository
 subpath, had no horizontal page overflow on the phone and reported no browser
 errors or warnings.
 
-## Surface contact and the slower bubble cycle — 28 November 2026
+## Surface contact and the slower bubble cycle — previous revision, 28 November 2026
 
 The welcome lifecycle now follows the requested surface-and-bubble picture:
 overlapping ripples reinforce into a rogue wave, a crest pinches off into a

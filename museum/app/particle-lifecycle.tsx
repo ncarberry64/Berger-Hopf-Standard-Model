@@ -355,6 +355,70 @@ function ContactPatch({
   );
 }
 
+/** Raised, irregular wave fronts follow the liquid instead of a flat diagram ring. */
+function SurfaceRipple({
+  x,
+  surfaceY,
+  radius,
+  opacity,
+  color,
+  frame,
+  clipId,
+}: {
+  x: number;
+  surfaceY: number;
+  radius: number;
+  opacity: number;
+  color: string;
+  frame: ReturnType<typeof particleCycleFrame>;
+  clipId: string;
+}) {
+  if (opacity < 0.001) return null;
+  return (
+    <g
+      fill="none"
+      strokeLinecap="round"
+      opacity={opacity}
+      clipPath={`url(#${clipId})`}
+    >
+      {[0, 22, 45, 69].map((offset, ring) => {
+        const r = radius - offset;
+        if (r < 2) return null;
+        const path =
+          Array.from({ length: 81 }, (_, i) => {
+            const angle = (i / 80) * Math.PI * 2;
+            const wave =
+              r +
+              Math.sin(angle * 5 + frame.motionTime * 0.8) *
+                Math.min(r * 0.06, 3.5);
+            const px = x + Math.cos(angle) * wave;
+            const baseY = surfaceY + Math.sin(angle) * wave * 0.28;
+            const py = baseY - particleSurfaceHeight(px, baseY, frame) * 0.64;
+            return `${i ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)}`;
+          }).join(' ') + 'Z';
+        return (
+          <g key={ring} opacity={(1 - ring * 0.17) * Math.min(1, r / 14)}>
+            <path
+              d={path}
+              stroke="#061b2b"
+              strokeWidth="7"
+              opacity=".65"
+              transform="translate(0 2)"
+            />
+            <path d={path} stroke={color} strokeWidth="5" opacity=".22" />
+            <path
+              d={path}
+              stroke="#d2fff2"
+              strokeWidth={2.5 - ring * 0.25}
+              opacity=".9"
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 function LifecycleDrawing({
   seconds,
   prefix,
@@ -378,11 +442,49 @@ function LifecycleDrawing({
       withoutMove(fluidCrestUpperPath(f, true)) +
       withoutMove(wavePath(y, f.parent.x + fluidPoints.at(-1)!.x, 980))
     : wavePath(y);
+  const waterFace = `${waveFace} L980 475H20Z`;
+  // Broad, tapered ribbons drift with the water. No intersecting mesh lines.
+  const reflectionRibbon = (index: number) => {
+    const phase = (f.t / PARTICLE_CYCLE_SECONDS) * Math.PI * 2;
+    const left = 10 + ((index * 173) % 290);
+    const right = Math.min(990, left + 300 + ((index * 97) % 430));
+    const baseY = 347 + index * 7.1 + Math.sin(index * 2.7 + phase * 3) * 3.4;
+    const thickness = 2.8 + (index % 4) * 1.35;
+    const points = Array.from({ length: 65 }, (_, i) => {
+      const u = i / 64;
+      const px = left + (right - left) * u;
+      const bend =
+        Math.sin(px * 0.013 + index * 2.1 - phase * 5) * (4 + index * 0.27);
+      const depth = baseY + bend;
+      const py = depth - particleSurfaceHeight(px, depth, f);
+      const width =
+        Math.sin(Math.PI * u) ** 0.65 *
+        thickness *
+        (0.6 + 0.4 * Math.sin(px * 0.036 + phase * 9 + index));
+      return { x: px, y: py, width };
+    });
+    return (
+      points
+        .map(
+          (point, i) =>
+            `${i ? 'L' : 'M'}${point.x.toFixed(2)} ${(point.y - point.width).toFixed(2)}`,
+        )
+        .join(' ') +
+      points
+        .reverse()
+        .map(
+          (point) =>
+            `L${point.x.toFixed(2)} ${(point.y + point.width).toFixed(2)}`,
+        )
+        .join(' ') +
+      'Z'
+    );
+  };
   const ruptureAngles = [-2.75, -1.9, -0.9, 0.15, 1.1, 2.05];
 
   return (
     <svg
-      viewBox="0 0 1000 500"
+      viewBox="70 145 880 330"
       role="img"
       aria-labelledby={`${prefix}-title ${prefix}-description`}
     >
@@ -391,17 +493,20 @@ function LifecycleDrawing({
       >{`Particle lifecycle: ${f.phase.name.toLowerCase()}`}</title>
       <desc id={`${prefix}-description`}>
         A continuous conceptual BHSM cycle: converging ripples construct a rogue
-        wave; its crest pinches off into a rounded, translucent bubble that
-        remains supported by the rippled surface. Pilot waves pass through the
-        traveling bubble while its contact meniscus and wake deform the field.
-        It collides with another surface-supported bubble and forms three
-        independently wobbling daughters. Each daughter flattens and ruptures at
-        its contact with the surface, spreading ripples outward until the
-        starting ripple pattern returns. The scene illustrates the proposed
-        return of residual inertia without calculating a decay channel or
-        transfer law.
+        wave; its advancing lip curls around a pocket and pinches off into a
+        rounded, translucent bubble that remains supported by the rippled
+        surface. Pilot waves pass through the traveling bubble while its contact
+        meniscus and wake deform the field. It collides with another
+        surface-supported bubble and forms three independently wobbling
+        daughters. Each daughter flattens and ruptures at its contact with the
+        surface, spreading ripples outward until the starting ripple pattern
+        returns. The scene illustrates the proposed return of residual inertia
+        without calculating a decay channel or transfer law.
       </desc>
       <defs>
+        <clipPath id={`${prefix}-water-clip`}>
+          <path d={waterFace} />
+        </clipPath>
         {fluidOutline && (
           <mask
             id={`${prefix}-fluid-replacement`}
@@ -424,10 +529,30 @@ function LifecycleDrawing({
           <stop stopColor="#20475b" stopOpacity=".58" />
           <stop offset="1" stopColor="#08101d" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id={`${prefix}-surface`} x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#4ccbd3" stopOpacity=".2" />
-          <stop offset=".58" stopColor="#152e48" stopOpacity=".34" />
-          <stop offset="1" stopColor="#0c1526" stopOpacity="0" />
+        <linearGradient
+          id={`${prefix}-surface`}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="190"
+          x2="0"
+          y2="475"
+        >
+          <stop stopColor="#71c7ce" stopOpacity=".8" />
+          <stop offset=".48" stopColor="#277c8d" stopOpacity=".9" />
+          <stop offset=".71" stopColor="#175065" />
+          <stop offset="1" stopColor="#092032" />
+        </linearGradient>
+        <linearGradient
+          id={`${prefix}-reflection`}
+          x1="0"
+          y1="0"
+          x2="1"
+          y2=".25"
+        >
+          <stop stopColor="#5f9cae" stopOpacity=".12" />
+          <stop offset=".28" stopColor="#c7eee6" stopOpacity=".6" />
+          <stop offset=".58" stopColor="#75bbc6" stopOpacity=".32" />
+          <stop offset="1" stopColor="#2b637d" stopOpacity=".04" />
         </linearGradient>
         <radialGradient id={`${prefix}-impact`}>
           <stop stopColor="#fff6d8" stopOpacity=".65" />
@@ -442,35 +567,50 @@ function LifecycleDrawing({
         ry="230"
         fill={`url(#${prefix}-atmosphere)`}
       />
-      <path d={`${waveFace} L980 462H20Z`} fill={`url(#${prefix}-surface)`} />
-      <g mask={fluidOutline ? `url(#${prefix}-fluid-replacement)` : undefined}>
-        <g fill="none" strokeWidth=".9">
-          {Array.from({ length: 20 }, (_, row) => (
-            <path
-              key={row}
-              d={wavePath(294 + row * 8.2)}
-              stroke={row % 4 === 0 ? '#8cebf0' : '#5b91ae'}
-              opacity={row % 4 === 0 ? 0.42 : 0.2}
-            />
-          ))}
-          {Array.from({ length: 31 }, (_, column) => {
-            const points = Array.from({ length: 34 }, (_, row) => {
-              const baseY = 292 + row * 4.9;
-              const x = 500 + (column - 15) * (19 + row * 0.38);
-              return `${row ? 'L' : 'M'}${x.toFixed(1)} ${(baseY - particleSurfaceHeight(x, baseY, f)).toFixed(1)}`;
-            }).join(' ');
-            return (
-              <path key={column} d={points} stroke="#75b8c9" opacity=".13" />
-            );
-          })}
-        </g>
+      <path d={waterFace} fill={`url(#${prefix}-surface)`} />
+      <g
+        clipPath={`url(#${prefix}-water-clip)`}
+        mask={fluidOutline ? `url(#${prefix}-fluid-replacement)` : undefined}
+      >
+        {Array.from({ length: 18 }, (_, ribbon) => {
+          const path = reflectionRibbon(ribbon);
+          return (
+            <g key={ribbon}>
+              <path
+                d={path}
+                fill="#031a2c"
+                opacity=".3"
+                transform="translate(0 5)"
+              />
+              <path
+                d={path}
+                fill={`url(#${prefix}-reflection)`}
+                opacity={ribbon % 3 === 0 ? 0.88 : 0.54}
+              />
+            </g>
+          );
+        })}
       </g>
       <path
         d={waveFace}
         fill="none"
+        stroke="#8edbd4"
+        strokeWidth="7"
+        opacity=".16"
+      />
+      <path
+        d={waveFace}
+        fill="none"
         stroke="#a2f5ec"
-        strokeWidth="1.9"
-        opacity=".75"
+        strokeWidth="2.4"
+        opacity=".85"
+      />
+
+      <SurfaceRipple
+        {...f.impactRipple}
+        color="#cffbef"
+        frame={f}
+        clipId={`${prefix}-water-clip`}
       />
 
       {/* Contact shadows and menisci share the surface depth before any body is painted. */}
@@ -533,25 +673,15 @@ function LifecycleDrawing({
                 ))}
               </g>
             )}
-            {daughter.ringOpacity > 0.001 && (
-              <g
-                fill="none"
-                stroke={daughter.color}
-                opacity={daughter.ringOpacity}
-                strokeWidth="1.5"
-              >
-                {[0, 1, 2].map((ring) => (
-                  <ellipse
-                    key={ring}
-                    cx={daughter.x}
-                    cy={daughter.contactY + 1}
-                    rx={Math.max(1, daughter.ringRadius - ring * 17)}
-                    ry={Math.max(1, daughter.ringRadius - ring * 17) * 0.25}
-                    opacity={1 - ring * 0.22}
-                  />
-                ))}
-              </g>
-            )}
+            <SurfaceRipple
+              x={daughter.x}
+              surfaceY={daughter.surfaceY}
+              radius={daughter.ringRadius}
+              opacity={daughter.ringOpacity}
+              color={daughter.color}
+              frame={f}
+              clipId={`${prefix}-water-clip`}
+            />
           </g>
         );
       })}
@@ -751,10 +881,11 @@ export function ParticleLifecycle({
         data-lifecycle-phase={frame.phaseIndex}
         data-lifecycle-playing={running ? 'true' : 'false'}
       >
-        <div className="particle-theatre-heading">
-          <h2 className="sr-only">
-            The life of an excitation: a continuous conceptual BHSM cycle
-          </h2>
+        <h2 className="sr-only">
+          The life of an excitation: a continuous conceptual BHSM cycle
+        </h2>
+        <LifecycleDrawing seconds={frame.t} prefix={prefix} />
+        <div className="particle-transport">
           <button
             className="particle-play"
             type="button"
@@ -767,9 +898,6 @@ export function ParticleLifecycle({
           >
             {running ? 'Pause' : 'Play'}
           </button>
-        </div>
-        <LifecycleDrawing seconds={frame.t} prefix={prefix} />
-        <div className="particle-transport">
           <label className="sr-only" htmlFor={`${prefix}-progress`}>
             Explore the {PARTICLE_CYCLE_SECONDS}-second cycle
           </label>

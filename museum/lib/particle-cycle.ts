@@ -1,66 +1,74 @@
 /** Artist-controlled geometry for a conceptual, surface-coupled bubble cycle.
  * Presentation timing and contact deformation do not solve a field equation.
  */
-export const PARTICLE_CYCLE_SECONDS = 96;
+export const PARTICLE_CYCLE_SECONDS = 64;
+/** All authored motion shares this rate, including formation, impact and rupture. */
+export const PARTICLE_CYCLE_RATE = 1.5;
 export const PARTICLE_SURFACE_Y = 344;
-export const particleCyclePhases = [
-  {
-    name: 'Ripples',
-    start: 0,
-    end: 10,
-    color: '#71e5eb',
-    title: 'Ripples converge and reinforce one another.',
-    copy: 'Two wave packets cross the surface. Their crests slowly align, building a localized disturbance through constructive interference.',
-  },
-  {
-    name: 'Rogue wave',
-    start: 10,
-    end: 24,
-    color: '#87edec',
-    title: 'A rogue crest rises from the interference.',
-    copy: 'The overlapping ripples concentrate into a tall, localized crest. Watch its rounded cap gather at maximum intensity.',
-  },
-  {
-    name: 'Separation',
-    start: 24,
-    end: 38,
-    color: '#bda7f5',
-    title: 'The crest narrows into a rounded bubble.',
-    copy: 'A rounded cap separates from the crest as its neck narrows. The bubble stays seated in the changing surface, settling with the wave as it subsides.',
-  },
-  {
-    name: 'Pilot waves',
-    start: 38,
-    end: 54,
-    color: '#ffbc77',
-    title: 'A bubble rides the surface with its pilot waves.',
-    copy: 'Waves pass through and around the bubble. Its contact makes a moving dimple and wake in the surface; a second bubble approaches along the same surface.',
-  },
-  {
-    name: 'Collision',
-    start: 54,
-    end: 68,
-    color: '#ff9c91',
-    title: 'Two bubbles meet, deform and recoil.',
-    copy: 'The bubbles press together, briefly recoil and form a joined configuration while their contact patches disturb the surface. The slower collision leads into an illustrated decay event.',
-  },
-  {
-    name: 'Daughters',
-    start: 68,
-    end: 84,
-    color: '#d2adff',
-    title: 'Unstable daughters spread along the surface.',
-    copy: 'Three rounded daughter bubbles slide apart, each maintaining contact with the ripples. Their membranes wobble independently before beginning to flatten and rupture.',
-  },
-  {
-    name: 'Return',
-    start: 84,
-    end: 96,
-    color: '#71e5eb',
-    title: 'The daughters pop directly into surface ripples.',
-    copy: 'Each daughter flattens and pops at its contact patch. Spreading ripples depict the proposed return of residual inertia to the surface, completing the cycle.',
-  },
-] as const;
+export const particleCyclePhases = (
+  [
+    {
+      name: 'Ripples',
+      start: 0,
+      end: 10,
+      color: '#71e5eb',
+      title: 'Ripples converge and reinforce one another.',
+      copy: 'Two wave packets cross the surface. Their crests slowly align, building a localized disturbance through constructive interference.',
+    },
+    {
+      name: 'Rogue wave',
+      start: 10,
+      end: 24,
+      color: '#87edec',
+      title: 'A rogue crest rises from the interference.',
+      copy: 'The overlapping ripples concentrate into a tall, localized crest. Watch its rounded cap gather at maximum intensity.',
+    },
+    {
+      name: 'Separation',
+      start: 24,
+      end: 38,
+      color: '#bda7f5',
+      title: 'The crest curls over and encloses a rounded bubble.',
+      copy: 'The advancing wave lip rolls forward around a pocket as its neck narrows. The bubble stays seated in the flowing surface, settling with the wave as it subsides.',
+    },
+    {
+      name: 'Pilot waves',
+      start: 38,
+      end: 54,
+      color: '#ffbc77',
+      title: 'A bubble rides the surface with its pilot waves.',
+      copy: 'Waves pass through and around the bubble. Its contact makes a moving dimple and wake in the surface; a second bubble approaches along the same surface.',
+    },
+    {
+      name: 'Collision',
+      start: 54,
+      end: 68,
+      color: '#ff9c91',
+      title: 'Two bubbles meet, deform and recoil.',
+      copy: 'The bubbles press together, briefly recoil and form a joined configuration. A strong spreading ripple follows the impact, leading into an illustrated decay event.',
+    },
+    {
+      name: 'Daughters',
+      start: 68,
+      end: 84,
+      color: '#d2adff',
+      title: 'Unstable daughters spread along the surface.',
+      copy: 'Three rounded daughter bubbles slide apart, each maintaining contact with the ripples. Their membranes wobble independently before beginning to flatten and rupture.',
+    },
+    {
+      name: 'Return',
+      start: 84,
+      end: 96,
+      color: '#71e5eb',
+      title: 'The daughters pop directly into surface ripples.',
+      copy: 'Each daughter flattens and pops at its contact patch. Spreading ripples depict the proposed return of residual inertia to the surface, completing the cycle.',
+    },
+  ] as const
+).map((phase) => ({
+  ...phase,
+  start: phase.start / PARTICLE_CYCLE_RATE,
+  end: phase.end / PARTICLE_CYCLE_RATE,
+}));
 
 export const cycleClamp = (value: number) => Math.max(0, Math.min(1, value));
 /** C2 easing: zero velocity and acceleration at both ends. */
@@ -68,9 +76,10 @@ export function cycleSmooth(value: number) {
   const t = cycleClamp(value);
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
-export const cycleTime = (seconds: number) =>
-  ((seconds % PARTICLE_CYCLE_SECONDS) + PARTICLE_CYCLE_SECONDS) %
-  PARTICLE_CYCLE_SECONDS;
+export function cycleTime(seconds: number) {
+  const remainder = seconds % PARTICLE_CYCLE_SECONDS;
+  return remainder < 0 ? remainder + PARTICLE_CYCLE_SECONDS : remainder;
+}
 
 /** The lower pole stays a stable contact point while the upper membrane wobbles. */
 function bubblePoints(
@@ -183,9 +192,13 @@ function body(
 }
 
 export function particleCycleFrame(seconds: number) {
-  const t = cycleTime(seconds);
+  const elapsed = cycleTime(seconds);
+  // Choreography uses one shared authored clock; the public scrubber uses seconds.
+  const t = elapsed * PARTICLE_CYCLE_RATE;
   const motionTime = t * 0.5;
-  const phaseIndex = particleCyclePhases.findIndex((phase) => t < phase.end);
+  const phaseIndex = particleCyclePhases.findIndex(
+    (phase) => elapsed < phase.end,
+  );
   const detach = cycleSmooth((t - 24) / 14);
   const travel = cycleSmooth((t - 38) / 16);
   const collision = cycleSmooth((t - 54) / 6);
@@ -235,6 +248,7 @@ export function particleCycleFrame(seconds: number) {
     return {
       ...d,
       ...daughter,
+      popAt: daughter.popAt / PARTICLE_CYCLE_RATE,
       pop,
       returnProgress: collapseProgress,
       ruptureOpacity:
@@ -243,10 +257,10 @@ export function particleCycleFrame(seconds: number) {
       returnOpacity:
         cycleSmooth((t - daughter.popAt) / 1.2) *
         (1 - cycleSmooth((t - daughter.popAt - 2.5) / 2.2)),
-      ringRadius: ringAge * 36,
+      ringRadius: ringAge * 48,
       ringOpacity:
-        cycleSmooth(ringAge / 1.2) *
-        Math.exp(-ringAge * 0.19) *
+        cycleSmooth(ringAge / 0.65) *
+        Math.exp(-ringAge * 0.12) *
         (1 - cycleSmooth((t - 93) / 3)),
     };
   });
@@ -254,8 +268,10 @@ export function particleCycleFrame(seconds: number) {
   const mergeBody = body(575, 64, merge, 4);
   mergeBody.squeeze = -0.18;
   mergeBody.wobble = 0.075;
+  const impactAge = Math.max(0, t - 58.5);
   const frame = {
-    t,
+    t: elapsed,
+    choreographyTime: t,
     motionTime,
     phaseIndex,
     phase: particleCyclePhases[phaseIndex],
@@ -269,6 +285,15 @@ export function particleCycleFrame(seconds: number) {
     daughters,
     merge,
     mergeBody,
+    impactRipple: {
+      x: 575,
+      surfaceY: PARTICLE_SURFACE_Y,
+      radius: impactAge * 33,
+      opacity:
+        cycleSmooth(impactAge / 0.7) *
+        Math.exp(-impactAge * 0.12) *
+        (1 - cycleSmooth((t - 77) / 7)),
+    },
     packets: cycleSmooth(t / 3) * (1 - cycleSmooth((t - 22) / 8)),
     formation: {
       active: t >= 8 && t < 38,
@@ -309,7 +334,7 @@ export function particleCycleFrame(seconds: number) {
  * bulb and narrowing neck without fading an already round object into view.
  */
 export function fluidCrestPoints(frame: ReturnType<typeof particleCycleFrame>) {
-  const { parent, formation, motionTime, t } = frame;
+  const { parent, formation, motionTime, choreographyTime: t } = frame;
   const target = bubblePoints(
     parent.r,
     parent.wobble,
@@ -333,16 +358,32 @@ export function fluidCrestPoints(frame: ReturnType<typeof particleCycleFrame>) {
       particleSurfaceHeight(sourceX, PARTICLE_SURFACE_Y, sourceFrame);
     const endpoint = index === 0 || index === target.length;
     const blend = endpoint ? formation.progress : capProgress;
-    const curl =
-      17 *
-      Math.sin(Math.PI * formation.progress) *
-      Math.max(0, -point.y / parent.r);
-    const x = (sourceX - parent.x) * (1 - blend) + point.x * blend + curl;
-    const y = endpoint
+    let x = (sourceX - parent.x) * (1 - blend) + point.x * blend;
+    let y = endpoint
       ? PARTICLE_SURFACE_Y -
         particleSurfaceHeight(parent.x + x, PARTICLE_SURFACE_Y, frame) -
         parent.y
       : (sourceY - parent.y) * (1 - blend) + point.y * blend;
+    if (!endpoint) {
+      // A forward-leaning lip rolls around an entrained pocket before settling.
+      // The deformation vanishes at both endpoints of formation, so the source
+      // is still the real wave and the final membrane has the same silhouette.
+      const curl = Math.sin(Math.PI * formation.progress);
+      const height = cycleClamp(
+        (parent.contactY - parent.y - y) / (parent.r * 2),
+      );
+      x += 62 * curl * height * height;
+      const pivotX = 65,
+        pivotY = parent.r * 0.2;
+      const dx = x - pivotX,
+        dy = y - pivotY;
+      const inside = cycleClamp(
+        1 - (dx * dx + dy * dy) / (parent.r * 2.1) ** 2,
+      );
+      const angle = 2.1 * curl * inside * inside;
+      x = pivotX + dx * Math.cos(angle) - dy * Math.sin(angle);
+      y = pivotY + dx * Math.sin(angle) + dy * Math.cos(angle);
+    }
     return { x, y };
   });
 }
@@ -413,7 +454,7 @@ export function particleSurfaceHeight(
   const baseline =
     Math.sin(x * 0.039 + baseY * 0.045 - phase * 12) * 3.6 +
     Math.cos(x * 0.022 - baseY * 0.073 + phase * 7) * 2.1;
-  const approach = cycleSmooth(f.t / 20);
+  const approach = cycleSmooth(f.choreographyTime / 20);
   const packets =
     [95 + 205 * approach, 850 - 550 * approach].reduce(
       (sum, center) =>
@@ -428,7 +469,7 @@ export function particleSurfaceHeight(
     156 *
     f.crest *
     (1 - f.formation.progress) *
-    Math.exp(-(((x - 300) / (44 - 10 * f.crest)) ** 2)) *
+    Math.exp(-(((x - 300 - 25 * f.crest) / (44 - 10 * f.crest)) ** 2)) *
     depth ** 2;
   const contacts = [f.parent, f.incoming, f.mergeBody, ...f.daughters].reduce(
     (sum, bubble) => {
@@ -462,9 +503,18 @@ export function particleSurfaceHeight(
       sum +
       Math.exp(-(((distance - daughter.ringRadius) / 30) ** 2)) *
         Math.cos((distance - daughter.ringRadius) * 0.1) *
-        20 *
+        32 *
         daughter.ringOpacity
     );
   }, 0);
-  return baseline + packets + crest + contacts + returning;
+  const impactDistance = Math.hypot(
+    x - f.impactRipple.x,
+    (baseY - f.impactRipple.surfaceY) * 2.5,
+  );
+  const impact =
+    Math.exp(-(((impactDistance - f.impactRipple.radius) / 39) ** 2)) *
+    Math.cos((impactDistance - f.impactRipple.radius) * 0.095) *
+    28 *
+    f.impactRipple.opacity;
+  return baseline + packets + crest + contacts + returning + impact;
 }

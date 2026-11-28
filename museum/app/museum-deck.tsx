@@ -26,35 +26,67 @@ function retainSlideFragment(index: number) {
 
 export function MuseumDeck({ children }: { children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
+  const navigation = useRef<HTMLDivElement>(null);
   const numberLinks = useRef<HTMLElement>(null);
   const activeIndex = useRef(0);
   const trackWidth = useRef(0);
   const navigationTarget = useRef<number | null>(null);
   const [active, setActive] = useState(0);
-  const go = useCallback((index: number, smooth = true) => {
+  const sizeTrack = useCallback(() => {
     const element = track.current;
-    if (!element) return;
-    const next = Math.max(0, Math.min(slides.length - 1, index));
-    // A deep link may already have scrolled before hydration, so no scroll
-    // event is guaranteed. Synchronize the controls and accessible slide too.
-    const adjacent = Math.abs(next - activeIndex.current) === 1;
-    setActive(next);
-    activeIndex.current = next;
-    navigationTarget.current = next;
-    announceExhibit(window, slides[next][0]);
-    const reduce = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    element.scrollTo({
-      left: next * element.clientWidth,
-      behavior: smooth && adjacent && !reduce ? 'smooth' : 'instant',
+    const slide = document.getElementById(slides[activeIndex.current][0]);
+    if (!element || !slide) return;
+    // Horizontal exhibits retain their natural height. Only the selected
+    // exhibit sets the reading length of the document; no nested vertical pane.
+    const height = `${Math.ceil(slide.getBoundingClientRect().height)}px`;
+    if (element.style.height !== height) element.style.height = height;
+    element.scrollTop = 0;
+  }, []);
+  const revealInDocument = useCallback((target: HTMLElement) => {
+    const header = document.querySelector('.site-header');
+    const inset =
+      (header?.getBoundingClientRect().height ?? 0) +
+      (navigation.current?.getBoundingClientRect().height ?? 0) +
+      16;
+    window.scrollTo({
+      top: Math.max(
+        0,
+        window.scrollY + target.getBoundingClientRect().top - inset,
+      ),
+      behavior: 'instant',
     });
   }, []);
+  const go = useCallback(
+    (index: number, smooth = true) => {
+      const element = track.current;
+      if (!element) return;
+      const next = Math.max(0, Math.min(slides.length - 1, index));
+      // A deep link may already have scrolled before hydration, so no scroll
+      // event is guaranteed. Synchronize the controls and accessible slide too.
+      const adjacent = Math.abs(next - activeIndex.current) === 1;
+      const changed = next !== activeIndex.current;
+      setActive(next);
+      activeIndex.current = next;
+      sizeTrack();
+      navigationTarget.current = next;
+      announceExhibit(window, slides[next][0]);
+      const reduce = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+      element.scrollTo({
+        left: next * element.clientWidth,
+        behavior: smooth && adjacent && !reduce ? 'smooth' : 'instant',
+      });
+      if (changed) revealInDocument(element);
+    },
+    [sizeTrack, revealInDocument],
+  );
 
   useEffect(() => {
     const element = track.current;
     if (!element) return;
     let focusFrame = 0;
+    let resizeFrame = 0;
     const navigateFragment = (hash: string) => {
       const id = aliases[hash] ?? hash;
       const target = document.getElementById(id);
@@ -65,19 +97,10 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       );
       if (index < 0) return false;
       go(index, false);
-      // Shared atlas/tour links can point inside a slide. Reveal the owning
-      // exhibit before scrolling its own vertical reading pane.
-      if (target && id !== slides[index][0]) {
-        const owner = document.getElementById(slides[index][0]);
-        if (owner)
-          owner.scrollTo({
-            top:
-              owner.scrollTop +
-              target.getBoundingClientRect().top -
-              owner.getBoundingClientRect().top -
-              16,
-            behavior: 'instant',
-          });
+      // Shared atlas/tour links reveal their owner, then scroll the document
+      // below the sticky navigation, including same-exhibit destinations.
+      if (target) {
+        revealInDocument(target);
         cancelAnimationFrame(focusFrame);
         focusFrame = requestAnimationFrame(() => {
           if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
@@ -113,16 +136,44 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
     window.addEventListener('hashchange', fromHash);
     document.addEventListener('click', click);
     trackWidth.current = element.clientWidth;
+    const updateLayout = () => {
+      const header = document.querySelector('.site-header');
+      const museum = element.closest<HTMLElement>('.prediction-museum');
+      if (museum) {
+        museum.style.setProperty(
+          '--museum-header-height',
+          `${header?.getBoundingClientRect().height ?? 0}px`,
+        );
+        museum.style.setProperty(
+          '--museum-navigation-height',
+          `${navigation.current?.getBoundingClientRect().height ?? 0}px`,
+        );
+      }
+      if (trackWidth.current !== element.clientWidth) {
+        trackWidth.current = element.clientWidth;
+        go(activeIndex.current, false);
+      }
+      sizeTrack();
+    };
     const resize = new ResizeObserver(() => {
-      trackWidth.current = element.clientWidth;
-      go(activeIndex.current, false);
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(updateLayout);
     });
     resize.observe(element);
+    slides.forEach(([id]) => {
+      const slide = document.getElementById(id);
+      if (slide) resize.observe(slide);
+    });
+    const header = document.querySelector('.site-header');
+    if (header) resize.observe(header);
+    if (navigation.current) resize.observe(navigation.current);
+    updateLayout();
     const settled = () => {
       navigationTarget.current = null;
       const index = Math.round(element.scrollLeft / element.clientWidth);
       if (index < 0 || index >= slides.length) return;
       activeIndex.current = index;
+      sizeTrack();
       setActive(index);
       announceExhibit(window, slides[index][0]);
       retainSlideFragment(index);
@@ -130,12 +181,13 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
     element.addEventListener('scrollend', settled);
     return () => {
       cancelAnimationFrame(focusFrame);
+      cancelAnimationFrame(resizeFrame);
       window.removeEventListener('hashchange', fromHash);
       document.removeEventListener('click', click);
       resize.disconnect();
       element.removeEventListener('scrollend', settled);
     };
-  }, [go]);
+  }, [go, sizeTrack, revealInDocument]);
 
   useEffect(() => {
     const bar = numberLinks.current;
@@ -168,60 +220,62 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
 
   return (
     <div className="museum-deck" data-active-slide={slides[active][0]}>
-      <nav className="deck-controls" aria-label="Exhibit slides">
-        <button
-          onClick={() => go(active - 1)}
-          disabled={active === 0}
-          aria-label="Previous exhibit"
-        >
-          ← <span>Previous</span>
-        </button>
-        <label>
-          <span>
-            EXHIBIT {String(active + 1).padStart(2, '0')} / {slides.length}
-          </span>
-          <select
-            aria-label="Choose an exhibit"
-            value={active}
-            onChange={(event) => go(Number(event.target.value))}
+      <div ref={navigation} className="deck-navigation">
+        <nav className="deck-controls" aria-label="Exhibit slides">
+          <button
+            onClick={() => go(active - 1)}
+            disabled={active === 0}
+            aria-label="Previous exhibit"
           >
-            {slides.map(([id, title], index) => (
-              <option value={index} key={id}>
-                {title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <p>
-          Swipe to explore <span aria-hidden="true">↔</span>
-        </p>
-        <button
-          onClick={() => go(active + 1)}
-          disabled={active === slides.length - 1}
-          aria-label="Next exhibit"
-        >
-          <span>Next</span> →
-        </button>
-      </nav>
-      <nav
-        ref={numberLinks}
-        className="deck-numbers"
-        aria-label="Jump to an exhibit"
-      >
-        {slides.map(([id, title], index) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            title={`${String(index + 1).padStart(2, '0')} · ${title}`}
-            aria-label={`Exhibit ${index + 1}: ${title}`}
-            aria-current={active === index ? 'step' : undefined}
+            ← <span>Previous</span>
+          </button>
+          <label>
+            <span>
+              EXHIBIT {String(active + 1).padStart(2, '0')} / {slides.length}
+            </span>
+            <select
+              aria-label="Choose an exhibit"
+              value={active}
+              onChange={(event) => go(Number(event.target.value), false)}
+            >
+              {slides.map(([id, title], index) => (
+                <option value={index} key={id}>
+                  {title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p>
+            Swipe to explore <span aria-hidden="true">↔</span>
+          </p>
+          <button
+            onClick={() => go(active + 1)}
+            disabled={active === slides.length - 1}
+            aria-label="Next exhibit"
           >
-            {String(index + 1).padStart(2, '0')}
-          </a>
-        ))}
-      </nav>
-      <div className="deck-progress" aria-hidden="true">
-        <i style={{ width: `${((active + 1) / slides.length) * 100}%` }} />
+            <span>Next</span> →
+          </button>
+        </nav>
+        <nav
+          ref={numberLinks}
+          className="deck-numbers"
+          aria-label="Jump to an exhibit"
+        >
+          {slides.map(([id, title], index) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              title={`${String(index + 1).padStart(2, '0')} · ${title}`}
+              aria-label={`Exhibit ${index + 1}: ${title}`}
+              aria-current={active === index ? 'step' : undefined}
+            >
+              {String(index + 1).padStart(2, '0')}
+            </a>
+          ))}
+        </nav>
+        <div className="deck-progress" aria-hidden="true">
+          <i style={{ width: `${((active + 1) / slides.length) * 100}%` }} />
+        </div>
       </div>
       {/* A focusable carousel region supports arrow-key navigation between exhibits. */}
       {/* oxlint-disable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
@@ -247,7 +301,10 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
             return;
           navigationTarget.current = null;
           if (index >= 0 && index < slides.length) {
+            const changed = activeIndex.current !== index;
             activeIndex.current = index;
+            sizeTrack();
+            if (changed) revealInDocument(el);
             setActive(index);
             announceExhibit(window, slides[index][0]);
             if (Math.abs(el.scrollLeft - index * el.clientWidth) < 2)
