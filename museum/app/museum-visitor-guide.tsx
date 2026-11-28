@@ -11,12 +11,12 @@ import {
 const tourStops = [
   {
     label: 'Bubble cycle',
-    title: 'From ripples to bubbles—and back.',
+    title: 'Bubbles ride the surface.',
     caption:
-      'Follow constructive ripples, bubble formation, pilot waves, a collision and the return to surface ripples.',
+      'Follow a crest into a surface-riding bubble, a collision and daughters returning directly to ripples.',
     narration:
-      'Start with the rippling surface. In this BHSM illustration, overlapping ripples reinforce into a rogue wave. A crest pinches off into a bubble, which travels with a surrounding pilot-wave pattern. A second bubble arrives and the two collide. The resulting daughter bubbles are unstable: they break apart, pop and settle back into surface ripples. The final spreading pattern represents the proposed return of residual inertia to the surface. This is a conceptual cycle, not a calculated energy transfer, measured decay channel or prediction of physical rates. Pause at any stage to follow the changes.',
-    prompt: 'Follow what changes at pinch-off, collision and the final pop.',
+      'Start with the rippling surface. In this BHSM illustration, overlapping ripples reinforce into a rogue wave. Its crest pinches off into a rounded bubble that stays in contact with the surface. Pilot waves pass through and around it as it glides. A second bubble arrives; they collide, deform and rebound at the surface. Their daughter bubbles wobble, flatten and pop directly into spreading ripples. The remaining disturbance illustrates the proposed return of residual inertia to the surface. This slower cycle is a conceptual picture, not a calculated energy transfer, measured decay channel or prediction of physical rates.',
+    prompt: 'Follow each bubble’s contact with the surface.',
     href: '#particle-lifecycle-theatre',
     link: 'Explore the bubble cycle',
   },
@@ -56,7 +56,7 @@ const tourStops = [
     link: 'Inspect the evidence guide',
   },
 ] as const;
-const narrationRevision = '20261128-bubble';
+const narrationRevision = '20261128-surface';
 
 export function MuseumVisitorGuide() {
   const [stopIndex, setStopIndex] = useState(0);

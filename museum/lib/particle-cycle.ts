@@ -1,163 +1,300 @@
-/** Artist-controlled geometry for the museum's conceptual bubble cycle.
- * These functions animate a visual analogy; they do not solve a field equation.
+/** Artist-controlled geometry for a conceptual, surface-coupled bubble cycle.
+ * Presentation timing and contact deformation do not solve a field equation.
  */
-export const PARTICLE_CYCLE_SECONDS = 46;
+export const PARTICLE_CYCLE_SECONDS = 96;
 export const PARTICLE_SURFACE_Y = 344;
 export const particleCyclePhases = [
   {
     name: 'Ripples',
     start: 0,
-    end: 6,
+    end: 10,
     color: '#71e5eb',
     title: 'Ripples converge and reinforce one another.',
-    copy: 'Two wave packets cross the surface. Their crests begin to align, building a localized disturbance through constructive interference.',
+    copy: 'Two wave packets cross the surface. Their crests slowly align, building a localized disturbance through constructive interference.',
   },
   {
     name: 'Rogue wave',
-    start: 6,
-    end: 12,
+    start: 10,
+    end: 24,
     color: '#87edec',
     title: 'A rogue crest rises from the interference.',
-    copy: 'The overlapping ripples concentrate into a tall, sharply localized wave. The crest reaches the strongest point of this illustrated cycle.',
+    copy: 'The overlapping ripples concentrate into a tall, localized crest. Watch its rounded cap gather at maximum intensity.',
   },
   {
     name: 'Separation',
-    start: 12,
-    end: 17,
+    start: 24,
+    end: 38,
     color: '#bda7f5',
-    title: 'The crest narrows, then pinches off.',
-    copy: 'A rounded cap grows at the crest. Its connecting neck thins until a bubble separates from the rippled surface.',
+    title: 'The crest narrows into a rounded bubble.',
+    copy: 'A rounded cap separates from the crest as its neck narrows. The bubble stays seated in the changing surface, settling with the wave as it subsides.',
   },
   {
     name: 'Pilot waves',
-    start: 17,
-    end: 25,
+    start: 38,
+    end: 54,
     color: '#ffbc77',
-    title: 'A bubble travels with its pilot waves.',
-    copy: 'Waves pass through the transparent bubble while a connected ripple travels across the surface beneath it. A second bubble approaches.',
+    title: 'A bubble rides the surface with its pilot waves.',
+    copy: 'Waves pass through and around the bubble. Its contact makes a moving dimple and wake in the surface; a second bubble approaches along the same surface.',
   },
   {
     name: 'Collision',
-    start: 25,
-    end: 30,
+    start: 54,
+    end: 68,
     color: '#ff9c91',
-    title: 'Two bubbles meet at a collision event.',
-    copy: 'The approaching bubbles compress at contact and form a brief joined configuration. The collision leads into an illustrated decay event.',
+    title: 'Two bubbles meet, deform and recoil.',
+    copy: 'The bubbles press together, briefly recoil and form a joined configuration while their contact patches disturb the surface. The slower collision leads into an illustrated decay event.',
   },
   {
     name: 'Daughters',
-    start: 30,
-    end: 38,
+    start: 68,
+    end: 84,
     color: '#d2adff',
-    title: 'Daughter bubbles separate and become unstable.',
-    copy: 'Three daughter bubbles carry the outgoing disturbance. Each deforms and wobbles on its own rhythm; the first unstable boundary begins to rupture.',
+    title: 'Unstable daughters spread along the surface.',
+    copy: 'Three rounded daughter bubbles slide apart, each maintaining contact with the ripples. Their membranes wobble independently before beginning to flatten and rupture.',
   },
   {
     name: 'Return',
-    start: 38,
-    end: 46,
+    start: 84,
+    end: 96,
     color: '#71e5eb',
-    title: 'The bubbles pop; ripples return to the surface.',
-    copy: 'The remaining daughters rupture in sequence. Returning disturbances depict the proposed transfer of residual inertia to the surface, which settles back into the starting ripple pattern.',
+    title: 'The daughters pop directly into surface ripples.',
+    copy: 'Each daughter flattens and pops at its contact patch. Spreading ripples depict the proposed return of residual inertia to the surface, completing the cycle.',
   },
 ] as const;
 
 export const cycleClamp = (value: number) => Math.max(0, Math.min(1, value));
+/** C2 easing: zero velocity and acceleration at both ends. */
 export function cycleSmooth(value: number) {
   const t = cycleClamp(value);
-  return t * t * (3 - 2 * t);
+  return t * t * t * (t * (t * 6 - 15) + 10);
 }
 export const cycleTime = (seconds: number) =>
   ((seconds % PARTICLE_CYCLE_SECONDS) + PARTICLE_CYCLE_SECONDS) %
   PARTICLE_CYCLE_SECONDS;
 
-export function particleCycleFrame(seconds: number) {
-  const t = cycleTime(seconds);
-  const phaseIndex = particleCyclePhases.findIndex((phase) => t < phase.end);
-  const detach = cycleSmooth((t - 12) / 5);
-  const travel = cycleSmooth((t - 17) / 8);
-  const collision = cycleSmooth((t - 25) / 2.4);
-  const daughterSpread = cycleSmooth((t - 29.3) / 5.7);
-  const parentOpacity =
-    cycleSmooth((t - 11.8) / 1.8) * (1 - cycleSmooth((t - 27.2) / 2.2));
-  const parent = {
-    x: 300 + 250 * travel + 27 * collision,
-    y: 218 - 28 * detach + Math.sin(t * 1.6) * 5 * travel * (1 - collision),
-    r: 34 + 10 * detach,
-    opacity: parentOpacity,
-    squeeze: collision * 0.28,
-  };
-  const incoming = {
-    x: 900 - 295 * cycleSmooth((t - 21) / 6.4),
-    y: 190 + Math.sin((t - 21) * 1.4) * 6 * (1 - collision),
-    r: 37,
-    opacity: cycleSmooth((t - 21) / 2) * (1 - cycleSmooth((t - 27.2) / 2.2)),
-    squeeze: collision * 0.28,
-  };
-  const daughters = [
-    { dx: -155, dy: -65, radius: 28, popAt: 35.6, color: '#71e5eb' },
-    { dx: 55, dy: -96, radius: 32, popAt: 38, color: '#bda7f5' },
-    { dx: 174, dy: 55, radius: 25, popAt: 40.4, color: '#ffbc77' },
-  ].map((daughter, index) => {
-    const pop = cycleSmooth((t - daughter.popAt) / 0.8);
-    const x = 590 + daughter.dx * daughterSpread;
-    const y = 190 + daughter.dy * daughterSpread;
-    const returnProgress = cycleSmooth((t - daughter.popAt - 0.15) / 1.2);
-    const ringAge = Math.max(0, t - daughter.popAt - 1.35);
+/** The lower pole stays a stable contact point while the upper membrane wobbles. */
+function bubblePoints(
+  radius: number,
+  wobble: number,
+  time: number,
+  seed: number,
+  squeeze: number,
+) {
+  return Array.from({ length: 48 }, (_, index) => {
+    const angle = (index / 48) * Math.PI * 2;
+    const lowerWeight = (1 - Math.sin(angle)) * 0.5;
+    const distortion =
+      1 +
+      wobble *
+        lowerWeight *
+        (Math.sin(angle * 3 + time * (0.9 + seed * 0.08) + seed * 2) +
+          0.42 * Math.cos(angle * 5 - time * 0.65 + seed));
     return {
-      ...daughter,
-      x,
-      y,
-      pop,
-      returnProgress,
-      r: daughter.radius * (0.6 + 0.4 * daughterSpread),
-      opacity: cycleSmooth((t - 29.2) / 1.8) * (1 - pop),
-      wobble: (0.035 + 0.105 * cycleSmooth((t - 32) / 3)) * (1 + index * 0.12),
-      ruptureOpacity:
-        t < daughter.popAt ? 0 : 1 - cycleSmooth((t - daughter.popAt) / 2.1),
-      returnOpacity:
-        cycleSmooth((t - daughter.popAt) / 0.3) *
-        (1 - cycleSmooth((t - daughter.popAt - 1.5) / 2.2)),
-      ringRadius: ringAge * 63,
-      ringOpacity:
-        cycleSmooth(ringAge / 0.45) *
-        Math.exp(-ringAge * 0.48) *
-        (1 - cycleSmooth((t - 43) / 3)),
+      x: Math.cos(angle) * radius * distortion * (1 - squeeze),
+      y: Math.sin(angle) * radius * distortion * (1 + squeeze * 0.75),
     };
   });
+}
+
+export function bubbleBottomExtent(
+  radius: number,
+  _wobble = 0,
+  _time = 0,
+  _seed = 0,
+  squeeze = 0,
+) {
+  return radius * (1 + squeeze * 0.75);
+}
+
+/** Smooth closed cubic membrane, shared by shading and refracted-field clipping. */
+export function bubbleOutline(
+  radius: number,
+  wobble: number,
+  time: number,
+  seed = 0,
+  squeeze = 0,
+) {
+  const points = bubblePoints(radius, wobble, time, seed, squeeze);
+  const fmt = (value: number) => value.toFixed(3);
+  let path = 'M' + fmt(points[0].x) + ' ' + fmt(points[0].y);
+  for (let i = 0; i < points.length; i++) {
+    const p0 = points[(i + points.length - 1) % points.length];
+    const p1 = points[i];
+    const p2 = points[(i + 1) % points.length];
+    const p3 = points[(i + 2) % points.length];
+    path +=
+      ' C' +
+      fmt(p1.x + (p2.x - p0.x) / 6) +
+      ' ' +
+      fmt(p1.y + (p2.y - p0.y) / 6) +
+      ' ' +
+      fmt(p2.x - (p3.x - p1.x) / 6) +
+      ' ' +
+      fmt(p2.y - (p3.y - p1.y) / 6) +
+      ' ' +
+      fmt(p2.x) +
+      ' ' +
+      fmt(p2.y);
+  }
+  return path + 'Z';
+}
+
+type ContactBody = {
+  x: number;
+  y: number;
+  r: number;
+  opacity: number;
+  squeeze: number;
+  wobble: number;
+  seed: number;
+  surfaceY: number;
+  contactY: number;
+  contactWidth: number;
+  contactDepth: number;
+  collapseProgress: number;
+};
+function body(
+  x: number,
+  r: number,
+  opacity: number,
+  seed: number,
+  surfaceY = PARTICLE_SURFACE_Y,
+): ContactBody {
   return {
+    x,
+    y: 0,
+    r,
+    opacity,
+    squeeze: 0,
+    wobble: 0.018,
+    seed,
+    surfaceY,
+    contactY: surfaceY,
+    contactWidth: r * 0.64,
+    contactDepth: r * 0.09,
+    collapseProgress: 0,
+  };
+}
+
+export function particleCycleFrame(seconds: number) {
+  const t = cycleTime(seconds);
+  const motionTime = t * 0.5;
+  const phaseIndex = particleCyclePhases.findIndex((phase) => t < phase.end);
+  const detach = cycleSmooth((t - 24) / 14);
+  const travel = cycleSmooth((t - 38) / 16);
+  const collision = cycleSmooth((t - 54) / 6);
+  const impact = cycleSmooth((t - 57) / 2);
+  const recoil = 10 * Math.sin(Math.PI * cycleSmooth((t - 59) / 5));
+  const fadeParent = 1 - cycleSmooth((t - 64) / 5);
+  const parent = body(
+    300 + 225 * travel + 32 * collision - recoil,
+    35 + 21 * detach,
+    cycleSmooth((t - 22.8) / 4.2) * fadeParent,
+    0,
+  );
+  parent.squeeze = impact * (0.24 - 0.1 * cycleSmooth((t - 61) / 3));
+  const incoming = body(
+    870 - 272 * cycleSmooth((t - 47) / 15) + recoil,
+    48,
+    cycleSmooth((t - 47) / 4) * fadeParent,
+    2,
+  );
+  incoming.squeeze = parent.squeeze;
+  const daughterSpread = cycleSmooth((t - 68) / 11);
+  const daughters = [
+    { dx: -165, dy: -14, radius: 36, popAt: 81.5, color: '#71e5eb' },
+    { dx: 40, dy: 34, radius: 41, popAt: 86, color: '#bda7f5' },
+    { dx: 205, dy: 0, radius: 34, popAt: 90, color: '#ffbc77' },
+  ].map((daughter, index) => {
+    const collapseProgress = cycleSmooth((t - daughter.popAt) / 3.2);
+    const pop = cycleSmooth((t - daughter.popAt - 1.15) / 2.05);
+    const ringAge = Math.max(0, t - daughter.popAt - 1.15);
+    const d = body(
+      575 + daughter.dx * daughterSpread,
+      daughter.radius *
+        (0.64 + 0.36 * daughterSpread) *
+        (1 - 0.55 * collapseProgress),
+      cycleSmooth((t - 67) / 4) * (1 - pop),
+      index + 3,
+      PARTICLE_SURFACE_Y + daughter.dy * daughterSpread,
+    );
+    d.wobble =
+      (0.025 + 0.075 * cycleSmooth((t - 73) / 7)) *
+      (1 + index * 0.08) *
+      (1 - collapseProgress);
+    d.squeeze = -0.58 * collapseProgress;
+    d.collapseProgress = collapseProgress;
+    d.contactWidth = d.r * (0.64 + 0.5 * collapseProgress);
+    return {
+      ...d,
+      ...daughter,
+      pop,
+      returnProgress: collapseProgress,
+      ruptureOpacity:
+        cycleSmooth((t - daughter.popAt - 1.05) / 0.8) *
+        (1 - cycleSmooth((t - daughter.popAt - 2.1) / 2)),
+      returnOpacity:
+        cycleSmooth((t - daughter.popAt) / 1.2) *
+        (1 - cycleSmooth((t - daughter.popAt - 2.5) / 2.2)),
+      ringRadius: ringAge * 36,
+      ringOpacity:
+        cycleSmooth(ringAge / 1.2) *
+        Math.exp(-ringAge * 0.19) *
+        (1 - cycleSmooth((t - 93) / 3)),
+    };
+  });
+  const merge = cycleSmooth((t - 61) / 3.5) * (1 - cycleSmooth((t - 68) / 3));
+  const mergeBody = body(575, 64, merge, 4);
+  mergeBody.squeeze = -0.18;
+  mergeBody.wobble = 0.075;
+  const frame = {
     t,
+    motionTime,
     phaseIndex,
     phase: particleCyclePhases[phaseIndex],
     detach,
     travel,
     collision,
-    crest: cycleSmooth((t - 2) / 10) * (1 - cycleSmooth((t - 12.2) / 3)),
-    neck: cycleSmooth((t - 11.7) / 1) * (1 - cycleSmooth((t - 15.6) / 1.2)),
+    crest: cycleSmooth((t - 3) / 21) * (1 - cycleSmooth((t - 27) / 12)),
+    neck: cycleSmooth((t - 23) / 2) * (1 - cycleSmooth((t - 32) / 6)),
     parent,
     incoming,
     daughters,
-    merge: cycleSmooth((t - 26.8) / 1.5) * (1 - cycleSmooth((t - 29.2) / 1.7)),
-    packets: cycleSmooth(t / 1.5) * (1 - cycleSmooth((t - 11) / 4)),
+    merge,
+    mergeBody,
+    packets: cycleSmooth(t / 3) * (1 - cycleSmooth((t - 22) / 8)),
   };
+  for (const bubble of [parent, incoming, mergeBody, ...daughters]) {
+    bubble.contactY =
+      bubble.surfaceY - particleSurfaceHeight(bubble.x, bubble.surfaceY, frame);
+    bubble.y =
+      bubble.contactY -
+      bubbleBottomExtent(
+        bubble.r,
+        bubble.wobble,
+        motionTime,
+        bubble.seed,
+        bubble.squeeze,
+      );
+  }
+  return frame;
 }
 
-/** Periodic background with localized, gated crest/wake/return disturbances. */
+/** Periodic background plus local crest, contact dimples, wakes and pop ripples. */
 export function particleSurfaceHeight(
   x: number,
   baseY: number,
   seconds: number | ReturnType<typeof particleCycleFrame>,
-) {
+): number {
   const f = typeof seconds === 'number' ? particleCycleFrame(seconds) : seconds;
   const phase = (f.t / PARTICLE_CYCLE_SECONDS) * Math.PI * 2;
   const depth = Math.exp(-(((baseY - PARTICLE_SURFACE_Y) / 47) ** 2));
   const baseline =
     Math.sin(x * 0.039 + baseY * 0.045 - phase * 12) * 3.6 +
     Math.cos(x * 0.022 - baseY * 0.073 + phase * 7) * 2.1;
-  const approach = cycleSmooth(f.t / 9.2);
-  const centers = [95 + 205 * approach, 850 - 550 * approach];
+  const approach = cycleSmooth(f.t / 20);
   const packets =
-    centers.reduce(
+    [95 + 205 * approach, 850 - 550 * approach].reduce(
       (sum, center) =>
         sum +
         Math.exp(-(((x - center) / 98) ** 2)) * Math.cos((x - center) * 0.055),
@@ -171,17 +308,27 @@ export function particleSurfaceHeight(
     f.crest *
     Math.exp(-(((x - 300) / (44 - 10 * f.crest)) ** 2)) *
     depth ** 2;
-  const pilot =
-    Math.sin((x - f.parent.x) * 0.08 - f.t * 2.5) *
-    Math.exp(-(((x - f.parent.x) / 100) ** 2)) *
-    12 *
-    f.travel *
-    f.parent.opacity *
-    depth;
+  const contacts = [f.parent, f.incoming, f.mergeBody, ...f.daughters].reduce(
+    (sum, bubble) => {
+      const dx = (x - bubble.x) / Math.max(12, bubble.r);
+      const rowDepth = Math.exp(-(((baseY - bubble.surfaceY) / 22) ** 2));
+      const dimple = -bubble.contactDepth * Math.exp(-dx * dx * 3.2);
+      const raisedRim =
+        bubble.contactDepth *
+        0.42 *
+        Math.exp(-((Math.abs(dx) - 0.9) ** 2) * 12);
+      const wake =
+        Math.sin((x - bubble.x) * 0.07 - f.motionTime * 1.35 + bubble.seed) *
+        Math.exp(-dx * dx * 0.14) *
+        3.5;
+      return sum + (dimple + raisedRim + wake) * bubble.opacity * rowDepth;
+    },
+    0,
+  );
   const returning = f.daughters.reduce((sum, daughter) => {
     const distance = Math.hypot(
       x - daughter.x,
-      (baseY - PARTICLE_SURFACE_Y) * 2.5,
+      (baseY - daughter.surfaceY) * 2.5,
     );
     return (
       sum +
@@ -191,27 +338,5 @@ export function particleSurfaceHeight(
         daughter.ringOpacity
     );
   }, 0);
-  return baseline + packets + crest + pilot + returning;
-}
-
-/** Closed, irregular membrane; use the same outline for fill and refraction clip. */
-export function bubbleOutline(
-  radius: number,
-  wobble: number,
-  time: number,
-  seed = 0,
-  squeeze = 0,
-) {
-  return (
-    Array.from({ length: 81 }, (_, index) => {
-      const angle = (index / 80) * Math.PI * 2;
-      const distortion =
-        1 +
-        wobble * Math.sin(angle * 3 + time * (2.3 + seed * 0.31) + seed * 2) +
-        wobble * 0.55 * Math.cos(angle * 5 - time * 1.7 + seed);
-      const x = Math.cos(angle) * radius * distortion * (1 - squeeze);
-      const y = Math.sin(angle) * radius * distortion * (1 + squeeze * 0.75);
-      return `${index ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`;
-    }).join(' ') + 'Z'
-  );
+  return baseline + packets + crest + contacts + returning;
 }

@@ -1,14 +1,18 @@
 # Museum content update — 24 September 2026
 
-## Surface ripples and the bubble cycle — 28 November 2026
+## Surface contact and the slower bubble cycle — 28 November 2026
 
 The welcome lifecycle now follows the requested surface-and-bubble picture:
 overlapping ripples reinforce into a rogue wave, a crest pinches off into a
-bubble, pilot-wave patterns accompany its travel, a second bubble collides
-with it, and unstable daughter bubbles deform and pop back into surface
-ripples. Seven selectable stages are Ripples, Rogue wave, Separation, Pilot
-waves, Collision, Daughters and Return. They form one continuous 46-second
-illustrative loop; that duration is presentation timing, not a physical clock.
+bubble whose base stays in contact with the rippled surface. Pilot-wave
+patterns pass through and around it as it rides the surface. A second bubble
+arrives; the pair compress, deform and rebound at their collision. Unstable
+daughter bubbles wobble, flatten and pop directly into surface ripples.
+Shading, translucency and deformation give the fluid scene depth while the
+contact remains visible. Seven selectable stages are Ripples, Rogue wave,
+Separation, Pilot waves, Collision, Daughters and Return. They form one slower
+96-second illustrative loop, with more time to read separation, collision
+and popping; that duration is presentation timing, not a physical clock.
 The welcome starts paused. Its Play control starts the animation and the
 exhibit's music together. While narration plays, an existing soundtrack is
 reduced to 18% of the visitor's selected volume; ending or pausing narration
@@ -26,7 +30,8 @@ claim card and animation-evidence record use the same conceptual scope.
 The seven-slice atlas, family paths, molecular-handedness distinction and
 electric-charge threads retain their existing content.
 
-Validation: 142 museum Node checks, 13 focused Python checks, TypeScript and
+Validation of this surface-contact refinement: 144 museum Node checks,
+13 focused Python checks, TypeScript and
 the GitHub Pages static export passed. Browser review covered distinct cycle
 stages, desktop and 390px phone layouts, combined music playback, narration
 pause/resume, and returning to the welcome exhibit. The production preview

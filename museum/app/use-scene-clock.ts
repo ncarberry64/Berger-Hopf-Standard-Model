@@ -21,6 +21,7 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
   phraseSeconds?: number,
   chapterCues?: readonly number[],
   impactCues?: readonly number[],
+  framesPerSecond = 20,
 ) {
   const ref = useRef<T>(null);
   const [clock] = useState(() => createSceneTransport(musicMode));
@@ -160,12 +161,12 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
       if (sequence) scene.dataset.phraseTime = phraseTime.toFixed(4);
       if (beat !== null) scene.dataset.musicBeat = beat.toFixed(4);
       // Beat and note-cued chapters render on every display frame. Ambient diagrams
-      // keep their existing 20-fps budget while sampling the media every frame.
+      // default to 20 fps; an individual scene can request a higher render cadence.
       if (
         beat !== null ||
         chapters !== null ||
         impacts !== null ||
-        now - paintedAt >= 50 ||
+        now - paintedAt >= 1000 / Math.max(1, Math.min(60, framesPerSecond)) ||
         next >= stopAt
       ) {
         setFrame({ time: next, beat, phraseTime, chapter, impactTime });
@@ -187,6 +188,7 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
     running,
     stopAt,
     minimumVisibility,
+    framesPerSecond,
     musicMode,
     clock,
     sequence,

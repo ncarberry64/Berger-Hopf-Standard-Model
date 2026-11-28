@@ -28,6 +28,10 @@ type BubbleProps = {
   seed?: number;
   squeeze?: number;
   pilot?: boolean;
+  surfaceY: number;
+  contactY: number;
+  contactWidth: number;
+  frame: ReturnType<typeof particleCycleFrame>;
 };
 
 /** A refractive membrane with moving wave fronts visible through its interior. */
@@ -43,6 +47,9 @@ function Bubble({
   seed = 0,
   squeeze = 0,
   pilot = false,
+  surfaceY,
+  contactY,
+  frame,
 }: BubbleProps) {
   const outline = bubbleOutline(r, wobble, time, seed, squeeze);
   if (opacity <= 0.001) return null;
@@ -52,19 +59,37 @@ function Bubble({
         <clipPath id={`${id}-clip`}>
           <path d={outline} />
         </clipPath>
-        <radialGradient id={`${id}-glass`} cx="33%" cy="26%" r="74%">
-          <stop stopColor="#f2fbff" stopOpacity=".38" />
-          <stop offset=".2" stopColor={color} stopOpacity=".14" />
-          <stop offset=".6" stopColor="#142c48" stopOpacity=".2" />
-          <stop offset=".89" stopColor={color} stopOpacity=".21" />
-          <stop offset="1" stopColor={color} stopOpacity=".65" />
+        <radialGradient id={`${id}-glass`} cx="31%" cy="23%" r="81%">
+          <stop stopColor="#fffef5" stopOpacity=".99" />
+          <stop offset=".17" stopColor="#e8f4f1" stopOpacity=".94" />
+          <stop offset=".39" stopColor={color} stopOpacity=".78" />
+          <stop offset=".64" stopColor="#7591b2" stopOpacity=".86" />
+          <stop offset=".84" stopColor="#324c72" stopOpacity=".95" />
+          <stop offset="1" stopColor="#102b43" stopOpacity=".99" />
         </radialGradient>
+        <linearGradient id={`${id}-shade`} x1="0" y1="0" x2=".25" y2="1">
+          <stop offset=".3" stopColor="#0b1d37" stopOpacity="0" />
+          <stop offset=".76" stopColor="#102a43" stopOpacity=".23" />
+          <stop offset="1" stopColor="#041222" stopOpacity=".82" />
+        </linearGradient>
+        <radialGradient id={`${id}-shine`}>
+          <stop stopColor="#ffffff" stopOpacity=".95" />
+          <stop offset=".4" stopColor="#f5ffff" stopOpacity=".6" />
+          <stop offset="1" stopColor="#f3fdff" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}-rim`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#f1fff9" />
+          <stop offset=".35" stopColor={color} />
+          <stop offset=".64" stopColor="#ba9ddd" />
+          <stop offset=".84" stopColor="#668fbc" />
+          <stop offset="1" stopColor="#aef3e8" />
+        </linearGradient>
       </defs>
       <path
         d={outline}
         fill={`url(#${id}-glass)`}
-        stroke={color}
-        strokeWidth="1.7"
+        stroke={`url(#${id}-rim)`}
+        strokeWidth="1.1"
       />
       <g clipPath={`url(#${id}-clip)`} fill="none">
         {Array.from({ length: pilot ? 5 : 3 }, (_, row) => {
@@ -81,7 +106,29 @@ function Bubble({
               d={points}
               stroke={row % 2 ? '#f4d6ff' : '#b8f6ff'}
               strokeWidth={pilot ? 1.5 : 0.9}
-              opacity={pilot ? 0.7 : 0.28}
+              opacity={pilot ? 0.24 : 0.11}
+            />
+          );
+        })}
+        {Array.from({ length: 6 }, (_, row) => {
+          const points = Array.from({ length: 35 }, (_, i) => {
+            const px = (i / 34 - 0.5) * r * 2.3;
+            const sampled = particleSurfaceHeight(
+              x + px * 1.55,
+              surfaceY + (row - 2) * 7,
+              frame,
+            );
+            const bend = (px / r) ** 2 * r * 0.16;
+            const py = r * 0.18 + (row - 2) * r * 0.14 - sampled * 0.16 + bend;
+            return `${i ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)}`;
+          }).join(' ');
+          return (
+            <path
+              key={`refracted-${row}`}
+              d={points}
+              stroke={row % 2 ? '#d0d9ff' : '#b6f6ec'}
+              strokeWidth="1.1"
+              opacity=".25"
             />
           );
         })}
@@ -94,31 +141,146 @@ function Bubble({
           opacity=".32"
         />
       </g>
-      <path
-        d={`M${-r * 0.7} ${-r * 0.16} Q${-r * 0.63} ${-r * 0.7} ${-r * 0.08} ${-r * 0.79}`}
-        fill="none"
-        stroke="#f5fbff"
-        strokeWidth="3"
-        strokeLinecap="round"
-        opacity=".77"
-      />
-      <path
-        d={`M${r * 0.69} ${r * 0.16} Q${r * 0.65} ${r * 0.65} ${r * 0.22} ${r * 0.82}`}
-        fill="none"
-        stroke={color}
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity=".66"
+      <path d={outline} fill={`url(#${id}-shade)`} />
+      <g clipPath={`url(#${id}-clip)`}>
+        <ellipse
+          cx={-r * 0.27}
+          cy={-r * 0.43}
+          rx={r * 0.61}
+          ry={r * 0.27}
+          fill={`url(#${id}-shine)`}
+          transform={`rotate(-35 ${-r * 0.27} ${-r * 0.43})`}
+        />
+        <path
+          d={`M${-r * 0.88} ${-r * 0.05} Q${-r * 0.35} ${-r * 0.42} ${r * 0.76} ${-r * 0.09} Q${r * 0.18} ${-r * 0.14} ${-r * 0.82} ${r * 0.08}Z`}
+          fill="#edf8ff"
+          opacity=".16"
+        />
+        <ellipse
+          cx={r * 0.36}
+          cy={r * 0.44}
+          rx={r * 0.36}
+          ry={r * 0.16}
+          fill={color}
+          opacity=".16"
+          transform={`rotate(-25 ${r * 0.36} ${r * 0.44})`}
+        />
+        <ellipse
+          cx="0"
+          cy={contactY - y - r * 0.055}
+          rx={r * 0.52}
+          ry={r * 0.055}
+          fill="#a7f2e9"
+          opacity=".36"
+        />
+        <path
+          d={`M${-r * 0.7} ${-r * 0.16} Q${-r * 0.63} ${-r * 0.7} ${-r * 0.08} ${-r * 0.79}`}
+          fill="none"
+          stroke="#f5fbff"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          opacity=".68"
+        />
+        <path
+          d={`M${r * 0.69} ${r * 0.16} Q${r * 0.65} ${r * 0.65} ${r * 0.22} ${r * 0.82}`}
+          fill="none"
+          stroke={color}
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity=".66"
+        />
+        <ellipse
+          cx={-r * 0.36}
+          cy={-r * 0.55}
+          rx={r * 0.1}
+          ry={r * 0.06}
+          fill="#fff"
+          opacity=".8"
+          transform="rotate(-30)"
+        />
+      </g>
+    </g>
+  );
+}
+
+/** Shadow, caustic and meniscus are drawn before every membrane for consistent depth. */
+function ContactPatch({
+  id,
+  x,
+  contactY,
+  contactWidth,
+  r,
+  opacity,
+  time,
+  color,
+  activity = 1,
+}: {
+  id: string;
+  x: number;
+  contactY: number;
+  contactWidth: number;
+  r: number;
+  opacity: number;
+  time: number;
+  color: string;
+  activity?: number;
+}) {
+  if (opacity <= 0.001) return null;
+  const width = Math.max(r * 0.6, contactWidth);
+  return (
+    <g opacity={opacity}>
+      <defs>
+        <radialGradient id={`${id}-contact-shadow`}>
+          <stop stopColor="#020710" stopOpacity=".92" />
+          <stop offset=".45" stopColor="#061323" stopOpacity=".63" />
+          <stop offset="1" stopColor="#061323" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}-contact-caustic`}>
+          <stop stopColor={color} stopOpacity=".32" />
+          <stop offset=".6" stopColor={color} stopOpacity=".12" />
+          <stop offset="1" stopColor={color} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse
+        cx={x + r * 0.16}
+        cy={contactY + 5}
+        rx={width * 1.65}
+        ry={r * 0.24}
+        fill={`url(#${id}-contact-shadow)`}
       />
       <ellipse
-        cx={-r * 0.36}
-        cy={-r * 0.55}
-        rx={r * 0.1}
-        ry={r * 0.06}
-        fill="#fff"
-        opacity=".8"
-        transform="rotate(-30)"
+        cx={x - r * 0.15}
+        cy={contactY + 1}
+        rx={width * 1.35}
+        ry={r * 0.19}
+        fill={`url(#${id}-contact-caustic)`}
       />
+      <g fill="none" stroke={color} strokeWidth="1.2">
+        {[0, 1, 2].map((ring) => {
+          const ripple = (time * 0.24 + ring / 3) % 1;
+          return (
+            <ellipse
+              key={ring}
+              cx={x - ripple * 18 * activity}
+              cy={contactY + 2}
+              rx={width * (0.7 + ripple * 1.6)}
+              ry={r * (0.07 + ripple * 0.22)}
+              opacity={Math.sin(ripple * Math.PI) * 0.32 * activity}
+            />
+          );
+        })}
+        <path
+          d={`M${x - width} ${contactY}Q${x} ${contactY - r * 0.17} ${x + width} ${contactY}Q${x} ${contactY + r * 0.14} ${x - width} ${contactY}`}
+          strokeWidth="1.5"
+          opacity=".58"
+        />
+        <path
+          d={`M${x - width * 0.68} ${contactY + 2}Q${x} ${contactY + r * 0.14} ${x + width * 0.68} ${contactY + 2}`}
+          stroke="#e6fff2"
+          strokeWidth="1.7"
+          opacity=".56"
+        />
+      </g>
     </g>
   );
 }
@@ -140,7 +302,6 @@ function LifecycleDrawing({
   const waveFace = wavePath(y);
   const neckHalf = 25 * (1 - f.detach) ** 1.8 + 0.2;
   const neckTop = f.parent.y + f.parent.r * 0.72;
-  const mergeOutline = bubbleOutline(49, 0.13, f.t, 4, -0.25);
   const ruptureAngles = [-2.75, -1.9, -0.9, 0.15, 1.1, 2.05];
 
   return (
@@ -154,12 +315,15 @@ function LifecycleDrawing({
       >{`Particle lifecycle: ${f.phase.name.toLowerCase()}`}</title>
       <desc id={`${prefix}-description`}>
         A continuous conceptual BHSM cycle: converging ripples construct a rogue
-        wave; its crest pinches off into a transparent bubble. Pilot waves pass
-        through the traveling bubble. It collides with another bubble and forms
-        three independently wobbling daughter bubbles. The daughters rupture in
-        sequence, returning disturbances to the surface until the starting
-        ripple pattern returns. The scene illustrates the proposed return of
-        residual inertia without calculating a decay channel or transfer law.
+        wave; its crest pinches off into a rounded, translucent bubble that
+        remains supported by the rippled surface. Pilot waves pass through the
+        traveling bubble while its contact meniscus and wake deform the field.
+        It collides with another surface-supported bubble and forms three
+        independently wobbling daughters. Each daughter flattens and ruptures at
+        its contact with the surface, spreading ripples outward until the
+        starting ripple pattern returns. The scene illustrates the proposed
+        return of residual inertia without calculating a decay channel or
+        transfer law.
       </desc>
       <defs>
         <radialGradient id={`${prefix}-atmosphere`}>
@@ -244,7 +408,7 @@ function LifecycleDrawing({
           />
           <g
             className="particle-scene-annotation"
-            opacity={cycleSmooth((f.t - 4) / 2) * (1 - f.detach)}
+            opacity={cycleSmooth((f.motionTime - 4) / 2) * (1 - f.detach)}
           >
             <path
               d={`M300 ${y - f.crest * 156 - 12}V88H365`}
@@ -269,167 +433,160 @@ function LifecycleDrawing({
         />
       )}
 
-      {f.parent.opacity > 0.001 && (
-        <>
-          <ellipse
-            cx={f.parent.x}
-            cy={y + 3}
-            rx={f.parent.r * 1.6}
-            ry="13"
-            fill="#98d8fa"
-            opacity={f.parent.opacity * 0.065}
-          />
-          {f.travel > 0 && (
-            <g
-              fill="none"
-              stroke="#f3ca8c"
-              strokeWidth="1.3"
-              opacity={f.parent.opacity * 0.6}
-            >
-              {[0, 1, 2, 3].map((ring) => {
-                const ripple = (f.t * 0.7 + ring / 4) % 1;
-                return (
+      {/* Contact shadows and menisci share the surface depth before any body is painted. */}
+      <ContactPatch
+        id={`${prefix}-parent-foot`}
+        {...f.parent}
+        time={f.motionTime}
+        color="#9be8e5"
+        activity={0.55 + f.travel * 0.45}
+      />
+      <ContactPatch
+        id={`${prefix}-incoming-foot`}
+        {...f.incoming}
+        time={f.motionTime + 1.2}
+        color="#edc4a5"
+      />
+      <ContactPatch
+        id={`${prefix}-merge-foot`}
+        {...f.mergeBody}
+        time={f.motionTime}
+        color="#d6b8f0"
+        activity={0.6}
+      />
+      {f.daughters.map((daughter, index) => (
+        <ContactPatch
+          key={`foot-${index}`}
+          id={`${prefix}-daughter-foot-${index}`}
+          {...daughter}
+          opacity={Math.max(daughter.opacity, daughter.returnOpacity * 0.65)}
+          time={f.motionTime + index}
+          color={daughter.color}
+          activity={0.7}
+        />
+      ))}
+
+      {f.daughters.map((daughter, index) => {
+        const burstRadius = daughter.radius;
+        return (
+          <g key={`surface-return-${index}`}>
+            {daughter.returnOpacity > 0.001 && (
+              <g opacity={daughter.returnOpacity}>
+                <ellipse
+                  cx={daughter.x}
+                  cy={daughter.contactY + 2}
+                  rx={burstRadius * (1 + daughter.collapseProgress * 0.7)}
+                  ry={burstRadius * 0.15}
+                  fill={daughter.color}
+                  opacity=".19"
+                />
+                {[0, 1, 2].map((arc) => (
+                  <path
+                    key={arc}
+                    d={`M${daughter.x - burstRadius * (1 + arc * 0.2)} ${daughter.contactY} Q${daughter.x} ${daughter.contactY - (12 + arc * 4) * (1 - daughter.collapseProgress)} ${daughter.x + burstRadius * (1 + arc * 0.2)} ${daughter.contactY}`}
+                    fill="none"
+                    stroke={daughter.color}
+                    strokeWidth="1.4"
+                    opacity={0.65 - arc * 0.13}
+                  />
+                ))}
+              </g>
+            )}
+            {daughter.ringOpacity > 0.001 && (
+              <g
+                fill="none"
+                stroke={daughter.color}
+                opacity={daughter.ringOpacity}
+                strokeWidth="1.5"
+              >
+                {[0, 1, 2].map((ring) => (
                   <ellipse
                     key={ring}
-                    cx={f.parent.x - ripple * 28}
-                    cy={y}
-                    rx={12 + ripple * 100}
-                    ry={4 + ripple * 23}
-                    opacity={(1 - ripple) * 0.65}
+                    cx={daughter.x}
+                    cy={daughter.contactY + 1}
+                    rx={Math.max(1, daughter.ringRadius - ring * 17)}
+                    ry={Math.max(1, daughter.ringRadius - ring * 17) * 0.25}
+                    opacity={1 - ring * 0.22}
                   />
-                );
-              })}
-              <path
-                d={`M${f.parent.x} ${f.parent.y + f.parent.r + 3}Q${f.parent.x - 15} 280 ${f.parent.x} ${y - 6}`}
-                strokeDasharray="2 7"
-                opacity=".35"
-              />
-            </g>
-          )}
-          <Bubble
-            id={`${prefix}-parent`}
-            {...f.parent}
-            time={f.t}
-            color="#a4eef1"
-            pilot
-          />
-        </>
-      )}
+                ))}
+              </g>
+            )}
+          </g>
+        );
+      })}
+
+      <Bubble
+        id={`${prefix}-parent`}
+        {...f.parent}
+        time={f.motionTime}
+        color="#b9e8e3"
+        frame={f}
+        pilot
+      />
       <Bubble
         id={`${prefix}-incoming`}
         {...f.incoming}
-        time={f.t}
-        color="#ffbc91"
-        seed={2}
+        time={f.motionTime}
+        color="#f2c6ac"
+        frame={f}
         pilot
       />
 
       {f.merge > 0.001 && (
-        <g transform="translate(590 190)" opacity={f.merge}>
-          <circle r="105" fill={`url(#${prefix}-impact)`} />
-          <path
-            d={mergeOutline}
-            fill={`url(#${prefix}-membrane)`}
-            stroke="#f7cfed"
-            strokeWidth="2"
+        <>
+          <ellipse
+            cx={f.mergeBody.x}
+            cy={f.mergeBody.contactY}
+            rx={f.mergeBody.r * 1.9}
+            ry={f.mergeBody.r * 0.37}
+            fill={`url(#${prefix}-impact)`}
+            opacity={f.merge * 0.5}
           />
-          {[0, 1, 2].map((i) => (
-            <path
-              key={i}
-              d={`M-52 ${-25 + i * 25} Q0 ${Math.sin(f.t * 3 + i) * 45} 53 ${24 - i * 24}`}
-              fill="none"
-              stroke={['#8cf2ea', '#ffcd98', '#ceb2ff'][i]}
-              strokeWidth="2"
-              opacity=".6"
-            />
-          ))}
-        </g>
+          <Bubble
+            id={`${prefix}-merge`}
+            {...f.mergeBody}
+            time={f.motionTime}
+            color="#e4c7ee"
+            frame={f}
+            pilot
+          />
+        </>
       )}
 
-      {f.daughters.map((daughter, index) => (
-        <g key={index}>
-          <Bubble
-            id={`${prefix}-daughter-${index}`}
-            x={daughter.x}
-            y={daughter.y}
-            r={daughter.r}
-            opacity={daughter.opacity}
-            wobble={daughter.wobble}
-            time={f.t}
-            color={daughter.color}
-            seed={index + 3}
-          />
-          {daughter.ruptureOpacity > 0 && (
-            <g
-              transform={`translate(${daughter.x} ${daughter.y})`}
-              fill="none"
-              stroke={daughter.color}
-              opacity={daughter.ruptureOpacity}
-              strokeWidth="1.6"
-            >
-              {ruptureAngles.map((angle, piece) => {
-                const radius = daughter.r * (1 + daughter.pop * 0.65);
-                const ax = Math.cos(angle) * radius;
-                const ay = Math.sin(angle) * radius;
-                return (
-                  <path
-                    key={piece}
-                    d={`M${ax} ${ay} Q${Math.cos(angle + 0.18) * radius * 1.1} ${Math.sin(angle + 0.18) * radius * 1.1} ${Math.cos(angle + 0.42) * radius} ${Math.sin(angle + 0.42) * radius}`}
-                  />
-                );
-              })}
-            </g>
-          )}
-          {daughter.returnOpacity > 0.001 && (
-            <g
-              fill="none"
-              stroke={daughter.color}
-              opacity={daughter.returnOpacity}
-            >
-              {[0, 1, 2].map((stream) => {
-                const streamX = daughter.x + (stream - 1) * 16;
-                const endY =
-                  daughter.y + (y - daughter.y) * daughter.returnProgress;
-                return (
-                  <g key={stream}>
+      {f.daughters
+        .map((daughter, index) => ({ daughter, index }))
+        .sort((a, b) => a.daughter.surfaceY - b.daughter.surfaceY)
+        .map(({ daughter, index }) => {
+          const burstRadius = daughter.radius;
+          const spread = burstRadius * (1 + daughter.collapseProgress * 0.5);
+          const height = burstRadius * (1 - daughter.collapseProgress * 0.96);
+          return (
+            <g key={index}>
+              <Bubble
+                id={`${prefix}-daughter-${index}`}
+                {...daughter}
+                time={f.motionTime}
+                frame={f}
+              />
+              {daughter.ruptureOpacity > 0.001 && (
+                <g
+                  transform={`translate(${daughter.x} ${daughter.contactY})`}
+                  fill="none"
+                  stroke={daughter.color}
+                  opacity={daughter.ruptureOpacity}
+                  strokeWidth="1.65"
+                >
+                  {ruptureAngles.map((angle, piece) => (
                     <path
-                      d={`M${streamX} ${daughter.y + 8} Q${streamX + 25 * Math.sin(index + stream)} ${(daughter.y + endY) / 2} ${daughter.x + (stream - 1) * 10} ${endY}`}
-                      strokeWidth="1.4"
-                      opacity=".55"
+                      key={piece}
+                      d={`M${Math.cos(angle) * spread} ${Math.sin(angle) * height - height} Q${Math.cos(angle + 0.18) * spread * 1.08} ${Math.sin(angle + 0.18) * height * 1.08 - height} ${Math.cos(angle + 0.43) * spread} ${Math.sin(angle + 0.43) * height - height}`}
                     />
-                    <circle
-                      cx={daughter.x + (stream - 1) * 10}
-                      cy={endY}
-                      r={2.5 + stream * 0.5}
-                      fill={daughter.color}
-                      stroke="none"
-                    />
-                  </g>
-                );
-              })}
+                  ))}
+                </g>
+              )}
             </g>
-          )}
-          {daughter.ringOpacity > 0.001 && (
-            <g
-              fill="none"
-              stroke={daughter.color}
-              opacity={daughter.ringOpacity}
-              strokeWidth="1.6"
-            >
-              {[0, 1, 2].map((ring) => (
-                <ellipse
-                  key={ring}
-                  cx={daughter.x}
-                  cy={y}
-                  rx={Math.max(1, daughter.ringRadius - ring * 17)}
-                  ry={Math.max(1, daughter.ringRadius - ring * 17) * 0.25}
-                  opacity={1 - ring * 0.22}
-                />
-              ))}
-            </g>
-          )}
-        </g>
-      ))}
+          );
+        })}
 
       <g className="particle-scene-annotation">
         {f.phaseIndex === 0 && (
@@ -461,9 +618,9 @@ function LifecycleDrawing({
         {f.phaseIndex === 3 && (
           <>
             <text x="365" y="90" fill="#f5d5a5">
-              Pilot waves through the bubble
+              Pilot waves through a surface-supported bubble
             </text>
-            <text x="750" y="130" fill="#e8c5b2">
+            <text x="750" y="130" fill="#e8c5b2" opacity={f.incoming.opacity}>
               Incoming bubble
             </text>
           </>
@@ -475,12 +632,12 @@ function LifecycleDrawing({
         )}
         {f.phaseIndex === 5 && (
           <text x="80" y="110" fill="#ddc8ff">
-            Independent, unstable daughters
+            Daughters wobble against the surface
           </text>
         )}
         {f.phaseIndex === 6 && (
           <text x="500" y="105" textAnchor="middle" fill="#afece8">
-            Rupture → return to surface ripples
+            Collapse at the surface → returning ripples
           </text>
         )}
       </g>
@@ -500,7 +657,16 @@ export function ParticleLifecycle({
   const prefix = useId().replace(/:/g, '');
   const [playing, setPlaying] = useState(false);
   const running = playing && motion;
-  const { ref, time } = useSceneClock(running, Infinity, 0.05, 'independent');
+  const { ref, time } = useSceneClock(
+    running,
+    Infinity,
+    0.05,
+    'independent',
+    undefined,
+    undefined,
+    undefined,
+    30,
+  );
   const [offset, setOffset] = useState(0);
   const frame = particleCycleFrame(time + offset);
 
@@ -627,7 +793,9 @@ export function ParticleLifecycle({
           <p>{frame.phase.copy}</p>
         </div>
         <div className="particle-transport">
-          <label htmlFor={`${prefix}-progress`}>Explore the cycle</label>
+          <label htmlFor={`${prefix}-progress`}>
+            Explore the {PARTICLE_CYCLE_SECONDS}-second cycle
+          </label>
           <input
             id={`${prefix}-progress`}
             type="range"
