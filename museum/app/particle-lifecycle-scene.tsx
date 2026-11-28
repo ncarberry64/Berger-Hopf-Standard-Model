@@ -388,6 +388,67 @@ function RuptureRim({ body, color }: { body: Body; color: string }) {
   );
 }
 
+/** Short, drifting reflections reveal the moving water without drawing a mesh. */
+function SurfaceFlow({ frame, prefix }: { frame: Frame; prefix: string }) {
+  const phase = (frame.t / PARTICLE_CYCLE_SECONDS) * Math.PI * 2;
+  return (
+    <g data-water-flow="continuous">
+      {Array.from({ length: 9 }, (_, index) => {
+        const centerX = 510 + Math.sin(phase + index * 2.399) * 390;
+        const row = 164 + index * 37 + Math.sin(phase * 2 + index * 1.7) * 9;
+        const halfWidth = 150 + (index % 3) * 44;
+        const thickness = 3 + (1 + Math.sin(phase * 3 + index)) * 2.5;
+        const points = Array.from({ length: 49 }, (_, sample) => {
+          const u = sample / 48;
+          const point = particleSurfacePoint(
+            centerX + (u - 0.5) * halfWidth * 2,
+            row +
+              Math.sin(u * Math.PI) * 12 +
+              (u - 0.5) * 18 * Math.sin(phase + index),
+            frame,
+          );
+          return { ...point, width: Math.sin(u * Math.PI) ** 1.5 * thickness };
+        });
+        const top = points
+          .map(
+            (point, i) =>
+              `${i ? 'L' : 'M'}${point.x.toFixed(2)} ${(point.y - point.width * 0.35).toFixed(2)}`,
+          )
+          .join(' ');
+        const bottom = [...points]
+          .reverse()
+          .map(
+            (point) =>
+              `L${point.x.toFixed(2)} ${(point.y + point.width).toFixed(2)}`,
+          )
+          .join(' ');
+        const path = `${top} ${bottom}Z`;
+        return (
+          <g
+            key={index}
+            opacity={0.75 + 0.25 * Math.sin(phase * 2 + index) ** 2}
+          >
+            <path
+              d={path}
+              fill="#032637"
+              opacity=".24"
+              transform="translate(0 4)"
+              filter={`url(#${prefix}-soft)`}
+            />
+            <path d={path} fill="#bbddd9" opacity=".19" />
+            <path
+              d={path}
+              fill="#d6ece3"
+              opacity=".08"
+              filter={`url(#${prefix}-soft)`}
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 export function LifecycleDrawing({
   seconds,
   prefix,
@@ -396,7 +457,6 @@ export function LifecycleDrawing({
   prefix: string;
 }) {
   const f = particleCycleFrame(seconds);
-  const phase = (f.t / PARTICLE_CYCLE_SECONDS) * Math.PI * 2;
   const surfaceY = (x: number, y = PARTICLE_SURFACE_Y) =>
     y - particleSurfaceHeight(x, y, f);
   const bodies = [
@@ -438,9 +498,9 @@ export function LifecycleDrawing({
         conserved four-momentum. Incoming membranes rupture and reform as two
         irregular daughter envelopes. These wobble and pop in turn, sending
         ripples from their surface contacts. Ripples visualize proposed energy
-        release in the BHSM picture; their amplitudes and the 24-second pace are
-        illustrative, not a calibrated energy transfer or a physical muon-decay
-        sequence.
+        release in the BHSM picture; their amplitudes and the{' '}
+        {PARTICLE_CYCLE_SECONDS}-second pace are illustrative, not a calibrated
+        energy transfer or a physical muon-decay sequence.
       </desc>
       <defs>
         <linearGradient id={`${prefix}-water`} x1="0" y1="0" x2=".15" y2="1">
@@ -449,11 +509,6 @@ export function LifecycleDrawing({
           <stop offset=".53" stopColor="#2b5969" />
           <stop offset=".73" stopColor="#467581" />
           <stop offset="1" stopColor="#15394a" />
-        </linearGradient>
-        <linearGradient id={`${prefix}-reflection`} x1="0" y1="0" x2="1" y2="0">
-          <stop stopColor="#c7dad4" stopOpacity="0" />
-          <stop offset=".45" stopColor="#c7dad4" stopOpacity=".13" />
-          <stop offset="1" stopColor="#c7dad4" stopOpacity="0" />
         </linearGradient>
         <linearGradient
           id={`${prefix}-crest-reflection`}
@@ -485,18 +540,7 @@ export function LifecycleDrawing({
         height="330"
         fill={`url(#${prefix}-water)`}
       />
-      <g filter={`url(#${prefix}-soft)`}>
-        {[0, 1, 2, 3, 4, 5].map((i) => {
-          const y = 179 + i * 53 + Math.sin(phase * 2 + i) * 7;
-          return (
-            <path
-              key={i}
-              d={`M40 ${y} Q320 ${y - 25 + Math.sin(phase * 3 + i) * 10} 520 ${y + 8} T980 ${y - 4} L980 ${y + 9} Q680 ${y + 18} 490 ${y + 20} T40 ${y + 13}Z`}
-              fill={`url(#${prefix}-reflection)`}
-            />
-          );
-        })}
-      </g>
+      <SurfaceFlow frame={f} prefix={prefix} />
       {/* These reflections sample the very same rising profile as the birth contour. */}
       {f.formation.progress < 1 &&
         [320, 344, 368].map((row, index) => {
@@ -546,8 +590,8 @@ export function LifecycleDrawing({
                 x={center.x}
                 y={center.y}
                 radius={25 + p * 230}
-                opacity={Math.sin(p * Math.PI) * 0.13}
-                frame={f.formation.formed ? undefined : f}
+                opacity={Math.sin(p * Math.PI) * 0.18}
+                frame={f}
               />
             );
           })}

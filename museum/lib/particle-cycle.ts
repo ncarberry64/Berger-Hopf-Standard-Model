@@ -3,7 +3,7 @@ import { collisionEvent, collisionProductPoint } from './particle-collision.ts';
 /** Artist-controlled geometry for a conceptual, surface-coupled bubble cycle.
  * Presentation timing and contact deformation do not solve a field equation.
  */
-export const PARTICLE_CYCLE_SECONDS = 24;
+export const PARTICLE_CYCLE_SECONDS = 21;
 /** All authored motion shares this rate, including formation, impact and rupture. */
 export const PARTICLE_CYCLE_RATE = 96 / PARTICLE_CYCLE_SECONDS;
 export const PARTICLE_SURFACE_Y = 344;
@@ -518,9 +518,24 @@ export function particleSurfaceHeight(
   const f = typeof seconds === 'number' ? particleCycleFrame(seconds) : seconds;
   const phase = (f.t / PARTICLE_CYCLE_SECONDS) * Math.PI * 2;
   const depth = Math.exp(-(((baseY - PARTICLE_SURFACE_Y) / 47) ** 2));
+  // Broad, gently bending currents keep the whole plane moving between events.
+  // Integer phase harmonics make both height and velocity repeat at the seam.
   const baseline =
-    Math.sin(x * 0.032 + baseY * 0.045 - phase * 9) * 1.8 +
-    Math.cos(x * 0.019 - baseY * 0.054 + phase * 5) * 1.1;
+    Math.sin(
+      x * 0.021 +
+        baseY * 0.034 -
+        phase * 6 +
+        0.42 * Math.sin(baseY * 0.018 + phase * 2),
+    ) *
+      3.6 +
+    Math.cos(
+      x * 0.014 -
+        baseY * 0.029 +
+        phase * 4 +
+        0.28 * Math.cos(x * 0.008 - phase),
+    ) *
+      2.1 +
+    Math.sin(x * 0.043 + baseY * 0.016 - phase * 9) * 0.8;
   const packets =
     wavePacketCenters(f).reduce(
       (sum, center) =>
