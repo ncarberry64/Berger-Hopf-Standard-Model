@@ -5,10 +5,16 @@ import {
   PARTICLE_SURFACE_Y,
   particleCycleFrame,
   particleSurfaceHeight,
+  particleSurfacePoint,
+  wavePacketCenters,
   bubbleOutline,
   fluidCrestOutline,
   fluidCrestUpperPath,
 } from '../lib/particle-cycle';
+import {
+  collisionEvent,
+  collisionProductPath,
+} from '../lib/particle-collision';
 
 type Frame = ReturnType<typeof particleCycleFrame>;
 type Body = Frame['parent'];
@@ -19,13 +25,39 @@ function Ripple({
   y,
   radius,
   opacity = 1,
+  frame,
 }: {
   x: number;
   y: number;
   radius: number;
   opacity?: number;
+  frame?: Frame;
 }) {
   if (radius < 2 || opacity < 0.002) return null;
+  if (frame) {
+    const path =
+      Array.from({ length: 97 }, (_, i) => {
+        const angle = (i / 96) * Math.PI * 2;
+        const point = particleSurfacePoint(
+          x + Math.cos(angle) * radius,
+          y + Math.sin(angle) * radius * 0.29,
+          frame,
+        );
+        return `${i ? 'L' : 'M'}${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
+      }).join(' ') + 'Z';
+    return (
+      <g fill="none" opacity={opacity}>
+        <path
+          d={path}
+          stroke="#051d2a"
+          strokeWidth="4"
+          opacity=".5"
+          transform="translate(0 1.7)"
+        />
+        <path d={path} stroke="#b6e1e0" strokeWidth="1.7" opacity=".76" />
+      </g>
+    );
+  }
   return (
     <g fill="none" opacity={opacity}>
       <ellipse
@@ -209,7 +241,7 @@ function Bubble({
       <path
         d={outline}
         fill={`url(#${id}-glass)`}
-        fillOpacity={0.75 + material * 0.25}
+        fillOpacity={0.9 + material * 0.1}
       />
       <g clipPath={`url(#${id}-shape)`}>
         <path d={outline} fill={`url(#${id}-refraction)`} />
@@ -262,17 +294,22 @@ export function LifecycleDrawing({
     {
       body: f.parent,
       id: 'parent',
-      color: '#a8ced3',
+      color: collisionEvent.incoming[0].color,
       formation: f.formation.active,
     },
-    { body: f.incoming, id: 'incoming', color: '#c6d4d4', formation: false },
+    {
+      body: f.incoming,
+      id: 'incoming',
+      color: collisionEvent.incoming[1].color,
+      formation: false,
+    },
     ...f.daughters.map((body, i) => ({
       body,
       id: `daughter-${i}`,
-      color: '#b1ccd3',
+      color: collisionEvent.outgoing[i].color,
       formation: false,
     })),
-  ];
+  ].sort((a, b) => a.body.surfaceY - b.body.surfaceY);
   return (
     <svg
       viewBox="70 145 880 330"
@@ -285,11 +322,12 @@ export function LifecycleDrawing({
       <desc id={`${prefix}-description`}>
         A conceptual BHSM cycle: overlapping ripples build an upright rogue
         wave. Its thickness gathers at the top, rounds into a bulb, and pinches
-        off at the water surface. The bubble rides the water and interacts with
-        another surface-supported bubble. Three daughters spread along the same
-        surface, wobble slightly and pop, leaving expanding circular ripples.
-        This is an illustration, not a calculated fluid law, decay channel or
-        energy transfer.
+        off at the water surface. This BHSM picture represents an electron,
+        carried by pilot waves into an electron–positron collision. The scene
+        reuses the museum’s selected ten-GeV two-body demonstration: a negative
+        and a positive muon leave the encounter with conserved four-momentum.
+        The surface picture, trajectories and 24-second pace are illustrative;
+        the closing ripples reset the drawing and do not depict muon decay.
       </desc>
       <defs>
         <linearGradient id={`${prefix}-water`} x1="0" y1="0" x2=".15" y2="1">
@@ -303,6 +341,18 @@ export function LifecycleDrawing({
           <stop stopColor="#c7dad4" stopOpacity="0" />
           <stop offset=".45" stopColor="#c7dad4" stopOpacity=".13" />
           <stop offset="1" stopColor="#c7dad4" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient
+          id={`${prefix}-crest-reflection`}
+          x1="0"
+          y1="0"
+          x2="1"
+          y2="0"
+        >
+          <stop stopColor="#c1e2df" stopOpacity="0" />
+          <stop offset=".25" stopColor="#c1e2df" stopOpacity=".62" />
+          <stop offset=".75" stopColor="#c1e2df" stopOpacity=".62" />
+          <stop offset="1" stopColor="#c1e2df" stopOpacity="0" />
         </linearGradient>
         <filter
           id={`${prefix}-soft`}
@@ -334,6 +384,39 @@ export function LifecycleDrawing({
           );
         })}
       </g>
+      {/* These reflections sample the very same rising profile as the birth contour. */}
+      {f.formation.progress < 1 &&
+        [320, 344, 368].map((row, index) => {
+          const points = Array.from({ length: 81 }, (_, i) =>
+            particleSurfacePoint(145 + (i / 80) * 310, row, f),
+          );
+          const path = points
+            .map(
+              (p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`,
+            )
+            .join(' ');
+          return (
+            <g
+              key={`gathering-${row}`}
+              opacity={f.crest * (1 - f.formation.progress) * 0.38}
+            >
+              <path
+                d={path}
+                fill="none"
+                stroke={`url(#${prefix}-crest-reflection)`}
+                strokeWidth="7"
+                opacity=".35"
+                transform="translate(0 3)"
+              />
+              <path
+                d={path}
+                fill="none"
+                stroke={`url(#${prefix}-crest-reflection)`}
+                strokeWidth={index === 1 ? 2.4 : 1.3}
+              />
+            </g>
+          );
+        })}
       {/* Quiet ambient wave trains give the surface depth without a line mesh. */}
       {[
         { x: 185, y: 280 },
@@ -351,13 +434,14 @@ export function LifecycleDrawing({
                 y={center.y}
                 radius={25 + p * 230}
                 opacity={Math.sin(p * Math.PI) * 0.13}
+                frame={f.formation.formed ? undefined : f}
               />
             );
           })}
         </g>
       ))}
       {f.packets > 0.001 &&
-        [205, 395].map((x, index) => (
+        wavePacketCenters(f).map((x, index) => (
           <g key={index}>
             {[0, 1, 2, 3].map((ring) => {
               const p = (f.motionTime * 0.18 + ring / 4 + index * 0.12) % 1;
@@ -367,7 +451,13 @@ export function LifecycleDrawing({
                   x={x}
                   y={344}
                   radius={15 + p * 160}
-                  opacity={f.packets * Math.sin(p * Math.PI) * 0.44}
+                  opacity={
+                    f.packets *
+                    Math.sin(p * Math.PI) *
+                    0.44 *
+                    (1 - 0.65 * f.crest)
+                  }
+                  frame={f}
                 />
               );
             })}
@@ -379,11 +469,70 @@ export function LifecycleDrawing({
         radius={f.impactRipple.radius}
         opacity={f.impactRipple.opacity * 0.88}
       />
+      {/* Actual selected event momenta supply both the product paths and their endpoints. */}
+      {f.eventReveal > 0 &&
+        collisionEvent.outgoing.map((product, index) => {
+          const points = collisionProductPath(
+            index,
+            f.eventReveal,
+            f.eventVertex,
+          );
+          const path = points
+            .map((point, i) => {
+              const projected = particleSurfacePoint(
+                point.x,
+                point.surfaceY,
+                f,
+              );
+              return `${i ? 'L' : 'M'}${projected.x.toFixed(2)} ${projected.y.toFixed(2)}`;
+            })
+            .join(' ');
+          return (
+            <g
+              key={`event-track-${index}`}
+              opacity={f.daughters[index].opacity}
+              fill="none"
+            >
+              <path
+                d={path}
+                stroke={product.color}
+                strokeWidth="8"
+                opacity=".14"
+              />
+              <path
+                d={path}
+                stroke={product.color}
+                strokeWidth="2.2"
+                opacity=".85"
+              />
+            </g>
+          );
+        })}
+      {f.encounterOpacity > 0 && (
+        <g opacity={f.encounterOpacity}>
+          <ellipse
+            cx={f.eventVertex.x}
+            cy={surfaceY(f.eventVertex.x)}
+            rx="42"
+            ry="14"
+            fill="#e9fcf2"
+            opacity=".24"
+          />
+          <ellipse
+            cx={f.eventVertex.x}
+            cy={surfaceY(f.eventVertex.x)}
+            rx="14"
+            ry="5"
+            fill="#fffdf4"
+            opacity=".85"
+          />
+        </g>
+      )}
       {f.daughters.map((body, index) => (
         <SpreadingRipples
           key={index}
           x={body.x}
-          y={surfaceY(body.x)}
+          y={body.contactY}
           radius={body.ringRadius}
           opacity={body.ringOpacity}
         />

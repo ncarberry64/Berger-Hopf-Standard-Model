@@ -1,7 +1,9 @@
+import { collisionEvent, collisionProductPoint } from './particle-collision.ts';
+
 /** Artist-controlled geometry for a conceptual, surface-coupled bubble cycle.
  * Presentation timing and contact deformation do not solve a field equation.
  */
-export const PARTICLE_CYCLE_SECONDS = 36;
+export const PARTICLE_CYCLE_SECONDS = 24;
 /** All authored motion shares this rate, including formation, impact and rupture. */
 export const PARTICLE_CYCLE_RATE = 96 / PARTICLE_CYCLE_SECONDS;
 export const PARTICLE_SURFACE_Y = 344;
@@ -44,24 +46,24 @@ export const particleCyclePhases = (
       start: 54,
       end: 68,
       color: '#ff9c91',
-      title: 'Two bubbles meet, deform and recoil.',
-      copy: 'The bubbles press together and briefly recoil. A spreading ripple follows the impact, and three daughters separate along the same surface.',
+      title: 'The electron and positron meet at one interaction point.',
+      copy: 'The newborn electron enters the existing electron–positron demonstration. The incoming pair is replaced by the selected muon-pair final state, with its shared two-body kinematics.',
     },
     {
-      name: 'Daughters',
+      name: 'Products',
       start: 68,
       end: 84,
       color: '#d2adff',
-      title: 'Unstable daughters spread along the surface.',
-      copy: 'Three rounded daughter bubbles slide apart, each maintaining contact with the ripples. Their membranes wobble independently before beginning to flatten and rupture.',
+      title: 'A negative and positive muon leave the interaction.',
+      copy: 'Two outgoing particles follow the projected momenta from the shared collision demonstration. Their surface-supported envelopes remain a BHSM illustration, not reconstructed particle boundaries.',
     },
     {
       name: 'Return',
       start: 84,
       end: 96,
       color: '#71e5eb',
-      title: 'The daughters pop directly into surface ripples.',
-      copy: 'Each daughter flattens and pops at its contact patch. Spreading ripples depict the proposed return of residual inertia to the surface, completing the cycle.',
+      title: 'The illustration resets to the rippling field.',
+      copy: 'The event display fades while the surface ripples remain. This visual reset is not a muon decay, a disappearance of charge or a computed transfer of energy.',
     },
   ] as const
 ).map((phase) => ({
@@ -74,7 +76,7 @@ export const cycleClamp = (value: number) => Math.max(0, Math.min(1, value));
 /** C2 easing: zero velocity and acceleration at both ends. */
 export function cycleSmooth(value: number) {
   const t = cycleClamp(value);
-  return t * t * t * (t * (t * 6 - 15) + 10);
+  return cycleClamp(t * t * t * (t * (t * 6 - 15) + 10));
 }
 export function cycleTime(seconds: number) {
   const remainder = seconds % PARTICLE_CYCLE_SECONDS;
@@ -202,75 +204,61 @@ export function particleCycleFrame(seconds: number) {
   const detach = cycleSmooth((t - 24) / 10);
   const travel = cycleSmooth((t - 38) / 16);
   const collision = cycleSmooth((t - 54) / 6);
-  const impact = cycleSmooth((t - 57) / 2);
-  const recoil = 6 * Math.sin(Math.PI * cycleSmooth((t - 59) / 5));
-  // The outside daughters inherit the two colliding silhouettes. The short
-  // crossfade is between coincident bodies, not an extra merged bubble.
-  const daughterHandoff = cycleSmooth((t - 67.5) / 0.5);
-  const fadeParent = 1 - daughterHandoff;
+  const eventVertex = { x: 600, surfaceY: PARTICLE_SURFACE_Y };
+  const incomingFade = 1 - cycleSmooth((t - 59.2) / 0.8);
+  const eventReveal = cycleSmooth((t - 60) / 22);
+  const eventReset = cycleSmooth((t - 84) / 10);
+  const encounterOpacity =
+    cycleSmooth((t - 59.1) / 0.9) * (1 - cycleSmooth((t - 60) / 3));
   const parent = body(
-    300 + 225 * travel + 16 * collision - recoil,
-    48 + 8 * detach,
-    cycleSmooth((t - 22.8) / 4.2) * fadeParent,
+    (300 + 225 * travel) * (1 - collision) + eventVertex.x * collision,
+    (48 + 8 * detach) * (1 - collision) + 18 * collision,
+    cycleSmooth((t - 22.8) / 4.2) * incomingFade,
     0,
   );
   parent.surfaceCoupling = detach;
   parent.wobble = 0.01 * cycleSmooth((t - 38) / 6);
-  parent.squeeze = impact * 0.14 * (1 - cycleSmooth((t - 62) / 5));
   const incoming = body(
-    1030 - 404 * cycleSmooth((t - 47) / 13) + recoil,
-    48,
-    cycleSmooth((t - 47) / 2.5) * fadeParent,
+    1030 - 430 * cycleSmooth((t - 47) / 13),
+    48 * (1 - collision) + 18 * collision,
+    cycleSmooth((t - 47) / 2.5) * incomingFade,
     2,
   );
-  incoming.squeeze = parent.squeeze;
-  const daughterSpread = cycleSmooth((t - 68) / 11);
-  const daughters = [
-    { dx: -174, radius: 36, popAt: 81.5, color: '#71e5eb' },
-    { dx: 0, radius: 41, popAt: 86, color: '#bda7f5' },
-    { dx: 196, radius: 34, popAt: 90, color: '#ffbc77' },
-  ].map((daughter, index) => {
-    const collapseProgress = cycleSmooth((t - daughter.popAt) / 3.2);
-    const pop = cycleSmooth((t - daughter.popAt - 1.15) / 2.05);
-    const ringAge = Math.max(0, t - daughter.popAt - 1.15);
-    const source = index === 0 ? parent : incoming;
-    const startX = index === 1 ? 584 : source.x;
-    const startRadius = index === 1 ? 0 : source.r;
-    const emergence = index === 1 ? cycleSmooth((t - 68) / 3) : daughterHandoff;
+  // This event reuses the selected channel and four-vectors from the museum's
+  // collision exhibit. Geometry and viewing time do not determine its physics.
+  const daughters = collisionEvent.outgoing.map((particle, index) => {
+    const position = collisionProductPoint(index, eventReveal, eventVertex);
     const d = body(
-      startX * (1 - daughterSpread) + (584 + daughter.dx) * daughterSpread,
-      (startRadius * (1 - daughterSpread) + daughter.radius * daughterSpread) *
-        (1 - 0.55 * collapseProgress),
-      emergence * (1 - pop),
-      index === 1 ? 4 : source.seed,
+      position.x,
+      22,
+      cycleSmooth((t - 60) / 1.4) * (1 - eventReset),
+      index + 3,
+      position.surfaceY,
     );
-    d.wobble =
-      (0.01 + 0.022 * cycleSmooth((t - 73) / 7)) * (1 - collapseProgress);
-    d.squeeze = -0.58 * collapseProgress;
-    d.collapseProgress = collapseProgress;
-    d.contactWidth = d.r * (0.64 + 0.5 * collapseProgress);
+    d.wobble = 0.009;
+    const ringAge = Math.max(0, t - 84);
     return {
       ...d,
-      ...daughter,
-      popAt: daughter.popAt / PARTICLE_CYCLE_RATE,
-      pop,
-      returnProgress: collapseProgress,
-      ruptureOpacity:
-        cycleSmooth((t - daughter.popAt - 1.05) / 0.8) *
-        (1 - cycleSmooth((t - daughter.popAt - 2.1) / 2)),
-      returnOpacity:
-        cycleSmooth((t - daughter.popAt) / 1.2) *
-        (1 - cycleSmooth((t - daughter.popAt - 2.5) / 2.2)),
+      label: particle.label,
+      charge: particle.charge,
+      color: particle.color,
+      radius: 22,
+      // These compatibility fields deliberately describe no rupture/decay.
+      popAt: Infinity,
+      pop: 0,
+      returnProgress: 0,
+      ruptureOpacity: 0,
+      returnOpacity: 0,
       ringRadius: ringAge * 36,
       ringOpacity:
-        cycleSmooth(ringAge / 0.65) *
-        Math.exp(-ringAge * 0.12) *
-        (1 - cycleSmooth((t - 93) / 3)),
+        cycleSmooth(ringAge / 1.2) *
+        Math.exp(-ringAge * 0.35) *
+        (1 - cycleSmooth((t - 92) / 4)),
     };
   });
   const merge = 0;
-  const mergeBody = body(584, 64, merge, 4);
-  const impactAge = Math.max(0, t - 59);
+  const mergeBody = body(eventVertex.x, 64, merge, 4);
+  const impactAge = Math.max(0, t - 60);
   const frame = {
     t: elapsed,
     choreographyTime: t,
@@ -280,6 +268,10 @@ export function particleCycleFrame(seconds: number) {
     detach,
     travel,
     collision,
+    eventVertex,
+    eventReveal,
+    eventReset,
+    encounterOpacity,
     crest: cycleSmooth((t - 3) / 21),
     neck: cycleSmooth((t - 23) / 2) * (1 - cycleSmooth((t - 32) / 2)),
     parent,
@@ -288,8 +280,7 @@ export function particleCycleFrame(seconds: number) {
     merge,
     mergeBody,
     impactRipple: {
-      x: 584,
-      surfaceY: PARTICLE_SURFACE_Y,
+      ...eventVertex,
       radius: impactAge * 30,
       opacity:
         cycleSmooth(impactAge / 0.7) *
@@ -345,14 +336,11 @@ export function fluidCrestPoints(frame: ReturnType<typeof particleCycleFrame>) {
     const point = target[(index + 12) % target.length];
     const u = index / target.length;
     const sourceX = 300 + (u - 0.5) * 256;
-    const width = 64 - 10 * sourceFrame.crest;
-    const edge = Math.exp(-((128 / width) ** 2));
-    const mound =
-      (Math.exp(-(((sourceX - 300) / width) ** 2)) - edge) / (1 - edge);
-    const sourceY =
-      PARTICLE_SURFACE_Y -
-      particleSurfaceHeight(sourceX, PARTICLE_SURFACE_Y, sourceFrame) -
-      92 * sourceFrame.crest * Math.max(0, mound);
+    const sourceY = particleSurfacePoint(
+      sourceX,
+      PARTICLE_SURFACE_Y,
+      sourceFrame,
+    ).y;
     const endpoint = index === 0 || index === target.length;
     const blend = endpoint ? formation.progress : capProgress;
     const x = (sourceX - parent.x) * (1 - blend) + point.x * blend;
@@ -363,6 +351,50 @@ export function fluidCrestPoints(frame: ReturnType<typeof particleCycleFrame>) {
       : (sourceY - parent.y) * (1 - blend) + point.y * blend;
     return { x, y };
   });
+}
+
+/** The moving packets used by both the height field and visible ripple fronts. */
+export function wavePacketCenters(
+  frame: ReturnType<typeof particleCycleFrame>,
+) {
+  const approach = cycleSmooth(frame.choreographyTime / 20);
+  return [95 + 205 * approach, 850 - 550 * approach];
+}
+
+/** Shared upright crest profile. Its shoulders drain as the membrane closes.
+ * This is a display deformation, not a fluid-dynamics solution.
+ */
+export function gatheringWaveHeight(
+  x: number,
+  baseY: number,
+  frame: ReturnType<typeof particleCycleFrame>,
+) {
+  if (frame.formation.progress >= 1) return 0;
+  const width = 64 - 10 * frame.crest;
+  const edge = Math.exp(-((128 / width) ** 2));
+  const mound = Math.max(
+    0,
+    (Math.exp(-(((x - 300) / width) ** 2)) - edge) / (1 - edge),
+  );
+  const depth = Math.exp(-(((baseY - PARTICLE_SURFACE_Y) / 38) ** 2));
+  return 92 * frame.crest * mound * depth * (1 - frame.formation.progress);
+}
+
+/** Project any water trace through the same field that supplies the birth wave.
+ * The closed bulb is drawn over this water; do not draw traces over its front.
+ */
+export function particleSurfacePoint(
+  x: number,
+  baseY: number,
+  frame: ReturnType<typeof particleCycleFrame>,
+) {
+  return {
+    x,
+    y:
+      baseY -
+      particleSurfaceHeight(x, baseY, frame) -
+      gatheringWaveHeight(x, baseY, frame),
+  };
 }
 
 /** An open upper interface, including both coincident lower poles at closure. */
@@ -434,9 +466,8 @@ export function particleSurfaceHeight(
   const baseline =
     Math.sin(x * 0.032 + baseY * 0.045 - phase * 9) * 1.8 +
     Math.cos(x * 0.019 - baseY * 0.054 + phase * 5) * 1.1;
-  const approach = cycleSmooth(f.choreographyTime / 20);
   const packets =
-    [95 + 205 * approach, 850 - 550 * approach].reduce(
+    wavePacketCenters(f).reduce(
       (sum, center) =>
         sum +
         Math.exp(-(((x - center) / 98) ** 2)) * Math.cos((x - center) * 0.055),

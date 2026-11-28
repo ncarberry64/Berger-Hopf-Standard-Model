@@ -1,9 +1,9 @@
 // Public-facing statements retain the scope of the existing exhibit sources.
 export const reviewEntries = {
   potential: {
-    classification: 'BHSM proposal',
+    classification: 'BHSM illustration · conventional collision reference',
     statement:
-      'BHSM proposes a common geometric description of matter, interactions and cosmic structure. The welcome illustrates an upright rogue wave gathering thickness at its peak, rounding into a bulb and pinching off into a bubble. The sequence continues through pilot-wave travel, collision and rebound, with every bubble supported by the same visible water surface. Collisions and daughter pops send rounded ripples across the water. Unstable daughters wobble, flatten and pop directly into the surface. The proposed return of residual inertia is depicted, not quantitatively calculated. The seven-slice map places the established Standard Model within the wider proposed frame. Neither display supplies a physical derivation, fluid-dynamics solution, transfer law or decay rate.',
+      'The welcome follows a conceptual BHSM electron envelope from shared surface waves through crest formation and pilot-wave travel into a conventional electron–positron collision demonstration. The selected 10 GeV, 58-degree event produces a negative and a positive muon using the existing two-body kinematic calculation. The surface picture supplies no particle-creation law, fluid solution or pilot-wave derivation. The closing ripples are a visual reset, not physical muon decay or a calculated inertia transfer. Channel choice, rates and probabilities are not derived by BHSM. The seven-slice map places the established Standard Model within the wider proposed frame; it does not derive the connections between scales.',
     question:
       'Which link from core topology through modes and geometry to a physical observable can you independently reproduce or challenge?',
   },

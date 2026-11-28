@@ -99,14 +99,13 @@ export function ParticleLifecycle({
         </div>
         <div className="particle-home-invitation">
           <p>
-            BHSM proposes geometric organization across scales. Follow one
-            excitation from overlapping ripples to a bubble, a collision and a
-            return to the surface.
+            Follow an electron from a BHSM excitation picture and its pilot
+            waves into the museum’s electron–positron collision demonstration.
           </p>
           <div className="particle-home-links">
             <a href="#museum-visitor-guide">Take the three-minute tour ↓</a>
             <a href="#bhsm-scale-map">Explore the scales ↓</a>
-            <a href="#bhsm-lifecycle">Enter the exhibits →</a>
+            <a href="#science-decays">Explore the electron collision →</a>
           </div>
         </div>
       </div>
@@ -153,10 +152,11 @@ export function ParticleLifecycle({
           </button>
         </div>
         <p className="sr-only">
-          Conceptual BHSM cycle · The return to ripples depicts the proposed
-          transfer of residual inertia to the surface. Wave heights, timing,
-          decay channels and inertia transfer are illustrative; no quantitative
-          law is calculated.
+          BHSM proposes a geometric picture of particle formation. This birth
+          and pilot-wave picture is conceptual. The selected electron–positron
+          to muon-pair event reuses the collision exhibit’s conventional
+          two-body kinematics. The closing ripples reset the drawing; they do
+          not depict muon decay or a calculated energy transfer.
         </p>
       </div>
       <MuseumVisitorGuide />

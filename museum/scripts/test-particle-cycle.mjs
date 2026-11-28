@@ -1,11 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  collisionEvent,
+  collisionProductPoint,
+} from '../lib/particle-collision.ts';
+import {
   PARTICLE_CYCLE_SECONDS,
   PARTICLE_CYCLE_RATE,
   particleCyclePhases,
   particleCycleFrame,
   particleSurfaceHeight,
+  particleSurfacePoint,
+  gatheringWaveHeight,
+  wavePacketCenters,
   bubbleOutline,
   bubbleBottomExtent,
   fluidCrestPoints,
@@ -29,20 +36,20 @@ const bodies = (frame) => [
   ...frame.daughters,
 ];
 
-test('the faster 36-second loop preserves seven stages and joins without a seam', () => {
-  assert.equal(PARTICLE_CYCLE_SECONDS, 36);
+test('the faster 24-second loop preserves seven stages and joins without a seam', () => {
+  assert.equal(PARTICLE_CYCLE_SECONDS, 24);
   assert.equal(particleCyclePhases[0].start, 0);
   assert.equal(particleCyclePhases.at(-1).end, PARTICLE_CYCLE_SECONDS);
   for (let i = 1; i < particleCyclePhases.length; i++)
     assert.equal(particleCyclePhases[i - 1].end, particleCyclePhases[i].start);
   for (const name of ['Separation', 'Collision']) {
     const phase = particleCyclePhases.find((p) => p.name === name);
-    assert.ok(phase.end - phase.start >= 5);
+    assert.ok(phase.end - phase.start >= 3.5);
   }
-  assert.deepEqual(particleCycleFrame(36), particleCycleFrame(0));
-  assert.equal(particleCycleFrame(9).phase.name, 'Separation');
-  assert.equal(particleCycleFrame(21).phase.name, 'Collision');
-  assert.equal(particleCycleFrame(32).phase.name, 'Return');
+  assert.deepEqual(particleCycleFrame(24), particleCycleFrame(0));
+  assert.equal(particleCycleFrame(6).phase.name, 'Separation');
+  assert.equal(particleCycleFrame(14).phase.name, 'Collision');
+  assert.equal(particleCycleFrame(22).phase.name, 'Return');
   for (const x of [50, 300, 550, 900])
     for (const y of [300, 344, 420])
       assert.ok(Math.abs(surfaceAt(x, y, 95.9999) - surfaceAt(x, y, 0)) < 0.01);
@@ -65,7 +72,7 @@ test('the crest forms a neck and settles into a bubble that rides the surface', 
   assert.ok(frameAt(34).formation.formed);
 });
 
-test('every visible bubble remains seated on the same deformed water plane', () => {
+test('every visible particle remains seated on the deformed water plane', () => {
   for (let t = 0; t < 96; t += 0.25) {
     const frame = frameAt(t);
     for (const b of bodies(frame).filter((b) => b.opacity > 0.001)) {
@@ -82,10 +89,9 @@ test('every visible bubble remains seated on the same deformed water plane', () 
         ) < 1e-9,
       );
       assert.ok(Number.isFinite(b.y) && b.r > 0);
-      assert.equal(
-        b.surfaceY,
-        344,
-        'a bubble was put on a different depth row',
+      assert.ok(
+        b.surfaceY > 260 && b.surfaceY < 425,
+        'a projected track left the visible plane',
       );
     }
   }
@@ -100,43 +106,72 @@ test('every visible bubble remains seated on the same deformed water plane', () 
   );
 });
 
-test('contact compresses and briefly recoils before three daughters spread over the surface', () => {
-  const before = frameAt(54);
-  const contact = frameAt(60);
-  const recoil = frameAt(61);
+test('the newborn electron meets the positron and produces exactly the shared muon pair', () => {
+  const pilot = frameAt(48);
+  assert.ok(pilot.parent.opacity === 1 && pilot.parent.r === 56);
+  const approaching = frameAt(58);
+  assert.ok(approaching.parent.x < 600 && approaching.incoming.x > 600);
+  assert.ok(approaching.parent.r < 56 && approaching.parent.r > 18);
+  const vertex = frameAt(60);
+  assert.equal(vertex.parent.x, 600);
+  assert.equal(vertex.incoming.x, 600);
+  assert.equal(vertex.parent.opacity, 0);
+  assert.equal(vertex.incoming.opacity, 0);
+  assert.equal(vertex.eventReveal, 0);
+  assert.equal(vertex.encounterOpacity, 1);
+  assert.equal(vertex.daughters.length, 2);
   assert.ok(
-    before.incoming.x - before.parent.x > before.incoming.r + before.parent.r,
+    vertex.daughters.every(
+      (p) => p.x === 600 && p.surfaceY === 344 && p.opacity === 0,
+    ),
   );
-  assert.ok(
-    contact.incoming.x - contact.parent.x <
-      contact.incoming.r + contact.parent.r,
-  );
-  assert.ok(contact.parent.squeeze > 0.1 && contact.parent.squeeze < 0.2);
-  assert.ok(
-    recoil.incoming.x - recoil.parent.x > contact.incoming.x - contact.parent.x,
-  );
-  const daughters = frameAt(79).daughters;
-  assert.ok(daughters.every((d) => d.opacity === 1));
-  assert.equal(new Set(daughters.map((d) => d.x)).size, 3);
-  assert.ok(daughters.every((d) => d.surfaceY === 344));
+  for (const t of [62, 68, 75, 82]) {
+    const frame = frameAt(t);
+    assert.equal(frame.parent.opacity + frame.incoming.opacity, 0);
+    assert.deepEqual(
+      frame.daughters.map((p) => p.label),
+      ['μ⁻', 'μ⁺'],
+    );
+    assert.deepEqual(
+      frame.daughters.map((p) => p.charge),
+      [-1, 1],
+    );
+    for (const [i, p] of frame.daughters.entries()) {
+      const projected = collisionProductPoint(
+        i,
+        frame.eventReveal,
+        frame.eventVertex,
+      );
+      assert.equal(p.x, projected.x);
+      assert.equal(p.surfaceY, projected.surfaceY);
+      assert.equal(p.label, collisionEvent.outgoing[i].label);
+      assert.ok(p.opacity > 0.99);
+    }
+  }
 });
 
-test('daughters flatten and rupture in sequence directly into spreading contact ripples', () => {
-  const starts = frameAt(80).daughters.map(
-    (d) => d.popAt * PARTICLE_CYCLE_RATE,
-  );
-  for (const [index, start] of starts.entries()) {
-    const early = frameAt(start + 0.5).daughters[index];
-    const collapsing = frameAt(start + 2).daughters[index];
-    const returned = frameAt(start + 3.3).daughters[index];
-    assert.ok(early.opacity > 0.99);
-    assert.ok(collapsing.opacity > 0 && collapsing.opacity < 1);
-    assert.ok(collapsing.squeeze < 0 && collapsing.r < early.r);
-    assert.ok(collapsing.ringOpacity > 0);
-    assert.equal(returned.opacity, 0);
-    assert.ok(returned.ringRadius > collapsing.ringRadius);
-    if (index < 2)
-      assert.equal(frameAt(start + 3.3).daughters[index + 1].opacity, 1);
+test('the final display reset does not depict a false muon decay or rupture', () => {
+  const visible = frameAt(84);
+  const fading = frameAt(89);
+  const reset = frameAt(94);
+  assert.equal(visible.eventReset, 0);
+  assert.ok(fading.eventReset > 0 && fading.eventReset < 1);
+  assert.equal(reset.eventReset, 1);
+  for (let i = 0; i < 2; i++) {
+    assert.equal(visible.daughters[i].opacity, 1);
+    assert.ok(
+      fading.daughters[i].opacity > 0 && fading.daughters[i].opacity < 1,
+    );
+    assert.equal(reset.daughters[i].opacity, 0);
+    for (const f of [visible, fading, reset]) {
+      const p = f.daughters[i];
+      assert.equal(p.r, 22);
+      assert.equal(p.squeeze, 0);
+      assert.equal(p.pop, 0);
+      assert.equal(p.collapseProgress, 0);
+      assert.equal(p.ruptureOpacity, 0);
+      assert.equal(p.returnOpacity, 0);
+    }
   }
 });
 
@@ -362,49 +397,31 @@ test('the gathering bulb stays upright without a curling lip or sideways drift',
   );
 });
 
-test('collision and each rupture send expanding waves through the actual liquid surface', () => {
-  const before = frameAt(59);
+test('the encounter and visual reset leave expanding ripples in the shared surface', () => {
+  const before = frameAt(60);
   assert.equal(before.impactRipple.opacity, 0);
-  const impact = frameAt(60.5);
+  const impact = frameAt(61.5);
   const quietImpact = {
     ...impact,
     impactRipple: { ...impact.impactRipple, opacity: 0 },
   };
-  const impactX = impact.impactRipple.x + impact.impactRipple.radius;
+  const x = impact.impactRipple.x + impact.impactRipple.radius;
   assert.ok(impact.impactRipple.opacity > 0.8);
   assert.ok(
     Math.abs(
-      particleSurfaceHeight(impactX, 344, impact) -
-        particleSurfaceHeight(impactX, 344, quietImpact),
+      particleSurfaceHeight(x, 344, impact) -
+        particleSurfaceHeight(x, 344, quietImpact),
     ) > 6,
   );
-  assert.ok(frameAt(62).impactRipple.radius > impact.impactRipple.radius);
-  const starts = frameAt(80).daughters.map((daughter) => daughter.popAt);
-  for (const [index, start] of starts.entries()) {
-    const frame = particleCycleFrame(start + 2.1 / PARTICLE_CYCLE_RATE);
-    const daughter = frame.daughters[index];
-    const quiet = {
-      ...frame,
-      daughters: frame.daughters.map((body, i) =>
-        i === index ? { ...body, ringOpacity: 0 } : body,
-      ),
-    };
-    const x = daughter.x + daughter.ringRadius;
-    assert.ok(daughter.ringOpacity > 0.7);
-    assert.ok(
-      Math.abs(
-        particleSurfaceHeight(x, daughter.surfaceY, frame) -
-          particleSurfaceHeight(x, daughter.surfaceY, quiet),
-      ) > 5,
-    );
-    assert.ok(
-      particleCycleFrame(start + 3 / PARTICLE_CYCLE_RATE).daughters[index]
-        .ringRadius > daughter.ringRadius,
-    );
+  assert.ok(frameAt(63).impactRipple.radius > impact.impactRipple.radius);
+  const returning = frameAt(86);
+  for (const p of returning.daughters) {
+    assert.ok(p.ringRadius > 0 && p.ringOpacity > 0);
+    assert.equal(p.pop, 0);
   }
 });
 
-test('the approaching bubble enters from outside and the collision adds no phantom merged body', () => {
+test('the approaching positron enters from outside and there is no extra merged particle', () => {
   for (let t = 47; t < 50; t += 0.1) {
     const incoming = frameAt(t).incoming;
     if (incoming.opacity < 1)
@@ -413,21 +430,55 @@ test('the approaching bubble enters from outside and the collision adds no phant
         'a ghost sphere faded into view',
       );
   }
-  for (let t = 49.5; t < 60; t += 0.1)
+  for (let t = 49.5; t < 59.2; t += 0.1)
     assert.equal(frameAt(t).incoming.opacity, 1);
-  for (let t = 0; t < 96; t += 0.25)
-    assert.equal(frameAt(t).mergeBody.opacity, 0);
-  for (const t of [67.55, 67.75, 67.95]) {
-    const frame = frameAt(t);
-    for (const [source, daughter] of [
-      [frame.parent, frame.daughters[0]],
-      [frame.incoming, frame.daughters[2]],
-    ]) {
-      assert.ok(Math.abs(source.opacity + daughter.opacity - 1) < 1e-9);
-      assert.equal(source.x, daughter.x);
-      assert.equal(source.y, daughter.y);
-      assert.equal(source.r, daughter.r);
-      assert.equal(source.seed, daughter.seed);
-    }
+  for (let t = 0; t < 96; t += 0.25) {
+    const f = frameAt(t);
+    assert.equal(f.mergeBody.opacity, 0);
+    assert.equal(f.daughters.length, 2);
+    if (t < 60) assert.ok(f.daughters.every((p) => p.opacity === 0));
+    else assert.equal(f.parent.opacity + f.incoming.opacity, 0);
   }
+});
+
+test('surface waveforms and the birth contour share their gathering profile', () => {
+  for (const t of [8, 12, 18, 23.5]) {
+    const frame = frameAt(t);
+    for (const point of fluidCrestPoints(frame)) {
+      const projected = particleSurfacePoint(
+        point.x + frame.parent.x,
+        344,
+        frame,
+      );
+      assert.ok(
+        Math.abs(projected.y - point.y - frame.parent.y) < 1e-9,
+        'the visible water profile differs from the forming crest',
+      );
+    }
+    const centers = wavePacketCenters(frame);
+    assert.equal(centers.length, 2);
+    assert.ok(centers[0] <= 300 && centers[1] >= 300);
+  }
+  assert.deepEqual(wavePacketCenters(frameAt(20)), [300, 300]);
+  let previousLift = Infinity;
+  for (let t = 24; t <= 34; t += 0.1) {
+    const frame = frameAt(t);
+    const lift = gatheringWaveHeight(300, 344, frame);
+    assert.ok(
+      lift <= previousLift + 1e-8,
+      'the surface grew a second mound during pinch-off',
+    );
+    previousLift = lift;
+    assert.equal(gatheringWaveHeight(172, 344, frame), 0);
+    assert.equal(gatheringWaveHeight(428, 344, frame), 0);
+    assert.ok(gatheringWaveHeight(300, 420, frame) < lift * 0.02 + 1e-9);
+  }
+  const after = frameAt(34);
+  assert.equal(gatheringWaveHeight(300, 344, after), 0);
+  const pilot = frameAt(46);
+  for (const x of [200, 300, pilot.parent.x, 700])
+    assert.equal(
+      particleSurfacePoint(x, 344, pilot).y,
+      344 - particleSurfaceHeight(x, 344, pilot),
+    );
 });

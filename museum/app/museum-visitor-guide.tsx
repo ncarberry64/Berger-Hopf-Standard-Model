@@ -10,15 +10,15 @@ import {
 
 const tourStops = [
   {
-    label: 'Bubble cycle',
-    title: 'Bubbles ride the surface.',
+    label: 'Electron collision',
+    title: 'An electron enters a collision.',
     caption:
-      'Follow a crest into a surface-riding bubble, a collision and daughters returning directly to ripples.',
+      'Follow a shared wave into an electron envelope, pilot-wave travel and a collision that produces a muon pair.',
     narration:
-      'Start with the rippling surface. In this BHSM illustration, overlapping ripples reinforce into a rogue wave. Its crest pinches off into a rounded bubble that stays in contact with the surface. Pilot waves pass through and around it as it glides. A second bubble arrives; they collide, deform and rebound at the surface. Their daughter bubbles wobble, flatten and pop directly into spreading ripples. The remaining disturbance illustrates the proposed return of residual inertia to the surface. This cycle is a conceptual picture, not a calculated energy transfer, measured decay channel or prediction of physical rates.',
-    prompt: 'Follow each bubble’s contact with the surface.',
+      'Start with overlapping ripples. In this BHSM illustration, a rogue wave gathers at its peak and pinches off as an electron envelope. The surrounding waves follow that shape; the electron keeps its pilot-wave motion. A positron approaches, and their collision produces a muon pair. This part reuses the museum’s conventional two-body calculation, with a chosen energy and scattering angle. The depicted birth and water surface remain conceptual. The closing ripples reset the illustration; they do not show physical muon decay, energy transfer or a predicted rate.',
+    prompt: 'Follow the electron from its wave into the collision.',
     href: '#particle-lifecycle-theatre',
-    link: 'Explore the bubble cycle',
+    link: 'Explore the electron collision',
   },
   {
     label: 'Seven scales',
@@ -56,7 +56,7 @@ const tourStops = [
     link: 'Inspect the evidence guide',
   },
 ] as const;
-const narrationRevision = '20261128-water';
+const narrationRevision = '20261128-electron';
 
 export function MuseumVisitorGuide() {
   const [stopIndex, setStopIndex] = useState(0);
