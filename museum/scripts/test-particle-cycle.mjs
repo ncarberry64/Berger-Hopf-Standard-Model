@@ -72,7 +72,7 @@ test('the crest forms a neck and settles into a bubble that rides the surface', 
   assert.ok(frameAt(34).formation.formed);
 });
 
-test('every visible particle remains seated on the deformed water plane', () => {
+test('particles stay on the water except for the brief birth pinch-off', () => {
   for (let t = 0; t < 96; t += 0.25) {
     const frame = frameAt(t);
     for (const b of bodies(frame).filter((b) => b.opacity > 0.001)) {
@@ -80,9 +80,13 @@ test('every visible particle remains seated on the deformed water plane', () => 
         b.y +
         bubbleBottomExtent(b.r, b.wobble, frame.motionTime, b.seed, b.squeeze);
       assert.ok(
-        Math.abs(bottom - b.contactY) < 1e-9,
-        'floating bubble at ' + t,
+        Math.abs(bottom + b.lift - b.contactY) < 1e-9,
+        'unexpected separation from the water at ' + t,
       );
+      if (b.lift > 0) {
+        assert.equal(b, frame.parent);
+        assert.ok(t >= 27 && t < 37 && b.lift <= 18);
+      }
       assert.ok(
         Math.abs(
           b.contactY - (b.surfaceY - surfaceAt(b.x, b.surfaceY, frame)),
@@ -95,6 +99,9 @@ test('every visible particle remains seated on the deformed water plane', () => 
       );
     }
   }
+  assert.equal(frameAt(34).parent.lift, 18);
+  assert.ok(frameAt(35.5).parent.lift > 0);
+  assert.equal(frameAt(37).parent.lift, 0);
   const coupled = frameAt(46);
   const silent = { ...coupled, parent: { ...coupled.parent, opacity: 0 } };
   assert.ok(
@@ -115,8 +122,11 @@ test('the newborn electron meets the positron and produces exactly the shared mu
   const vertex = frameAt(60);
   assert.equal(vertex.parent.x, 600);
   assert.equal(vertex.incoming.x, 600);
-  assert.equal(vertex.parent.opacity, 0);
-  assert.equal(vertex.incoming.opacity, 0);
+  assert.equal(vertex.parent.opacity, 1);
+  assert.equal(vertex.incoming.opacity, 1);
+  assert.ok(vertex.parent.ruptureProgress > 0.4);
+  assert.ok(vertex.parent.ruptureProgress < 0.6);
+  assert.ok(vertex.parent.squeeze < -0.2);
   assert.equal(vertex.eventReveal, 0);
   assert.equal(vertex.encounterOpacity, 1);
   assert.equal(vertex.daughters.length, 2);
@@ -125,6 +135,8 @@ test('the newborn electron meets the positron and produces exactly the shared mu
       (p) => p.x === 600 && p.surfaceY === 344 && p.opacity === 0,
     ),
   );
+  assert.ok(frameAt(62).daughters[0].r < frameAt(64).daughters[0].r);
+  assert.equal(frameAt(66).daughters[0].r, 32);
   for (const t of [62, 68, 75, 82]) {
     const frame = frameAt(t);
     assert.equal(frame.parent.opacity + frame.incoming.opacity, 0);
@@ -150,29 +162,31 @@ test('the newborn electron meets the positron and produces exactly the shared mu
   }
 });
 
-test('the final display reset does not depict a false muon decay or rupture', () => {
-  const visible = frameAt(84);
-  const fading = frameAt(89);
-  const reset = frameAt(94);
-  assert.equal(visible.eventReset, 0);
-  assert.ok(fading.eventReset > 0 && fading.eventReset < 1);
-  assert.equal(reset.eventReset, 1);
+test('unstable daughter envelopes open and pop separately into surface waves', () => {
+  const visible = frameAt(80);
+  assert.ok(visible.daughters.every((p) => p.wobble > 0.14 && p.r >= 30));
+  assert.notEqual(visible.daughters[0].squeeze, visible.daughters[1].squeeze);
   for (let i = 0; i < 2; i++) {
-    assert.equal(visible.daughters[i].opacity, 1);
-    assert.ok(
-      fading.daughters[i].opacity > 0 && fading.daughters[i].opacity < 1,
+    const start = visible.daughters[i].popAt * PARTICLE_CYCLE_RATE;
+    const opening = frameAt(start + 1.8).daughters[i];
+    const popped = frameAt(start + 3).daughters[i];
+    assert.equal(
+      opening.opacity,
+      1,
+      'the opening must show before the shell fades',
     );
-    assert.equal(reset.daughters[i].opacity, 0);
-    for (const f of [visible, fading, reset]) {
-      const p = f.daughters[i];
-      assert.equal(p.r, 22);
-      assert.equal(p.squeeze, 0);
-      assert.equal(p.pop, 0);
-      assert.equal(p.collapseProgress, 0);
-      assert.equal(p.ruptureOpacity, 0);
-      assert.equal(p.returnOpacity, 0);
-    }
+    assert.ok(opening.ruptureProgress > 0.4 && opening.ruptureProgress < 0.6);
+    assert.ok(opening.ruptureOpacity > 0.9);
+    assert.ok(opening.squeeze < -0.3 && opening.r > 24);
+    assert.ok(opening.ringOpacity > 0.8);
+    assert.equal(popped.ruptureProgress, 1);
+    assert.equal(popped.opacity, 0);
+    assert.ok(popped.ringRadius > opening.ringRadius);
+    if (i === 0) assert.equal(frameAt(start + 3).daughters[1].opacity, 1);
   }
+  assert.equal(frameAt(94).eventReset, 1);
+  assert.equal(collisionEvent.measuredEvent, false);
+  assert.equal(collisionEvent.bhsmPrediction, false);
 });
 
 test('cubic membranes remain smooth and independently deform while preserving their lower contact pole', () => {
@@ -289,7 +303,7 @@ test('the initial fluid interface is one wide wave gathering into its own rounde
   }
 });
 
-test('the upright cap has attached feet that converge continuously to the closed membrane', () => {
+test('the upright neck narrows, retracts and joins the briefly separated closed membrane', () => {
   let previousWidth = Infinity;
   for (let t = 24; t <= 34; t += 0.125) {
     const frame = frameAt(t);
@@ -301,13 +315,13 @@ test('the upright cap has attached feet that converge continuously to the closed
     );
     previousWidth = width;
     for (const point of [points[0], points.at(-1)]) {
-      assert.ok(
-        Math.abs(
-          point.y +
-            frame.parent.y -
-            (344 - surfaceAt(point.x + frame.parent.x, 344, frame)),
-        ) < 1e-9,
-      );
+      const separation =
+        344 -
+        surfaceAt(point.x + frame.parent.x, 344, frame) -
+        point.y -
+        frame.parent.y;
+      if (t <= 33.4) assert.ok(Math.abs(separation) < 1e-9);
+      else assert.ok(separation >= 0 && separation <= 18 + 1e-9);
     }
   }
   const before = frameAt(33.9999),
@@ -397,10 +411,10 @@ test('the gathering bulb stays upright without a curling lip or sideways drift',
   );
 });
 
-test('the encounter and visual reset leave expanding ripples in the shared surface', () => {
-  const before = frameAt(60);
+test('pinch-off, collision and daughter pops drive the shared surface waves', () => {
+  const before = frameAt(59);
   assert.equal(before.impactRipple.opacity, 0);
-  const impact = frameAt(61.5);
+  const impact = frameAt(60.5);
   const quietImpact = {
     ...impact,
     impactRipple: { ...impact.impactRipple, opacity: 0 },
@@ -414,10 +428,39 @@ test('the encounter and visual reset leave expanding ripples in the shared surfa
     ) > 6,
   );
   assert.ok(frameAt(63).impactRipple.radius > impact.impactRipple.radius);
-  const returning = frameAt(86);
-  for (const p of returning.daughters) {
-    assert.ok(p.ringRadius > 0 && p.ringOpacity > 0);
-    assert.equal(p.pop, 0);
+  const pinch = frameAt(35);
+  const quietPinch = {
+    ...pinch,
+    formation: {
+      ...pinch.formation,
+      pinchRipple: { ...pinch.formation.pinchRipple, opacity: 0 },
+    },
+  };
+  const pinchX = 300 + pinch.formation.pinchRipple.radius;
+  assert.ok(
+    Math.abs(
+      surfaceAt(pinchX, 344, pinch) - surfaceAt(pinchX, 344, quietPinch),
+    ) > 4,
+  );
+  for (const [i, t] of [
+    [0, 85],
+    [1, 91],
+  ]) {
+    const returning = frameAt(t);
+    const p = returning.daughters[i];
+    const quiet = {
+      ...returning,
+      daughters: returning.daughters.map((d, index) =>
+        index === i ? { ...d, ringOpacity: 0 } : d,
+      ),
+    };
+    assert.ok(p.ringRadius > 0 && p.ringOpacity > 0.8);
+    assert.ok(
+      Math.abs(
+        surfaceAt(p.x + p.ringRadius, p.surfaceY, returning) -
+          surfaceAt(p.x + p.ringRadius, p.surfaceY, quiet),
+      ) > 10,
+    );
   }
 });
 
@@ -436,7 +479,7 @@ test('the approaching positron enters from outside and there is no extra merged 
     const f = frameAt(t);
     assert.equal(f.mergeBody.opacity, 0);
     assert.equal(f.daughters.length, 2);
-    if (t < 60) assert.ok(f.daughters.every((p) => p.opacity === 0));
+    if (t <= 61.2) assert.ok(f.daughters.every((p) => p.opacity === 0));
     else assert.equal(f.parent.opacity + f.incoming.opacity, 0);
   }
 });

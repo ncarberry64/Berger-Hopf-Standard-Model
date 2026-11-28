@@ -104,6 +104,37 @@ function SpreadingRipples({
 }) {
   return (
     <g>
+      {radius > 2 && opacity > 0.002 && (
+        <g fill="none" opacity={opacity}>
+          <ellipse
+            cx={x}
+            cy={y + 3}
+            rx={radius}
+            ry={radius * 0.29}
+            stroke="#062433"
+            strokeWidth="10"
+            opacity=".3"
+          />
+          <ellipse
+            cx={x}
+            cy={y}
+            rx={radius}
+            ry={radius * 0.29}
+            stroke="#c9eeea"
+            strokeWidth="4.5"
+            opacity=".58"
+          />
+          <ellipse
+            cx={x}
+            cy={y - 1.5}
+            rx={radius}
+            ry={radius * 0.29}
+            stroke="#f2ffef"
+            strokeWidth="1.3"
+            opacity=".8"
+          />
+        </g>
+      )}
       {[0, 18, 38, 60].map((offset, index) => (
         <Ripple
           key={index}
@@ -212,12 +243,41 @@ function Bubble({
     : bubbleOutline(r, body.wobble, frame.motionTime, body.seed, body.squeeze);
   const edge = formation ? fluidCrestUpperPath(frame) : outline;
   const material = formation ? 0.3 + frame.formation.progress * 0.7 : 1;
+  const opening = formation ? 0 : body.ruptureProgress;
+  const holeRadius = r * opening * 2.7;
+  const holeX = r * (body.seed % 2 ? 0.22 : -0.2);
+  const holeY = -r * 0.48;
   return (
     <g transform={`translate(${x} ${y})`} opacity={opacity}>
       <defs>
         <clipPath id={`${id}-shape`}>
           <path d={outline} />
         </clipPath>
+        <mask
+          id={`${id}-opening`}
+          maskUnits="userSpaceOnUse"
+          x={-r * 2}
+          y={-r * 2}
+          width={r * 4}
+          height={r * 4}
+        >
+          <rect
+            x={-r * 2}
+            y={-r * 2}
+            width={r * 4}
+            height={r * 4}
+            fill="white"
+          />
+          {opening > 0 && (
+            <ellipse
+              cx={holeX}
+              cy={holeY}
+              rx={holeRadius}
+              ry={holeRadius * 0.94}
+              fill="black"
+            />
+          )}
+        </mask>
         <radialGradient id={`${id}-glass`} cx="33%" cy="24%" r="80%">
           <stop stopColor="#f2f5ed" />
           <stop offset=".2" stopColor="#d5e7e5" />
@@ -238,42 +298,91 @@ function Bubble({
           <stop offset="1" stopColor="#bfe5df" stopOpacity=".15" />
         </linearGradient>
       </defs>
-      <path
-        d={outline}
-        fill={`url(#${id}-glass)`}
-        fillOpacity={0.9 + material * 0.1}
-      />
-      <g clipPath={`url(#${id}-shape)`}>
-        <path d={outline} fill={`url(#${id}-refraction)`} />
-        <ellipse
-          cx={-r * 0.29}
-          cy={-r * 0.44}
-          rx={r * 0.52}
-          ry={r * 0.27}
-          fill={`url(#${id}-glint)`}
-          opacity={material}
-          transform={`rotate(-30 ${-r * 0.29} ${-r * 0.44})`}
-        />
+      <g mask={opening > 0 ? `url(#${id}-opening)` : undefined}>
         <path
-          d={`M${-r} ${r * 0.35} Q0 ${r * 0.05} ${r} ${r * 0.37} L${r} ${r * 0.48} Q0 ${r * 0.23} ${-r} ${r * 0.47}Z`}
-          fill="#b8d8dd"
-          opacity={0.17 * material}
+          d={outline}
+          fill={`url(#${id}-glass)`}
+          fillOpacity={0.9 + material * 0.1}
         />
+        <g clipPath={`url(#${id}-shape)`}>
+          <path d={outline} fill={`url(#${id}-refraction)`} />
+          <ellipse
+            cx={-r * 0.29}
+            cy={-r * 0.44}
+            rx={r * 0.52}
+            ry={r * 0.27}
+            fill={`url(#${id}-glint)`}
+            opacity={material}
+            transform={`rotate(-30 ${-r * 0.29} ${-r * 0.44})`}
+          />
+          <path
+            d={`M${-r} ${r * 0.35} Q0 ${r * 0.05} ${r} ${r * 0.37} L${r} ${r * 0.48} Q0 ${r * 0.23} ${-r} ${r * 0.47}Z`}
+            fill="#b8d8dd"
+            opacity={0.17 * material}
+          />
+          <path
+            d={`M${-r * 0.77} ${-r * 0.15} Q${-r * 0.67} ${-r * 0.69} ${-r * 0.16} ${-r * 0.79}`}
+            fill="none"
+            stroke="#f0faf4"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            opacity={0.75 * material}
+          />
+        </g>
         <path
-          d={`M${-r * 0.77} ${-r * 0.15} Q${-r * 0.67} ${-r * 0.69} ${-r * 0.16} ${-r * 0.79}`}
+          d={edge}
           fill="none"
-          stroke="#f0faf4"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          opacity={0.75 * material}
+          stroke="#d0eeea"
+          strokeWidth="1.05"
+          opacity=".85"
         />
       </g>
+      {opening > 0 && opening < 0.95 && (
+        <g clipPath={`url(#${id}-shape)`} fill="none">
+          <ellipse
+            cx={holeX}
+            cy={holeY}
+            rx={holeRadius + 1.4}
+            ry={(holeRadius + 1.4) * 0.94}
+            stroke="#163d4c"
+            strokeWidth="5"
+            opacity=".65"
+          />
+          <ellipse
+            cx={holeX}
+            cy={holeY}
+            rx={holeRadius + 2}
+            ry={(holeRadius + 2) * 0.94}
+            stroke="#e9fff5"
+            strokeWidth="2.1"
+          />
+        </g>
+      )}
+    </g>
+  );
+}
+
+/** Retracting membrane ribbons flatten into the same contact patch as the waves. */
+function RuptureRim({ body, color }: { body: Body; color: string }) {
+  if (body.ruptureOpacity < 0.002) return null;
+  const spread = body.ruptureProgress;
+  const width = body.r * (1 + spread * 1.4);
+  const height = body.r * (1.1 - spread * 0.78);
+  return (
+    <g fill="none" strokeLinecap="round" opacity={body.ruptureOpacity}>
+      {[-1, 1].map((side) => (
+        <path
+          key={side}
+          d={`M${body.x + side * width * 0.3} ${body.contactY - height} Q${body.x + side * width * 1.15} ${body.contactY - height * 0.78} ${body.x + side * width} ${body.contactY} Q${body.x + side * width * 0.76} ${body.contactY + width * 0.12} ${body.x + side * width * 0.42} ${body.contactY + width * 0.08}`}
+          stroke={color}
+          strokeWidth="2.6"
+        />
+      ))}
       <path
-        d={edge}
-        fill="none"
-        stroke="#d0eeea"
-        strokeWidth="1.05"
-        opacity=".85"
+        d={`M${body.x - width} ${body.contactY} Q${body.x} ${body.contactY + width * 0.35} ${body.x + width} ${body.contactY}`}
+        stroke="#e5fff1"
+        strokeWidth="1.8"
+        opacity=".8"
       />
     </g>
   );
@@ -322,12 +431,16 @@ export function LifecycleDrawing({
       <desc id={`${prefix}-description`}>
         A conceptual BHSM cycle: overlapping ripples build an upright rogue
         wave. Its thickness gathers at the top, rounds into a bulb, and pinches
-        off at the water surface. This BHSM picture represents an electron,
-        carried by pilot waves into an electron–positron collision. The scene
-        reuses the museum’s selected ten-GeV two-body demonstration: a negative
-        and a positive muon leave the encounter with conserved four-momentum.
-        The surface picture, trajectories and 24-second pace are illustrative;
-        the closing ripples reset the drawing and do not depict muon decay.
+        off with a short recoil and a spreading surface wave. This BHSM picture
+        represents an electron, carried by pilot waves into an electron–positron
+        collision. The scene reuses the museum’s selected ten-GeV two-body
+        demonstration: a negative and a positive muon leave the encounter with
+        conserved four-momentum. Incoming membranes rupture and reform as two
+        irregular daughter envelopes. These wobble and pop in turn, sending
+        ripples from their surface contacts. Ripples visualize proposed energy
+        release in the BHSM picture; their amplitudes and the 24-second pace are
+        illustrative, not a calibrated energy transfer or a physical muon-decay
+        sequence.
       </desc>
       <defs>
         <linearGradient id={`${prefix}-water`} x1="0" y1="0" x2=".15" y2="1">
@@ -464,10 +577,19 @@ export function LifecycleDrawing({
           </g>
         ))}
       <SpreadingRipples
+        x={f.formation.pinchRipple.x}
+        y={surfaceY(
+          f.formation.pinchRipple.x,
+          f.formation.pinchRipple.surfaceY,
+        )}
+        radius={f.formation.pinchRipple.radius}
+        opacity={f.formation.pinchRipple.opacity}
+      />
+      <SpreadingRipples
         x={f.impactRipple.x}
         y={surfaceY(f.impactRipple.x)}
         radius={f.impactRipple.radius}
-        opacity={f.impactRipple.opacity * 0.88}
+        opacity={f.impactRipple.opacity}
       />
       {/* Actual selected event momenta supply both the product paths and their endpoints. */}
       {f.eventReveal > 0 &&
@@ -508,23 +630,25 @@ export function LifecycleDrawing({
             </g>
           );
         })}
-      {f.encounterOpacity > 0 && (
-        <g opacity={f.encounterOpacity}>
+      {f.collisionBurst.opacity > 0.002 && (
+        <g opacity={f.collisionBurst.opacity} fill="none">
           <ellipse
-            cx={f.eventVertex.x}
-            cy={surfaceY(f.eventVertex.x)}
-            rx="42"
-            ry="14"
-            fill="#e9fcf2"
-            opacity=".24"
+            cx={f.collisionBurst.x}
+            cy={surfaceY(f.collisionBurst.x)}
+            rx={f.collisionBurst.radius}
+            ry={f.collisionBurst.radius * 0.29}
+            stroke="#e9fff5"
+            strokeWidth="8"
+            opacity=".28"
           />
           <ellipse
-            cx={f.eventVertex.x}
-            cy={surfaceY(f.eventVertex.x)}
-            rx="14"
-            ry="5"
-            fill="#fffdf4"
-            opacity=".85"
+            cx={f.collisionBurst.x}
+            cy={surfaceY(f.collisionBurst.x)}
+            rx={f.collisionBurst.radius}
+            ry={f.collisionBurst.radius * 0.29}
+            stroke="#fbfff4"
+            strokeWidth="2.2"
+            opacity=".9"
           />
         </g>
       )}
@@ -559,6 +683,9 @@ export function LifecycleDrawing({
             />
           ),
       )}
+      {bodies.map(({ body, id, color }) => (
+        <RuptureRim key={`rupture-${id}`} body={body} color={color} />
+      ))}
       {/* Foreground menisci lap the lower poles so the bodies sit in the water. */}
       {bodies.map(({ body, id, formation }) => {
         const opacity = formation ? f.formation.progress : body.opacity;

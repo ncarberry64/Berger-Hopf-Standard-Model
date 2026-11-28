@@ -8,7 +8,7 @@ it is not automatically a solved physical history.
 
 | Display | Evidence and animated quantity |
 | --- | --- |
-| Welcome / electron birth and collision | A 24-second sequence connects a conceptual BHSM electron envelope to the existing conventional electron–positron collision demonstration. Surface waveforms and the upright crest use shared formation geometry; the wave gathers at its peak and narrows into the electron envelope. Pilot-wave travel and surface contact remain. The encounter reuses the selected 10 GeV, 58-degree two-body event, producing μ⁻ and μ⁺ with conserved four-momentum and reference masses. These are collision products, not electron-decay daughters. The selected channel and angle are inputs, not a BHSM prediction, CMS event or interaction probability. The birth, water surface, pilot waves, sizes and timing remain illustrative, without a solved formation or fluid law. Closing ripples reset the picture; they are not physical muon decay or a calculated return of inertia. The theatre stays free of drawn words and pointers; Play/Pause, Restart, an accessible timeline and motion/visibility guards remain. [Scene](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/app/particle-lifecycle-scene.tsx) · [Existing collision inputs](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/collision-scenarios.ts) · [Kinematic calculation](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/collision-demo.ts). |
+| Welcome / electron birth and collision | A 24-second sequence connects a conceptual BHSM electron envelope to the existing conventional electron–positron collision demonstration. Shared waveforms gather into an upright crest; its thickened peak forms a narrow neck, pinches off and settles into pilot-wave motion. The incoming envelopes compress and rupture, re-forming as two irregular muon envelopes while ripples spread from the impact. The daughters wobble and pop in turn, launching further surface ripples that visualize the proposed energy release back into the field. The selected 10 GeV, 58-degree two-body event supplies μ⁻ and μ⁺ with reference masses and conserved four-momentum. Ripple amplitudes are uncalibrated; the animation adds no radiative-energy ledger or physical muon-decay sequence. The channel and angle are inputs, not a BHSM prediction, CMS event or interaction probability. The birth, water, envelopes and timing remain illustrative, without a solved formation or fluid law. The theatre stays free of drawn words and pointers; Play/Pause, Restart, an accessible timeline and motion/visibility guards remain. [Scene](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/app/particle-lifecycle-scene.tsx) · [Existing collision inputs](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/collision-scenarios.ts) · [Kinematic calculation](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/collision-demo.ts). |
 | Historical Children diagrams · retired from Welcome | S³ parameterization, standing-wave sines with fixed nodes, superposed rotated hexagons. [Equations](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/children-geometry.ts). These are mathematical constructions; BHSM’s identification with reality remains a proposition. |
 | Standard Model block | Selectable reference electric charge and quantum spin. Decorative orbital/rotation markers removed. [CERN overview](https://home.cern/science/physics/standard-model). |
 | Hadrons and nuclei | Quark content, schematic gluon exchange, fixed nucleon counts. No calculated QCD trajectories or rotating nucleus. [DOE](https://www.energy.gov/science/doe-explainsquarks-and-gluons). |
@@ -32,9 +32,10 @@ completion definition and gate ledger govern the claims.
 ## From a proposed electron envelope to a conventional collision
 
 The birth sequence uses one visual surface geometry: the waveforms rise into
-the upright rogue crest, whose thickened peak rounds and narrows into the
-electron envelope. This continuity and the retained pilot-wave section are
-illustrative BHSM constructions, not a fluid-dynamics solution or a derived
+the upright rogue crest, whose thickened peak rounds above a narrowing neck.
+The neck pinches closed and the electron envelope separates, with a short
+recoil before settling into pilot-wave motion. This continuity is an
+illustrative BHSM construction, not a fluid-dynamics solution or a derived
 electron-creation mechanism.
 
 The subsequent encounter reuses the museum collision exhibit's conventional
@@ -45,10 +46,19 @@ four-momentum are checked. This demonstrates admissible kinematics, not a
 BHSM-selected channel, rate, cross section or branching probability. It is
 not a recorded CMS event. The two outgoing products are μ⁻ and μ⁺.
 
-The ending returns visually to ripples so the animation can repeat. It does
-not portray the muons' physical decays, turn muons into water, or evaluate
-an energy, momentum or inertia transfer. Drawn bubble area is not a mass or
-energy scale. Surface contact and projection are presentation choices.
+At impact, the incoming envelopes compress and rupture. Two muon envelopes
+re-form at the encounter and depart along the selected outgoing directions.
+Their outlines wobble visibly out of round, then collapse and pop in turn.
+Each rupture launches ripples from its surface location. In the requested
+BHSM picture, these disturbances represent energy released back into the
+field and return the scene to its initial rippling state.
+
+This visual energy-return interpretation is not a numerical transfer law.
+Ripple amplitude and bubble area are not calibrated energy or mass scales.
+The two-body event already balances its incoming and outgoing four-momenta;
+the display adds no extra radiated energy to that ledger. The later envelope
+pops do not model physical muon decay or its final particles. Shape, contact,
+projection and timing are presentation choices.
 
 Visible labels and pointer lines are omitted from the scene. Its SVG title
 and description, playback controls and timeline retain accessible names.
