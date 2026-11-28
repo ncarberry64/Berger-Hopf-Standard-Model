@@ -8,7 +8,7 @@ it is not automatically a solved physical history.
 
 | Display | Evidence and animated quantity |
 | --- | --- |
-| Welcome / surface-and-bubble cycle | Seven selectable stages: Ripples, Rogue wave, Separation, Pilot waves, Collision, Daughters and Return. Overlapping surface ripples reinforce into a crest that pinches off as a bubble; pilot-wave patterns accompany its travel; a second bubble collides with it; unstable daughters deform and pop back into surface ripples. The final pattern represents the author's proposed return of residual inertia to the surface. No inertia or energy transfer is calculated. The 46-second loop, surface amplitudes, bubble shapes, daughter count and paths are presentation choices, not a solved particle history, physical decay channel or established pilot-wave mechanism. The scene starts paused and respects motion, offscreen and hidden-tab guards. [Implementation](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/app/particle-lifecycle.tsx). |
+| Welcome / surface-and-bubble cycle | Seven selectable stages: Ripples, Rogue wave, Separation, Pilot waves, Collision, Daughters and Return. A reinforced crest pinches off as a rounded bubble whose base remains in contact with the rippled surface. Pilot-wave patterns pass through and around it. A second bubble arrives; the pair compress, deform and rebound. Daughter bubbles wobble, flatten and pop directly into the surface, producing spreading ripples. The final pattern represents the author's proposed return of residual inertia to the surface. No inertia or energy transfer is calculated. The slower 96-second loop, surface amplitudes, fluid appearance, contact geometry, rebound, daughter count and paths are presentation choices, not a solved particle history, hydrodynamic calculation, physical decay channel or established pilot-wave mechanism. The scene starts paused and respects motion, offscreen and hidden-tab guards. [Implementation](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/app/particle-lifecycle.tsx). |
 | Historical Children diagrams · retired from Welcome | S³ parameterization, standing-wave sines with fixed nodes, superposed rotated hexagons. [Equations](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/children-geometry.ts). These are mathematical constructions; BHSM’s identification with reality remains a proposition. |
 | Standard Model block | Selectable reference electric charge and quantum spin. Decorative orbital/rotation markers removed. [CERN overview](https://home.cern/science/physics/standard-model). |
 | Hadrons and nuclei | Quark content, schematic gluon exchange, fixed nucleon counts. No calculated QCD trajectories or rotating nucleus. [DOE](https://www.energy.gov/science/doe-explainsquarks-and-gluons). |
@@ -32,6 +32,11 @@ completion definition and gate ledger govern the claims.
 ## What the bubble-cycle return means
 
 The welcome uses the requested bubble analogy to show a complete visual cycle.
+The crest separates into a rounded bubble while its base stays in contact
+with the rippled surface. The daughters collapse and pop at that surface;
+their return does not require a falling stream from a hovering object.
+Shading, translucent membranes and changing outlines create a fluid,
+three-dimensional appearance without solving fluid dynamics.
 The phrase “return of residual inertia to the surface” names the proposed
 interpretation of its last ripple pattern. It is not a numerical evaluation
 of energy, momentum or inertia, and the bubble's drawn area measures none of
@@ -49,7 +54,7 @@ common-frame exhibit keeps its separately sourced envelope interpretation.
 The welcome begins paused. Its Play control starts the bubble cycle and the
 exhibit's soundtrack together. Narration reduces already-playing music to 18%
 of the selected volume, then restores that volume when narration ends or is
-paused. The welcome cycle keeps its independent 46-second presentation pace;
+paused. The welcome cycle keeps its independent 96-second presentation pace;
 the music does not set its stage timing. This volume change affects
 presentation only.
 
