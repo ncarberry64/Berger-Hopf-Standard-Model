@@ -22,9 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = "https://www.scottbuckley.com.au/library/"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 BITRATES_KBPS = {}
-RETRIEVAL_DATES = {"solace": "2026-10-23"}
+RETRIEVAL_DATES = {"solace": "2026-10-23", "felicity": "2026-11-28"}
 TRACKS = [
-    ("potential", "Call To Adventure", "call-to-adventure", "2023/01/CallToAdventure.mp3"),
+    ("potential", "Felicity", "felicity", "2021/03/sb_felicity.mp3"),
     ("bhsm-lifecycle", "Helios", "helios", "2020/05/sb_helios.mp3"),
     ("berger-hopf", "Time and Space", "time-and-space", "2018/02/sb_timeandspace.mp3"),
     ("science-unification", "Pathfinder", "pathfinder", "2021/04/sb_pathfinder.mp3"),
@@ -138,7 +138,7 @@ the compositions have not been edited. No endorsement by the composer is implied
 <a href="https://pixabay.com/music/main-title-epic-cinematic-victory-155790/">Epic Cinematic Victory</a>
 by <a href="https://pixabay.com/users/paulyudin-30043746/">PaulYudin</a> were the museum's original soundtrack.
 Their retained assets are used under the <a href="https://pixabay.com/service/license-summary/">Pixabay Content License</a>.</p>
-<small>Source records verified 22–23 October 2026. <a href="https://www.scottbuckley.com.au/library/using-this-music/">Composer's music usage terms</a>.</small>
+<small>Original source records verified 22–23 October 2026; Welcome replacement verified 28 November 2026. <a href="https://www.scottbuckley.com.au/library/using-this-music/">Composer's music usage terms</a>.</small>
 </main></html>
 '''
     (ROOT / "public" / "soundtrack-credits.html").write_text(document, encoding="utf-8")

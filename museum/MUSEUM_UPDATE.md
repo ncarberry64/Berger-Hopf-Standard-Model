@@ -1,5 +1,34 @@
 # Museum content update — 24 September 2026
 
+## Fluid crest formation and a clear theatre — 28 November 2026
+
+The welcome parent bubble now takes shape from the visible rogue-wave
+surface itself: one connected fluid boundary rises into a cap, narrows and
+closes into the membrane. The formation is shown as a changing interface,
+with the resulting bubble remaining in contact with the rippled surface.
+This visual construction remains a BHSM analogy, not a solved fluid or
+particle-formation law.
+
+The theatre removes its drawn words, pointer lines, headings, phase buttons
+and changing phase explanation. Play/Pause, Restart and a visually unlabeled
+timeline remain. The timeline and SVG retain accessible names; the tour,
+printable guide and source record provide the explanation and claim scope.
+The seven-stage, 96-second cycle remains independently timed.
+
+The welcome soundtrack changes to Scott Buckley's “Felicity,” a moderately
+livelier recording used at its original playback speed under CC BY 4.0.
+The other exhibit tracks retain their selections. The music change does not
+alter the lifecycle clock. [Recording and license](https://www.scottbuckley.com.au/library/felicity/).
+
+Validation: 147 museum Node checks, 13 focused Python checks, TypeScript,
+focused lint and GitHub Pages static export passed. Geometry checks cover the
+surface-origin contour, attached endpoints, narrowing neck, continuous
+membrane handoff and non-crossing branches. Desktop and 390px phone browser
+review covered crest formation, collision, popping, accessible controls and
+coordinated music playback. The production preview used the repository
+subpath, had no horizontal page overflow on the phone and reported no browser
+errors or warnings.
+
 ## Surface contact and the slower bubble cycle — 28 November 2026
 
 The welcome lifecycle now follows the requested surface-and-bubble picture:

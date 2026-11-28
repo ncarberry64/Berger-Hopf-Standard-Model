@@ -2,19 +2,19 @@
 export const exhibitSoundtracks = [
   {
     "slideId": "potential",
-    "title": "Call To Adventure",
+    "title": "Felicity",
     "artist": "Scott Buckley",
-    "source": "./audio/scott-buckley-call-to-adventure.mp3",
-    "creditUrl": "https://www.scottbuckley.com.au/library/call-to-adventure/",
+    "source": "./audio/scott-buckley-felicity.mp3",
+    "creditUrl": "https://www.scottbuckley.com.au/library/felicity/",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "license": "CC BY 4.0",
-    "originalUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2023/01/CallToAdventure.mp3",
-    "retrievedOn": "2026-10-22",
+    "originalUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2021/03/sb_felicity.mp3",
+    "retrievedOn": "2026-11-28",
     "changes": "Transcoded to 160 kbps stereo MP3 at 44.1 kHz; composition unedited.",
-    "durationSeconds": 259.892,
-    "bytes": 5198561,
-    "sha256": "7ef27914b163704b7fd776c35461331325650090fc6265388a62dab4cf7072e1",
-    "originalSha256": "ed871ff603184cd40a995f15150237e35f95aeb6257a686a5af9a1abd3b5350f"
+    "durationSeconds": 210.625,
+    "bytes": 4213204,
+    "sha256": "c8171723dfd67069578fb1ac07013fdc742ab8ee6bb3e6f0f6ec9c25f5b43a1c",
+    "originalSha256": "054dcaafd60653b9b562941c478f762ace27d7620e11f1b83f95271756aedb4a"
   },
   {
     "slideId": "bhsm-lifecycle",

@@ -8,7 +8,7 @@ it is not automatically a solved physical history.
 
 | Display | Evidence and animated quantity |
 | --- | --- |
-| Welcome / surface-and-bubble cycle | Seven selectable stages: Ripples, Rogue wave, Separation, Pilot waves, Collision, Daughters and Return. A reinforced crest pinches off as a rounded bubble whose base remains in contact with the rippled surface. Pilot-wave patterns pass through and around it. A second bubble arrives; the pair compress, deform and rebound. Daughter bubbles wobble, flatten and pop directly into the surface, producing spreading ripples. The final pattern represents the author's proposed return of residual inertia to the surface. No inertia or energy transfer is calculated. The slower 96-second loop, surface amplitudes, fluid appearance, contact geometry, rebound, daughter count and paths are presentation choices, not a solved particle history, hydrodynamic calculation, physical decay channel or established pilot-wave mechanism. The scene starts paused and respects motion, offscreen and hidden-tab guards. [Implementation](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/app/particle-lifecycle.tsx). |
+| Welcome / surface-and-bubble cycle | Seven stages: Ripples, Rogue wave, Separation, Pilot waves, Collision, Daughters and Return. The visible rogue-wave interface rises into a rounded cap, narrows and closes into the parent membrane; the resulting bubble remains in contact with the rippled surface. Pilot-wave patterns pass through and around it. A second bubble arrives; the pair compress, deform and rebound. Daughter bubbles wobble, flatten and pop directly into the surface, producing spreading ripples. The final pattern represents the author's proposed return of residual inertia to the surface. No inertia or energy transfer is calculated. The 96-second loop, surface amplitudes, fluid appearance, contact geometry, rebound, daughter count and paths are presentation choices, not a solved particle history, hydrodynamic calculation, physical decay channel or established pilot-wave mechanism. The theatre has no drawn words, pointer lines or phase explanation. Play/Pause, Restart and an accessible timeline remain; the scene starts paused and respects motion, offscreen and hidden-tab guards. [Implementation](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/app/particle-lifecycle.tsx). |
 | Historical Children diagrams · retired from Welcome | S³ parameterization, standing-wave sines with fixed nodes, superposed rotated hexagons. [Equations](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/children-geometry.ts). These are mathematical constructions; BHSM’s identification with reality remains a proposition. |
 | Standard Model block | Selectable reference electric charge and quantum spin. Decorative orbital/rotation markers removed. [CERN overview](https://home.cern/science/physics/standard-model). |
 | Hadrons and nuclei | Quark content, schematic gluon exchange, fixed nucleon counts. No calculated QCD trajectories or rotating nucleus. [DOE](https://www.energy.gov/science/doe-explainsquarks-and-gluons). |
@@ -32,8 +32,10 @@ completion definition and gate ledger govern the claims.
 ## What the bubble-cycle return means
 
 The welcome uses the requested bubble analogy to show a complete visual cycle.
-The crest separates into a rounded bubble while its base stays in contact
-with the rippled surface. The daughters collapse and pop at that surface;
+The visible fluid crest itself becomes a rounded cap and then closes into the
+bubble membrane, while the base stays in contact with the rippled surface.
+This continuous visual interface is an illustrative construction, not a
+numerically derived formation process. The daughters collapse and pop at that surface;
 their return does not require a falling stream from a hovering object.
 Shading, translucent membranes and changing outlines create a fluid,
 three-dimensional appearance without solving fluid dynamics.
@@ -42,6 +44,10 @@ interpretation of its last ripple pattern. It is not a numerical evaluation
 of energy, momentum or inertia, and the bubble's drawn area measures none of
 those quantities. The pilot-wave pattern is likewise illustrative; its
 presence is not a derivation or experimental demonstration of a mechanism.
+
+Visible labels and pointer lines are omitted from the scene. Its SVG title
+and description, the playback controls and the timeline retain accessible
+names; narration, the printable guide and this record retain the explanation.
 
 A physical construction would need identified fields and states, interaction
 and boundary conditions, a conservation ledger and quantitative evolution.
@@ -52,7 +58,10 @@ common-frame exhibit keeps its separately sourced envelope interpretation.
 ## Music and presentation timing
 
 The welcome begins paused. Its Play control starts the bubble cycle and the
-exhibit's soundtrack together. Narration reduces already-playing music to 18%
+exhibit's soundtrack together. The welcome uses Scott Buckley's
+[“Felicity”](https://www.scottbuckley.com.au/library/felicity/) under CC BY 4.0,
+a moderately livelier selection at its original playback speed. Narration
+reduces already-playing music to 18%
 of the selected volume, then restores that volume when narration ends or is
 paused. The welcome cycle keeps its independent 96-second presentation pace;
 the music does not set its stage timing. This volume change affects

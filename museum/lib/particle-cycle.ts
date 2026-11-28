@@ -115,6 +115,10 @@ export function bubbleOutline(
   squeeze = 0,
 ) {
   const points = bubblePoints(radius, wobble, time, seed, squeeze);
+  return closedCubic(points);
+}
+
+function closedCubic(points: { x: number; y: number }[]) {
   const fmt = (value: number) => value.toFixed(3);
   let path = 'M' + fmt(points[0].x) + ' ' + fmt(points[0].y);
   for (let i = 0; i < points.length; i++) {
@@ -152,6 +156,7 @@ type ContactBody = {
   contactWidth: number;
   contactDepth: number;
   collapseProgress: number;
+  surfaceCoupling: number;
 };
 function body(
   x: number,
@@ -173,6 +178,7 @@ function body(
     contactWidth: r * 0.64,
     contactDepth: r * 0.09,
     collapseProgress: 0,
+    surfaceCoupling: 1,
   };
 }
 
@@ -192,6 +198,7 @@ export function particleCycleFrame(seconds: number) {
     cycleSmooth((t - 22.8) / 4.2) * fadeParent,
     0,
   );
+  parent.surfaceCoupling = detach;
   parent.squeeze = impact * (0.24 - 0.1 * cycleSmooth((t - 61) / 3));
   const incoming = body(
     870 - 272 * cycleSmooth((t - 47) / 15) + recoil,
@@ -263,6 +270,12 @@ export function particleCycleFrame(seconds: number) {
     merge,
     mergeBody,
     packets: cycleSmooth(t / 3) * (1 - cycleSmooth((t - 22) / 8)),
+    formation: {
+      active: t >= 8 && t < 38,
+      formed: t >= 38,
+      progress: detach,
+      visibility: cycleSmooth((t - 8) / 4),
+    },
   };
   for (const bubble of [parent, incoming, mergeBody, ...daughters]) {
     bubble.contactY =
@@ -277,7 +290,115 @@ export function particleCycleFrame(seconds: number) {
         bubble.squeeze,
       );
   }
+  if (frame.formation.active) {
+    // Before pinch-off the rounded head belongs to the fluid interface. Its
+    // shading origin rises with that crest; it is not a second sphere above it.
+    const floorFrame = { ...frame, crest: 0 };
+    const floorY =
+      parent.surfaceY -
+      particleSurfaceHeight(parent.x, parent.surfaceY, floorFrame);
+    const crestHead = floorY - 156 * (t >= 24 ? 1 : frame.crest) + parent.r;
+    parent.y = crestHead * (1 - detach) + (parent.contactY - parent.r) * detach;
+  }
   return frame;
+}
+
+/** The same ordered membrane points grow from the actual surface profile.
+ * At closure their upper boundary is exactly the traveling bubble boundary.
+ * The lower source branches become the lower pole, creating an overhanging
+ * bulb and narrowing neck without fading an already round object into view.
+ */
+export function fluidCrestPoints(frame: ReturnType<typeof particleCycleFrame>) {
+  const { parent, formation, motionTime, t } = frame;
+  const target = bubblePoints(
+    parent.r,
+    parent.wobble,
+    motionTime,
+    parent.seed,
+    parent.squeeze,
+  );
+  const sourceFrame = {
+    ...frame,
+    crest: t >= 24 ? 1 : frame.crest,
+    formation: { ...formation, progress: 0 },
+    parent: { ...parent, surfaceCoupling: 0 },
+  };
+  const capProgress = cycleSmooth((t - 24) / 10);
+  return Array.from({ length: target.length + 1 }, (_, index) => {
+    const point = target[(index + 12) % target.length];
+    const u = index / target.length;
+    const sourceX = 300 + (u - 0.5) * 300;
+    const sourceY =
+      PARTICLE_SURFACE_Y -
+      particleSurfaceHeight(sourceX, PARTICLE_SURFACE_Y, sourceFrame);
+    const endpoint = index === 0 || index === target.length;
+    const blend = endpoint ? formation.progress : capProgress;
+    const curl =
+      17 *
+      Math.sin(Math.PI * formation.progress) *
+      Math.max(0, -point.y / parent.r);
+    const x = (sourceX - parent.x) * (1 - blend) + point.x * blend + curl;
+    const y = endpoint
+      ? PARTICLE_SURFACE_Y -
+        particleSurfaceHeight(parent.x + x, PARTICLE_SURFACE_Y, frame) -
+        parent.y
+      : (sourceY - parent.y) * (1 - blend) + point.y * blend;
+    return { x, y };
+  });
+}
+
+/** An open upper interface, including both coincident lower poles at closure. */
+export function fluidCrestUpperPath(
+  frame: ReturnType<typeof particleCycleFrame>,
+  world = false,
+) {
+  const points = fluidCrestPoints(frame).map((point) => ({
+    x: point.x + (world ? frame.parent.x : 0),
+    y: point.y + (world ? frame.parent.y : 0),
+  }));
+  const fmt = (value: number) => value.toFixed(3);
+  let path = `M${fmt(points[0].x)} ${fmt(points[0].y)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p1 = points[i],
+      p2 = points[i + 1];
+    const p0 = i
+      ? points[i - 1]
+      : {
+          x:
+            (2 * p1.x - p2.x) * (1 - frame.formation.progress) +
+            points.at(-2)!.x * frame.formation.progress,
+          y:
+            (2 * p1.y - p2.y) * (1 - frame.formation.progress) +
+            points.at(-2)!.y * frame.formation.progress,
+        };
+    const p3 =
+      i + 2 < points.length
+        ? points[i + 2]
+        : {
+            x:
+              (2 * p2.x - p1.x) * (1 - frame.formation.progress) +
+              points[1].x * frame.formation.progress,
+            y:
+              (2 * p2.y - p1.y) * (1 - frame.formation.progress) +
+              points[1].y * frame.formation.progress,
+          };
+    path += ` C${fmt(p1.x + (p2.x - p0.x) / 6)} ${fmt(p1.y + (p2.y - p0.y) / 6)} ${fmt(p2.x - (p3.x - p1.x) / 6)} ${fmt(p2.y - (p3.y - p1.y) / 6)} ${fmt(p2.x)} ${fmt(p2.y)}`;
+  }
+  return path;
+}
+
+export function fluidCrestOutline(
+  frame: ReturnType<typeof particleCycleFrame>,
+) {
+  if (frame.formation.progress >= 1)
+    return bubbleOutline(
+      frame.parent.r,
+      frame.parent.wobble,
+      frame.motionTime,
+      frame.parent.seed,
+      frame.parent.squeeze,
+    );
+  return fluidCrestUpperPath(frame) + 'Z';
 }
 
 /** Periodic background plus local crest, contact dimples, wakes and pop ripples. */
@@ -306,6 +427,7 @@ export function particleSurfaceHeight(
   const crest =
     156 *
     f.crest *
+    (1 - f.formation.progress) *
     Math.exp(-(((x - 300) / (44 - 10 * f.crest)) ** 2)) *
     depth ** 2;
   const contacts = [f.parent, f.incoming, f.mergeBody, ...f.daughters].reduce(
@@ -321,7 +443,13 @@ export function particleSurfaceHeight(
         Math.sin((x - bubble.x) * 0.07 - f.motionTime * 1.35 + bubble.seed) *
         Math.exp(-dx * dx * 0.14) *
         3.5;
-      return sum + (dimple + raisedRim + wake) * bubble.opacity * rowDepth;
+      return (
+        sum +
+        (dimple + raisedRim + wake) *
+          bubble.opacity *
+          bubble.surfaceCoupling *
+          rowDepth
+      );
     },
     0,
   );

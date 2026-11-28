@@ -143,13 +143,7 @@ try {
   for (const expected of [
     'particle-theatre',
     'data-lifecycle-phase',
-    'Ripples',
-    'Rogue wave',
-    'Separation',
-    'Pilot waves',
-    'Collision',
-    'Daughters',
-    'Return',
+    'id="particle-lifecycle-theatre"',
     'id="bhsm-scale-map"',
     'Hypersphere core',
     'Moiré organization',
@@ -171,6 +165,23 @@ try {
   }
   if (!/<title[^>]*>Particle lifecycle: ripples<\/title>/.test(welcome))
     throw new Error('Lifecycle SVG needs a server-rendered accessible title.');
+  const lifecycleDrawing = [...welcome.matchAll(/<svg\b[\s\S]*?<\/svg>/g)]
+    .map(([svg]) => svg)
+    .find((svg) => svg.includes('Particle lifecycle: ripples'));
+  if (!lifecycleDrawing || !/<desc\b/.test(lifecycleDrawing))
+    throw new Error(
+      'Lifecycle drawing needs its accessible scene description.',
+    );
+  if (
+    /<text\b|particle-scene-label|particle-scene-annotation|particle-callout/.test(
+      lifecycleDrawing,
+    )
+  )
+    throw new Error(
+      'Lifecycle drawing must remain free of captions and callout lines.',
+    );
+  if (/particle-phase-buttons|particle-phase-copy/.test(welcome))
+    throw new Error('Welcome theatre retained its retired phase captions.');
   if (!written.includes('data-white-hole-shape="sphere"'))
     throw new Error('Cosmic white-hole event lost its sphere.');
   for (const file of ['bhsm-scale-atlas.svg', 'bhsm-visitor-guide.html']) {
