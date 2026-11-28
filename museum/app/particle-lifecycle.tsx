@@ -155,8 +155,11 @@ export function ParticleLifecycle({
           BHSM proposes a geometric picture of particle formation. This birth
           and pilot-wave picture is conceptual. The selected electron–positron
           to muon-pair event reuses the collision exhibit’s conventional
-          two-body kinematics. The closing ripples reset the drawing; they do
-          not depict muon decay or a calculated energy transfer.
+          two-body kinematics. Membranes rupture and reform, and the unstable
+          daughter envelopes pop into surface ripples. Those ripples visualize
+          the proposed return of energy to the field; their amplitudes are not
+          calibrated energies, and the pops are not a physical muon-decay
+          sequence.
         </p>
       </div>
       <MuseumVisitorGuide />

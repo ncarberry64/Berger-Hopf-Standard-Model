@@ -13,10 +13,10 @@ const tourStops = [
     label: 'Electron collision',
     title: 'An electron enters a collision.',
     caption:
-      'Follow a shared wave into an electron envelope, pilot-wave travel and a collision that produces a muon pair.',
+      'Follow pinch-off, pilot-wave travel, a muon-pair collision and unstable envelopes popping into surface ripples.',
     narration:
-      'Start with overlapping ripples. In this BHSM illustration, a rogue wave gathers at its peak and pinches off as an electron envelope. The surrounding waves follow that shape; the electron keeps its pilot-wave motion. A positron approaches, and their collision produces a muon pair. This part reuses the museum’s conventional two-body calculation, with a chosen energy and scattering angle. The depicted birth and water surface remain conceptual. The closing ripples reset the illustration; they do not show physical muon decay, energy transfer or a predicted rate.',
-    prompt: 'Follow the electron from its wave into the collision.',
+      'Start with overlapping ripples. A rogue wave thickens at its peak, forms a narrow neck and pinches off as an electron envelope. It settles into pilot-wave motion along the surface. A positron approaches. Their envelopes compress and rupture, then re-form as two muon envelopes while a strong ripple spreads from the collision. The daughter envelopes wobble, lose their rounded shape and pop in turn, sending more ripples across the surface. In this BHSM picture, those ripples represent energy released back into the field. The chosen collision reuses the museum’s conventional two-body calculation. Bubble shapes and pops remain conceptual, with no calculated radiated energy or physical muon-decay sequence.',
+    prompt: 'Watch each rupture launch a ripple from its contact with the surface.',
     href: '#particle-lifecycle-theatre',
     link: 'Explore the electron collision',
   },
@@ -56,7 +56,7 @@ const tourStops = [
     link: 'Inspect the evidence guide',
   },
 ] as const;
-const narrationRevision = '20261128-electron';
+const narrationRevision = '20261128-rupture';
 
 export function MuseumVisitorGuide() {
   const [stopIndex, setStopIndex] = useState(0);

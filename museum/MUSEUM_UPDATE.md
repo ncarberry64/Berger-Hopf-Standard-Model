@@ -1,5 +1,32 @@
 # Museum content update log
 
+## Pinch-off, rupture and energy-return ripples — 28 November 2026
+
+The welcome electron now forms above a narrowing neck, pinches free and
+settles into its pilot-wave motion. At the electron–positron encounter,
+the incoming envelopes compress and rupture before two muon envelopes
+re-form. The outgoing envelopes wobble out of round and pop in turn, with
+each rupture sending stronger ripples across the water from its location.
+The 24-second pace and soundtrack remain.
+
+The surface disturbances visualize the requested BHSM interpretation of
+energy released back into the field. Their amplitudes are uncalibrated.
+The selected conventional 10 GeV, 58-degree two-body event remains unchanged;
+the drawing adds no radiative-energy ledger or physical muon-decay sequence.
+The first Andrew narration, captions, printable guide and AI descriptions
+now explain the same sequence. Narration clips 02–04 retain their recordings.
+
+Validation: 155 museum Node checks, 13 focused Python checks, TypeScript,
+focused animation lint and the GitHub Pages build pass. Geometry checks cover
+neck retraction, brief separation and resettling, opaque membranes opening
+before they disappear, two distinct re-forming products, sequential pops and
+their effect on the shared water surface. Dense continuity and contact review
+found no visible jumps or lower-edge contact error. Production browser review
+covered neck separation, rupture, reformation, irregular daughters and both
+surface returns, plus a 375px phone layout without horizontal overflow.
+Music starts and pauses with the scene at its original playback rate. The
+updated first narration and all four audio/caption asset checks pass.
+
 ## Electron birth, matched waves and a collision — 28 November 2026
 
 The welcome now runs in 24 seconds. Shared surface waveforms feed the rogue
