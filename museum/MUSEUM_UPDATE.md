@@ -1,6 +1,32 @@
 # Museum content update log
 
-## A simple pinch-off on one water surface — 28 November 2026
+## Electron birth, matched waves and a collision — 28 November 2026
+
+The welcome now runs in 24 seconds. Shared surface waveforms feed the rogue
+crest and its narrowing electron envelope; the pilot-wave section remains.
+The newborn electron enters the existing electron–positron collision
+demonstration, producing a negative and a positive muon. The chosen 10 GeV
+center-of-mass energy and 58-degree angle reuse the conventional two-body
+kinematic calculation and reference masses. The output follows that ledger,
+with no third generic daughter or physical muon-decay claim.
+
+The birth, pilot waves and water projection remain conceptual BHSM imagery.
+The closing ripples are a visual reset, not a calculated inertia transfer.
+The scene stays word-free; supporting guides and the first recorded Andrew
+tour stop identify the selected collision and its scope. Narration clips
+02–04 and the soundtrack retain their recordings.
+
+Validation: all 155 museum Node checks and 13 focused Python checks passed,
+along with TypeScript, focused animation lint and the GitHub Pages build.
+The geometry checks cover shared crest/water sampling, continuous pinch-off,
+surface contact and the two outgoing paths. Collision checks cover charge,
+mass shells, four-momentum and reuse of the selected event. Production browser
+review covered crest formation, pinch-off, collision, products and reset on
+desktop and a 375px phone layout, without horizontal overflow. Music starts
+and pauses with the scene at its original playback rate; the collision link
+opens the matching exhibit. All four narration assets and captions validate.
+
+## A simple pinch-off on one water surface — previous revision, 28 November 2026
 
 The welcome cycle now takes 36 seconds. A rogue wave gathers thickness at
 its upright peak, rounds into a bulb and narrows at the neck until the bubble
