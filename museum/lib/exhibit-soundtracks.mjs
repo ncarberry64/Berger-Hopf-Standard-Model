@@ -2,19 +2,19 @@
 export const exhibitSoundtracks = [
   {
     "slideId": "potential",
-    "title": "Felicity",
+    "title": "Catalyst",
     "artist": "Scott Buckley",
-    "source": "./audio/scott-buckley-felicity.mp3",
-    "creditUrl": "https://www.scottbuckley.com.au/library/felicity/",
+    "source": "./audio/scott-buckley-catalyst.mp3",
+    "creditUrl": "https://www.scottbuckley.com.au/library/catalyst/",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "license": "CC BY 4.0",
-    "originalUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2021/03/sb_felicity.mp3",
+    "originalUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/06/sb_catalyst.mp3",
     "retrievedOn": "2026-11-28",
     "changes": "Transcoded to 160 kbps stereo MP3 at 44.1 kHz; composition unedited.",
-    "durationSeconds": 210.625,
-    "bytes": 4213204,
-    "sha256": "c8171723dfd67069578fb1ac07013fdc742ab8ee6bb3e6f0f6ec9c25f5b43a1c",
-    "originalSha256": "054dcaafd60653b9b562941c478f762ace27d7620e11f1b83f95271756aedb4a"
+    "durationSeconds": 277.603,
+    "bytes": 5552763,
+    "sha256": "3e081b4f0195d3acb1b4944983a1a0eca2a85114da35ae3caf80a472ec23cdac",
+    "originalSha256": "8dabdc650ed2db00c9b5b685e5c9ddbc9e14e5d9f4a8dcd3f87db3ccf139e41e"
   },
   {
     "slideId": "bhsm-lifecycle",

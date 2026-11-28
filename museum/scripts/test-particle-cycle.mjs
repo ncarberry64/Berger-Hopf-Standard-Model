@@ -36,23 +36,54 @@ const bodies = (frame) => [
   ...frame.daughters,
 ];
 
-test('the faster 24-second loop preserves seven stages and joins without a seam', () => {
-  assert.equal(PARTICLE_CYCLE_SECONDS, 24);
+test('the faster 21-second loop preserves seven stages and joins without a seam', () => {
+  assert.equal(PARTICLE_CYCLE_SECONDS, 21);
   assert.equal(particleCyclePhases[0].start, 0);
   assert.equal(particleCyclePhases.at(-1).end, PARTICLE_CYCLE_SECONDS);
   for (let i = 1; i < particleCyclePhases.length; i++)
     assert.equal(particleCyclePhases[i - 1].end, particleCyclePhases[i].start);
   for (const name of ['Separation', 'Collision']) {
     const phase = particleCyclePhases.find((p) => p.name === name);
-    assert.ok(phase.end - phase.start >= 3.5);
+    assert.ok(phase.end - phase.start >= 3);
   }
-  assert.deepEqual(particleCycleFrame(24), particleCycleFrame(0));
-  assert.equal(particleCycleFrame(6).phase.name, 'Separation');
-  assert.equal(particleCycleFrame(14).phase.name, 'Collision');
-  assert.equal(particleCycleFrame(22).phase.name, 'Return');
+  assert.deepEqual(particleCycleFrame(21), particleCycleFrame(0));
+  assert.equal(particleCycleFrame(5.5).phase.name, 'Separation');
+  assert.equal(particleCycleFrame(12.5).phase.name, 'Collision');
+  assert.equal(particleCycleFrame(19.5).phase.name, 'Return');
   for (const x of [50, 300, 550, 900])
-    for (const y of [300, 344, 420])
+    for (const y of [185, 300, 344, 420, 450]) {
       assert.ok(Math.abs(surfaceAt(x, y, 95.9999) - surfaceAt(x, y, 0)) < 0.01);
+      const height = particleSurfaceHeight(x, y, 0);
+      const before = (height - particleSurfaceHeight(x, y, -0.001)) / 0.001;
+      const after = (particleSurfaceHeight(x, y, 0.001) - height) / 0.001;
+      assert.ok(
+        Math.abs(before - after) < 0.05,
+        'water velocity jumped at the loop seam',
+      );
+    }
+});
+
+test('water keeps visibly flowing across the full plane throughout every phase', () => {
+  const columns = [80, 240, 410, 590, 770, 950];
+  for (let seconds = 0; seconds < PARTICLE_CYCLE_SECONDS; seconds += 0.25) {
+    const before = particleCycleFrame(seconds);
+    const after = particleCycleFrame(seconds + 0.2);
+    for (const depth of [185, 245, 310, 385, 450]) {
+      const displacement = columns.map(
+        (x) =>
+          particleSurfaceHeight(x, depth, after) -
+          particleSurfaceHeight(x, depth, before),
+      );
+      const rms = Math.sqrt(
+        displacement.reduce((sum, distance) => sum + distance ** 2, 0) /
+          columns.length,
+      );
+      assert.ok(
+        rms > 0.4,
+        `water became still during ${before.phase.name} at ${seconds}s, depth ${depth}`,
+      );
+    }
+  }
 });
 
 test('the crest forms a neck and settles into a bubble that rides the surface', () => {
@@ -393,7 +424,8 @@ test('the gathering bulb stays upright without a curling lip or sideways drift',
       const mirror = crest[crest.length - 1 - i];
       assert.ok(Math.abs(crest[i].x + mirror.x) < 1e-9);
       assert.ok(
-        Math.abs(crest[i].y - mirror.y) < 6,
+        // Flowing water moves the two shoulders slightly without curling the cap.
+        Math.abs(crest[i].y - mirror.y) < 8,
         'a curled or twisted cap returned',
       );
     }

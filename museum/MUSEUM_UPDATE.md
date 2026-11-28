@@ -1,5 +1,27 @@
 # Museum content update log
 
+## Continuous flowing water and an adventure soundtrack — 28 November 2026
+
+The welcome cycle now takes 21 seconds, about 14% faster than the previous
+24-second presentation. The pinch-off, collision rupture, two re-forming muon
+envelopes and sequential pops retain their order and shared surface contact.
+Broad traveling water waves and drifting, tapered reflections keep the full
+surface visibly active between events. Ambient ripple fronts follow the same
+water profile throughout the cycle, including after formation.
+
+Scott Buckley’s “Catalyst” replaces “Felicity” for a darker, driving adventure
+sound closer to the museum’s other orchestral themes. It plays at its original
+speed with the existing coordinated controls. The other exhibit tracks and
+Andrew narration recordings remain unchanged. These water shapes and timings
+are presentation choices; the existing scientific scope remains.
+
+Validation: 156 museum tests and 13 museum repository tests pass; TypeScript,
+scoped lint and the Pages production build pass. Desktop and 375-pixel mobile
+previews confirm continuous water, the word-free stage, surface contact,
+timeline scrubbing and coordinated Play/Pause with Catalyst at original speed.
+Welcome's music cues were remeasured from the delivered recording; all other
+cue records and existing audio files remain unchanged.
+
 ## Pinch-off, rupture and energy-return ripples — 28 November 2026
 
 The welcome electron now forms above a narrowing neck, pinches free and

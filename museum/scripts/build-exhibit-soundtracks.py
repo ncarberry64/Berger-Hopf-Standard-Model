@@ -22,9 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = "https://www.scottbuckley.com.au/library/"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 BITRATES_KBPS = {}
-RETRIEVAL_DATES = {"solace": "2026-10-23", "felicity": "2026-11-28"}
+RETRIEVAL_DATES = {"solace": "2026-10-23", "catalyst": "2026-11-28"}
 TRACKS = [
-    ("potential", "Felicity", "felicity", "2021/03/sb_felicity.mp3"),
+    ("potential", "Catalyst", "catalyst", "2020/06/sb_catalyst.mp3"),
     ("bhsm-lifecycle", "Helios", "helios", "2020/05/sb_helios.mp3"),
     ("berger-hopf", "Time and Space", "time-and-space", "2018/02/sb_timeandspace.mp3"),
     ("science-unification", "Pathfinder", "pathfinder", "2021/04/sb_pathfinder.mp3"),
