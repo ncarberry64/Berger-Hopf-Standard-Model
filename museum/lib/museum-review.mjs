@@ -3,7 +3,7 @@ export const reviewEntries = {
   potential: {
     classification: 'BHSM proposal',
     statement:
-      'BHSM proposes a common geometric description of matter, interactions and cosmic structure. The welcome illustrates a continuous rogue-wave interface rising, narrowing and closing into a bubble that rides the rippled surface, followed by pilot-wave travel, collision and rebound. Unstable daughters wobble, flatten and pop directly into surface ripples. The proposed return of residual inertia is depicted, not quantitatively calculated. The seven-slice map places the established Standard Model within the wider proposed frame. Neither display supplies a physical derivation, fluid-dynamics solution, transfer law or decay rate.',
+      'BHSM proposes a common geometric description of matter, interactions and cosmic structure. The welcome illustrates flowing water gathering into a curling rogue crest, narrowing and closing into a bubble that rides the surface, followed by pilot-wave travel, collision and rebound. Collisions and daughter pops send prominent ripples across the water. Unstable daughters wobble, flatten and pop directly into the surface. The proposed return of residual inertia is depicted, not quantitatively calculated. The seven-slice map places the established Standard Model within the wider proposed frame. Neither display supplies a physical derivation, fluid-dynamics solution, transfer law or decay rate.',
     question:
       'Which link from core topology through modes and geometry to a physical observable can you independently reproduce or challenge?',
   },

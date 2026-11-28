@@ -1,20 +1,47 @@
 .prediction-museum {
-  height: 100dvh;
+  --museum-header-height: 76px;
+  --museum-navigation-height: 110px;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  min-width: 0;
 }
 .prediction-museum .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   flex: 0 0 auto;
   padding-top: 0.65rem;
   padding-bottom: 0.65rem;
+  gap: 1rem;
+  min-width: 0;
+}
+.prediction-museum .site-header .wordmark {
+  flex-shrink: 0;
+}
+.prediction-museum .site-header nav {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem 1rem;
+  overflow: visible;
+  white-space: nowrap;
+}
+.prediction-museum .site-header nav a {
+  flex-shrink: 0;
 }
 .museum-deck {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  flex: 1;
+  min-width: 0;
+}
+.deck-navigation {
+  position: sticky;
+  top: var(--museum-header-height);
+  z-index: 19;
+  background: #0d111b;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.15);
 }
 .deck-controls {
   display: flex;
@@ -61,6 +88,7 @@
   font-size: 1.05rem;
   max-width: 100%;
   cursor: pointer;
+  width: 100%;
 }
 .deck-controls p {
   margin: 0 0 0 auto;
@@ -119,13 +147,16 @@
 }
 .museum-track {
   display: flex;
+  align-items: flex-start;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  flex: 1;
+  flex: 0 0 auto;
+  width: 100%;
   min-height: 0;
   overscroll-behavior-x: contain;
+  overflow-anchor: none;
 }
 .museum-track::-webkit-scrollbar {
   display: none;
@@ -147,27 +178,39 @@
   flex: 0 0 100%;
   width: 100%;
   max-width: none;
-  height: 100%;
+  height: auto;
   min-width: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: visible;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   margin: 0;
   padding: 1.5rem max(1rem, 4vw) 6rem;
-  overscroll-behavior-y: contain;
 }
 .museum-track > #creator {
   flex: 0 0 100%;
   width: 100%;
   max-width: none;
-  height: 100%;
+  height: auto;
   min-width: 0;
-  overflow-y: auto;
+  overflow: visible;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   margin: 0;
   padding: 2rem max(1rem, 4vw) 6rem;
+}
+.museum-track :is(section[id], article[id], div[id], h2[id], h3[id]) {
+  scroll-margin-top: calc(
+    var(--museum-header-height) + var(--museum-navigation-height) + 1rem
+  );
+}
+.museum-track img {
+  max-width: 100%;
+  height: auto;
+}
+.museum-track .children-panel {
+  height: auto;
+  max-height: none;
+  overflow: visible;
 }
 .museum-track .console-intro h3 {
   font-size: clamp(1.6rem, 3vw, 2.8rem);

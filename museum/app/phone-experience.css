@@ -48,10 +48,34 @@
   width: 100%;
   max-width: 1100px;
 }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .prediction-museum .site-header {
     min-height: 48px;
     padding: 0.35rem max(0.8rem, env(safe-area-inset-left));
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .prediction-museum .site-header nav {
+    flex: 0 1 7rem;
+    width: auto;
+    padding: 0;
+    overflow: visible;
+    white-space: normal;
+  }
+  .prediction-museum .site-header nav > a {
+    display: none;
+  }
+  .prediction-museum .site-header nav > a:last-child {
+    display: flex;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    text-align: right;
   }
   .prediction-museum .wordmark-image {
     width: 30px;
@@ -60,6 +84,8 @@
   .prediction-museum .wordmark small {
     display: none;
   }
+}
+@media (max-width: 900px) {
   .deck-controls {
     gap: 0.45rem;
     padding: 0.3rem 0.6rem;
@@ -264,8 +290,8 @@
   .museum-track .bhsm-children {
     padding: 0.8rem 0.5rem;
   }
-  .children-panel {
-    height: min(600px, 65dvh);
+  .museum-track .children-panel {
+    height: auto;
     padding-inline: 0.6rem;
   }
   .bhsm-abstract {
