@@ -1,4 +1,5 @@
 'use client';
+/* oxlint-disable jsx-a11y/prefer-tag-over-role -- Inline SVG carries the accessible animated scene. */
 
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useSceneClock } from './use-scene-clock';
@@ -9,11 +10,12 @@ import { followExhibit } from '../lib/exhibit-navigation';
 import {
   PARTICLE_CYCLE_SECONDS,
   PARTICLE_SURFACE_Y,
-  particleCyclePhases,
   particleCycleFrame,
   particleSurfaceHeight,
   bubbleOutline,
-  cycleSmooth,
+  fluidCrestOutline,
+  fluidCrestPoints,
+  fluidCrestUpperPath,
 } from '../lib/particle-cycle';
 
 type BubbleProps = {
@@ -32,6 +34,10 @@ type BubbleProps = {
   contactY: number;
   contactWidth: number;
   frame: ReturnType<typeof particleCycleFrame>;
+  outlineOverride?: string;
+  materialProgress?: number;
+  strokeOverride?: string;
+  formationFloor?: number;
 };
 
 /** A refractive membrane with moving wave fronts visible through its interior. */
@@ -50,12 +56,58 @@ function Bubble({
   surfaceY,
   contactY,
   frame,
+  outlineOverride,
+  materialProgress = 1,
+  strokeOverride,
+  formationFloor,
 }: BubbleProps) {
-  const outline = bubbleOutline(r, wobble, time, seed, squeeze);
+  const outline =
+    outlineOverride ?? bubbleOutline(r, wobble, time, seed, squeeze);
   if (opacity <= 0.001) return null;
   return (
     <g transform={`translate(${x} ${y})`} opacity={opacity}>
       <defs>
+        {outlineOverride && (
+          <>
+            <linearGradient
+              id={`${id}-fluid-fade`}
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              y1={-r}
+              x2="0"
+              y2={formationFloor ?? r}
+            >
+              <stop stopColor="white" />
+              <stop offset=".5" stopColor="white" />
+              <stop
+                offset=".88"
+                stopColor="white"
+                stopOpacity={materialProgress ** 3}
+              />
+              <stop
+                offset="1"
+                stopColor="white"
+                stopOpacity={materialProgress ** 3}
+              />
+            </linearGradient>
+            <mask
+              id={`${id}-fluid-material`}
+              maskUnits="userSpaceOnUse"
+              x="-500"
+              y="-500"
+              width="1000"
+              height="1200"
+            >
+              <rect
+                x="-500"
+                y="-500"
+                width="1000"
+                height="1200"
+                fill={`url(#${id}-fluid-fade)`}
+              />
+            </mask>
+          </>
+        )}
         <clipPath id={`${id}-clip`}>
           <path d={outline} />
         </clipPath>
@@ -85,119 +137,137 @@ function Bubble({
           <stop offset="1" stopColor="#aef3e8" />
         </linearGradient>
       </defs>
-      <path
-        d={outline}
-        fill={`url(#${id}-glass)`}
-        stroke={`url(#${id}-rim)`}
-        strokeWidth="1.1"
-      />
-      <g clipPath={`url(#${id}-clip)`} fill="none">
-        {Array.from({ length: pilot ? 5 : 3 }, (_, row) => {
-          const points = Array.from({ length: 41 }, (_, point) => {
-            const px = -r * 1.2 + (point / 40) * r * 2.4;
-            const py =
-              (row - (pilot ? 2 : 1)) * r * 0.28 +
-              Math.sin(px * 0.085 - time * 2.7 + seed + row * 0.9) * r * 0.16;
-            return `${point ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)}`;
-          }).join(' ');
-          return (
-            <path
-              key={row}
-              d={points}
-              stroke={row % 2 ? '#f4d6ff' : '#b8f6ff'}
-              strokeWidth={pilot ? 1.5 : 0.9}
-              opacity={pilot ? 0.24 : 0.11}
-            />
-          );
-        })}
-        {Array.from({ length: 6 }, (_, row) => {
-          const points = Array.from({ length: 35 }, (_, i) => {
-            const px = (i / 34 - 0.5) * r * 2.3;
-            const sampled = particleSurfaceHeight(
-              x + px * 1.55,
-              surfaceY + (row - 2) * 7,
-              frame,
+      <g mask={outlineOverride ? `url(#${id}-fluid-material)` : undefined}>
+        <path
+          d={outline}
+          fill={`url(#${id}-glass)`}
+          fillOpacity={0.28 + materialProgress * 0.72}
+          stroke={strokeOverride ? 'none' : `url(#${id}-rim)`}
+          strokeOpacity={0.45 + materialProgress * 0.55}
+          strokeWidth="1.1"
+        />
+        {strokeOverride && (
+          <path
+            d={strokeOverride}
+            fill="none"
+            stroke={`url(#${id}-rim)`}
+            strokeWidth="1.1"
+            strokeOpacity={0.45 + materialProgress * 0.55}
+          />
+        )}
+        <g clipPath={`url(#${id}-clip)`} fill="none" opacity={materialProgress}>
+          {Array.from({ length: pilot ? 5 : 3 }, (_, row) => {
+            const points = Array.from({ length: 41 }, (_, point) => {
+              const px = -r * 1.2 + (point / 40) * r * 2.4;
+              const py =
+                (row - (pilot ? 2 : 1)) * r * 0.28 +
+                Math.sin(px * 0.085 - time * 2.7 + seed + row * 0.9) * r * 0.16;
+              return `${point ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)}`;
+            }).join(' ');
+            return (
+              <path
+                key={row}
+                d={points}
+                stroke={row % 2 ? '#f4d6ff' : '#b8f6ff'}
+                strokeWidth={pilot ? 1.5 : 0.9}
+                opacity={pilot ? 0.24 : 0.11}
+              />
             );
-            const bend = (px / r) ** 2 * r * 0.16;
-            const py = r * 0.18 + (row - 2) * r * 0.14 - sampled * 0.16 + bend;
-            return `${i ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)}`;
-          }).join(' ');
-          return (
-            <path
-              key={`refracted-${row}`}
-              d={points}
-              stroke={row % 2 ? '#d0d9ff' : '#b6f6ec'}
-              strokeWidth="1.1"
-              opacity=".25"
-            />
-          );
-        })}
-        <ellipse
-          cx={-r * 0.18}
-          cy={r * 0.5}
-          rx={r * 0.72}
-          ry={r * 0.15}
-          stroke={color}
-          opacity=".32"
-        />
-      </g>
-      <path d={outline} fill={`url(#${id}-shade)`} />
-      <g clipPath={`url(#${id}-clip)`}>
-        <ellipse
-          cx={-r * 0.27}
-          cy={-r * 0.43}
-          rx={r * 0.61}
-          ry={r * 0.27}
-          fill={`url(#${id}-shine)`}
-          transform={`rotate(-35 ${-r * 0.27} ${-r * 0.43})`}
-        />
+          })}
+          {Array.from({ length: 6 }, (_, row) => {
+            const points = Array.from({ length: 35 }, (_, i) => {
+              const px = (i / 34 - 0.5) * r * 2.3;
+              const sampled = particleSurfaceHeight(
+                x + px * 1.55,
+                surfaceY + (row - 2) * 7,
+                frame,
+              );
+              const bend = (px / r) ** 2 * r * 0.16;
+              const py =
+                r * 0.18 + (row - 2) * r * 0.14 - sampled * 0.16 + bend;
+              return `${i ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)}`;
+            }).join(' ');
+            return (
+              <path
+                key={`refracted-${row}`}
+                d={points}
+                stroke={row % 2 ? '#d0d9ff' : '#b6f6ec'}
+                strokeWidth="1.1"
+                opacity=".25"
+              />
+            );
+          })}
+          <ellipse
+            cx={-r * 0.18}
+            cy={r * 0.5}
+            rx={r * 0.72}
+            ry={r * 0.15}
+            stroke={color}
+            opacity=".32"
+          />
+        </g>
         <path
-          d={`M${-r * 0.88} ${-r * 0.05} Q${-r * 0.35} ${-r * 0.42} ${r * 0.76} ${-r * 0.09} Q${r * 0.18} ${-r * 0.14} ${-r * 0.82} ${r * 0.08}Z`}
-          fill="#edf8ff"
-          opacity=".16"
+          d={outline}
+          fill={`url(#${id}-shade)`}
+          opacity={materialProgress}
         />
-        <ellipse
-          cx={r * 0.36}
-          cy={r * 0.44}
-          rx={r * 0.36}
-          ry={r * 0.16}
-          fill={color}
-          opacity=".16"
-          transform={`rotate(-25 ${r * 0.36} ${r * 0.44})`}
-        />
-        <ellipse
-          cx="0"
-          cy={contactY - y - r * 0.055}
-          rx={r * 0.52}
-          ry={r * 0.055}
-          fill="#a7f2e9"
-          opacity=".36"
-        />
-        <path
-          d={`M${-r * 0.7} ${-r * 0.16} Q${-r * 0.63} ${-r * 0.7} ${-r * 0.08} ${-r * 0.79}`}
-          fill="none"
-          stroke="#f5fbff"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          opacity=".68"
-        />
-        <path
-          d={`M${r * 0.69} ${r * 0.16} Q${r * 0.65} ${r * 0.65} ${r * 0.22} ${r * 0.82}`}
-          fill="none"
-          stroke={color}
-          strokeWidth="2"
-          strokeLinecap="round"
-          opacity=".66"
-        />
-        <ellipse
-          cx={-r * 0.36}
-          cy={-r * 0.55}
-          rx={r * 0.1}
-          ry={r * 0.06}
-          fill="#fff"
-          opacity=".8"
-          transform="rotate(-30)"
-        />
+        <g clipPath={`url(#${id}-clip)`} opacity={materialProgress}>
+          <ellipse
+            cx={-r * 0.27}
+            cy={-r * 0.43}
+            rx={r * 0.61}
+            ry={r * 0.27}
+            fill={`url(#${id}-shine)`}
+            transform={`rotate(-35 ${-r * 0.27} ${-r * 0.43})`}
+          />
+          <path
+            d={`M${-r * 0.88} ${-r * 0.05} Q${-r * 0.35} ${-r * 0.42} ${r * 0.76} ${-r * 0.09} Q${r * 0.18} ${-r * 0.14} ${-r * 0.82} ${r * 0.08}Z`}
+            fill="#edf8ff"
+            opacity=".16"
+          />
+          <ellipse
+            cx={r * 0.36}
+            cy={r * 0.44}
+            rx={r * 0.36}
+            ry={r * 0.16}
+            fill={color}
+            opacity=".16"
+            transform={`rotate(-25 ${r * 0.36} ${r * 0.44})`}
+          />
+          <ellipse
+            cx="0"
+            cy={contactY - y - r * 0.055}
+            rx={r * 0.52}
+            ry={r * 0.055}
+            fill="#a7f2e9"
+            opacity={0.36 * materialProgress ** 6}
+          />
+          <path
+            d={`M${-r * 0.7} ${-r * 0.16} Q${-r * 0.63} ${-r * 0.7} ${-r * 0.08} ${-r * 0.79}`}
+            fill="none"
+            stroke="#f5fbff"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            opacity=".68"
+          />
+          <path
+            d={`M${r * 0.69} ${r * 0.16} Q${r * 0.65} ${r * 0.65} ${r * 0.22} ${r * 0.82}`}
+            fill="none"
+            stroke={color}
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity=".66"
+          />
+          <ellipse
+            cx={-r * 0.36}
+            cy={-r * 0.55}
+            rx={r * 0.1}
+            ry={r * 0.06}
+            fill="#fff"
+            opacity=".8"
+            transform="rotate(-30)"
+          />
+        </g>
       </g>
     </g>
   );
@@ -294,14 +364,20 @@ function LifecycleDrawing({
 }) {
   const f = particleCycleFrame(seconds);
   const y = PARTICLE_SURFACE_Y;
-  const wavePath = (baseY: number) =>
+  const wavePath = (baseY: number, left = 20, right = 980) =>
     Array.from({ length: 151 }, (_, i) => {
-      const x = 20 + i * 6.4;
+      const x = left + (i / 150) * (right - left);
       return `${i ? 'L' : 'M'}${x.toFixed(1)} ${(baseY - particleSurfaceHeight(x, baseY, f)).toFixed(1)}`;
     }).join(' ');
-  const waveFace = wavePath(y);
-  const neckHalf = 25 * (1 - f.detach) ** 1.8 + 0.2;
-  const neckTop = f.parent.y + f.parent.r * 0.72;
+  const fluidOutline = f.formation.active ? fluidCrestOutline(f) : undefined;
+  const fluidPoints = f.formation.active ? fluidCrestPoints(f) : undefined;
+  const fluidUpper = f.formation.active ? fluidCrestUpperPath(f) : undefined;
+  const withoutMove = (path: string) => path.replace(/^M[-\d.]+ [-\d.]+/, '');
+  const waveFace = fluidPoints
+    ? wavePath(y, 20, f.parent.x + fluidPoints[0].x) +
+      withoutMove(fluidCrestUpperPath(f, true)) +
+      withoutMove(wavePath(y, f.parent.x + fluidPoints.at(-1)!.x, 980))
+    : wavePath(y);
   const ruptureAngles = [-2.75, -1.9, -0.9, 0.15, 1.1, 2.05];
 
   return (
@@ -326,6 +402,24 @@ function LifecycleDrawing({
         transfer law.
       </desc>
       <defs>
+        {fluidOutline && (
+          <mask
+            id={`${prefix}-fluid-replacement`}
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="1000"
+            height="500"
+          >
+            <rect width="1000" height="500" fill="white" />
+            <path
+              d={fluidOutline}
+              transform={`translate(${f.parent.x} ${f.parent.y})`}
+              fill="black"
+              opacity={f.formation.visibility}
+            />
+          </mask>
+        )}
         <radialGradient id={`${prefix}-atmosphere`}>
           <stop stopColor="#20475b" stopOpacity=".58" />
           <stop offset="1" stopColor="#08101d" stopOpacity="0" />
@@ -335,21 +429,11 @@ function LifecycleDrawing({
           <stop offset=".58" stopColor="#152e48" stopOpacity=".34" />
           <stop offset="1" stopColor="#0c1526" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id={`${prefix}-crest`}>
-          <stop stopColor="#74eced" stopOpacity=".12" />
-          <stop offset=".46" stopColor="#d3ffff" stopOpacity=".58" />
-          <stop offset="1" stopColor="#9f96fb" stopOpacity=".14" />
-        </linearGradient>
         <radialGradient id={`${prefix}-impact`}>
           <stop stopColor="#fff6d8" stopOpacity=".65" />
           <stop offset=".2" stopColor="#ffb3b0" stopOpacity=".25" />
           <stop offset="1" stopColor="#a88cf3" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id={`${prefix}-membrane`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#8ff3ee" stopOpacity=".28" />
-          <stop offset=".5" stopColor="#ffb6cd" stopOpacity=".38" />
-          <stop offset="1" stopColor="#c0a3ff" stopOpacity=".2" />
-        </linearGradient>
       </defs>
       <ellipse
         cx="500"
@@ -358,38 +442,28 @@ function LifecycleDrawing({
         ry="230"
         fill={`url(#${prefix}-atmosphere)`}
       />
-      <g className="particle-scene-label">
-        <text x="30" y="35">
-          A CONTINUOUS FIELD–BUBBLE CYCLE
-        </text>
-        <text x="970" y="35" textAnchor="end">
-          {String(f.phaseIndex + 1).padStart(2, '0')} / 07
-        </text>
-        <text x="30" y="478">
-          CONCEPTUAL BHSM INTERPRETATION · NO PHYSICAL SIZE OR TIME SCALE
-        </text>
-      </g>
-
       <path d={`${waveFace} L980 462H20Z`} fill={`url(#${prefix}-surface)`} />
-      <g fill="none" strokeWidth=".9">
-        {Array.from({ length: 20 }, (_, row) => (
-          <path
-            key={row}
-            d={wavePath(294 + row * 8.2)}
-            stroke={row % 4 === 0 ? '#8cebf0' : '#5b91ae'}
-            opacity={row % 4 === 0 ? 0.42 : 0.2}
-          />
-        ))}
-        {Array.from({ length: 31 }, (_, column) => {
-          const points = Array.from({ length: 34 }, (_, row) => {
-            const baseY = 292 + row * 4.9;
-            const x = 500 + (column - 15) * (19 + row * 0.38);
-            return `${row ? 'L' : 'M'}${x.toFixed(1)} ${(baseY - particleSurfaceHeight(x, baseY, f)).toFixed(1)}`;
-          }).join(' ');
-          return (
-            <path key={column} d={points} stroke="#75b8c9" opacity=".13" />
-          );
-        })}
+      <g mask={fluidOutline ? `url(#${prefix}-fluid-replacement)` : undefined}>
+        <g fill="none" strokeWidth=".9">
+          {Array.from({ length: 20 }, (_, row) => (
+            <path
+              key={row}
+              d={wavePath(294 + row * 8.2)}
+              stroke={row % 4 === 0 ? '#8cebf0' : '#5b91ae'}
+              opacity={row % 4 === 0 ? 0.42 : 0.2}
+            />
+          ))}
+          {Array.from({ length: 31 }, (_, column) => {
+            const points = Array.from({ length: 34 }, (_, row) => {
+              const baseY = 292 + row * 4.9;
+              const x = 500 + (column - 15) * (19 + row * 0.38);
+              return `${row ? 'L' : 'M'}${x.toFixed(1)} ${(baseY - particleSurfaceHeight(x, baseY, f)).toFixed(1)}`;
+            }).join(' ');
+            return (
+              <path key={column} d={points} stroke="#75b8c9" opacity=".13" />
+            );
+          })}
+        </g>
       </g>
       <path
         d={waveFace}
@@ -399,44 +473,11 @@ function LifecycleDrawing({
         opacity=".75"
       />
 
-      {f.crest > 0.01 && (
-        <>
-          <path
-            d={`${waveFace} L980 458H20Z`}
-            fill={`url(#${prefix}-crest)`}
-            opacity={f.crest * 0.3}
-          />
-          <g
-            className="particle-scene-annotation"
-            opacity={cycleSmooth((f.motionTime - 4) / 2) * (1 - f.detach)}
-          >
-            <path
-              d={`M300 ${y - f.crest * 156 - 12}V88H365`}
-              stroke="#9ae9ea"
-              fill="none"
-              opacity=".55"
-            />
-            <text x="376" y="93" fill="#b9f8f1">
-              Constructive interference
-            </text>
-          </g>
-        </>
-      )}
-
-      {f.neck > 0.001 && (
-        <path
-          d={`M${300 - neckHalf * 2.5} ${y} C${300 - neckHalf} ${y - 20} ${300 - neckHalf * 0.28} ${neckTop + 24} ${300 - neckHalf} ${neckTop} Q300 ${neckTop - 20} ${300 + neckHalf} ${neckTop} C${300 + neckHalf * 0.28} ${neckTop + 24} ${300 + neckHalf} ${y - 20} ${300 + neckHalf * 2.5} ${y}`}
-          fill={`url(#${prefix}-crest)`}
-          stroke="#b9f7ec"
-          strokeWidth="1.2"
-          opacity={f.neck}
-        />
-      )}
-
       {/* Contact shadows and menisci share the surface depth before any body is painted. */}
       <ContactPatch
         id={`${prefix}-parent-foot`}
         {...f.parent}
+        opacity={f.parent.opacity * f.formation.progress}
         time={f.motionTime}
         color="#9be8e5"
         activity={0.55 + f.travel * 0.45}
@@ -515,14 +556,27 @@ function LifecycleDrawing({
         );
       })}
 
-      <Bubble
-        id={`${prefix}-parent`}
-        {...f.parent}
-        time={f.motionTime}
-        color="#b9e8e3"
-        frame={f}
-        pilot
-      />
+      {(f.formation.active || f.formation.formed) && (
+        <Bubble
+          id={`${prefix}-parent`}
+          {...f.parent}
+          opacity={
+            f.formation.active ? f.formation.visibility : f.parent.opacity
+          }
+          outlineOverride={fluidOutline}
+          strokeOverride={fluidUpper}
+          formationFloor={
+            fluidPoints
+              ? Math.max(fluidPoints[0].y, fluidPoints.at(-1)!.y)
+              : undefined
+          }
+          materialProgress={f.formation.active ? f.formation.progress : 1}
+          time={f.motionTime}
+          color="#b9e8e3"
+          frame={f}
+          pilot
+        />
+      )}
       <Bubble
         id={`${prefix}-incoming`}
         {...f.incoming}
@@ -587,60 +641,6 @@ function LifecycleDrawing({
             </g>
           );
         })}
-
-      <g className="particle-scene-annotation">
-        {f.phaseIndex === 0 && (
-          <>
-            <text x="100" y="246" fill="#9ee9ec">
-              Converging ripples
-            </text>
-            <path
-              d="M175 258L250 300M760 260L665 300"
-              fill="none"
-              stroke="#91dbe2"
-              opacity=".45"
-            />
-          </>
-        )}
-        {f.phaseIndex === 2 && (
-          <>
-            <text x="395" y="160" fill="#d6c4fb">
-              A crest becomes a bubble
-            </text>
-            <path
-              d={`M382 169L${f.parent.x + 44} ${f.parent.y}`}
-              fill="none"
-              stroke="#cbb8f4"
-              opacity=".5"
-            />
-          </>
-        )}
-        {f.phaseIndex === 3 && (
-          <>
-            <text x="365" y="90" fill="#f5d5a5">
-              Pilot waves through a surface-supported bubble
-            </text>
-            <text x="750" y="130" fill="#e8c5b2" opacity={f.incoming.opacity}>
-              Incoming bubble
-            </text>
-          </>
-        )}
-        {f.phaseIndex === 4 && (
-          <text x="590" y="85" textAnchor="middle" fill="#ffd1c9">
-            Collision → decay event
-          </text>
-        )}
-        {f.phaseIndex === 5 && (
-          <text x="80" y="110" fill="#ddc8ff">
-            Daughters wobble against the surface
-          </text>
-        )}
-        {f.phaseIndex === 6 && (
-          <text x="500" y="105" textAnchor="middle" fill="#afece8">
-            Collapse at the surface → returning ripples
-          </text>
-        )}
-      </g>
     </svg>
   );
 }
@@ -752,10 +752,9 @@ export function ParticleLifecycle({
         data-lifecycle-playing={running ? 'true' : 'false'}
       >
         <div className="particle-theatre-heading">
-          <div>
-            <span className="particle-label">THE LIFE OF AN EXCITATION</span>
-            <h2>From a ripple. Back to ripples.</h2>
-          </div>
+          <h2 className="sr-only">
+            The life of an excitation: a continuous conceptual BHSM cycle
+          </h2>
           <button
             className="particle-play"
             type="button"
@@ -770,30 +769,8 @@ export function ParticleLifecycle({
           </button>
         </div>
         <LifecycleDrawing seconds={frame.t} prefix={prefix} />
-        <div
-          className="particle-phase-buttons"
-          aria-label="Particle lifecycle phases"
-        >
-          {particleCyclePhases.map((phase, index) => (
-            <button
-              key={phase.name}
-              type="button"
-              aria-pressed={index === frame.phaseIndex}
-              onClick={() =>
-                seek(phase.start + (phase.end - phase.start) * 0.55)
-              }
-            >
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              {phase.name}
-            </button>
-          ))}
-        </div>
-        <div className="particle-phase-copy">
-          <h3>{frame.phase.title}</h3>
-          <p>{frame.phase.copy}</p>
-        </div>
         <div className="particle-transport">
-          <label htmlFor={`${prefix}-progress`}>
+          <label className="sr-only" htmlFor={`${prefix}-progress`}>
             Explore the {PARTICLE_CYCLE_SECONDS}-second cycle
           </label>
           <input
@@ -810,7 +787,7 @@ export function ParticleLifecycle({
             Restart
           </button>
         </div>
-        <p className="particle-science-note">
+        <p className="sr-only">
           Conceptual BHSM cycle · The return to ripples depicts the proposed
           transfer of residual inertia to the surface. Wave heights, timing,
           decay channels and inertia transfer are illustrative; no quantitative

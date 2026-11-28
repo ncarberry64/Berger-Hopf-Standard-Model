@@ -7,10 +7,13 @@ import {
   particleSurfaceHeight,
   bubbleOutline,
   bubbleBottomExtent,
+  fluidCrestPoints,
+  fluidCrestOutline,
+  fluidCrestUpperPath,
 } from '../lib/particle-cycle.ts';
 
 const bodies = (frame) => [
-  frame.parent,
+  ...(frame.formation.formed ? [frame.parent] : []),
   frame.incoming,
   frame.mergeBody,
   ...frame.daughters,
@@ -44,7 +47,9 @@ test('the crest forms a neck and settles into a bubble that rides the surface', 
   assert.equal(traveling.neck, 0);
   assert.equal(traveling.parent.opacity, 1);
   assert.ok(traveling.parent.x > 300);
-  assert.ok(traveling.parent.y > particleCycleFrame(26).parent.y + 100);
+  assert.ok(
+    traveling.parent.contactY > particleCycleFrame(26).parent.contactY + 100,
+  );
   assert.ok(particleSurfaceHeight(300, 344, 23.9) > 130);
 });
 
@@ -180,10 +185,129 @@ test('stage boundaries introduce no position or surface jumps', () => {
   ]) {
     const before = particleCycleFrame(t - 0.001),
       after = particleCycleFrame(t + 0.001);
-    for (const [index, a] of bodies(before).entries()) {
-      const b = bodies(after)[index];
+    const previous = [
+      before.parent,
+      before.incoming,
+      before.mergeBody,
+      ...before.daughters,
+    ];
+    const next = [
+      after.parent,
+      after.incoming,
+      after.mergeBody,
+      ...after.daughters,
+    ];
+    for (const [index, a] of previous.entries()) {
+      const b = next[index];
       assert.ok(Math.abs(a.x - b.x) < 0.1 && Math.abs(a.y - b.y) < 0.1);
       assert.ok(Math.abs(a.opacity - b.opacity) < 0.005);
     }
+  }
+});
+
+test('the initial fluid interface is the actual rogue wave, not a preformed sphere', () => {
+  for (const t of [12, 18, 24]) {
+    const frame = particleCycleFrame(t);
+    assert.equal(frame.formation.formed, false);
+    const points = fluidCrestPoints(frame);
+    assert.equal(points.length, 49);
+    assert.ok(points.at(-1).x - points[0].x > 290);
+    for (const point of points) {
+      const x = point.x + frame.parent.x;
+      assert.ok(
+        Math.abs(
+          point.y +
+            frame.parent.y -
+            (344 - particleSurfaceHeight(x, 344, frame)),
+        ) < 1e-9,
+      );
+    }
+    assert.notEqual(
+      fluidCrestOutline(frame),
+      bubbleOutline(
+        frame.parent.r,
+        frame.parent.wobble,
+        frame.motionTime,
+        frame.parent.seed,
+        frame.parent.squeeze,
+      ),
+    );
+    assert.ok(!fluidCrestUpperPath(frame).endsWith('Z'));
+  }
+});
+
+test('the curling cap has surface-attached open feet that converge continuously to the closed membrane', () => {
+  for (let t = 24; t <= 38; t += 0.125) {
+    const frame = particleCycleFrame(t);
+    const points = fluidCrestPoints(frame);
+    for (const point of [points[0], points.at(-1)]) {
+      assert.ok(
+        Math.abs(
+          point.y +
+            frame.parent.y -
+            (344 - particleSurfaceHeight(point.x + frame.parent.x, 344, frame)),
+        ) < 1e-9,
+      );
+    }
+  }
+  const before = particleCycleFrame(37.9999),
+    after = particleCycleFrame(38);
+  const pointsBefore = fluidCrestPoints(before),
+    pointsAfter = fluidCrestPoints(after);
+  assert.equal(before.formation.formed, false);
+  assert.equal(after.formation.formed, true);
+  assert.ok(
+    Math.hypot(
+      pointsBefore[0].x - pointsBefore.at(-1).x,
+      pointsBefore[0].y - pointsBefore.at(-1).y,
+    ) < 1e-8,
+  );
+  for (let index = 0; index < pointsBefore.length; index++) {
+    assert.ok(
+      Math.hypot(
+        pointsBefore[index].x +
+          before.parent.x -
+          pointsAfter[index].x -
+          after.parent.x,
+        pointsBefore[index].y +
+          before.parent.y -
+          pointsAfter[index].y -
+          after.parent.y,
+      ) < 0.01,
+    );
+  }
+  assert.equal(
+    fluidCrestOutline(after),
+    bubbleOutline(
+      after.parent.r,
+      after.parent.wobble,
+      after.motionTime,
+      after.parent.seed,
+      after.parent.squeeze,
+    ),
+  );
+});
+
+test('the open fluid cap does not cross itself as it curls into an overhang', () => {
+  const cross = (a, b, c) =>
+    (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  for (let t = 24; t < 38; t += 0.1) {
+    const points = fluidCrestPoints(particleCycleFrame(t));
+    for (let i = 0; i < points.length - 1; i++)
+      for (let j = i + 2; j < points.length - 1; j++) {
+        const [a, b, c, d] = [
+          points[i],
+          points[i + 1],
+          points[j],
+          points[j + 1],
+        ];
+        assert.ok(
+          !(
+            cross(a, b, c) * cross(a, b, d) < -1e-6 &&
+            cross(c, d, a) * cross(c, d, b) < -1e-6
+          ),
+          `crossed open branches at ${t}`,
+        );
+      }
   }
 });
