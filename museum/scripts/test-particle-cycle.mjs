@@ -29,20 +29,20 @@ const bodies = (frame) => [
   ...frame.daughters,
 ];
 
-test('the 64-second seven-stage loop preserves the complete choreography and joins without a seam', () => {
-  assert.equal(PARTICLE_CYCLE_SECONDS, 64);
+test('the faster 36-second loop preserves seven stages and joins without a seam', () => {
+  assert.equal(PARTICLE_CYCLE_SECONDS, 36);
   assert.equal(particleCyclePhases[0].start, 0);
   assert.equal(particleCyclePhases.at(-1).end, PARTICLE_CYCLE_SECONDS);
   for (let i = 1; i < particleCyclePhases.length; i++)
     assert.equal(particleCyclePhases[i - 1].end, particleCyclePhases[i].start);
   for (const name of ['Separation', 'Collision']) {
     const phase = particleCyclePhases.find((p) => p.name === name);
-    assert.ok(phase.end - phase.start >= 9);
+    assert.ok(phase.end - phase.start >= 5);
   }
-  assert.deepEqual(particleCycleFrame(64), particleCycleFrame(0));
-  assert.equal(particleCycleFrame(16).phase.name, 'Separation');
-  assert.equal(particleCycleFrame(36).phase.name, 'Collision');
-  assert.equal(particleCycleFrame(56).phase.name, 'Return');
+  assert.deepEqual(particleCycleFrame(36), particleCycleFrame(0));
+  assert.equal(particleCycleFrame(9).phase.name, 'Separation');
+  assert.equal(particleCycleFrame(21).phase.name, 'Collision');
+  assert.equal(particleCycleFrame(32).phase.name, 'Return');
   for (const x of [50, 300, 550, 900])
     for (const y of [300, 344, 420])
       assert.ok(Math.abs(surfaceAt(x, y, 95.9999) - surfaceAt(x, y, 0)) < 0.01);
@@ -56,11 +56,16 @@ test('the crest forms a neck and settles into a bubble that rides the surface', 
   assert.equal(traveling.neck, 0);
   assert.equal(traveling.parent.opacity, 1);
   assert.ok(traveling.parent.x > 300);
-  assert.ok(traveling.parent.contactY > frameAt(26).parent.contactY + 60);
-  assert.ok(surfaceAt(325, 344, 23.9) > 130);
+  assert.ok(Math.abs(traveling.parent.contactY - 344) < 8);
+  const mound = fluidCrestPoints(frameAt(23.9));
+  assert.ok(
+    Math.max(mound[0].y, mound.at(-1).y) - Math.min(...mound.map((p) => p.y)) >
+      85,
+  );
+  assert.ok(frameAt(34).formation.formed);
 });
 
-test('every visible bubble and joined body remains seated on the deformed surface', () => {
+test('every visible bubble remains seated on the same deformed water plane', () => {
   for (let t = 0; t < 96; t += 0.25) {
     const frame = frameAt(t);
     for (const b of bodies(frame).filter((b) => b.opacity > 0.001)) {
@@ -77,6 +82,11 @@ test('every visible bubble and joined body remains seated on the deformed surfac
         ) < 1e-9,
       );
       assert.ok(Number.isFinite(b.y) && b.r > 0);
+      assert.equal(
+        b.surfaceY,
+        344,
+        'a bubble was put on a different depth row',
+      );
     }
   }
   const coupled = frameAt(46);
@@ -101,17 +111,17 @@ test('contact compresses and briefly recoils before three daughters spread over 
     contact.incoming.x - contact.parent.x <
       contact.incoming.r + contact.parent.r,
   );
-  assert.ok(contact.parent.squeeze > 0.2);
+  assert.ok(contact.parent.squeeze > 0.1 && contact.parent.squeeze < 0.2);
   assert.ok(
     recoil.incoming.x - recoil.parent.x > contact.incoming.x - contact.parent.x,
   );
   const daughters = frameAt(79).daughters;
   assert.ok(daughters.every((d) => d.opacity === 1));
   assert.equal(new Set(daughters.map((d) => d.x)).size, 3);
-  assert.ok(daughters.some((d) => d.surfaceY !== 344));
+  assert.ok(daughters.every((d) => d.surfaceY === 344));
 });
 
-test('daughters flatten and rupture slowly in sequence directly into spreading contact ripples', () => {
+test('daughters flatten and rupture in sequence directly into spreading contact ripples', () => {
   const starts = frameAt(80).daughters.map(
     (d) => d.popAt * PARTICLE_CYCLE_RATE,
   );
@@ -146,11 +156,10 @@ test('cubic membranes remain smooth and independently deform while preserving th
     assert.ok(path.includes(' C') && !path.includes('L') && path.endsWith('Z'));
     const values = path.match(/-?\d+(?:\.\d+)?/g).map(Number);
     assert.ok(values.every(Number.isFinite));
-    let x0 = values[0],
-      y0 = values[1],
+    let y0 = values[1],
       maxY = -Infinity;
     for (let i = 2; i < values.length; i += 6) {
-      const [x1, y1, x2, y2, x3, y3] = values.slice(i, i + 6);
+      const [, y1, , y2, , y3] = values.slice(i, i + 6);
       for (const u of [0, 0.25, 0.5, 0.75, 1]) {
         const v = 1 - u;
         maxY = Math.max(
@@ -158,7 +167,6 @@ test('cubic membranes remain smooth and independently deform while preserving th
           v ** 3 * y0 + 3 * v ** 2 * u * y1 + 3 * v * u ** 2 * y2 + u ** 3 * y3,
         );
       }
-      x0 = x3;
       y0 = y3;
     }
     assert.ok(
@@ -181,6 +189,7 @@ test('stage boundaries introduce no position or surface jumps', () => {
     ...particleCyclePhases.slice(1).map((p) => p.start * PARTICLE_CYCLE_RATE),
     27,
     32,
+    34,
     61,
     71,
     81.5,
@@ -210,20 +219,27 @@ test('stage boundaries introduce no position or surface jumps', () => {
   }
 });
 
-test('the initial fluid interface is the actual rogue wave, not a preformed sphere', () => {
+test('the initial fluid interface is one wide wave gathering into its own rounded cap', () => {
+  let previousHeight = 0;
   for (const t of [12, 18, 24]) {
     const frame = frameAt(t);
     assert.equal(frame.formation.formed, false);
     const points = fluidCrestPoints(frame);
     assert.equal(points.length, 49);
-    assert.ok(points.at(-1).x - points[0].x > 290);
-    for (const point of points) {
+    assert.equal(points.at(-1).x - points[0].x, 256);
+    for (const point of [points[0], points.at(-1)]) {
       const x = point.x + frame.parent.x;
       assert.ok(
         Math.abs(point.y + frame.parent.y - (344 - surfaceAt(x, 344, frame))) <
           1e-9,
       );
     }
+    const height =
+      Math.max(points[0].y, points.at(-1).y) -
+      Math.min(...points.map((p) => p.y));
+    assert.ok(height > previousHeight);
+    assert.ok(height < 115, 'the gathering wave became a tall detached tower');
+    previousHeight = height;
     assert.notEqual(
       fluidCrestOutline(frame),
       bubbleOutline(
@@ -238,10 +254,17 @@ test('the initial fluid interface is the actual rogue wave, not a preformed sphe
   }
 });
 
-test('the curling cap has surface-attached open feet that converge continuously to the closed membrane', () => {
-  for (let t = 24; t <= 38; t += 0.125) {
+test('the upright cap has attached feet that converge continuously to the closed membrane', () => {
+  let previousWidth = Infinity;
+  for (let t = 24; t <= 34; t += 0.125) {
     const frame = frameAt(t);
     const points = fluidCrestPoints(frame);
+    const width = points.at(-1).x - points[0].x;
+    assert.ok(
+      width <= previousWidth + 1e-9,
+      'the narrowing neck widened again',
+    );
+    previousWidth = width;
     for (const point of [points[0], points.at(-1)]) {
       assert.ok(
         Math.abs(
@@ -252,8 +275,8 @@ test('the curling cap has surface-attached open feet that converge continuously 
       );
     }
   }
-  const before = frameAt(37.9999),
-    after = frameAt(38);
+  const before = frameAt(33.9999),
+    after = frameAt(34);
   const pointsBefore = fluidCrestPoints(before),
     pointsAfter = fluidCrestPoints(after);
   assert.equal(before.formation.formed, false);
@@ -290,10 +313,10 @@ test('the curling cap has surface-attached open feet that converge continuously 
   );
 });
 
-test('the open fluid cap does not cross itself as it curls into an overhang', () => {
+test('the open fluid cap does not cross itself as its base narrows', () => {
   const cross = (a, b, c) =>
     (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-  for (let t = 24; t < 38; t += 0.1) {
+  for (let t = 24; t < 34; t += 0.1) {
     const points = fluidCrestPoints(frameAt(t));
     for (let i = 0; i < points.length - 1; i++)
       for (let j = i + 2; j < points.length - 1; j++) {
@@ -314,37 +337,35 @@ test('the open fluid cap does not cross itself as it curls into an overhang', ()
   }
 });
 
-test('the advancing wave lip curls forward before settling into its closed membrane', () => {
-  const curling = frameAt(30);
-  const crest = fluidCrestPoints(curling);
-  const tip = crest.reduce((highest, point) =>
-    point.y < highest.y ? point : highest,
-  );
-  const lip = crest
-    .slice(1, -1)
-    .reduce((front, point) => (point.x > front.x ? point : front));
+test('the gathering bulb stays upright without a curling lip or sideways drift', () => {
+  for (let t = 24; t <= 34; t += 0.25) {
+    const crest = fluidCrestPoints(frameAt(t));
+    for (let i = 0; i < crest.length; i++) {
+      const mirror = crest[crest.length - 1 - i];
+      assert.ok(Math.abs(crest[i].x + mirror.x) < 1e-9);
+      assert.ok(
+        Math.abs(crest[i].y - mirror.y) < 6,
+        'a curled or twisted cap returned',
+      );
+    }
+    const tip = crest.reduce((highest, point) =>
+      point.y < highest.y ? point : highest,
+    );
+    assert.ok(Math.abs(tip.x) < 8, 'the apex drifted sideways');
+    assert.equal(frameAt(t).parent.x, 300);
+  }
+  const neck = fluidCrestPoints(frameAt(32));
+  assert.ok(neck.at(-1).x - neck[0].x < 16);
   assert.ok(
-    lip.x > 85,
-    'the lip must advance beyond the eventual bubble centre',
-  );
-  assert.ok(
-    lip.y > tip.y + 30,
-    'the advancing lip must roll down below the back of the crest',
-  );
-  const settled = fluidCrestPoints(frameAt(36));
-  const settledTip = settled.reduce((highest, point) =>
-    point.y < highest.y ? point : highest,
-  );
-  assert.ok(
-    Math.abs(settledTip.x) < 20,
-    'the rolled cap settles before the continuous handoff',
+    Math.max(...neck.map((p) => p.x)) > 50,
+    'the upper bulb must retain its thickness while the neck narrows',
   );
 });
 
 test('collision and each rupture send expanding waves through the actual liquid surface', () => {
-  const before = particleCycleFrame(39);
+  const before = frameAt(59);
   assert.equal(before.impactRipple.opacity, 0);
-  const impact = particleCycleFrame(40);
+  const impact = frameAt(60.5);
   const quietImpact = {
     ...impact,
     impactRipple: { ...impact.impactRipple, opacity: 0 },
@@ -355,16 +376,12 @@ test('collision and each rupture send expanding waves through the actual liquid 
     Math.abs(
       particleSurfaceHeight(impactX, 344, impact) -
         particleSurfaceHeight(impactX, 344, quietImpact),
-    ) > 20,
+    ) > 6,
   );
-  assert.ok(
-    particleCycleFrame(41).impactRipple.radius > impact.impactRipple.radius,
-  );
-  const starts = particleCycleFrame(54).daughters.map(
-    (daughter) => daughter.popAt,
-  );
+  assert.ok(frameAt(62).impactRipple.radius > impact.impactRipple.radius);
+  const starts = frameAt(80).daughters.map((daughter) => daughter.popAt);
   for (const [index, start] of starts.entries()) {
-    const frame = particleCycleFrame(start + 1.4);
+    const frame = particleCycleFrame(start + 2.1 / PARTICLE_CYCLE_RATE);
     const daughter = frame.daughters[index];
     const quiet = {
       ...frame,
@@ -378,11 +395,39 @@ test('collision and each rupture send expanding waves through the actual liquid 
       Math.abs(
         particleSurfaceHeight(x, daughter.surfaceY, frame) -
           particleSurfaceHeight(x, daughter.surfaceY, quiet),
-      ) > 22,
+      ) > 5,
     );
     assert.ok(
-      particleCycleFrame(start + 1.8).daughters[index].ringRadius >
-        daughter.ringRadius,
+      particleCycleFrame(start + 3 / PARTICLE_CYCLE_RATE).daughters[index]
+        .ringRadius > daughter.ringRadius,
     );
+  }
+});
+
+test('the approaching bubble enters from outside and the collision adds no phantom merged body', () => {
+  for (let t = 47; t < 50; t += 0.1) {
+    const incoming = frameAt(t).incoming;
+    if (incoming.opacity < 1)
+      assert.ok(
+        incoming.x - incoming.r > 950,
+        'a ghost sphere faded into view',
+      );
+  }
+  for (let t = 49.5; t < 60; t += 0.1)
+    assert.equal(frameAt(t).incoming.opacity, 1);
+  for (let t = 0; t < 96; t += 0.25)
+    assert.equal(frameAt(t).mergeBody.opacity, 0);
+  for (const t of [67.55, 67.75, 67.95]) {
+    const frame = frameAt(t);
+    for (const [source, daughter] of [
+      [frame.parent, frame.daughters[0]],
+      [frame.incoming, frame.daughters[2]],
+    ]) {
+      assert.ok(Math.abs(source.opacity + daughter.opacity - 1) < 1e-9);
+      assert.equal(source.x, daughter.x);
+      assert.equal(source.y, daughter.y);
+      assert.equal(source.r, daughter.r);
+      assert.equal(source.seed, daughter.seed);
+    }
   }
 });
