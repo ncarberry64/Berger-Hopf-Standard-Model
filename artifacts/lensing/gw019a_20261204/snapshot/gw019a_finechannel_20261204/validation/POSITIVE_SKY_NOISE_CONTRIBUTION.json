@@ -1,0 +1,70 @@
+{
+  "classification": "Descriptive central-noise scale and second-moment sensitivity, NOT calibrated goodness-of-fit significance",
+  "noise_input_sha256": "7cdc40cede531d6a246dcbe224e4d57dccc5c657ae9ecb513446b64bbc551575",
+  "formula": "Expected weighted complex MSE = 2*sum(alpha_i)/sum(weight_i), when each real/imag marginal noise variance is alpha_i/weight_i.",
+  "caveats": [
+    "Triplet-derived alpha estimates are transferred from a subset, not measured directly for this test mask.",
+    "Median-based central alpha does not capture all heavy-tailed variance; raw second moment can include sky/gain variation.",
+    "Correlations and calibration overlap affect uncertainty and fitted residuals; no chi-square/p-value is justified.",
+    "Baseline estimates with fewer than100 I differences fall back to the global estimate; this threshold is fixed for stability, not inferred from residuals.",
+    "This is an approximate thermal contribution, not a rigorous lower bound after data-dependent fitting."
+  ],
+  "datasets": [
+    {
+      "prefix": "POSITIVE_SKY",
+      "data_sha256": "f352bc4bf71e0cf14730e0a36cf792f05f2ffd16d44e67da00e93758c580382b",
+      "splits": [
+        {
+          "split": "test_baselines",
+          "evaluated_samples": 42584,
+          "sum_weights": 3.9758572384558004,
+          "observed_H0_weighted_MSE": 0.06989787733558459,
+          "global_central_noise_contribution": 0.044362470829193264,
+          "global_triplet_second_moment_contribution": 0.04692649178320518,
+          "baseline_central_noise_contribution": 0.04281514535188807,
+          "baseline_triplet_second_moment_contribution": 0.04561345818996885,
+          "baseline_fallback_sample_fraction": 0.04619105767424385
+        },
+        {
+          "split": "test_scans",
+          "evaluated_samples": 11797,
+          "sum_weights": 2.475910051776606,
+          "observed_H0_weighted_MSE": 0.10436159844768446,
+          "global_central_noise_contribution": 0.019734983688952223,
+          "global_triplet_second_moment_contribution": 0.020875607976999274,
+          "baseline_central_noise_contribution": 0.019757127412006893,
+          "baseline_triplet_second_moment_contribution": 0.02076599999727006,
+          "baseline_fallback_sample_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "prefix": "POSITIVE_SKY600K",
+      "data_sha256": "0236deb65bcdca4ee7be84d39c97fcdd5c3be5c5640d2a4a9265d71d6c0390a8",
+      "splits": [
+        {
+          "split": "test_baselines",
+          "evaluated_samples": 85234,
+          "sum_weights": 8.129901978885336,
+          "observed_H0_weighted_MSE": 0.06698150906842822,
+          "global_central_noise_contribution": 0.04342377904699493,
+          "global_triplet_second_moment_contribution": 0.04593354636377861,
+          "baseline_central_noise_contribution": 0.04191132449901857,
+          "baseline_triplet_second_moment_contribution": 0.04464038758993671,
+          "baseline_fallback_sample_fraction": 0.04655419198911233
+        },
+        {
+          "split": "test_scans",
+          "evaluated_samples": 23600,
+          "sum_weights": 4.914856431311202,
+          "observed_H0_weighted_MSE": 0.10964287605783835,
+          "global_central_noise_contribution": 0.019888463023465346,
+          "global_triplet_second_moment_contribution": 0.021037957967775318,
+          "baseline_central_noise_contribution": 0.019899120982827936,
+          "baseline_triplet_second_moment_contribution": 0.020903639537099405,
+          "baseline_fallback_sample_fraction": 0.0
+        }
+      ]
+    }
+  ]
+}

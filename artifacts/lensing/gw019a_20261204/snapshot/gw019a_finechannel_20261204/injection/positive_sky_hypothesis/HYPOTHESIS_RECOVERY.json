@@ -1,0 +1,1561 @@
+{
+  "classification": "Counterpart-inclusive calibration hypothesis and injection diagnostic",
+  "synthetic_fixture": false,
+  "explicit_subset_only": true,
+  "counterpart_positions_refitted": false,
+  "control_rotation_degrees": null,
+  "q_identification_established": false,
+  "calibrated_detection_significance": false,
+  "counterpart_amplitudes_free": true,
+  "prior_lens_prediction_modified": false,
+  "core_flux_reference": {
+    "A1": 0.26521651949565356,
+    "A2": 0.2622783555474949,
+    "C": 0.02157269524177776
+  },
+  "conditional_ratio_scaled_fluxes": [
+    0.43361961032476537,
+    0.520121435018598,
+    0.11849941035858907
+  ],
+  "targets": [
+    {
+      "label": "A1-ordinary",
+      "image": "A1",
+      "kind": "primary",
+      "position": [
+        -0.006513458790166737,
+        0.03515444141852586
+      ],
+      "ratio": 1.634964560840154
+    },
+    {
+      "label": "A2-ordinary",
+      "image": "A2",
+      "kind": "primary",
+      "position": [
+        0.09423294964358642,
+        0.36996675043056726
+      ],
+      "ratio": 1.983089431580683
+    },
+    {
+      "label": "C-ordinary",
+      "image": "C",
+      "kind": "primary",
+      "position": [
+        -1.6507135329160705,
+        0.385937973295871
+      ],
+      "ratio": 5.493027599495434
+    }
+  ],
+  "frozen_flux_reference_file": null,
+  "model_selection": "Initialization selected by development objective only; fixed baseline regularization retained on extended nuisance sky; added compact hypothesis columns unpenalized.",
+  "baseline_H0_validation_metrics": {
+    "training": {
+      "requested_samples": 142606,
+      "evaluated_samples": 140468,
+      "weighted_mse": 0.046206907430820274,
+      "weighted_data_power": 0.41241152853223617,
+      "weighted_model_power": 0.34110701450204495,
+      "weighted_coherent_model_correlation": 0.9429096558756858,
+      "weighted_model_projection": 1.0367884645175194,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    "tuning_baselines": {
+      "requested_samples": 48084,
+      "evaluated_samples": 47246,
+      "weighted_mse": 0.02703004366646378,
+      "weighted_data_power": 0.3208973490679546,
+      "weighted_model_power": 0.3234622505434041,
+      "weighted_coherent_model_correlation": 0.9580588961266151,
+      "weighted_model_projection": 0.9542528608945945,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    "test_baselines": {
+      "requested_samples": 43280,
+      "evaluated_samples": 42584,
+      "weighted_mse": 0.06989787733558459,
+      "weighted_data_power": 0.13786028779627912,
+      "weighted_model_power": 0.09178792982578464,
+      "weighted_coherent_model_correlation": 0.7100671453422506,
+      "weighted_model_projection": 0.8702143113462115,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    "test_scans": {
+      "requested_samples": 66030,
+      "evaluated_samples": 11797,
+      "weighted_mse": 0.10436159844768446,
+      "weighted_data_power": 0.4963730201008525,
+      "weighted_model_power": 0.4763122198071547,
+      "weighted_coherent_model_correlation": 0.8928976587662314,
+      "weighted_model_projection": 0.911506786254489,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    }
+  },
+  "cases": [
+    {
+      "case": "observed",
+      "input_fluxes": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitudes": [
+        0.0,
+        0.0031442017355007624,
+        0.0005664553007969083
+      ],
+      "recovered_fraction": [
+        null,
+        null,
+        null
+      ],
+      "validation_metrics": {
+        "training": {
+          "requested_samples": 142606,
+          "evaluated_samples": 140468,
+          "weighted_mse": 0.046186697049195896,
+          "weighted_data_power": 0.41241152853223617,
+          "weighted_model_power": 0.3409999165429805,
+          "weighted_coherent_model_correlation": 0.9429418671308708,
+          "weighted_model_projection": 1.0369866878499372,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "tuning_baselines": {
+          "requested_samples": 48084,
+          "evaluated_samples": 47246,
+          "weighted_mse": 0.027045502801255478,
+          "weighted_data_power": 0.3208973490679546,
+          "weighted_model_power": 0.3236173694855922,
+          "weighted_coherent_model_correlation": 0.9580459480605341,
+          "weighted_model_projection": 0.9540112397764572,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "test_baselines": {
+          "requested_samples": 43280,
+          "evaluated_samples": 42584,
+          "weighted_mse": 0.06993069368680659,
+          "weighted_data_power": 0.13786028779627912,
+          "weighted_model_power": 0.09193236325680347,
+          "weighted_coherent_model_correlation": 0.7100048705432025,
+          "weighted_model_projection": 0.8694541927510243,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "test_scans": {
+          "requested_samples": 66030,
+          "evaluated_samples": 11797,
+          "weighted_mse": 0.10424819630514133,
+          "weighted_data_power": 0.4963730201008525,
+          "weighted_model_power": 0.47673315162343116,
+          "weighted_coherent_model_correlation": 0.8930525927256372,
+          "weighted_model_projection": 0.9112623828030407,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        }
+      },
+      "initialization_trials": [
+        {
+          "initial_fraction": 0.0,
+          "development_objective": 0.03943104914733236,
+          "amplitudes": [
+            0.0,
+            0.0031442017355007624,
+            0.0005664553007969083
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.046186697049195896,
+              "weighted_data_power": 0.41241152853223617,
+              "weighted_model_power": 0.3409999165429805,
+              "weighted_coherent_model_correlation": 0.9429418671308708,
+              "weighted_model_projection": 1.0369866878499372,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.027045502801255478,
+              "weighted_data_power": 0.3208973490679546,
+              "weighted_model_power": 0.3236173694855922,
+              "weighted_coherent_model_correlation": 0.9580459480605341,
+              "weighted_model_projection": 0.9540112397764572,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.06993069368680659,
+              "weighted_data_power": 0.13786028779627912,
+              "weighted_model_power": 0.09193236325680347,
+              "weighted_coherent_model_correlation": 0.7100048705432025,
+              "weighted_model_projection": 0.8694541927510243,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.10424819630514133,
+              "weighted_data_power": 0.4963730201008525,
+              "weighted_model_power": 0.47673315162343116,
+              "weighted_coherent_model_correlation": 0.8930525927256372,
+              "weighted_model_projection": 0.9112623828030407,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        },
+        {
+          "initial_fraction": 0.1,
+          "development_objective": 0.039431049241146,
+          "amplitudes": [
+            0.0,
+            0.003154478843459235,
+            0.0005695124537994494
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.04618653538970034,
+              "weighted_data_power": 0.41241152853223617,
+              "weighted_model_power": 0.34100375151294493,
+              "weighted_coherent_model_correlation": 0.9429418935671557,
+              "weighted_model_projection": 1.0369808858666376,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.027045410038289627,
+              "weighted_data_power": 0.3208973490679546,
+              "weighted_model_power": 0.323611566977186,
+              "weighted_coherent_model_correlation": 0.9580456779883487,
+              "weighted_model_projection": 0.9540195237372047,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.069939705240998,
+              "weighted_data_power": 0.13786028779627912,
+              "weighted_model_power": 0.0919289996554499,
+              "weighted_coherent_model_correlation": 0.7099628960968944,
+              "weighted_model_projection": 0.8694186970914926,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.10424383320600498,
+              "weighted_data_power": 0.4963730201008525,
+              "weighted_model_power": 0.47676487335033907,
+              "weighted_coherent_model_correlation": 0.8930599708661481,
+              "weighted_model_projection": 0.9112395950432162,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        },
+        {
+          "initial_fraction": 1.0,
+          "development_objective": 0.04454872933307036,
+          "amplitudes": [
+            0.0,
+            0.027631543822792697,
+            0.0
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.05043722822402074,
+              "weighted_data_power": 0.41241152853223617,
+              "weighted_model_power": 0.33347256858311175,
+              "weighted_coherent_model_correlation": 0.9376451349919787,
+              "weighted_model_projection": 1.0427347470381212,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.03479347335191334,
+              "weighted_data_power": 0.3208973490679546,
+              "weighted_model_power": 0.3234797593748286,
+              "weighted_coherent_model_correlation": 0.9460120826738826,
+              "weighted_model_projection": 0.9422284044432616,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.09068942088000413,
+              "weighted_data_power": 0.13786028779627912,
+              "weighted_model_power": 0.0747319879382394,
+              "weighted_coherent_model_correlation": 0.600497250096411,
+              "weighted_model_projection": 0.8156002417282027,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.10483534635845136,
+              "weighted_data_power": 0.4963730201008525,
+              "weighted_model_power": 0.5024859178464712,
+              "weighted_coherent_model_correlation": 0.8950616548553394,
+              "weighted_model_projection": 0.8896006433577617,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "iteration": 0,
+          "training_mse": 0.03820593144422209,
+          "penalized_objective": 0.03943424469298896
+        },
+        {
+          "iteration": 1,
+          "training_mse": 0.03820320061001784,
+          "penalized_objective": 0.039431569587795694
+        },
+        {
+          "iteration": 2,
+          "training_mse": 0.038202872534302386,
+          "penalized_objective": 0.03943120836304457
+        },
+        {
+          "iteration": 3,
+          "training_mse": 0.038202752050542646,
+          "penalized_objective": 0.03943111257616434
+        },
+        {
+          "iteration": 4,
+          "training_mse": 0.038202671839514736,
+          "penalized_objective": 0.039431080801358334
+        },
+        {
+          "iteration": 5,
+          "training_mse": 0.0382026057475103,
+          "penalized_objective": 0.0394310675914906
+        },
+        {
+          "iteration": 6,
+          "training_mse": 0.03820254939052902,
+          "penalized_objective": 0.039431060825965196
+        },
+        {
+          "iteration": 7,
+          "training_mse": 0.03820250155489109,
+          "penalized_objective": 0.039431056813876215
+        },
+        {
+          "iteration": 8,
+          "training_mse": 0.038202461272184914,
+          "penalized_objective": 0.03943105423153361
+        },
+        {
+          "iteration": 9,
+          "training_mse": 0.03820242753314272,
+          "penalized_objective": 0.039431052500357305
+        },
+        {
+          "iteration": 10,
+          "training_mse": 0.03820239935951616,
+          "penalized_objective": 0.03943105131635541
+        },
+        {
+          "iteration": 11,
+          "training_mse": 0.03820237586629651,
+          "penalized_objective": 0.039431050498051116
+        },
+        {
+          "iteration": 12,
+          "training_mse": 0.038202356284702574,
+          "penalized_objective": 0.03943104992901542
+        },
+        {
+          "iteration": 13,
+          "training_mse": 0.03820233996173774,
+          "penalized_objective": 0.03943104953172246
+        },
+        {
+          "iteration": 14,
+          "training_mse": 0.03820232634947728,
+          "penalized_objective": 0.03943104925353638
+        }
+      ],
+      "elapsed_s": 41.06284689903259
+    },
+    {
+      "case": "all_0p07",
+      "input_fluxes": [
+        0.030353372722733578,
+        0.03640850045130186,
+        0.008294958725101236
+      ],
+      "amplitudes": [
+        0.020583230939809995,
+        0.04186469426021381,
+        0.009305089045017092
+      ],
+      "recovered_fraction": [
+        0.6781200602591981,
+        1.0635014363336273,
+        1.0534873088369143
+      ],
+      "validation_metrics": {
+        "training": {
+          "requested_samples": 142606,
+          "evaluated_samples": 140468,
+          "weighted_mse": 0.045966539093419925,
+          "weighted_data_power": 0.4077224461525001,
+          "weighted_model_power": 0.33623208337871735,
+          "weighted_coherent_model_correlation": 0.9425753287128595,
+          "weighted_model_projection": 1.0379556635760034,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "tuning_baselines": {
+          "requested_samples": 48084,
+          "evaluated_samples": 47246,
+          "weighted_mse": 0.027018369259631223,
+          "weighted_data_power": 0.33692345961278913,
+          "weighted_model_power": 0.3403043862845332,
+          "weighted_coherent_model_correlation": 0.9601164266102128,
+          "weighted_model_projection": 0.9553351394272684,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "test_baselines": {
+          "requested_samples": 43280,
+          "evaluated_samples": 42584,
+          "weighted_mse": 0.07079807619502723,
+          "weighted_data_power": 0.14775574491521806,
+          "weighted_model_power": 0.09904172937745102,
+          "weighted_coherent_model_correlation": 0.7274445450160792,
+          "weighted_model_projection": 0.8885113335758851,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "test_scans": {
+          "requested_samples": 66030,
+          "evaluated_samples": 11797,
+          "weighted_mse": 0.10556362892344821,
+          "weighted_data_power": 0.5268500367325346,
+          "weighted_model_power": 0.506249994731684,
+          "weighted_coherent_model_correlation": 0.8979971209837501,
+          "weighted_model_projection": 0.9160853453760243,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        }
+      },
+      "initialization_trials": [
+        {
+          "initial_fraction": 0.0,
+          "development_objective": 0.039246028614906406,
+          "amplitudes": [
+            0.020578226425778195,
+            0.04185538160452339,
+            0.009301833891478282
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.045966790921368884,
+              "weighted_data_power": 0.4077224461525001,
+              "weighted_model_power": 0.3362281956624465,
+              "weighted_coherent_model_correlation": 0.9425751879236643,
+              "weighted_model_projection": 1.0379615093231396,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.02701833612512555,
+              "weighted_data_power": 0.33692345961278913,
+              "weighted_model_power": 0.3403102633645406,
+              "weighted_coherent_model_correlation": 0.9601168631823928,
+              "weighted_model_projection": 0.9553273245768861,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.07078852213769989,
+              "weighted_data_power": 0.14775574491521806,
+              "weighted_model_power": 0.09904418688097245,
+              "weighted_coherent_model_correlation": 0.7274851660416806,
+              "weighted_model_projection": 0.8885499250451439,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.1055677682179813,
+              "weighted_data_power": 0.5268500367325346,
+              "weighted_model_power": 0.5062139270206678,
+              "weighted_coherent_model_correlation": 0.8979901836151298,
+              "weighted_model_projection": 0.9161109029477106,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        },
+        {
+          "initial_fraction": 0.1,
+          "development_objective": 0.03924605048002934,
+          "amplitudes": [
+            0.020582290154303236,
+            0.04186485116230214,
+            0.00930673302484221
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.045966551465420266,
+              "weighted_data_power": 0.4077224461525001,
+              "weighted_model_power": 0.33623187340177685,
+              "weighted_coherent_model_correlation": 0.9425753227681137,
+              "weighted_model_projection": 1.037955981131514,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.027018371068644326,
+              "weighted_data_power": 0.33692345961278913,
+              "weighted_model_power": 0.3403045908631944,
+              "weighted_coherent_model_correlation": 0.9601164374316564,
+              "weighted_model_projection": 0.9553348630385206,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.07079249797509131,
+              "weighted_data_power": 0.14775574491521806,
+              "weighted_model_power": 0.09904106253991356,
+              "weighted_coherent_model_correlation": 0.7274672938332407,
+              "weighted_model_projection": 0.888542110546878,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.10556367642567394,
+              "weighted_data_power": 0.5268500367325346,
+              "weighted_model_power": 0.5062495623509552,
+              "weighted_coherent_model_correlation": 0.8979970398668055,
+              "weighted_model_projection": 0.9160856538329271,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        },
+        {
+          "initial_fraction": 1.0,
+          "development_objective": 0.039246028496855864,
+          "amplitudes": [
+            0.020583230939809995,
+            0.04186469426021381,
+            0.009305089045017092
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.045966539093419925,
+              "weighted_data_power": 0.4077224461525001,
+              "weighted_model_power": 0.33623208337871735,
+              "weighted_coherent_model_correlation": 0.9425753287128595,
+              "weighted_model_projection": 1.0379556635760034,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.027018369259631223,
+              "weighted_data_power": 0.33692345961278913,
+              "weighted_model_power": 0.3403043862845332,
+              "weighted_coherent_model_correlation": 0.9601164266102128,
+              "weighted_model_projection": 0.9553351394272684,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.07079807619502723,
+              "weighted_data_power": 0.14775574491521806,
+              "weighted_model_power": 0.09904172937745102,
+              "weighted_coherent_model_correlation": 0.7274445450160792,
+              "weighted_model_projection": 0.8885113335758851,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.10556362892344821,
+              "weighted_data_power": 0.5268500367325346,
+              "weighted_model_power": 0.506249994731684,
+              "weighted_coherent_model_correlation": 0.8979971209837501,
+              "weighted_model_projection": 0.9160853453760243,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "iteration": 0,
+          "training_mse": 0.09642848265727282,
+          "penalized_objective": 0.09669908563839799
+        },
+        {
+          "iteration": 1,
+          "training_mse": 0.056438341640561884,
+          "penalized_objective": 0.05665886273484511
+        },
+        {
+          "iteration": 2,
+          "training_mse": 0.047658589729435125,
+          "penalized_objective": 0.04805264504914372
+        },
+        {
+          "iteration": 3,
+          "training_mse": 0.043146459738445164,
+          "penalized_objective": 0.04390793449441726
+        },
+        {
+          "iteration": 4,
+          "training_mse": 0.040265796346011844,
+          "penalized_objective": 0.041327663296196936
+        },
+        {
+          "iteration": 5,
+          "training_mse": 0.03914814038540719,
+          "penalized_objective": 0.04030922966151233
+        },
+        {
+          "iteration": 6,
+          "training_mse": 0.03866462434338024,
+          "penalized_objective": 0.03986063914833391
+        },
+        {
+          "iteration": 7,
+          "training_mse": 0.038414531730045845,
+          "penalized_objective": 0.03962665426548486
+        },
+        {
+          "iteration": 8,
+          "training_mse": 0.038270522822504795,
+          "penalized_objective": 0.039491715442115286
+        },
+        {
+          "iteration": 9,
+          "training_mse": 0.03818485432858604,
+          "penalized_objective": 0.03940933942987364
+        },
+        {
+          "iteration": 10,
+          "training_mse": 0.03813349570829726,
+          "penalized_objective": 0.039357980850165335
+        },
+        {
+          "iteration": 11,
+          "training_mse": 0.0381011332753597,
+          "penalized_objective": 0.03932378724155871
+        },
+        {
+          "iteration": 12,
+          "training_mse": 0.03808080342636048,
+          "penalized_objective": 0.0393002161765008
+        },
+        {
+          "iteration": 13,
+          "training_mse": 0.03806729962827306,
+          "penalized_objective": 0.039283901900991416
+        },
+        {
+          "iteration": 14,
+          "training_mse": 0.038058373740871496,
+          "penalized_objective": 0.039272539736230044
+        },
+        {
+          "iteration": 15,
+          "training_mse": 0.038052518695634495,
+          "penalized_objective": 0.03926460762278405
+        },
+        {
+          "iteration": 16,
+          "training_mse": 0.03804872667277945,
+          "penalized_objective": 0.03925906168745441
+        },
+        {
+          "iteration": 17,
+          "training_mse": 0.038046323776174666,
+          "penalized_objective": 0.03925517997908216
+        },
+        {
+          "iteration": 18,
+          "training_mse": 0.03804484929994184,
+          "penalized_objective": 0.03925246225549241
+        },
+        {
+          "iteration": 19,
+          "training_mse": 0.03804397924918487,
+          "penalized_objective": 0.0392505580185627
+        },
+        {
+          "iteration": 20,
+          "training_mse": 0.03804350638700083,
+          "penalized_objective": 0.03924921983913302
+        },
+        {
+          "iteration": 21,
+          "training_mse": 0.03804328992441777,
+          "penalized_objective": 0.03924827786013054
+        },
+        {
+          "iteration": 22,
+          "training_mse": 0.03804323453539501,
+          "penalized_objective": 0.039247614325893326
+        },
+        {
+          "iteration": 23,
+          "training_mse": 0.038043276523599234,
+          "penalized_objective": 0.03924714672895105
+        },
+        {
+          "iteration": 24,
+          "training_mse": 0.03804337387080283,
+          "penalized_objective": 0.039246817102339605
+        },
+        {
+          "iteration": 25,
+          "training_mse": 0.03804349925009817,
+          "penalized_objective": 0.03924658467451939
+        },
+        {
+          "iteration": 26,
+          "training_mse": 0.038043635242555135,
+          "penalized_objective": 0.03924642074803603
+        },
+        {
+          "iteration": 27,
+          "training_mse": 0.03804377107471575,
+          "penalized_objective": 0.03924630511302354
+        },
+        {
+          "iteration": 28,
+          "training_mse": 0.03804390039443209,
+          "penalized_objective": 0.039246223530755166
+        },
+        {
+          "iteration": 29,
+          "training_mse": 0.03804401975634794,
+          "penalized_objective": 0.039246165965870036
+        },
+        {
+          "iteration": 30,
+          "training_mse": 0.038044127593585574,
+          "penalized_objective": 0.039246125343429625
+        },
+        {
+          "iteration": 31,
+          "training_mse": 0.038044223523028664,
+          "penalized_objective": 0.039246096674371726
+        },
+        {
+          "iteration": 32,
+          "training_mse": 0.03804430787950453,
+          "penalized_objective": 0.03924607643981774
+        },
+        {
+          "iteration": 33,
+          "training_mse": 0.038044381406754965,
+          "penalized_objective": 0.03924606215741022
+        },
+        {
+          "iteration": 34,
+          "training_mse": 0.03804444505547238,
+          "penalized_objective": 0.039246052075742395
+        },
+        {
+          "iteration": 35,
+          "training_mse": 0.0380444998540778,
+          "penalized_objective": 0.039246044958974
+        },
+        {
+          "iteration": 36,
+          "training_mse": 0.03804454682858989,
+          "penalized_objective": 0.039246039934973644
+        },
+        {
+          "iteration": 37,
+          "training_mse": 0.03804458695528988,
+          "penalized_objective": 0.03924603638822624
+        },
+        {
+          "iteration": 38,
+          "training_mse": 0.03804462113503802,
+          "penalized_objective": 0.03924603388429484
+        },
+        {
+          "iteration": 39,
+          "training_mse": 0.03804465018159921,
+          "penalized_objective": 0.03924603211653072
+        },
+        {
+          "iteration": 40,
+          "training_mse": 0.03804467481883519,
+          "penalized_objective": 0.03924603086847386
+        },
+        {
+          "iteration": 41,
+          "training_mse": 0.03804469568326204,
+          "penalized_objective": 0.039246029987320956
+        },
+        {
+          "iteration": 42,
+          "training_mse": 0.03804471332968005,
+          "penalized_objective": 0.039246029365201274
+        },
+        {
+          "iteration": 43,
+          "training_mse": 0.03804472823834851,
+          "penalized_objective": 0.03924602892596171
+        },
+        {
+          "iteration": 44,
+          "training_mse": 0.03804474082275419,
+          "penalized_objective": 0.039246028615839396
+        }
+      ],
+      "elapsed_s": 79.18053722381592
+    },
+    {
+      "case": "all_0p35",
+      "input_fluxes": [
+        0.15176686361366787,
+        0.18204250225650928,
+        0.04147479362550617
+      ],
+      "amplitudes": [
+        0.14756347298013103,
+        0.18927953096457256,
+        0.04204484369970618
+      ],
+      "recovered_fraction": [
+        0.9723036337876967,
+        1.022482809903346,
+        1.0000866736899419
+      ],
+      "validation_metrics": {
+        "training": {
+          "requested_samples": 142606,
+          "evaluated_samples": 140468,
+          "weighted_mse": 0.044789507853658185,
+          "weighted_data_power": 0.4363016760064353,
+          "weighted_model_power": 0.3652723546246656,
+          "weighted_coherent_model_correlation": 0.947851721515279,
+          "weighted_model_projection": 1.0359181487401012,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "tuning_baselines": {
+          "requested_samples": 48084,
+          "evaluated_samples": 47246,
+          "weighted_mse": 0.025472106283145203,
+          "weighted_data_power": 0.4511554349156811,
+          "weighted_model_power": 0.4574726954098443,
+          "weighted_coherent_model_correlation": 0.9719899045251814,
+          "weighted_model_projection": 0.9652554490177511,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "test_baselines": {
+          "requested_samples": 43280,
+          "evaluated_samples": 42584,
+          "weighted_mse": 0.07631096655081601,
+          "weighted_data_power": 0.2343126574837032,
+          "weighted_model_power": 0.1802057771554367,
+          "weighted_coherent_model_correlation": 0.8229452973038835,
+          "weighted_model_projection": 0.9383924129041727,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "test_scans": {
+          "requested_samples": 66030,
+          "evaluated_samples": 11797,
+          "weighted_mse": 0.10306430928481856,
+          "weighted_data_power": 0.6818638044162508,
+          "weighted_model_power": 0.657960357763117,
+          "weighted_coherent_model_correlation": 0.923223181120372,
+          "weighted_model_projection": 0.939843744613422,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        }
+      },
+      "initialization_trials": [
+        {
+          "initial_fraction": 0.0,
+          "development_objective": 0.03787034827750637,
+          "amplitudes": [
+            0.14756347298013103,
+            0.18927953096457256,
+            0.04204484369970618
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.044789507853658185,
+              "weighted_data_power": 0.4363016760064353,
+              "weighted_model_power": 0.3652723546246656,
+              "weighted_coherent_model_correlation": 0.947851721515279,
+              "weighted_model_projection": 1.0359181487401012,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.025472106283145203,
+              "weighted_data_power": 0.4511554349156811,
+              "weighted_model_power": 0.4574726954098443,
+              "weighted_coherent_model_correlation": 0.9719899045251814,
+              "weighted_model_projection": 0.9652554490177511,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.07631096655081601,
+              "weighted_data_power": 0.2343126574837032,
+              "weighted_model_power": 0.1802057771554367,
+              "weighted_coherent_model_correlation": 0.8229452973038835,
+              "weighted_model_projection": 0.9383924129041727,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.10306430928481856,
+              "weighted_data_power": 0.6818638044162508,
+              "weighted_model_power": 0.657960357763117,
+              "weighted_coherent_model_correlation": 0.923223181120372,
+              "weighted_model_projection": 0.939843744613422,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        },
+        {
+          "initial_fraction": 0.1,
+          "development_objective": 0.037870350626714996,
+          "amplitudes": [
+            0.14756374742683792,
+            0.18927948491798344,
+            0.04204502166437344
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.04478951634274769,
+              "weighted_data_power": 0.4363016760064353,
+              "weighted_model_power": 0.36527241143227074,
+              "weighted_coherent_model_correlation": 0.9478517083273579,
+              "weighted_model_projection": 1.0359180537732486,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.025472101127994733,
+              "weighted_data_power": 0.4511554349156811,
+              "weighted_model_power": 0.4574726098880851,
+              "weighted_coherent_model_correlation": 0.9719899069285762,
+              "weighted_model_projection": 0.9652555416288469,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.07631143714581769,
+              "weighted_data_power": 0.2343126574837032,
+              "weighted_model_power": 0.18020581572446898,
+              "weighted_coherent_model_correlation": 0.8229441580077422,
+              "weighted_model_projection": 0.9383910133607066,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.10306428325088864,
+              "weighted_data_power": 0.6818638044162508,
+              "weighted_model_power": 0.657961100739903,
+              "weighted_coherent_model_correlation": 0.9232232339183803,
+              "weighted_model_projection": 0.939843267720903,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        },
+        {
+          "initial_fraction": 1.0,
+          "development_objective": 0.037870348312171835,
+          "amplitudes": [
+            0.14757684392706924,
+            0.1892870409941417,
+            0.042046252739826324
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.04478959333760307,
+              "weighted_data_power": 0.4363016760064353,
+              "weighted_model_power": 0.3652775817524566,
+              "weighted_coherent_model_correlation": 0.947851379325579,
+              "weighted_model_projection": 1.0359103627308757,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.025472071470406265,
+              "weighted_data_power": 0.4511554349156811,
+              "weighted_model_power": 0.4574653493502847,
+              "weighted_coherent_model_correlation": 0.9719896619601265,
+              "weighted_model_projection": 0.9652629582217009,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.07631828505273175,
+              "weighted_data_power": 0.2343126574837032,
+              "weighted_model_power": 0.18021192186932075,
+              "weighted_coherent_model_correlation": 0.8229284110595979,
+              "weighted_model_projection": 0.9383571597042837,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.10306376320908854,
+              "weighted_data_power": 0.6818638044162508,
+              "weighted_model_power": 0.6579895354761628,
+              "weighted_coherent_model_correlation": 0.9232248991943565,
+              "weighted_model_projection": 0.9398246552570978,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "iteration": 0,
+          "training_mse": 0.052236259297516414,
+          "penalized_objective": 0.05405470157659605
+        },
+        {
+          "iteration": 1,
+          "training_mse": 0.03991783615729458,
+          "penalized_objective": 0.04144860619223252
+        },
+        {
+          "iteration": 2,
+          "training_mse": 0.03748324377941272,
+          "penalized_objective": 0.03880451133199568
+        },
+        {
+          "iteration": 3,
+          "training_mse": 0.036977364077276295,
+          "penalized_objective": 0.03821205895052349
+        },
+        {
+          "iteration": 4,
+          "training_mse": 0.03682572573771504,
+          "penalized_objective": 0.038024509112357815
+        },
+        {
+          "iteration": 5,
+          "training_mse": 0.03676585721697236,
+          "penalized_objective": 0.037949902024116765
+        },
+        {
+          "iteration": 6,
+          "training_mse": 0.03673718794365961,
+          "penalized_objective": 0.03791481282673805
+        },
+        {
+          "iteration": 7,
+          "training_mse": 0.036721737955583325,
+          "penalized_objective": 0.037896456894023156
+        },
+        {
+          "iteration": 8,
+          "training_mse": 0.03671277737798667,
+          "penalized_objective": 0.03788615915226257
+        },
+        {
+          "iteration": 9,
+          "training_mse": 0.03670734568502254,
+          "penalized_objective": 0.037880115879823664
+        },
+        {
+          "iteration": 10,
+          "training_mse": 0.03670396628738373,
+          "penalized_objective": 0.037876466562366234
+        },
+        {
+          "iteration": 11,
+          "training_mse": 0.036702085698212684,
+          "penalized_objective": 0.03787421939361475
+        },
+        {
+          "iteration": 12,
+          "training_mse": 0.036700973803400115,
+          "penalized_objective": 0.03787280948167197
+        },
+        {
+          "iteration": 13,
+          "training_mse": 0.036700304453250523,
+          "penalized_objective": 0.037871917239046704
+        },
+        {
+          "iteration": 14,
+          "training_mse": 0.036699903803335834,
+          "penalized_objective": 0.03787135000162788
+        },
+        {
+          "iteration": 15,
+          "training_mse": 0.03669966861430937,
+          "penalized_objective": 0.03787098839878969
+        },
+        {
+          "iteration": 16,
+          "training_mse": 0.03669953510575358,
+          "penalized_objective": 0.03787075750472614
+        },
+        {
+          "iteration": 17,
+          "training_mse": 0.03669946342520896,
+          "penalized_objective": 0.03787060992708511
+        },
+        {
+          "iteration": 18,
+          "training_mse": 0.03669942868084596,
+          "penalized_objective": 0.03787051554719151
+        },
+        {
+          "iteration": 19,
+          "training_mse": 0.036699415422430784,
+          "penalized_objective": 0.03787045516866979
+        },
+        {
+          "iteration": 20,
+          "training_mse": 0.03669941416043035,
+          "penalized_objective": 0.037870416535091184
+        },
+        {
+          "iteration": 21,
+          "training_mse": 0.036699419153459194,
+          "penalized_objective": 0.03787039181281669
+        },
+        {
+          "iteration": 22,
+          "training_mse": 0.03669942700096455,
+          "penalized_objective": 0.037870375991941034
+        },
+        {
+          "iteration": 23,
+          "training_mse": 0.03669943575079911,
+          "penalized_objective": 0.03787036586732581
+        },
+        {
+          "iteration": 24,
+          "training_mse": 0.036699444335516106,
+          "penalized_objective": 0.037870359388062616
+        },
+        {
+          "iteration": 25,
+          "training_mse": 0.03669945221897059,
+          "penalized_objective": 0.03787035524168911
+        },
+        {
+          "iteration": 26,
+          "training_mse": 0.036699459176396,
+          "penalized_objective": 0.0378703525882719
+        },
+        {
+          "iteration": 27,
+          "training_mse": 0.036699465158979934,
+          "penalized_objective": 0.037870350890275725
+        },
+        {
+          "iteration": 28,
+          "training_mse": 0.03669947021182454,
+          "penalized_objective": 0.0378703498036945
+        },
+        {
+          "iteration": 29,
+          "training_mse": 0.03669947442483035,
+          "penalized_objective": 0.037870349108377895
+        },
+        {
+          "iteration": 30,
+          "training_mse": 0.036699477904470354,
+          "penalized_objective": 0.037870348663440856
+        },
+        {
+          "iteration": 31,
+          "training_mse": 0.03669948075805212,
+          "penalized_objective": 0.03787034837872559
+        }
+      ],
+      "elapsed_s": 115.89117288589478
+    },
+    {
+      "case": "all_1p0",
+      "input_fluxes": [
+        0.43361961032476537,
+        0.520121435018598,
+        0.11849941035858907
+      ],
+      "amplitudes": [
+        0.4278585688881578,
+        0.5269682865987593,
+        0.11789959479994377
+      ],
+      "recovered_fraction": [
+        0.9867140662012662,
+        1.0071188180208879,
+        0.9901580028464869
+      ],
+      "validation_metrics": {
+        "training": {
+          "requested_samples": 142606,
+          "evaluated_samples": 140468,
+          "weighted_mse": 0.04275443274232082,
+          "weighted_data_power": 0.7946294355235382,
+          "weighted_model_power": 0.7245075751240844,
+          "weighted_coherent_model_correlation": 0.9728931069125307,
+          "weighted_model_projection": 1.01888691615988,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "tuning_baselines": {
+          "requested_samples": 48084,
+          "evaluated_samples": 47246,
+          "weighted_mse": 0.02473375743019283,
+          "weighted_data_power": 1.0255418446564597,
+          "weighted_model_power": 1.0351026753032195,
+          "weighted_coherent_model_correlation": 0.9880077115525543,
+          "weighted_model_projection": 0.9834342095256847,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "test_baselines": {
+          "requested_samples": 43280,
+          "evaluated_samples": 42584,
+          "weighted_mse": 0.08524124813797788,
+          "weighted_data_power": 0.7250079222121241,
+          "weighted_model_power": 0.6514353686424628,
+          "weighted_coherent_model_correlation": 0.9394142973278983,
+          "weighted_model_projection": 0.9910438585852092,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        },
+        "test_scans": {
+          "requested_samples": 66030,
+          "evaluated_samples": 11797,
+          "weighted_mse": 0.13386242496640802,
+          "weighted_data_power": 1.2459253196962987,
+          "weighted_model_power": 1.2047290615193504,
+          "weighted_coherent_model_correlation": 0.9455104687419708,
+          "weighted_model_projection": 0.9615406609878767,
+          "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+        }
+      },
+      "initialization_trials": [
+        {
+          "initial_fraction": 0.0,
+          "development_objective": 0.03628795978710986,
+          "amplitudes": [
+            0.427857587750039,
+            0.5269680242131048,
+            0.11789959953085394
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.042754453646398315,
+              "weighted_data_power": 0.7946294355235382,
+              "weighted_model_power": 0.7245068077120664,
+              "weighted_coherent_model_correlation": 0.9728931026886413,
+              "weighted_model_projection": 1.018887451348801,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.02473373444304773,
+              "weighted_data_power": 1.0255418446564597,
+              "weighted_model_power": 1.0351037576728754,
+              "weighted_coherent_model_correlation": 0.9880077314095218,
+              "weighted_model_projection": 0.9834337151202275,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.08524096002268229,
+              "weighted_data_power": 0.7250079222121241,
+              "weighted_model_power": 0.6514345637966998,
+              "weighted_coherent_model_correlation": 0.939414501702134,
+              "weighted_model_projection": 0.9910446864077517,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.13386196093273994,
+              "weighted_data_power": 1.2459253196962987,
+              "weighted_model_power": 1.2047274979132798,
+              "weighted_coherent_model_correlation": 0.945510633578043,
+              "weighted_model_projection": 0.9615414526064087,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        },
+        {
+          "initial_fraction": 0.1,
+          "development_objective": 0.03628795971275803,
+          "amplitudes": [
+            0.4278585688881578,
+            0.5269682865987593,
+            0.11789959479994377
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.04275443274232082,
+              "weighted_data_power": 0.7946294355235382,
+              "weighted_model_power": 0.7245075751240844,
+              "weighted_coherent_model_correlation": 0.9728931069125307,
+              "weighted_model_projection": 1.01888691615988,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.02473375743019283,
+              "weighted_data_power": 1.0255418446564597,
+              "weighted_model_power": 1.0351026753032195,
+              "weighted_coherent_model_correlation": 0.9880077115525543,
+              "weighted_model_projection": 0.9834342095256847,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.08524124813797788,
+              "weighted_data_power": 0.7250079222121241,
+              "weighted_model_power": 0.6514353686424628,
+              "weighted_coherent_model_correlation": 0.9394142973278983,
+              "weighted_model_projection": 0.9910438585852092,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.13386242496640802,
+              "weighted_data_power": 1.2459253196962987,
+              "weighted_model_power": 1.2047290615193504,
+              "weighted_coherent_model_correlation": 0.9455104687419708,
+              "weighted_model_projection": 0.9615406609878767,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        },
+        {
+          "initial_fraction": 1.0,
+          "development_objective": 0.03628795972007707,
+          "amplitudes": [
+            0.4278583121192206,
+            0.5269685482024035,
+            0.11789956988174088
+          ],
+          "validation_metrics": {
+            "training": {
+              "requested_samples": 142606,
+              "evaluated_samples": 140468,
+              "weighted_mse": 0.04275443884097785,
+              "weighted_data_power": 0.7946294355235382,
+              "weighted_model_power": 0.7245075670172906,
+              "weighted_coherent_model_correlation": 0.9728931029945899,
+              "weighted_model_projection": 1.018886917757076,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "tuning_baselines": {
+              "requested_samples": 48084,
+              "evaluated_samples": 47246,
+              "weighted_mse": 0.024733750712437847,
+              "weighted_data_power": 1.0255418446564597,
+              "weighted_model_power": 1.0351026892102113,
+              "weighted_coherent_model_correlation": 0.988007714924417,
+              "weighted_model_projection": 0.9834342062755356,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_baselines": {
+              "requested_samples": 43280,
+              "evaluated_samples": 42584,
+              "weighted_mse": 0.08524125171792235,
+              "weighted_data_power": 0.7250079222121241,
+              "weighted_model_power": 0.6514354046905874,
+              "weighted_coherent_model_correlation": 0.9394142949582005,
+              "weighted_model_projection": 0.9910438286648482,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            },
+            "test_scans": {
+              "requested_samples": 66030,
+              "evaluated_samples": 11797,
+              "weighted_mse": 0.13386237282602909,
+              "weighted_data_power": 1.2459253196962987,
+              "weighted_model_power": 1.2047285712269409,
+              "weighted_coherent_model_correlation": 0.9455104823256144,
+              "weighted_model_projection": 0.9615408704625074,
+              "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+            }
+          }
+        }
+      ],
+      "trace": [
+        {
+          "iteration": 0,
+          "training_mse": 0.1752595425751208,
+          "penalized_objective": 0.18089307168305388
+        },
+        {
+          "iteration": 1,
+          "training_mse": 0.07611839042902184,
+          "penalized_objective": 0.07932096345547529
+        },
+        {
+          "iteration": 2,
+          "training_mse": 0.04466688252242582,
+          "penalized_objective": 0.046338722804286886
+        },
+        {
+          "iteration": 3,
+          "training_mse": 0.0382115042072605,
+          "penalized_objective": 0.039466620112164605
+        },
+        {
+          "iteration": 4,
+          "training_mse": 0.03632948502689786,
+          "penalized_objective": 0.03746714020665299
+        },
+        {
+          "iteration": 5,
+          "training_mse": 0.03563718122932766,
+          "penalized_objective": 0.03673946726565772
+        },
+        {
+          "iteration": 6,
+          "training_mse": 0.03537712614615658,
+          "penalized_objective": 0.03646642892748826
+        },
+        {
+          "iteration": 7,
+          "training_mse": 0.03527622810218845,
+          "penalized_objective": 0.03636079638325859
+        },
+        {
+          "iteration": 8,
+          "training_mse": 0.035235621032646526,
+          "penalized_objective": 0.03631866189559073
+        },
+        {
+          "iteration": 9,
+          "training_mse": 0.03521866784212962,
+          "penalized_objective": 0.03630135619154101
+        },
+        {
+          "iteration": 10,
+          "training_mse": 0.03521125272554576,
+          "penalized_objective": 0.036294007669225574
+        },
+        {
+          "iteration": 11,
+          "training_mse": 0.035207822670119876,
+          "penalized_objective": 0.03629077675655795
+        },
+        {
+          "iteration": 12,
+          "training_mse": 0.035206133781102454,
+          "penalized_objective": 0.03628930741060766
+        },
+        {
+          "iteration": 13,
+          "training_mse": 0.0352052465479276,
+          "penalized_objective": 0.03628861853624192
+        },
+        {
+          "iteration": 14,
+          "training_mse": 0.035204750276481823,
+          "penalized_objective": 0.03628828717326672
+        },
+        {
+          "iteration": 15,
+          "training_mse": 0.03520445642265652,
+          "penalized_objective": 0.03628812447843348
+        },
+        {
+          "iteration": 16,
+          "training_mse": 0.035204273729711494,
+          "penalized_objective": 0.03628804333394293
+        },
+        {
+          "iteration": 17,
+          "training_mse": 0.03520415554678376,
+          "penalized_objective": 0.03628800238976208
+        },
+        {
+          "iteration": 18,
+          "training_mse": 0.03520407668944302,
+          "penalized_objective": 0.036287981555664525
+        },
+        {
+          "iteration": 19,
+          "training_mse": 0.035204022829239914,
+          "penalized_objective": 0.036287970890934745
+        },
+        {
+          "iteration": 20,
+          "training_mse": 0.03520398540789783,
+          "penalized_objective": 0.03628796540886822
+        },
+        {
+          "iteration": 21,
+          "training_mse": 0.03520395908806997,
+          "penalized_objective": 0.036287962582658775
+        },
+        {
+          "iteration": 22,
+          "training_mse": 0.035203940416900885,
+          "penalized_objective": 0.03628796112270354
+        },
+        {
+          "iteration": 23,
+          "training_mse": 0.03520392709323298,
+          "penalized_objective": 0.03628796036747674
+        },
+        {
+          "iteration": 24,
+          "training_mse": 0.035203917547517394,
+          "penalized_objective": 0.036287959976429605
+        },
+        {
+          "iteration": 25,
+          "training_mse": 0.035203910690430114,
+          "penalized_objective": 0.03628795977381794
+        }
+      ],
+      "elapsed_s": 139.52141976356506
+    }
+  ]
+}

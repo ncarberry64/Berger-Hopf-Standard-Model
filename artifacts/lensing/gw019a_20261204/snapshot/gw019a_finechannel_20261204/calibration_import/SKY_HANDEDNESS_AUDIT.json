@@ -1,0 +1,176 @@
+{
+  "audit_scope": "Physical east/north Fourier handedness, independent of BHSM counterpart coordinates.",
+  "native_visibility_convention": "AIPS/UVFITS; original FITS-IDI correlations conjugated, UVW preserved.",
+  "physical_transverse_model": "exp(+2*pi*i*(u*l+v*m))",
+  "required_action": "Correct sky model and adjoint imaging; do not change native calibrated arrays.",
+  "obit_commit": "dc2669429fdb5bfde2910f7f55e46e55df3ee204",
+  "sources": [
+    {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\calibration_import\\docs\\ObitSkyGeom.c",
+      "sha256": "73558ea4852f20552706496e6e2283b6d6b3bf4a7ada2eadb146987fd1691bcc",
+      "evidence": [
+        {
+          "start_line": 166,
+          "end_line": 204,
+          "text": "166:  * Finds coordinate shift from RA,DEC to XRA, XDEC and phase terms for\n167:  *  -SIN projection.\n168:  * Adapted from the AIPSish SHISIN.FOR.\n169:  * \\param  ra     Initial RA in degrees: reference position\n170:  * \\param  dec    Initial Declination in degrees\n171:  * \\param  rotate Image rotation in degrees\n172:  * \\param  xra    RA of shifted point in degrees\n173:  * \\param  xdec   Declination of shifted point in degrees\n174:  * \\param  dxyzc  (out) Phase term for Position offsets in x,y,z (2pi turns)\n175:  */\n176: void  \n177: ObitSkyGeomShiftSIN (odouble ra, odouble dec, ofloat rotate,\n178: \t\t    odouble xra, double xdec, ofloat dxyzc[3])\n179: {\n180:   ofloat maprr, xshift, yshift;\n181:   odouble xxshft, yyshft, dzctmp;\n182: \n183:   maprr = rotate * DG2RAD;\n184:   \n185:   /*  l, m */\n186:   xxshft = cos (DG2RAD*xdec) * sin (DG2RAD*(xra-ra));\n187:   yyshft = sin (DG2RAD*xdec) * cos (DG2RAD*dec) -\n188:     cos (DG2RAD*xdec) * sin (DG2RAD*dec) * cos (DG2RAD*(xra-ra));\n189:   \n190:   /*  undo rotation */\n191:   xshift = ( cos (maprr) * xxshft + sin (maprr) * yyshft);\n192:   yshift = (-sin (maprr) * xxshft + cos (maprr) * yyshft);\n193:   \n194:   /* Phase shift parameters */\n195:   dxyzc[0] = xshift;\n196:   dxyzc[1] = yshift;\n197:   dzctmp = 1.0 - (dxyzc[0]*dxyzc[0]) - (dxyzc[1]*dxyzc[1]);\n198:   dzctmp = sqrt (dzctmp);\n199:   \n200:   /* Prepare phase calc; mult by 2pi */\n201:   dxyzc[0] = 2.0*G_PI * dxyzc[0];\n202:   dxyzc[1] = 2.0*G_PI * dxyzc[1];\n203:   dxyzc[2] = 2.0*G_PI *(dzctmp - 1.0);\n204:   "
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\calibration_import\\docs\\ObitUVDesc.c",
+      "sha256": "41e80fa4ea737a343307b4adf6078b471ab6dd05bc0c63ab9f1d28505103d4e9",
+      "evidence": [
+        {
+          "start_line": 734,
+          "end_line": 747,
+          "text": "734:  */\n735: void ObitUVDescShiftPhase (ObitUVDesc* uvDesc, \n736: \t\t\t   ObitImageDesc* imDesc, \n737: \t\t\t   ofloat dxyzc[3], ObitErr *err)\n738: {\n739:   ofloat maprot, inPixel[2];\n740:   odouble  uvra, uvdec, imra, imdec, pos[2];\n741:   gchar *routine = \"ObitUVDescShiftPhase\";\n742: \n743:   /* get positions */\n744:   uvra  = uvDesc->crval[uvDesc->jlocr];\n745:   uvdec = uvDesc->crval[uvDesc->jlocd];\n746:   if (imDesc->do3D) {  /* 3D reference position is at center */\n747:     imra  = imDesc->crval[imDesc->jlocr];"
+        },
+        {
+          "start_line": 777,
+          "end_line": 785,
+          "text": "777:     \n778:     /*  -SIN projection */\n779:     ObitSkyGeomShiftSIN (uvra, uvdec, maprot, imra, imdec, dxyzc);\n780:   } /* end \"-SIN\" projection */\n781: \n782:   else if (!strncmp(&imDesc->ctype[0][4], \"    \", 4)) {\n783:     /* Default sine projection */\n784:     ObitSkyGeomShiftSIN (uvra, uvdec, maprot, imra, imdec, dxyzc);\n785: "
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\calibration_import\\docs\\ObitSkyModel.c",
+      "sha256": "90ce29855d34ebe7e6892007a0421b0d6b336acf3c45dbed57986d6acd2e7703",
+      "evidence": [
+        {
+          "start_line": 1714,
+          "end_line": 1718,
+          "text": "1714:   /* Uv descriptor */\n1715:   uvDesc = uvdata->myDesc;\n1716: \n1717:   konst = DG2RAD * 2.0 * G_PI;\n1718:   /* konst2 converts FWHM(deg) to coefficients for u*u, v*v, u*v */"
+        },
+        {
+          "start_line": 1963,
+          "end_line": 1982,
+          "text": "1963: \n1964: \t/* Point */\n1965: \ttable[0] = array[0] * in->factor;\n1966: \txp[0] = (array[1] + xpoff) * konst;\n1967: \txp[1] = (array[2] + ypoff) * konst;\n1968: \tif (CCTable->DeltaZCol>=0) xp[2] = array[3] * konst;\n1969: \telse                       xp[2] = 0.0;\n1970: \tif (do3Dmul) {\n1971: \t  xyz[0] = xp[0]*umat[0][0] + xp[1]*umat[1][0];\n1972: \t  xyz[1] = xp[0]*umat[0][1] + xp[1]*umat[1][1];\n1973: \t  xyz[2] = xp[0]*umat[0][2] + xp[1]*umat[1][2];\n1974: \t  /* PRJMUL (2, XP, UMAT, XYZ); */\n1975: \t} else {  /* no rotn matrix */\n1976: \t  xyz[0] = ccrot * xp[0] + ssrot * xp[1];\n1977: \t  xyz[1] = ccrot * xp[1] - ssrot * xp[0];\n1978: \t  xyz[2] = xp[2];\n1979:  \t}\n1980: \ttable[1] = xyz[0] + xxoff;\n1981: \ttable[2] = xyz[1] + yyoff;\n1982: \ttable[3] = xyz[2] + zzoff;"
+        },
+        {
+          "start_line": 2480,
+          "end_line": 2515,
+          "text": "2480: \tspecFreqFact   = freqArr[iIF*kincif + iChannel*kincf] * SMRefFreq;\n2481: \tlnspecFreqFact = log(specFreqFact);\n2482: \t/* u,v,w at frequency */\n2483: \tu = (odouble)visData[ilocu]*freqFact;\n2484: \tv = (odouble)visData[ilocv]*freqFact;\n2485: \tw = (odouble)visData[ilocw]*freqFact;\n2486: \n2487: \t/* Sum over components */\n2488: \tsumReal = sumImag = 0.0;\n2489: \tccData  = data;\n2490: \t\n2491: \t/* Sum by model type */\n2492: \tswitch (in->modType) {\n2493: \tcase OBIT_SkyModel_PointMod:     /* Point */\n2494: \t  /* From the AIPSish QXXPTS.FOR  */\n2495: \t  /* outer loop */\n2496: \t  for (it=0; it<mcomp; it+=FazArrSize) {\n2497: \t    itcnt = 0;\n2498: \t    lim = MIN (mcomp, it+FazArrSize);\n2499: \t    for (iComp=it; iComp<lim; iComp++) {\n2500: \t      AmpArr[itcnt] = ccData[0];\n2501: \t      tx = ccData[1]*u;\n2502: \t      ty = ccData[2]*v;\n2503: \t      tz = ccData[3]*w;\n2504: \t      FazArr[itcnt] = (tx + ty + tz);\n2505: \t      ccData += lcomp;  /* update pointer */\n2506: \t      itcnt++;          /* Count in amp/phase buffers */\n2507: \t    } /* end inner loop over components */\n2508: \n2509: \t    /* Convert phases to sin/cos */\n2510: \t    ObitSinCosVec(itcnt, FazArr, SinArr, CosArr);\n2511: \t    /* Accumulate real and imaginary parts */\n2512: \t    for (jt=0; jt<itcnt; jt++) {\n2513: \t      sumReal += AmpArr[jt]*CosArr[jt];\n2514: \t      sumImag += AmpArr[jt]*SinArr[jt];\n2515: \t    }"
+        },
+        {
+          "start_line": 2793,
+          "end_line": 2802,
+          "text": "2793: \n2794: \t/* Need to multiply model by sqrt(-1)? */\n2795: \tif (in->doFlip) {\n2796: \t  modReal = -(ofloat)sumImag;\n2797: \t  modImag =  (ofloat)sumReal;\n2798: \t} else {\n2799: \t  modReal =  (ofloat)sumReal;\n2800: \t  modImag =  (ofloat)sumImag;\n2801: \t}\n2802: \t"
+        },
+        {
+          "start_line": 2824,
+          "end_line": 2839,
+          "text": "2824: \t  \n2825:  \t  /* Apply model to data */\n2826: \t  if (in->doDivide) {\n2827: \t    temp = modReal * visData[offset] + modImag * visData[offset+1];\n2828: \t    visData[offset+1] = modReal * visData[offset+1] - modImag * visData[offset];\n2829: \t    visData[offset]   = temp;\n2830: \t    visData[offset+2] *= wt;  /* correct weight */\n2831: \t  } else if (in->doReplace) {  /* replace data with model */\n2832: \t    visData[offset]   = modReal;\n2833: \t    visData[offset+1] = modImag;\n2834: \t  } else {\n2835: \t    /* Subtract model */\n2836: \t    visData[offset]   -= modReal;\n2837: \t    visData[offset+1] -= modImag;\n2838: \t  }\n2839: "
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\calibration_import\\docs\\ObitTableCCUtil.c",
+      "sha256": "7892bfb98d0bd091eb40d5b594d282fcb6e9a87c6f39e5da0f6e57385da80be7",
+      "evidence": [
+        {
+          "start_line": 674,
+          "end_line": 679,
+          "text": "674: \n675:     /* Is this one within 3 pixels of outDesc? */\n676:     inPixel[0] = CCRow->DeltaX / inDesc->cdelt[0] + inDesc->crpix[0];\n677:     inPixel[1] = CCRow->DeltaY / inDesc->cdelt[1] + inDesc->crpix[1];\n678:     wanted = ObitImageDescCvtPixel (inDesc, outDesc, inPixel, outPixel, err);\n679:     if (err->error) goto cleanup;"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\.__31DEC25__Q__SUB__NOTST__VISDFT.FOR",
+      "sha256": "df3142d994ddfd084a1a896cf41e11866ce1128763ff357d0b233e000fdd0d0e",
+      "evidence": [
+        {
+          "start_line": 141,
+          "end_line": 145,
+          "text": "141:       INCLUDE 'INCS:DFIL.INC'\n142:       INCLUDE 'INCS:DDCH.INC'\n143:       INCLUDE 'INCS:DAPM.INC'\n144:       PARAMETER (CONST = DG2RAD * TWOPI)\n145:       SAVE ONZE, FBUFF"
+        },
+        {
+          "start_line": 548,
+          "end_line": 560,
+          "text": "548:                      IF (DO3D) THEN\n549:                         BUFF1(JNCOMP) = XX * CONST\n550:                         BUFF1(1024+JNCOMP) = YY * CONST\n551:                         BUFF1(2048+JNCOMP) = ZZ * CONST\n552:                      ELSE\n553:                         XP(1) = (XX + XPOFF(LFIELD)) * CONST\n554:                         XP(2) = (YY + YPOFF(LFIELD)) * CONST\n555:                         XP(3) = 0.0\n556:                         CALL PRJMUL (2, XP, UMAT, XYZ)\n557:                         BUFF1(JNCOMP) = XYZ(1) + XXOFF\n558:                         BUFF1(1024+JNCOMP) = XYZ(2) + YYOFF\n559:                         BUFF1(2048+JNCOMP) = XYZ(3) + ZZOFF\n560:                         END IF"
+        },
+        {
+          "start_line": 691,
+          "end_line": 700,
+          "text": "691:             I2 = 1\n692:             CALL RFILL (LENMOD, 0.0, BUFF1)\n693:             BUFF1(2) = PTRAOF * CONST / 3600.D0\n694:             BUFF1(3) = PTDCOF * CONST / 3600.D0\n695: C                                       single comp uses W term\n696:             XPR = PTRAOF / 206264.81D0\n697:             YPR = PTDCOF / 206264.81D0\n698:             BUFF1(4) = -(SQRT (1.0D0 - XPR*XPR - YPR*YPR) - 1.0D0) *\n699:      *         206264.81D0 * CONST / 3600.D0\n700: C                                       Point"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\.__31DEC25__Q__DEV__PSAP__QXXPTS.FOR",
+      "sha256": "60311c9bee4fe88bb10cbcd4512556663a9859cd6888ab42d8aabc980783985c",
+      "evidence": [
+        {
+          "start_line": 103,
+          "end_line": 127,
+          "text": "103:             ELSE\n104:                FREQF = 1.0D0\n105:                END IF\n106:             DO 100 ICOMP = 1, NCOMP\n107:                PHS = FREQF * (APCORE(JX) * APCORE(IU+1)\n108:      *                      + APCORE(JX+1) * APCORE(IU+2)\n109:      *                      + APCORE(JX+2) * APCORE(IU+3))\n110:                SUMRE = SUMRE + APCORE(JAMP) * COS(PHS)\n111:                SUMIM = SUMIM + APCORE(JAMP) * SIN(PHS)\n112:                JX = JX + 4\n113:                JAMP = JAMP + 4\n114:  100           CONTINUE\n115: C                                       Correct visibility\n116:             JA = JVS + PSAPOF\n117: C                                        Setup\n118:             IF (FLAG.LT.0) THEN\n119:                REMOD = -SUMIM * SCALE\n120:                IMMOD = SUMRE * SCALE\n121:             ELSE\n122:                REMOD = SUMRE * SCALE\n123:                IMMOD = SUMIM * SCALE\n124:                END IF\n125: C                                       Loop over Stokes (1 or 2)\n126: C                                       data zeroed externally for model\n127:             DO 160 IS = 1,NS"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\.__31DEC25__APL__SUB__SHISIN.FOR",
+      "sha256": "b65d99424e9ea8ebcb0017f98d3d127dc74949a628f51618c9d97feca550d620",
+      "evidence": [
+        {
+          "start_line": 33,
+          "end_line": 65,
+          "text": "33: C   -SIN projection\n34: C   Input:\n35: C      RA       D   Initial RA in degrees: reference position\n36: C      DEC      D   Initial Declination in degrees\n37: C      ROTATE   R   Image rotation in degrees\n38: C      XRA      D   RA of shifted point in degrees\n39: C      XDEC     D   Declination of shifted point in degrees\n40: C   Output\n41: C      DXC      R   U Phase term for Position offset in X\n42: C      DYC      R   V Phase term for Position offset in Y\n43: C      DZC      R   W Phase term for Position offset in X, Y\n44: C-----------------------------------------------------------------------\n45:       DOUBLE PRECISION RA, DEC, XRA, XDEC\n46:       REAL      ROTATE, DXC, DYC, DZC\n47: C\n48:       DOUBLE PRECISION XXSHFT, YYSHFT, ZZSHFT, MAPRR, XSHIFT, YSHIFT\n49:       INCLUDE 'INCS:PSTD.INC'\n50: C-----------------------------------------------------------------------\n51:       MAPRR = ROTATE * DG2RAD\n52: C                                       L, M\n53:       XXSHFT = COS (DG2RAD*XDEC) * SIN (DG2RAD*(XRA-RA))\n54:       YYSHFT = SIN (DG2RAD*XDEC) * COS (DG2RAD*DEC) -\n55:      *   COS (DG2RAD*XDEC) * SIN (DG2RAD*DEC) * COS (DG2RAD*(XRA-RA))\n56:       ZZSHFT = SIN (DG2RAD*XDEC) * SIN (DG2RAD*DEC) +\n57:      *   COS (DG2RAD*XDEC) * COS (DG2RAD*DEC) * COS (DG2RAD*(XRA-RA))\n58: C                                       Undo rotation\n59:       XSHIFT = (COS (MAPRR) * XXSHFT + SIN (MAPRR) * YYSHFT)\n60:       YSHIFT = (-SIN (MAPRR) * XXSHFT + COS (MAPRR) * YYSHFT)\n61: C                                       Prepare phase calc; mult by 2pi\n62:       DXC = TWOPI * XSHIFT\n63:       DYC = TWOPI * YSHIFT\n64:       DZC = TWOPI * (ZZSHFT - 1.0D0)\n65: C"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "AIPS QXXPTS negative-coefficient header comment conflicts with the positive runtime VISDFT caller.",
+    "Negative RA image pixel increment is not negative physical east: CC offset divided by CDELT gives pixel displacement.",
+    "All old negative-exponent counterpart fits and maps are superseded for sky-position inference.",
+    "Synthetic injection recovery using the same erroneous forward and inverse convention cannot detect a sky-sign mistake.",
+    "Absolute astrometric translation and correlator averaging centre are separate from handedness.",
+    "AIPS general spherical helper SHISIN agrees with Obit on all three coefficients +2pi*(l,m,n-1).",
+    "The isolated AIPS VISDFT SMODEL point branch has an opposite w coefficient; do not import that branch discrepancy into the general spherical geometry."
+  ],
+  "artificial_coordinate_tests": [
+    {
+      "name": "one_arcsec_east",
+      "phase_radians": 1.5230870988987821,
+      "runtime_model_real_imag": [
+        0.04769113090022868,
+        0.9988621306433922
+      ],
+      "plus_error": 0.0,
+      "minus_error": 1.9977242612867845
+    },
+    {
+      "name": "one_arcsec_north",
+      "phase_radians": 1.5230870989324794,
+      "runtime_model_real_imag": [
+        0.04769113086656976,
+        0.9988621306449993
+      ],
+      "plus_error": 0.0,
+      "minus_error": 1.9977242612899986
+    },
+    {
+      "name": "at_reference",
+      "phase_radians": 0.0,
+      "runtime_model_real_imag": [
+        1.0,
+        0.0
+      ],
+      "plus_error": 0.0,
+      "minus_error": 0.0
+    }
+  ],
+  "corrected_response_selfcheck": {
+    "midpoint_frequency_quadrature_max_error": 2.2742849615302427e-07,
+    "physical_sky_convention": "AIPS/UVFITS: positive exponent, east/north direction cosines; CL and sky delay/rate add",
+    "joint_instrument_sky_quadrature_max_error": 4.142951652453286e-07,
+    "unit_response_at_phase_center": true,
+    "time_response": "First-order Earth-rotation analytic rectangular integral",
+    "gaussian_response": "Small-field analytic Gaussian transform at channel centroid"
+  },
+  "corrected_response_sha256": "f024384314e0215d8022f823262b943465b28afb679e727eb3ec00ddebac8a44",
+  "instrument_sky_response": {
+    "frequency": "sinc(channel_width_Hz*(CL_delay_difference_seconds+sky_differential_delay_seconds))",
+    "time": "sinc(integration_seconds*(CL_rate_Hz+sky_differential_rate_Hz))*stored_rate_decorrelation_factor",
+    "reason": "Imported AIPS instrumental phase and positive physical sky phase add before the native averaging integral; calibration removes the instrumental central phase only."
+  }
+}

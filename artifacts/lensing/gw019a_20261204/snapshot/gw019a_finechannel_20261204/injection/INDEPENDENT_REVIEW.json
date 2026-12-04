@@ -1,0 +1,112 @@
+{
+  "review_time_UTC": "2026-12-04T16:07:58.851309+00:00",
+  "source_edits": false,
+  "reviewed_result_scope": "Completed phase-only300k run; later sensitivity runs not adjudicated",
+  "decision": "Suitable controlled recovery diagnostic; observed H1 coefficients not established counterpart detections or calibrated limits",
+  "observed_H1_fluxes_Jy": [
+    0.0,
+    0.03819518604749579,
+    0.0030406389524869418
+  ],
+  "test_metric_changes": {
+    "training": {
+      "H0": 0.06789212987590923,
+      "H1": 0.06598982603511576,
+      "relative_change": -0.028019504532711403,
+      "evaluated_fraction": 0.9850076434371625
+    },
+    "tuning_baselines": {
+      "H0": 0.0387223953541934,
+      "H1": 0.03920426108747914,
+      "relative_change": 0.0124441096393475,
+      "evaluated_fraction": 0.9825721653772564
+    },
+    "test_baselines": {
+      "H0": 0.12314703809840669,
+      "H1": 0.12429585896975058,
+      "relative_change": 0.009328855075067866,
+      "evaluated_fraction": 0.9839186691312385
+    },
+    "test_scans": {
+      "H0": 0.11967949739469005,
+      "H1": 0.1207499792833495,
+      "relative_change": 0.008944572060902933,
+      "evaluated_fraction": 0.1786612145994245
+    }
+  },
+  "findings": [
+    {
+      "id": "I1",
+      "severity": "inference",
+      "finding": "Synthetic injection recovery tests response, not real-source existence or false-positive rate."
+    },
+    {
+      "id": "I2",
+      "severity": "inference",
+      "finding": "Observed H1 worsens both held-out MSE scores in reviewed run; no positive predictive-validation evidence."
+    },
+    {
+      "id": "I3",
+      "severity": "inference",
+      "finding": "Nonnegative unpenalized compact amplitudes need matched H1 control-position refits and empirical block uncertainty."
+    },
+    {
+      "id": "I4",
+      "severity": "scope",
+      "finding": "q identification unresolved; H0/H1 brightness hypothesis is not a full BHSM versus standard-lens comparison."
+    },
+    {
+      "id": "T1",
+      "severity": "future_amplitude_driver",
+      "finding": "run_recovery corrected-domain weights are only correct for unit-amplitude gains; use calibrated_weight for amplitude-family interpretation."
+    },
+    {
+      "id": "T2",
+      "severity": "future_amplitude_driver",
+      "finding": "run_hypothesis multistart objective omits gain-amplitude weighting/prior; phase-only restriction applies."
+    },
+    {
+      "id": "T3",
+      "severity": "scope",
+      "finding": "Current mask changes zero; nonzero changes in future need common-mask inference."
+    },
+    {
+      "id": "V1",
+      "severity": "passed",
+      "finding": "Correct corruption/inverse direction, deterministic zero-repeat, signed Schur projection and fixed-position development multistart verified."
+    },
+    {
+      "id": "V2",
+      "severity": "passed_with_approximation",
+      "finding": "Joint instrumental/sky sinc response independently checked; rectangular separable frequency/time approximation retained."
+    }
+  ],
+  "next_action": "Run identical counterpart-inclusive H1 fitting at matched null/control positions and evaluate paired held-out loss plus correlated-block refit uncertainty; retain fixed targets.",
+  "hashes": {
+    "injection\\run_recovery.py": "48c6be592fb211e2dd8bbf63e27fa11a05bdd26fc83602dcd604ded661d9e7aa",
+    "injection\\run_hypothesis.py": "796b84b0b6b92366c678da69837fed0920cdd4e7fa3830d2dd758761c3d99327",
+    "injection\\response.py": "837a7084505f6ad2ca5a61a4f6be7e1357a1e1be6ffea66d6939260bf38ddf12",
+    "injection\\linear_profile.py": "2d848c020e4b2a2024c92c06fe19d93739c215e5a9c36d882811187567c976e1",
+    "injection\\RECOVERY_FULL.json": "020df4b9cc9dbe6826c3d8c471e30d48674e4719accf7343f9c4ad673a30e686",
+    "injection\\hypothesis\\HYPOTHESIS_RECOVERY.json": "04d4f0bac6c3283dea8d8c99ae5fc25e5193435ea8ee9deaef2b60551ae79021",
+    "injection\\fixture\\hypothesis\\HYPOTHESIS_RECOVERY.json": "0ded4d3809ba664ac43621093941e50297d07bab685cfd45fec5311aa331f979",
+    "injection\\INDEPENDENT_NUMERICAL_CHECKS.json": "76af8d0231c2f02f388251e859466186d59d438eefc7693603cc826a2c5622d6",
+    "extended\\solver.py": "6fb2b483d3e0ef929f0a96698909b1b00ff84a4f61d3438cca0c600384c61f3c",
+    "extended\\amplitude_solver.py": "d58d17c1b994130a65648ce3524410c399540b66d9fb0e3a0bd1832f49ae4965",
+    "extended\\data_adapter.py": "99a1b4f675b7229bc67fc121768bc41339fd8a29a3779795465a0205ef201e9d",
+    "raw\\NOISE_AUDIT.json": "7cdc40cede531d6a246dcbe224e4d57dccc5c657ae9ecb513446b64bbc551575",
+    "raw\\NOISE_AUDIT_RESPONSE.json": "8ccc7f8e85215fcf688f037a1d693fbe84c4c76473c25dd7d371a6e558e63946",
+    "raw/NOISE_AUDIT.json": "7cdc40cede531d6a246dcbe224e4d57dccc5c657ae9ecb513446b64bbc551575"
+  },
+  "primary_sources": [
+    "https://arxiv.org/abs/1402.1373",
+    "https://arxiv.org/abs/1606.06320"
+  ],
+  "noise_update": {
+    "per_hand_alpha": 2.043e-06,
+    "equal_hand_Stokes_I_alpha": 2.071e-06,
+    "channel_averaged_I_effective_alpha": 2.5e-06,
+    "channel_average_variance_inflation_fraction": 0.21,
+    "channel_average_exceedance_at_nominal_point001": 0.019
+  }
+}

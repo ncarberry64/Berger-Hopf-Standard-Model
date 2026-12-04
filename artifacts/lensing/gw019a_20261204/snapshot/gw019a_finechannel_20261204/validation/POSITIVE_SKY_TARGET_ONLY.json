@@ -1,0 +1,1150 @@
+{
+  "role": "Corrected positive physical AIPS sky phase; fixed-model conditional target comparison pending rotated-position controls",
+  "classification": "Conditional paired predictive-loss uncertainty, not physical detection significance",
+  "metric": "Weighted squared complex residual in ORIGINAL calibrated visibility domain: V - gain_factor*sky_model",
+  "effect_sign": "Negative candidate-minus-reference delta means lower predictive loss for candidate",
+  "data_samples": 300000,
+  "fixed_protocol": {
+    "solution_interval_s": 120.0,
+    "max_phase_interpolation_gap_s": 1800.0,
+    "minimum_connected_antennas": 4,
+    "lambda_grid": [
+      0.0,
+      0.0001,
+      0.01,
+      1.0
+    ],
+    "selected_lambda": 0.01,
+    "outer_iterations": 120,
+    "phase_iterations": 50,
+    "convergence_relative_tolerance": 1e-08,
+    "max_design_samples": 1000000,
+    "averaging_center_arcsec": [
+      0.0,
+      0.0
+    ],
+    "held_scan_modulus": 5,
+    "held_scan_residue": 0,
+    "baseline_modulus": 5,
+    "tuning_baseline_residue": 1,
+    "test_baseline_residue": 0,
+    "gain_amplitudes_fixed": 1.0,
+    "gain_family": "phase_only",
+    "source_positions_fitted": false,
+    "phase_gauge": "Temporal shared-antenna alignment; absolute astrometry remains a gauge.",
+    "regularization": "Integral of squared sky gradient for normalized Gaussian mixture; weak numerical ridge only.",
+    "no_counterpart_inputs": true
+  },
+  "checks": {
+    "H0": {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\extended\\POSITIVE_SKY_FIT.npz",
+      "checks": {
+        "training": {
+          "requested_samples": 142606,
+          "evaluated_samples": 140468,
+          "recomputed_MSE": 0.046206907430820274,
+          "saved_MSE": 0.046206907430820274
+        },
+        "tuning_baselines": {
+          "requested_samples": 48084,
+          "evaluated_samples": 47246,
+          "recomputed_MSE": 0.027030043666463784,
+          "saved_MSE": 0.02703004366646378
+        },
+        "test_baselines": {
+          "requested_samples": 43280,
+          "evaluated_samples": 42584,
+          "recomputed_MSE": 0.0698978773355846,
+          "saved_MSE": 0.06989787733558459
+        },
+        "test_scans": {
+          "requested_samples": 66030,
+          "evaluated_samples": 11797,
+          "recomputed_MSE": 0.10436159844768447,
+          "saved_MSE": 0.10436159844768446
+        }
+      },
+      "corrected_data_forward_max_error": 7.755684626330685e-15,
+      "sha256": "133bdee7f5a0bdec3d23c382b98c745d94fa750e96b7d45f1ba92791af490c8c"
+    },
+    "observed": {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\injection\\positive_sky_hypothesis\\OBSERVED_H1_FIT.npz",
+      "checks": {
+        "training": {
+          "requested_samples": 142606,
+          "evaluated_samples": 140468,
+          "recomputed_MSE": 0.046186697049195896,
+          "saved_MSE": 0.046186697049195896
+        },
+        "tuning_baselines": {
+          "requested_samples": 48084,
+          "evaluated_samples": 47246,
+          "recomputed_MSE": 0.027045502801255474,
+          "saved_MSE": 0.027045502801255478
+        },
+        "test_baselines": {
+          "requested_samples": 43280,
+          "evaluated_samples": 42584,
+          "recomputed_MSE": 0.06993069368680659,
+          "saved_MSE": 0.06993069368680659
+        },
+        "test_scans": {
+          "requested_samples": 66030,
+          "evaluated_samples": 11797,
+          "recomputed_MSE": 0.10424819630514133,
+          "saved_MSE": 0.10424819630514133
+        }
+      },
+      "corrected_data_forward_max_error": 7.640399661428378e-15,
+      "sha256": "6c3a84ac32c3c77799cddb7af30ecfe67cc18468fb8eed4c124a64af65d121fd"
+    }
+  },
+  "comparisons": [
+    {
+      "reference": "H0",
+      "candidate": "observed",
+      "held_out": [
+        {
+          "split": "test_baselines",
+          "requested_samples": 43280,
+          "paired_evaluated_samples": 42584,
+          "reference_valid_samples": 42584,
+          "candidate_valid_samples": 42584,
+          "weight_sum": 3.9758572384558004,
+          "reference_MSE": 0.0698978773355846,
+          "candidate_MSE": 0.06993069368680659,
+          "delta_MSE_candidate_minus_reference": 3.2816351221993016e-05,
+          "delta_fraction_reference_MSE": 0.00046948995410031434,
+          "scan_block_bootstrap": {
+            "blocks": 35,
+            "effective_blocks_by_weight": 10.397161769528918,
+            "largest_block_weight_fraction": 0.22177479557863625,
+            "repetitions": 20000,
+            "seed": 2026120400,
+            "few_blocks_warning": false,
+            "few_blocks_interpretation": null,
+            "delta_MSE_percentile_interval95": [
+              -0.0001253826955966668,
+              0.00024710064494039307
+            ],
+            "delta_MSE_bootstrap_median": 3.6067972728815646e-05,
+            "delta_MSE_bootstrap_standard_deviation": 9.43234257135258e-05,
+            "delta_fraction_reference_MSE_interval95": [
+              -0.002167606931150485,
+              0.002717653956372358
+            ],
+            "fraction_bootstrap_delta_below_zero_descriptive_not_pvalue": 0.34305,
+            "leave_one_block_out_delta_MSE_range": [
+              -7.83461266300035e-07,
+              9.871510934833233e-05
+            ],
+            "leave_one_block_out_fraction_delta_below_zero": 0.02857142857142857,
+            "block_table": [
+              {
+                "id": 3,
+                "samples": 2491,
+                "weight_sum": 0.06590655004697375,
+                "reference_weighted_loss_sum": 0.01239411736262257,
+                "candidate_weighted_loss_sum": 0.012434859250160496,
+                "delta_MSE_within_block": 0.0006181766077709638
+              },
+              {
+                "id": 6,
+                "samples": 2206,
+                "weight_sum": 0.07339183349208736,
+                "reference_weighted_loss_sum": 0.012676118978707362,
+                "candidate_weighted_loss_sum": 0.012673897834986373,
+                "delta_MSE_within_block": -3.0264180840064068e-05
+              },
+              {
+                "id": 8,
+                "samples": 2672,
+                "weight_sum": 0.09598370483923116,
+                "reference_weighted_loss_sum": 0.015180523392040221,
+                "candidate_weighted_loss_sum": 0.015168805834021654,
+                "delta_MSE_within_block": -0.00012207861780489914
+              },
+              {
+                "id": 10,
+                "samples": 2693,
+                "weight_sum": 0.10178009127922497,
+                "reference_weighted_loss_sum": 0.014432504109314266,
+                "candidate_weighted_loss_sum": 0.014441333081215405,
+                "delta_MSE_within_block": 8.674556870770357e-05
+              },
+              {
+                "id": 15,
+                "samples": 2656,
+                "weight_sum": 0.11116423947683088,
+                "reference_weighted_loss_sum": 0.019817608011499774,
+                "candidate_weighted_loss_sum": 0.019919357588230078,
+                "delta_MSE_within_block": 0.0009153085309553255
+              },
+              {
+                "id": 17,
+                "samples": 2662,
+                "weight_sum": 0.11976673712565968,
+                "reference_weighted_loss_sum": 0.015319848951569619,
+                "candidate_weighted_loss_sum": 0.015399610088203263,
+                "delta_MSE_within_block": 0.0006659706905929907
+              },
+              {
+                "id": 20,
+                "samples": 2325,
+                "weight_sum": 0.09407582308177571,
+                "reference_weighted_loss_sum": 0.012990861359442302,
+                "candidate_weighted_loss_sum": 0.013006237427865996,
+                "delta_MSE_within_block": 0.00016344335792129152
+              },
+              {
+                "id": 22,
+                "samples": 2636,
+                "weight_sum": 0.11266263707413993,
+                "reference_weighted_loss_sum": 0.019670696363707146,
+                "candidate_weighted_loss_sum": 0.0198041961545873,
+                "delta_MSE_within_block": 0.001184951767037931
+              },
+              {
+                "id": 27,
+                "samples": 2304,
+                "weight_sum": 0.0936493733581892,
+                "reference_weighted_loss_sum": 0.012973971303224138,
+                "candidate_weighted_loss_sum": 0.013048897631024334,
+                "delta_MSE_within_block": 0.0008000729221499294
+              },
+              {
+                "id": 29,
+                "samples": 1848,
+                "weight_sum": 0.1090193667494327,
+                "reference_weighted_loss_sum": 0.014821317812353796,
+                "candidate_weighted_loss_sum": 0.014828449547040518,
+                "delta_MSE_within_block": 6.541713549953996e-05
+              },
+              {
+                "id": 31,
+                "samples": 1873,
+                "weight_sum": 0.10726242031968579,
+                "reference_weighted_loss_sum": 0.011712182314703317,
+                "candidate_weighted_loss_sum": 0.011710555405407877,
+                "delta_MSE_within_block": -1.516756092759735e-05
+              },
+              {
+                "id": 34,
+                "samples": 1891,
+                "weight_sum": 0.11229469231441278,
+                "reference_weighted_loss_sum": 0.011175310668505618,
+                "candidate_weighted_loss_sum": 0.01118348949480976,
+                "delta_MSE_within_block": 7.283359645567809e-05
+              },
+              {
+                "id": 38,
+                "samples": 2478,
+                "weight_sum": 0.1499541964106603,
+                "reference_weighted_loss_sum": 0.013858113931244793,
+                "candidate_weighted_loss_sum": 0.013838813528560184,
+                "delta_MSE_within_block": -0.0001287086533527475
+              },
+              {
+                "id": 41,
+                "samples": 2059,
+                "weight_sum": 0.12182549963064312,
+                "reference_weighted_loss_sum": 0.012713536112594914,
+                "candidate_weighted_loss_sum": 0.012717399137258648,
+                "delta_MSE_within_block": 3.170949165360699e-05
+              },
+              {
+                "id": 43,
+                "samples": 2902,
+                "weight_sum": 0.1726855753240174,
+                "reference_weighted_loss_sum": 0.016638025349543593,
+                "candidate_weighted_loss_sum": 0.016570385670730523,
+                "delta_MSE_within_block": -0.0003916926974714262
+              },
+              {
+                "id": 45,
+                "samples": 2420,
+                "weight_sum": 0.1612361232487923,
+                "reference_weighted_loss_sum": 0.014149641685851672,
+                "candidate_weighted_loss_sum": 0.014051700834462036,
+                "delta_MSE_within_block": -0.0006074373993631044
+              },
+              {
+                "id": 50,
+                "samples": 93,
+                "weight_sum": 0.010544273531262995,
+                "reference_weighted_loss_sum": 0.000913846512324154,
+                "candidate_weighted_loss_sum": 0.0008922302292057069,
+                "delta_MSE_within_block": -0.0020500495415218902
+              },
+              {
+                "id": 52,
+                "samples": 881,
+                "weight_sum": 0.03871716879954796,
+                "reference_weighted_loss_sum": 0.004443452198786236,
+                "candidate_weighted_loss_sum": 0.004449220180356977,
+                "delta_MSE_within_block": 0.00014897735938811988
+              },
+              {
+                "id": 55,
+                "samples": 96,
+                "weight_sum": 0.006299637555256462,
+                "reference_weighted_loss_sum": 0.0007042387667511715,
+                "candidate_weighted_loss_sum": 0.0006978317432207244,
+                "delta_MSE_within_block": -0.0010170463735808097
+              },
+              {
+                "id": 69,
+                "samples": 159,
+                "weight_sum": 0.5956852783194414,
+                "reference_weighted_loss_sum": 0.009532655584450945,
+                "candidate_weighted_loss_sum": 0.009617560712399149,
+                "delta_MSE_within_block": 0.00014253353413020342
+              },
+              {
+                "id": 71,
+                "samples": 48,
+                "weight_sum": 0.2717138794811869,
+                "reference_weighted_loss_sum": 0.004818583819625611,
+                "candidate_weighted_loss_sum": 0.004687081119107837,
+                "delta_MSE_within_block": -0.0004839749105524753
+              },
+              {
+                "id": 77,
+                "samples": 86,
+                "weight_sum": 0.8817449263083762,
+                "reference_weighted_loss_sum": 0.008903296941164752,
+                "candidate_weighted_loss_sum": 0.00872833443348089,
+                "delta_MSE_within_block": -0.0001984275752131412
+              },
+              {
+                "id": 79,
+                "samples": 29,
+                "weight_sum": 0.3103807365552219,
+                "reference_weighted_loss_sum": 0.002326005744379422,
+                "candidate_weighted_loss_sum": 0.0024057343330216694,
+                "delta_MSE_within_block": 0.00025687350808919205
+              },
+              {
+                "id": 97,
+                "samples": 21,
+                "weight_sum": 0.0006659688774641412,
+                "reference_weighted_loss_sum": 9.095574383249045e-05,
+                "candidate_weighted_loss_sum": 9.073529337270499e-05,
+                "delta_MSE_within_block": -0.00033102216521721934
+              },
+              {
+                "id": 101,
+                "samples": 307,
+                "weight_sum": 0.008056321097308673,
+                "reference_weighted_loss_sum": 0.001785209763060206,
+                "candidate_weighted_loss_sum": 0.0017959910344536726,
+                "delta_MSE_within_block": 0.0013382375482859313
+              },
+              {
+                "id": 104,
+                "samples": 440,
+                "weight_sum": 0.008387872855970514,
+                "reference_weighted_loss_sum": 0.002040937102521608,
+                "candidate_weighted_loss_sum": 0.002043095695048205,
+                "delta_MSE_within_block": 0.0002573468343718006
+              },
+              {
+                "id": 106,
+                "samples": 333,
+                "weight_sum": 0.00868853531211837,
+                "reference_weighted_loss_sum": 0.001999306944356214,
+                "candidate_weighted_loss_sum": 0.002002457005943933,
+                "delta_MSE_within_block": 0.00036255381080459506
+              },
+              {
+                "id": 108,
+                "samples": 1144,
+                "weight_sum": 0.02249827452141964,
+                "reference_weighted_loss_sum": 0.005888782261103213,
+                "candidate_weighted_loss_sum": 0.005891833376419793,
+                "delta_MSE_within_block": 0.0001356155252561617
+              },
+              {
+                "id": 113,
+                "samples": 42,
+                "weight_sum": 0.0007917530880232793,
+                "reference_weighted_loss_sum": 0.00024924973473920204,
+                "candidate_weighted_loss_sum": 0.0002490025841641008,
+                "delta_MSE_within_block": -0.0003121561239733228
+              },
+              {
+                "id": 115,
+                "samples": 509,
+                "weight_sum": 0.007022630973655824,
+                "reference_weighted_loss_sum": 0.0023257529875444446,
+                "candidate_weighted_loss_sum": 0.002325656713577619,
+                "delta_MSE_within_block": -1.370910235590051e-05
+              },
+              {
+                "id": 118,
+                "samples": 10,
+                "weight_sum": 0.00011904348801901367,
+                "reference_weighted_loss_sum": 7.206098595093736e-05,
+                "candidate_weighted_loss_sum": 7.252251183916547e-05,
+                "delta_MSE_within_block": 0.003876951993832699
+              },
+              {
+                "id": 120,
+                "samples": 17,
+                "weight_sum": 0.000112299519739351,
+                "reference_weighted_loss_sum": 6.190845971528552e-05,
+                "candidate_weighted_loss_sum": 6.192248663687089e-05,
+                "delta_MSE_within_block": 0.000124906336357656
+              },
+              {
+                "id": 125,
+                "samples": 140,
+                "weight_sum": 0.001062866514091705,
+                "reference_weighted_loss_sum": 0.0007517077542027787,
+                "candidate_weighted_loss_sum": 0.0007534534042590576,
+                "delta_MSE_within_block": 0.001642398206298471
+              },
+              {
+                "id": 127,
+                "samples": 106,
+                "weight_sum": 0.0006681427496802727,
+                "reference_weighted_loss_sum": 0.0004176783254447626,
+                "candidate_weighted_loss_sum": 0.0004179560983908661,
+                "delta_MSE_within_block": 0.0004157389214152089
+              },
+              {
+                "id": 129,
+                "samples": 7,
+                "weight_sum": 3.8765136258341394e-05,
+                "reference_weighted_loss_sum": 5.3974220500975716e-05,
+                "candidate_weighted_loss_sum": 5.384722146191262e-05,
+                "delta_MSE_within_block": -0.003276114863023861
+              }
+            ]
+          },
+          "baseline_block_bootstrap": {
+            "blocks": 28,
+            "effective_blocks_by_weight": 3.9217140149755085,
+            "largest_block_weight_fraction": 0.455579547847086,
+            "repetitions": 20000,
+            "seed": 2026120401,
+            "few_blocks_warning": false,
+            "few_blocks_interpretation": null,
+            "delta_MSE_percentile_interval95": [
+              -0.0003065916657251901,
+              0.0005461582339080627
+            ],
+            "delta_MSE_bootstrap_median": 3.2381119144088496e-05,
+            "delta_MSE_bootstrap_standard_deviation": 0.0002047194027092838,
+            "delta_fraction_reference_MSE_interval95": [
+              -0.004165556975338012,
+              0.004344844181780488
+            ],
+            "fraction_bootstrap_delta_below_zero_descriptive_not_pvalue": 0.42125,
+            "leave_one_block_out_delta_MSE_range": [
+              -8.692024369991761e-05,
+              0.000155096496144017
+            ],
+            "leave_one_block_out_fraction_delta_below_zero": 0.07142857142857142,
+            "block_table": [
+              {
+                "id": 262,
+                "samples": 3858,
+                "weight_sum": 0.2472963985456099,
+                "reference_weighted_loss_sum": 0.03191744748915349,
+                "candidate_weighted_loss_sum": 0.03211524908893569,
+                "delta_MSE_within_block": 0.0007998563705153157
+              },
+              {
+                "id": 272,
+                "samples": 1205,
+                "weight_sum": 0.24919585496433402,
+                "reference_weighted_loss_sum": 0.006282142917788919,
+                "candidate_weighted_loss_sum": 0.00628055489476194,
+                "delta_MSE_within_block": -6.37259005454296e-06
+              },
+              {
+                "id": 277,
+                "samples": 81,
+                "weight_sum": 0.23617895995702942,
+                "reference_weighted_loss_sum": 0.0017719637620541883,
+                "candidate_weighted_loss_sum": 0.0017722485187723596,
+                "delta_MSE_within_block": 1.2056819888746266e-06
+              },
+              {
+                "id": 516,
+                "samples": 5029,
+                "weight_sum": 0.47155896237864686,
+                "reference_weighted_loss_sum": 0.051587221848010456,
+                "candidate_weighted_loss_sum": 0.052022289435710196,
+                "delta_MSE_within_block": 0.0009226154572593933
+              },
+              {
+                "id": 521,
+                "samples": 2771,
+                "weight_sum": 0.17891689418889636,
+                "reference_weighted_loss_sum": 0.01394448923674674,
+                "candidate_weighted_loss_sum": 0.013958362424615928,
+                "delta_MSE_within_block": 7.753984290908425e-05
+              },
+              {
+                "id": 775,
+                "samples": 4377,
+                "weight_sum": 0.5581377335990443,
+                "reference_weighted_loss_sum": 0.03767807201199545,
+                "candidate_weighted_loss_sum": 0.03727846881953502,
+                "delta_MSE_within_block": -0.0007159580304375233
+              },
+              {
+                "id": 785,
+                "samples": 352,
+                "weight_sum": 0.011608008648246236,
+                "reference_weighted_loss_sum": 0.001596318639313053,
+                "candidate_weighted_loss_sum": 0.0015858982802243664,
+                "delta_MSE_within_block": -0.0008976870542098524
+              },
+              {
+                "id": 790,
+                "samples": 182,
+                "weight_sum": 1.8113192430002578,
+                "reference_weighted_loss_sum": 0.02283316758442466,
+                "candidate_weighted_loss_sum": 0.02269695723469602,
+                "delta_MSE_within_block": -7.51995266737307e-05
+              },
+              {
+                "id": 1029,
+                "samples": 4856,
+                "weight_sum": 0.02496058835297551,
+                "reference_weighted_loss_sum": 0.02192760530932566,
+                "candidate_weighted_loss_sum": 0.0219520765903603,
+                "delta_MSE_within_block": 0.0009803968034960584
+              },
+              {
+                "id": 1034,
+                "samples": 4741,
+                "weight_sum": 0.03780641523616386,
+                "reference_weighted_loss_sum": 0.020134597577615574,
+                "candidate_weighted_loss_sum": 0.02013800450341696,
+                "delta_MSE_within_block": 9.0115018313757e-05
+              },
+              {
+                "id": 1039,
+                "samples": 75,
+                "weight_sum": 0.0005492683838485508,
+                "reference_weighted_loss_sum": 0.00032328429566710827,
+                "candidate_weighted_loss_sum": 0.00032328456386159426,
+                "delta_MSE_within_block": 4.882758481542423e-07
+              },
+              {
+                "id": 1044,
+                "samples": 1206,
+                "weight_sum": 0.009371438470418913,
+                "reference_weighted_loss_sum": 0.0051500705744286215,
+                "candidate_weighted_loss_sum": 0.0051487491190358465,
+                "delta_MSE_within_block": -0.0001410088106480352
+              },
+              {
+                "id": 1288,
+                "samples": 4571,
+                "weight_sum": 0.03444673185930588,
+                "reference_weighted_loss_sum": 0.02125473577531525,
+                "candidate_weighted_loss_sum": 0.02124800321730928,
+                "delta_MSE_within_block": -0.00019544838196751456
+              },
+              {
+                "id": 1293,
+                "samples": 79,
+                "weight_sum": 0.00033669131646338037,
+                "reference_weighted_loss_sum": 0.00031334693014639967,
+                "candidate_weighted_loss_sum": 0.0003132123556112745,
+                "delta_MSE_within_block": -0.000399697077247855
+              },
+              {
+                "id": 1552,
+                "samples": 891,
+                "weight_sum": 0.003105263166571409,
+                "reference_weighted_loss_sum": 0.003363111995105786,
+                "candidate_weighted_loss_sum": 0.0033630196398161598,
+                "delta_MSE_within_block": -2.974153386438979e-05
+              },
+              {
+                "id": 1801,
+                "samples": 2493,
+                "weight_sum": 0.021409026382768533,
+                "reference_weighted_loss_sum": 0.010315647407982907,
+                "candidate_weighted_loss_sum": 0.01031102099053906,
+                "delta_MSE_within_block": -0.00021609658286801596
+              },
+              {
+                "id": 2065,
+                "samples": 114,
+                "weight_sum": 0.000235693100310299,
+                "reference_weighted_loss_sum": 0.0004580193418876881,
+                "candidate_weighted_loss_sum": 0.00045784869300871336,
+                "delta_MSE_within_block": -0.0007240300150918677
+              },
+              {
+                "id": 2314,
+                "samples": 2455,
+                "weight_sum": 0.01355503708946005,
+                "reference_weighted_loss_sum": 0.009938858022052355,
+                "candidate_weighted_loss_sum": 0.00994122426785728,
+                "delta_MSE_within_block": 0.00017456579346176144
+              },
+              {
+                "id": 2573,
+                "samples": 77,
+                "weight_sum": 0.0004683562928798751,
+                "reference_weighted_loss_sum": 0.0002922541851791301,
+                "candidate_weighted_loss_sum": 0.00029197166506508533,
+                "delta_MSE_within_block": -0.0006032162230757631
+              },
+              {
+                "id": 3086,
+                "samples": 502,
+                "weight_sum": 0.009076723322453115,
+                "reference_weighted_loss_sum": 0.0025913384440745726,
+                "candidate_weighted_loss_sum": 0.002594662666865563,
+                "delta_MSE_within_block": 0.00036623599430063496
+              },
+              {
+                "id": 3091,
+                "samples": 276,
+                "weight_sum": 0.003465778308263574,
+                "reference_weighted_loss_sum": 0.0012798447259307743,
+                "candidate_weighted_loss_sum": 0.001279941932977391,
+                "delta_MSE_within_block": 2.8047681637615832e-05
+              },
+              {
+                "id": 3345,
+                "samples": 633,
+                "weight_sum": 0.006544239244714862,
+                "reference_weighted_loss_sum": 0.0029787035645845203,
+                "candidate_weighted_loss_sum": 0.002979235616296077,
+                "delta_MSE_within_block": 8.130077334600812e-05
+              },
+              {
+                "id": 3599,
+                "samples": 414,
+                "weight_sum": 0.007805985710913067,
+                "reference_weighted_loss_sum": 0.0019264317179559752,
+                "candidate_weighted_loss_sum": 0.0019282829677236277,
+                "delta_MSE_within_block": 0.00023715771924414175
+              },
+              {
+                "id": 3604,
+                "samples": 364,
+                "weight_sum": 0.005249409018031742,
+                "reference_weighted_loss_sum": 0.0017012824056045193,
+                "candidate_weighted_loss_sum": 0.0017060715939436648,
+                "delta_MSE_within_block": 0.0009123290493643503
+              },
+              {
+                "id": 3858,
+                "samples": 382,
+                "weight_sum": 0.006030437606288983,
+                "reference_weighted_loss_sum": 0.0018194148472989392,
+                "candidate_weighted_loss_sum": 0.0018227316783460666,
+                "delta_MSE_within_block": 0.0005500149845955291
+              },
+              {
+                "id": 4117,
+                "samples": 199,
+                "weight_sum": 0.023590701885725318,
+                "reference_weighted_loss_sum": 0.0027938809944838775,
+                "candidate_weighted_loss_sum": 0.0027950317189364285,
+                "delta_MSE_within_block": 4.877872892994804e-05
+              },
+              {
+                "id": 4371,
+                "samples": 206,
+                "weight_sum": 0.0018401951985688632,
+                "reference_weighted_loss_sum": 0.0008953609989671761,
+                "candidate_weighted_loss_sum": 0.0008947246550493254,
+                "delta_MSE_within_block": -0.00034580240093312744
+              },
+              {
+                "id": 4884,
+                "samples": 195,
+                "weight_sum": 0.0017972032276105253,
+                "reference_weighted_loss_sum": 0.0008353689542854253,
+                "candidate_weighted_loss_sum": 0.0008353275516539185,
+                "delta_MSE_within_block": -2.3037256371859844e-05
+              }
+            ]
+          }
+        },
+        {
+          "split": "test_scans",
+          "requested_samples": 66030,
+          "paired_evaluated_samples": 11797,
+          "reference_valid_samples": 11797,
+          "candidate_valid_samples": 11797,
+          "weight_sum": 2.475910051776606,
+          "reference_MSE": 0.10436159844768447,
+          "candidate_MSE": 0.10424819630514133,
+          "delta_MSE_candidate_minus_reference": -0.0001134021425431354,
+          "delta_fraction_reference_MSE": -0.0010866271140910406,
+          "scan_block_bootstrap": {
+            "blocks": 2,
+            "effective_blocks_by_weight": 1.1652998821236582,
+            "largest_block_weight_fraction": 0.9231714801183887,
+            "repetitions": 20000,
+            "seed": 2026120402,
+            "few_blocks_warning": true,
+            "few_blocks_interpretation": "Fewer than10 blocks is a descriptive caution threshold, not a universal validity boundary; a two-block percentile range is not a defensible generalization confidence interval.",
+            "delta_MSE_percentile_interval95": [
+              -0.0006330742285371215,
+              -7.015379914134166e-05
+            ],
+            "delta_MSE_bootstrap_median": -0.00011340214254294058,
+            "delta_MSE_bootstrap_standard_deviation": 0.0002317257355422371,
+            "delta_fraction_reference_MSE_interval95": [
+              -0.0013254048346624094,
+              -0.0009571301005628984
+            ],
+            "fraction_bootstrap_delta_below_zero_descriptive_not_pvalue": 1.0,
+            "leave_one_block_out_delta_MSE_range": [
+              -0.000633074228537122,
+              -7.015379914134166e-05
+            ],
+            "leave_one_block_out_fraction_delta_below_zero": 1.0,
+            "block_table": [
+              {
+                "id": 36,
+                "samples": 10519,
+                "weight_sum": 2.285689547138605,
+                "reference_weighted_loss_sum": 0.16753188024817364,
+                "candidate_weighted_loss_sum": 0.16737153044278422,
+                "delta_MSE_within_block": -7.015379914134166e-05
+              },
+              {
+                "id": 111,
+                "samples": 1278,
+                "weight_sum": 0.1902205046380005,
+                "reference_weighted_loss_sum": 0.09085805036792169,
+                "candidate_weighted_loss_sum": 0.09073762666869604,
+                "delta_MSE_within_block": -0.0006330742285371215
+              }
+            ]
+          },
+          "baseline_block_bootstrap": {
+            "blocks": 46,
+            "effective_blocks_by_weight": 6.655640362906138,
+            "largest_block_weight_fraction": 0.2508838131323232,
+            "repetitions": 20000,
+            "seed": 2026120403,
+            "few_blocks_warning": false,
+            "few_blocks_interpretation": null,
+            "delta_MSE_percentile_interval95": [
+              -0.00033472752449662885,
+              0.00018335740593541434
+            ],
+            "delta_MSE_bootstrap_median": -0.00010435676176009127,
+            "delta_MSE_bootstrap_standard_deviation": 0.00013245222454764293,
+            "delta_fraction_reference_MSE_interval95": [
+              -0.0033780524360540387,
+              0.001352092491046448
+            ],
+            "fraction_bootstrap_delta_below_zero_descriptive_not_pvalue": 0.78515,
+            "leave_one_block_out_delta_MSE_range": [
+              -0.0001499885489439507,
+              6.7161080039508515e-06
+            ],
+            "leave_one_block_out_fraction_delta_below_zero": 0.9782608695652174,
+            "block_table": [
+              {
+                "id": 258,
+                "samples": 292,
+                "weight_sum": 0.6192648884681027,
+                "reference_weighted_loss_sum": 0.044177348719367286,
+                "candidate_weighted_loss_sum": 0.0438841057853099,
+                "delta_MSE_within_block": -0.0004735339263021862
+              },
+              {
+                "id": 259,
+                "samples": 285,
+                "weight_sum": 0.6211657547623625,
+                "reference_weighted_loss_sum": 0.01665830078326957,
+                "candidate_weighted_loss_sum": 0.0166367174165841,
+                "delta_MSE_within_block": -3.4746549564261424e-05
+              },
+              {
+                "id": 260,
+                "samples": 324,
+                "weight_sum": 0.07355591526559299,
+                "reference_weighted_loss_sum": 0.0033533629528283643,
+                "candidate_weighted_loss_sum": 0.003341769002927837,
+                "delta_MSE_within_block": -0.00015762090456851
+              },
+              {
+                "id": 261,
+                "samples": 341,
+                "weight_sum": 0.03857212663584844,
+                "reference_weighted_loss_sum": 0.013306168688991645,
+                "candidate_weighted_loss_sum": 0.013390967963053974,
+                "delta_MSE_within_block": 0.002198459910258539
+              },
+              {
+                "id": 262,
+                "samples": 244,
+                "weight_sum": 0.017321643818380923,
+                "reference_weighted_loss_sum": 0.001528500091709382,
+                "candidate_weighted_loss_sum": 0.0015339562041845863,
+                "delta_MSE_within_block": 0.000314988146183594
+              },
+              {
+                "id": 263,
+                "samples": 293,
+                "weight_sum": 0.09006622229985166,
+                "reference_weighted_loss_sum": 0.002165925612301405,
+                "candidate_weighted_loss_sum": 0.0021803446352250695,
+                "delta_MSE_within_block": 0.00016009356843745784
+              },
+              {
+                "id": 264,
+                "samples": 339,
+                "weight_sum": 0.08270617528748975,
+                "reference_weighted_loss_sum": 0.008289167939857818,
+                "candidate_weighted_loss_sum": 0.0082220375353925,
+                "delta_MSE_within_block": -0.0008116734238038623
+              },
+              {
+                "id": 266,
+                "samples": 285,
+                "weight_sum": 0.04812067958502784,
+                "reference_weighted_loss_sum": 0.00138461985841525,
+                "candidate_weighted_loss_sum": 0.00137021360886873,
+                "delta_MSE_within_block": -0.00029937751650129
+              },
+              {
+                "id": 515,
+                "samples": 309,
+                "weight_sum": 0.3290159448265943,
+                "reference_weighted_loss_sum": 0.015656424015875785,
+                "candidate_weighted_loss_sum": 0.015683045837675463,
+                "delta_MSE_within_block": 8.091347005601432e-05
+              },
+              {
+                "id": 516,
+                "samples": 343,
+                "weight_sum": 0.03684753918193117,
+                "reference_weighted_loss_sum": 0.005338147636448241,
+                "candidate_weighted_loss_sum": 0.005345242162618953,
+                "delta_MSE_within_block": 0.00019253731261899257
+              },
+              {
+                "id": 517,
+                "samples": 292,
+                "weight_sum": 0.015763688961727983,
+                "reference_weighted_loss_sum": 0.002291196424505927,
+                "candidate_weighted_loss_sum": 0.00229122057091659,
+                "delta_MSE_within_block": 1.531774112117757e-06
+              },
+              {
+                "id": 518,
+                "samples": 240,
+                "weight_sum": 0.00876662547097638,
+                "reference_weighted_loss_sum": 0.0015049042120696859,
+                "candidate_weighted_loss_sum": 0.0015012854445530235,
+                "delta_MSE_within_block": -0.0004127891089499595
+              },
+              {
+                "id": 519,
+                "samples": 309,
+                "weight_sum": 0.04554172780297266,
+                "reference_weighted_loss_sum": 0.0032254804360499754,
+                "candidate_weighted_loss_sum": 0.003282827187467071,
+                "delta_MSE_within_block": 0.0012592133452906068
+              },
+              {
+                "id": 520,
+                "samples": 287,
+                "weight_sum": 0.03574288365701109,
+                "reference_weighted_loss_sum": 0.003801221116719016,
+                "candidate_weighted_loss_sum": 0.0037813476385309256,
+                "delta_MSE_within_block": -0.0005560121667517477
+              },
+              {
+                "id": 522,
+                "samples": 321,
+                "weight_sum": 0.025682181819275816,
+                "reference_weighted_loss_sum": 0.0015825175210133307,
+                "candidate_weighted_loss_sum": 0.0015687258792196884,
+                "delta_MSE_within_block": -0.0005370120767267114
+              },
+              {
+                "id": 772,
+                "samples": 303,
+                "weight_sum": 0.03374684212768927,
+                "reference_weighted_loss_sum": 0.002396996432983431,
+                "candidate_weighted_loss_sum": 0.002404061882190071,
+                "delta_MSE_within_block": 0.00020936623284353707
+              },
+              {
+                "id": 773,
+                "samples": 277,
+                "weight_sum": 0.01595439403191396,
+                "reference_weighted_loss_sum": 0.013397687193444892,
+                "candidate_weighted_loss_sum": 0.013461393550190466,
+                "delta_MSE_within_block": 0.003993028918437194
+              },
+              {
+                "id": 774,
+                "samples": 245,
+                "weight_sum": 0.008933839417754984,
+                "reference_weighted_loss_sum": 0.00202632665527759,
+                "candidate_weighted_loss_sum": 0.0020293070039396075,
+                "delta_MSE_within_block": 0.0003336022199027002
+              },
+              {
+                "id": 775,
+                "samples": 286,
+                "weight_sum": 0.04495743097953103,
+                "reference_weighted_loss_sum": 0.0017439279592021517,
+                "candidate_weighted_loss_sum": 0.0017369699262368662,
+                "delta_MSE_within_block": -0.0001547693632328206
+              },
+              {
+                "id": 776,
+                "samples": 283,
+                "weight_sum": 0.03506283312027881,
+                "reference_weighted_loss_sum": 0.0020767816975489025,
+                "candidate_weighted_loss_sum": 0.002097745332240421,
+                "delta_MSE_within_block": 0.0005978876441503017
+              },
+              {
+                "id": 778,
+                "samples": 263,
+                "weight_sum": 0.022438401086030783,
+                "reference_weighted_loss_sum": 0.0011964002840972462,
+                "candidate_weighted_loss_sum": 0.0011984842243785343,
+                "delta_MSE_within_block": 9.287383148639238e-05
+              },
+              {
+                "id": 1029,
+                "samples": 357,
+                "weight_sum": 0.0021114751624971818,
+                "reference_weighted_loss_sum": 0.002139412981531101,
+                "candidate_weighted_loss_sum": 0.002143579710308698,
+                "delta_MSE_within_block": 0.001973373332352779
+              },
+              {
+                "id": 1030,
+                "samples": 251,
+                "weight_sum": 0.0009588952884283629,
+                "reference_weighted_loss_sum": 0.001136094092008067,
+                "candidate_weighted_loss_sum": 0.0011360039436979913,
+                "delta_MSE_within_block": -9.401267392132245e-05
+              },
+              {
+                "id": 1031,
+                "samples": 311,
+                "weight_sum": 0.00490174634654054,
+                "reference_weighted_loss_sum": 0.00220387402960661,
+                "candidate_weighted_loss_sum": 0.002201639999322277,
+                "delta_MSE_within_block": -0.00045576211545701896
+              },
+              {
+                "id": 1032,
+                "samples": 310,
+                "weight_sum": 0.00405790643933998,
+                "reference_weighted_loss_sum": 0.0015606120155534566,
+                "candidate_weighted_loss_sum": 0.0015593867843560702,
+                "delta_MSE_within_block": -0.00030193677841071766
+              },
+              {
+                "id": 1034,
+                "samples": 282,
+                "weight_sum": 0.002411966348574679,
+                "reference_weighted_loss_sum": 0.0012303332143534793,
+                "candidate_weighted_loss_sum": 0.0012315642609115097,
+                "delta_MSE_within_block": 0.0005103912659303398
+              },
+              {
+                "id": 1286,
+                "samples": 230,
+                "weight_sum": 0.000445797828716811,
+                "reference_weighted_loss_sum": 0.0008485302265440257,
+                "candidate_weighted_loss_sum": 0.0008482756273704936,
+                "delta_MSE_within_block": -0.0005711090479399954
+              },
+              {
+                "id": 1287,
+                "samples": 277,
+                "weight_sum": 0.002246769663661315,
+                "reference_weighted_loss_sum": 0.0012235580219983292,
+                "candidate_weighted_loss_sum": 0.001224562186230488,
+                "delta_MSE_within_block": 0.00044693688382925175
+              },
+              {
+                "id": 1288,
+                "samples": 338,
+                "weight_sum": 0.002259153146992535,
+                "reference_weighted_loss_sum": 0.0016422838234643566,
+                "candidate_weighted_loss_sum": 0.0016442282394738459,
+                "delta_MSE_within_block": 0.0008606835760903313
+              },
+              {
+                "id": 1290,
+                "samples": 324,
+                "weight_sum": 0.0014564400152029158,
+                "reference_weighted_loss_sum": 0.0013450765825005018,
+                "candidate_weighted_loss_sum": 0.001344487027815399,
+                "delta_MSE_within_block": -0.0004047916007173653
+              },
+              {
+                "id": 1543,
+                "samples": 239,
+                "weight_sum": 0.0012914671646966874,
+                "reference_weighted_loss_sum": 0.0009924145700495291,
+                "candidate_weighted_loss_sum": 0.000991075757473084,
+                "delta_MSE_within_block": -0.0010366601746004246
+              },
+              {
+                "id": 1544,
+                "samples": 254,
+                "weight_sum": 0.001069984236210757,
+                "reference_weighted_loss_sum": 0.0010812156472159975,
+                "candidate_weighted_loss_sum": 0.001080770290050942,
+                "delta_MSE_within_block": -0.000416227781665932
+              },
+              {
+                "id": 1546,
+                "samples": 241,
+                "weight_sum": 0.0006766928430275036,
+                "reference_weighted_loss_sum": 0.0010106937548540948,
+                "candidate_weighted_loss_sum": 0.0010105445850401248,
+                "delta_MSE_within_block": -0.00022043947339925795
+              },
+              {
+                "id": 1800,
+                "samples": 329,
+                "weight_sum": 0.005770870332918956,
+                "reference_weighted_loss_sum": 0.0014902876598865773,
+                "candidate_weighted_loss_sum": 0.0014887353303776006,
+                "delta_MSE_within_block": -0.0002689940025374815
+              },
+              {
+                "id": 1802,
+                "samples": 312,
+                "weight_sum": 0.0037734360921233014,
+                "reference_weighted_loss_sum": 0.0012626636024905189,
+                "candidate_weighted_loss_sum": 0.0012620900640306642,
+                "delta_MSE_within_block": -0.0001519936858217485
+              },
+              {
+                "id": 2058,
+                "samples": 303,
+                "weight_sum": 0.0030292076233273254,
+                "reference_weighted_loss_sum": 0.0012634237941405418,
+                "candidate_weighted_loss_sum": 0.0012628178446207623,
+                "delta_MSE_within_block": -0.00020003565127501422
+              },
+              {
+                "id": 3085,
+                "samples": 148,
+                "weight_sum": 0.0030467200076683227,
+                "reference_weighted_loss_sum": 0.001586236675701038,
+                "candidate_weighted_loss_sum": 0.0015783432653993796,
+                "delta_MSE_within_block": -0.0025907895316246467
+              },
+              {
+                "id": 3086,
+                "samples": 121,
+                "weight_sum": 0.0022426111974909384,
+                "reference_weighted_loss_sum": 0.0006584030543561101,
+                "candidate_weighted_loss_sum": 0.0006576149892739786,
+                "delta_MSE_within_block": -0.00035140513122076635
+              },
+              {
+                "id": 3087,
+                "samples": 117,
+                "weight_sum": 0.0023819932280235343,
+                "reference_weighted_loss_sum": 0.0009757673618636305,
+                "candidate_weighted_loss_sum": 0.000976062348619057,
+                "delta_MSE_within_block": 0.00012384029977752443
+              },
+              {
+                "id": 3093,
+                "samples": 157,
+                "weight_sum": 0.05124363094308668,
+                "reference_weighted_loss_sum": 0.009625043298143076,
+                "candidate_weighted_loss_sum": 0.009550663094597586,
+                "delta_MSE_within_block": -0.0014515014290868633
+              },
+              {
+                "id": 3342,
+                "samples": 143,
+                "weight_sum": 0.0026849588741310083,
+                "reference_weighted_loss_sum": 0.0009851316271172644,
+                "candidate_weighted_loss_sum": 0.0009794167993396824,
+                "delta_MSE_within_block": -0.0021284600790883747
+              },
+              {
+                "id": 3343,
+                "samples": 107,
+                "weight_sum": 0.002311557711937764,
+                "reference_weighted_loss_sum": 0.0011737505872759205,
+                "candidate_weighted_loss_sum": 0.0011822270689682923,
+                "delta_MSE_within_block": 0.003666999810818512
+              },
+              {
+                "id": 3349,
+                "samples": 128,
+                "weight_sum": 0.04447756853636193,
+                "reference_weighted_loss_sum": 0.033569223080770656,
+                "candidate_weighted_loss_sum": 0.03354397060193975,
+                "delta_MSE_within_block": -0.0005677576284383464
+              },
+              {
+                "id": 3599,
+                "samples": 105,
+                "weight_sum": 0.0019290624644182795,
+                "reference_weighted_loss_sum": 0.0006459364428847719,
+                "candidate_weighted_loss_sum": 0.0006439245488646453,
+                "delta_MSE_within_block": -0.0010429387628633875
+              },
+              {
+                "id": 3605,
+                "samples": 155,
+                "weight_sum": 0.04740443946842849,
+                "reference_weighted_loss_sum": 0.007752830805771723,
+                "candidate_weighted_loss_sum": 0.00768796016610134,
+                "delta_MSE_within_block": -0.0013684507273540787
+              },
+              {
+                "id": 3861,
+                "samples": 97,
+                "weight_sum": 0.03249796220645373,
+                "reference_weighted_loss_sum": 0.03388572743403754,
+                "candidate_weighted_loss_sum": 0.033937443785592186,
+                "delta_MSE_within_block": 0.0015913721366928196
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "resampling": "Whole held-out scans or whole held-out baselines, sampled with replacement separately; identical paired sample intersection and relative weights",
+  "conditional_on_fitted_models": true,
+  "gain_or_sky_refits_in_bootstrap": false,
+  "physical_detection_claim": false,
+  "caveats": [
+    "Intervals condition on fixed trained models and this explicit native-channel subset; they are not a refitted posterior.",
+    "Separate scan and baseline bootstraps are sensitivity estimates, not a crossed-cluster covariance correction; baselines share antennas and neighboring scans may correlate.",
+    "Small or weight-dominated block counts can make percentile intervals unstable.",
+    "Bootstrap fraction below zero is descriptive, not a detection p-value.",
+    "Model/regularization/start searches and cross-frequency q identification are not accounted for by these intervals."
+  ],
+  "input_sha256": {
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\extended\\POSITIVE_SKY_DATA.npz": "f352bc4bf71e0cf14730e0a36cf792f05f2ffd16d44e67da00e93758c580382b",
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\extended\\POSITIVE_SKY_FIT.npz": "133bdee7f5a0bdec3d23c382b98c745d94fa750e96b7d45f1ba92791af490c8c",
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\extended\\POSITIVE_SKY_SUMMARY.json": "30cf2c2cd1fa69d9dca704d443efb91976a3ec8c3699f04bc1d507a6fc2eaa77",
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\injection\\positive_sky_hypothesis\\HYPOTHESIS_RECOVERY.json": "773d1bfa6fbfa83d854dcec8bc30a7d4d7b6c7a8e439f655dbcec4216ddee787",
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\injection\\positive_sky_hypothesis\\OBSERVED_H1_FIT.npz": "6c3a84ac32c3c77799cddb7af30ecfe67cc18468fb8eed4c124a64af65d121fd"
+  },
+  "script_sha256": "4657f076559636d0a666a790604fb81b8c0ce801a56d209363e18c190b3ea88b",
+  "elapsed_seconds": 0.3904740810394287
+}

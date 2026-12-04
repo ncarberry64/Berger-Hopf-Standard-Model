@@ -1,0 +1,150 @@
+GW019A PHYSICAL SKY HANDEDNESS — INDEPENDENT PRIMARY-SOURCE AUDIT
+Date: 2026-12-04
+Scope: AIPS/UVFITS sky orientation and its interaction with the imported native
+channel calibration. No BHSM counterpart coordinates were used to choose a sign.
+
+DECISION
+
+The imported V2 visibilities use the AIPS/UVFITS complex convention. For those
+visibilities, unchanged stored u,v,w and positive physical east/north direction
+cosines l,m require the sky response
+
+    V_sky = S exp[+2 pi i (u*l + v*m + w*(n-1))], n=sqrt(1-l*l-m*m).
+
+The previous negative-exponent sky model was mirrored in physical sky space.
+Changing the forward model and its imaging adjoint is required. Conjugating the
+native imported visibilities would break their documented agreement with AIPS
+SPLIT and is not the chosen correction. Original calibrated chunks remain valid.
+
+PRIMARY-SOURCE CHAIN: COORDINATES TO COMPLEX VISIBILITY
+
+1. ObitUVDesc.c, ObitUVDescShiftPhase (lines 734–785), takes the UV reference RA/Dec
+   and the physical image RA/Dec directly, and calls ObitSkyGeomShiftSIN.
+
+2. ObitSkyGeom.c, lines 166–204, defines
+       l = cos(dec_source) sin(RA_source-RA_reference)
+       m = sin(dec_source) cos(dec_reference)
+           - cos(dec_source) sin(dec_reference) cos(RA_source-RA_reference).
+   East and north are therefore positive. It returns +2pi*(l,m,n-1), not the
+   negative of those quantities.
+
+3. ObitSkyModel.c, lines 1714–1718 and 1963–1982, scales CLEAN DeltaX/DeltaY by
+   positive 2pi*degrees-to-radians and adds the above field offset. Lines 2480–2515
+   multiply the stored u,v,w by those coefficients, then accumulate flux*cos(phase)
+   and flux*sin(phase). Lines 2793–2802 and 2824–2839 preserve that imaginary sign
+   when replacing or subtracting the ordinary Stokes-I model.
+
+4. Negative RA pixel increment is not an additional negative sky sign.
+   ObitTableCCUtil.c lines 674–679 converts DeltaX into a pixel displacement by
+   dividing by the image CDELT. Thus positive physical east has a negative pixel
+   displacement in the usual astronomical image orientation. Coordinates from a
+   published east/north table must not be negated merely because east is left in
+   the figure.
+
+5. Independent official AIPS implementation agrees at runtime:
+   VISDFT.FOR line 144 sets CONST=DG2RAD*TWOPI. Lines 549–559 multiply XX/YY by that
+   positive CONST. QXXPTS.FOR lines 107–111 form the dot product and accumulate
+   SUMIM += flux*SIN(PHS). Its header comment claiming negative coefficients is
+   inconsistent with the caller's actual runtime preparation and is not a basis
+   for reversing the sign.
+
+6. Official AIPS SHISIN.FOR lines 53–64 independently constructs the same physical
+   l,m,n and returns +2pi*l,+2pi*m,+2pi*(n-1). This also establishes the spherical
+   w term used by Obit. The isolated VISDFT SMODEL single-point branch has an
+   opposite w coefficient; that branch discrepancy does not overturn the general
+   spherical coordinate helper or the unambiguous east/north sign. AIPS P2DMAT
+   also contains a special flattened-plane transform, which should not be mixed
+   into the general spherical response.
+
+7. AIPS Memo 114r section 2.1 explicitly distinguishes FITS-IDI complex phase from
+   AIPS/UVFITS while retaining the same baseline convention. The importer already
+   conjugates raw FITS-IDI, preserves UVW, and quantitatively reproduces archived
+   AIPS SPLIT. That check validates file conversion; it does not independently
+   validate the physical sky sign of a later model. Both checks are necessary.
+
+INSTRUMENTAL DELAY AND RATE
+
+The imported CL baseline correction removes central instrumental phase with a
+negative exponent. With the positive physical sky phase above, the native
+averaging integrals contain instrument PLUS sky phase. For the current
+rectangular channel/integration approximation the factors are
+
+    sinc(channel_width_Hz * (CL_delay_difference + sky_differential_delay))
+    sinc(integration_s * (CL_rate_Hz + sky_differential_rate))
+       * stored_rate_decorrelation_factor.
+
+Changing only the complex exponential while retaining instrument-minus-sky sinc
+arguments would leave a second convention error. CL arrays, their baseline order,
+noise weights, and stored rate restoration remain unchanged. Stokes-I continues
+to average RR and LL responses with their own instrumental parameters.
+
+Root updated injection/response.py accordingly during this audit. Its current
+content hash and rerun checks are recorded in SKY_HANDEDNESS_AUDIT.json. The
+midpoint frequency quadrature maximum error is 2.2742849615e-7 and the independent
+joint instrumental/sky frequency check error is 4.1429516525e-7. These numerical
+checks confirm implementation consistency with the adopted convention; the
+primary-source coordinate chain supplies the physical sign that self-consistent
+synthetic injection/recovery alone cannot establish.
+
+REFERENCE POSITION AND ASTROMETRY — SEPARATE CHECK
+
+Raw FITS-IDI reference coordinates are RA=63.6571958333 deg,
+Dec=5.57861166667 deg (J2000). The published Stacey et al. component positions are
+relative to B-I, and the current modelling subtracts A1-I to define a convenient
+origin. Those are different statements: a coordinate translation is not proof
+that the original correlation phase centre was A1-I.
+
+Target FRING/self-calibration can absorb a common sky translation into antenna
+phase, delay and rate. The measured CL delay/rate can therefore include the
+geometric term of the component used as the fringe reference. The smearing model
+must use the same coordinate reference as those applied CL terms; arbitrary
+post-calibration translation or a guessed averaging centre cannot be silently
+inserted a second time. A fitted frequency-independent per-IF phase cannot in
+general absorb all residual frequency-dependent phase from a large translation.
+
+Use the published four-image geometry, including the asymmetric B and C positions,
+to verify the common translation and any averaging-centre convention. Establish
+it using development data and known components only, then freeze it before
+counterpart tests. The nearly symmetric A1/A2 pair alone can conceal a reflected
+solution. An independent known-quad fit with the corrected sign is the relevant
+empirical orientation check. The parent/solver agents own that fit and its result
+files; this source audit does not select the sign by BHSM counterpart recovery.
+
+CONSEQUENCES FOR PREVIOUS RESULTS
+
+All previous negative-exponent counterpart fluxes, maps, position labels and
+controls are superseded for physical sky inference. Their internal numerical
+optimization or synthetic injection checks may remain useful software diagnostics
+but cannot establish a detection at the claimed sky position. In particular,
+forward-injecting and recovering with the same mirrored convention can give 100%
+recovery while probing the wrong physical location.
+
+The previous INDEPENDENT_REVIEW and NOISE_AUDIT_RESPONSE statements about the
+instrument-minus-sky response were conditional on that former sky convention.
+This audit supersedes their absolute sky-orientation conclusion. The noise audit,
+raw hashes, duplicate handling, compression-control validation and native
+calibration reproduction are unaffected. A corrected response review and fresh
+H0/H1/control fits are required; old coefficients must not be relabelled or copied
+into a physical prediction claim.
+
+PROVENANCE AND REPRODUCTION
+
+Obit commit: dc2669429fdb5bfde2910f7f55e46e55df3ee204
+Repository: https://github.com/bill-cotton/Obit
+Pinned primary files and their SHA256 hashes are in docs/SKY_SOURCE_RECEIPT.json.
+The five essential files were independently retrieved at the pinned commit and
+checked byte-for-byte against the inspected copies.
+Example pinned source:
+https://github.com/bill-cotton/Obit/blob/dc2669429fdb5bfde2910f7f55e46e55df3ee204/ObitSystem/Obit/src/ObitSkyModel.c
+Coordinate helper:
+https://github.com/bill-cotton/Obit/blob/dc2669429fdb5bfde2910f7f55e46e55df3ee204/ObitSystem/Obit/src/ObitSkyGeom.c
+Official AIPS source: https://www.aips.nrao.edu/31DEC25/31DEC25.tar.gz
+Verified source archive SHA256:
+597dac9a8365b00707f9de0f4258b5a02968055cf7723e88b4c64688b3039052
+Receipt and extracted runtime sources: ../raw/aips2025_source/
+Memo: https://www.aips.nrao.edu/FITSIDI.pdf (section 2.1)
+
+Reproduce local source excerpts, hashes, artificial east/north point checks and
+corrected response self-check with sky_handedness_checks.py. It writes only the
+owned SKY_HANDEDNESS_AUDIT.json. It does not fit target data or alter source,
+visibility, model, forecast, or solver files.

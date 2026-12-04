@@ -1,0 +1,129 @@
+GW019A PUBLIC ARCHIVE RETRIEVAL AND FILE CHECK
+4 December 2026
+
+Retrieved real public data from the EVN archive at JIVE, experiment
+GW019A_080607. The archive identifies PI Wucknitz, MG J0414+0534, 18 cm,
+observation 2008-06-07, distribution 2009-01-05 and public release 2009-01-19.
+No authentication was required. The data DOI is 10.48717/f7vn-s471.
+
+The ordinary web research tool could not open the portal, but a normal HTTPS
+request succeeded; the archive itself was available. We followed the public
+portal experiment link, frame navigation and product hyperlinks.
+
+DATA RETRIEVED
+
+1. gw019a_MG0414.UVDATA.FITS
+   549,273,600 bytes; SHA256
+   f5a604d4ede3c7f23979ca07af5dcbdc2793281654ace25f1bbe1eb3b9238d6f
+   https://archive.jive.nl/exp/GW019A_080607/pipe/gw019a_MG0414.UVDATA.FITS
+
+   FITS confirms OBJECT=MG0414, OBSERVER=GW019A, DATE-OBS=2008-06-07,
+   DATE-MAP=2009-02-11. This is the archive's pipeline-calibrated target
+   visibility product, not the 2020 paper's later science reduction.
+   1,319,840 visibility groups, 8 IFs, 1 averaged channel/IF, four correlation
+   products RR,LL,RL,LR and real/imaginary/weight values. Integration time
+   is 1 s throughout; time coverage JD2454624.708339125-2454625.49720484.
+
+   The frequency reference is 1.626990 GHz; IF offsets recorded by its FQ
+   table are [0,11.25,19.75,27.25,35.75,43.25,51.75,59.25] MHz.
+   Each output channel has nominal width 8 MHz. History confirms SPLIT
+   averaged original channels 1-16 after flagging/calibration. Actual
+   effective spectral support depends on flags and bandpass; it should
+   not automatically be treated as uniform 8 MHz support for precision
+   off-axis flux work. This averaging can smear arcsecond-offset images.
+
+   Final UV history shows application of CL3 and BP1 with FG1 flags. It
+   ends at the calibrated SPLIT product before the subsequent per-source
+   imaging/self-calibration displayed in the pipeline diagnostic page.
+   BUNIT='UNCALIB' is retained in this AIPS UV header despite those recorded
+   calibration steps; it is not by itself proof that no gains were applied.
+   All 126,704,640 visibility/weight floats are finite. There are 28,057,927
+   positive and 14,176,953 zero weights, with no negative weights. FITS
+   standard validation passes. This checks readability and content, not
+   scientific calibration accuracy.
+
+2. gw019a_MG0414_ICLN.FITS
+   1,281,600 bytes; SHA256
+   a812b49401d610c1a6d69271b07e773a3f552271f862b4f33289e33da4c845e6
+   https://archive.jive.nl/exp/GW019A_080607/pipe/gw019a_MG0414_ICLN.FITS
+
+   A real 512x512 Stokes-I CLEAN image with one frequency plane and a
+   242-component AIPS CC table. BUNIT=Jy/beam; central frequency
+   1.65802125 GHz; pixel size 0.773048646 mas, total field ~0.396 arcsec.
+   Header reference RA=63.6571958333 deg, Dec=5.57861166667 deg,
+   CRPIX=(256,257), RA---SIN/DEC--SIN, negative RA increment.
+   Standard BMAJ/BMIN/BPA keys are absent; HISTORY retains CLEAN
+   BMAJ=3.0395e-6 deg, BMIN=1.1528e-6 deg, BPA=-31.01 deg, i.e.
+   10.9422 x 4.15008 mas. FITS standard validation passes.
+
+   This small single-field map does not encompass the full ~2 arcsec lens
+   and is not the 2020 science image. The archive calls it a crude
+   automated pipeline CLEAN map. Its phase-reference/registration must
+   be checked before attaching a macroimage identity or catalogue origin.
+   The pipeline inputs leave phaseref/target assignments unset and fringe
+   MG0414 itself, so the phase-center coordinates alone do not establish
+   an absolute image registration. Quantitative A1/A2/C counterpart tests
+   require wider imaging or appropriate target visibilities.
+
+3. gw019a.tasav.FITS.gz (17,925,721 bytes) and auxiliary calibration files
+   include AIPS CL versions1-3, SN1-2, BP1, FG1, antenna/source/frequency
+   tables, gain curves and system temperatures. ANTAB, VLBACAL, UVFLG,
+   scan/data summary and source amplitude-calibration summary are saved.
+   This TASAV has only one zero-weight dummy visibility record, not an
+   additional target visibility dataset.
+
+   The empty AIPS CT extension has NUL-containing nonstandard OBSCODE,
+   RDATE and version header cards. That causes strict FITS validation to
+   report an error, recorded verbatim in FITS_INSPECTION.json. The useful
+   calibration tables remain readable; no archive file was repaired or
+   changed. Do not confuse this metadata defect with missing target data.
+
+CALIBRATION AND POLARIZATION LIMITS
+
+The archive's CL/SN summary identifies CL2 as a-priori amplitude and
+parallactic-angle calibration; CL3 adds phase, delay and phase-rate fringe
+solutions. BP1 comes from DA193/0528+134. Source self-calibration diagnostics
+are present. The recovered summary does not establish leakage/D-term or
+absolute electric-vector position-angle calibration. Four recorded products
+alone are insufficient to interpret calibrated Stokes Q/U/V.
+
+The original correlator letter records known difficulties in upper VLBA IFs,
+including anomalous weights/amplitudes, missing Pt and frequency coverage
+problems at phased VLA, plus specific station/IF failures. Some automatic
+flagging was done, but the letter explicitly notes residual bad samples.
+Pipeline feedback calls overall reliability approximately0.736 when these
+VLBA losses are included (EVN-only indicator0.987). These are historical
+quality comments, not a new computed sensitivity or uncertainty estimate.
+
+ORIGINAL FITS-IDI AVAILABILITY
+
+The public raw-correlated FITS-IDI index lists 18 files totalling
+30,815,000,640 bytes (about28.70GiB). The published checksum list was
+retrieved. These original 16-channel/IF data were not downloaded in this
+subtask because the manageable target UV product and calibration tables
+were sufficient to begin the requested diagnostic. A precision wide-field
+reduction can retrieve the finer channels if the averaged product is
+insufficient; no access barrier was found.
+
+https://archive.jive.nl/scripts/showfits.php?exp=GW019A_080607
+https://archive.jive.nl/exp/GW019A_080607/fits/gw019a.checksum
+
+PROVENANCE AND REPRODUCTION
+
+PROBE_RECEIPTS.json records ordinary endpoint probes. EXPERIMENT_INDEX.json,
+PRODUCT_INDEX.json and PIPELINE_INDEX.json record the archive discovery chain.
+DOWNLOAD_RECEIPTS.json and per-product .receipt.json files record URL, HTTP
+headers, exact byte size, SHA256 and transfer duration. The published MD5
+list applies to the original IDI files, not to the pipeline products; local
+SHA256 records alone are not an independently published archive checksum.
+FITS_INSPECTION.json records actual headers, dimensions, calibration-table
+schemas, frequency/source metadata, finite values and validation diagnostics.
+The full extracted history files are also saved, leaving the FITS unchanged.
+
+Scripts probe_archive.py, select_experiment.py, fetch_indexes.py,
+fetch_products.py, fetch_pipeline.py and download_products.py reconstruct
+the retrieval. inspect_fits.py reconstructs the metadata checks.
+Use C:/Python314/python.exe -B with requests, BeautifulSoup4, NumPy, Astropy.
+
+No author/contact message was sent. No credentials or private endpoint
+were used. No frozen BHSM forecast, catalogue or manuscript was changed.

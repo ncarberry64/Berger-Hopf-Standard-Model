@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-04",
+  "purpose": "Measure counterpart suppression and recovery through gain and extended-source fitting; conditional on parent identification and calibration",
+  "forecast_hash": "5320c453e94b8c3928a7c065957843a7d1db04f9dfe2a002f9a38bdb3f99968d",
+  "registration_comparison_hash": "4d0194cb24b78e6aa7bf611e5f9eb812af12716fb3131e7f2842822596391285",
+  "targets": [
+    {
+      "image": "A1",
+      "registration": "global_Bp_to_BI",
+      "position_east_north_arcsec_from_A1I": [
+        -0.006513458790166737,
+        0.03515444141852586
+      ],
+      "conditional_ordinary_over_q": 1.634964560840154
+    },
+    {
+      "image": "A2",
+      "registration": "global_Bp_to_BI",
+      "position_east_north_arcsec_from_A1I": [
+        0.09423294964358642,
+        0.36996675043056726
+      ],
+      "conditional_ordinary_over_q": 1.983089431580683
+    },
+    {
+      "image": "C",
+      "registration": "global_Bp_to_BI",
+      "position_east_north_arcsec_from_A1I": [
+        -1.6507135329160705,
+        0.385937973295871
+      ],
+      "conditional_ordinary_over_q": 5.493027599495434
+    },
+    {
+      "image": "A1",
+      "registration": "local_q_to_I",
+      "position_east_north_arcsec_from_A1I": [
+        -0.0032413587901666263,
+        0.03344664141852571
+      ],
+      "conditional_ordinary_over_q": 1.634964560840154
+    },
+    {
+      "image": "A2",
+      "registration": "local_q_to_I",
+      "position_east_north_arcsec_from_A1I": [
+        0.09900944964358638,
+        0.37729795043056713
+      ],
+      "conditional_ordinary_over_q": 1.983089431580683
+    },
+    {
+      "image": "C",
+      "registration": "local_q_to_I",
+      "position_east_north_arcsec_from_A1I": [
+        -1.6494919329160704,
+        0.38982957329587076
+      ],
+      "conditional_ordinary_over_q": 5.493027599495434
+    }
+  ],
+  "unresolved_B_excluded": true,
+  "physical_q_equals_I_established": false,
+  "counterpart_forecast_parameters_refitted": false,
+  "injection_domain": "Fine-channel archive-calibrated data before new target self-calibration; forward residual gains from baseline solution multiply synthetic sky",
+  "pipeline_restarted_for_each_injection": true,
+  "same_initialization_and_training_selected_regularization": true,
+  "injection_recovery_estimator": "Difference of signed target amplitudes between injected and baseline reductions; simultaneously project nuisance source templates",
+  "gain_fit_includes_counterparts": false,
+  "injection_positions_used_for_sky_support_selection": false,
+  "additional_controls": [
+    "zero injection repeat",
+    "known extended-source numerical fixture with known gains",
+    "off-target same-radius controls",
+    "multiple injected fluxes",
+    "extended versus compact injected emission",
+    "held-out data recovery"
+  ],
+  "claim_requirements": [
+    "known-image reconstruction and calibration convention checks",
+    "empirical local residual uncertainty and source blending checks",
+    "response sufficiently stable to report recovery with calibration dependence",
+    "q identification required for direct ordinary/q ratio; otherwise retain conditional q-fraction scope"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-04",
+  "scope": "Conditional cross-frequency/epoch registration; no counterpart used to choose transform",
+  "old_data": "1995 VLBA 5GHz p/q/r/s, 1.5x3.5mas beam",
+  "new_data": "2008 globalVLBI1.6GHz I/II/III/IV, approximately7x11mas beam",
+  "coordinate_operation": "west/north -> east/north with diag(-1,1); no rotation, rescaling or lens-model refit",
+  "primary": {
+    "name": "global_Bp_to_BI",
+    "formula": "theta_new=theta_old-theta_Bp_old",
+    "assumption": "Published bright core I corresponds approximately to old p, and B anchors frame"
+  },
+  "retained_sensitivity_cases": [
+    {
+      "name": "local_p_to_I",
+      "formula": "theta_new_i=theta_old_i-theta_p_old_i+theta_I_new_i",
+      "assumption": "Each local published I anchor corresponds to p; removes inter-macroimage core registration differences"
+    },
+    {
+      "name": "local_q_to_I",
+      "formula": "theta_new_i=theta_old_i-theta_q_old_i+theta_I_new_i",
+      "assumption": "Each I instead marks q; explicit alternate parent identification, not an established correspondence"
+    }
+  ],
+  "unresolved_blend_warning": "I can be a frequency-dependent blend of p and q; listed alternatives are sensitivity endpoints, not a statistical confidence interval.",
+  "morphological_crosschecks": [
+    "p->I (bright core)",
+    "r->III",
+    "s->II"
+  ],
+  "q_correspondence_established": false,
+  "background_achromaticity_assumed_for_crossband_test": true,
+  "formal_significance_allowed": false,
+  "candidate_policy": "Nearest listed feature within the same macroimage; preserve all results; exclude printed B-IV anomaly and non-independent C-IV duplicate from primary candidate list.",
+  "nondetection_from_catalog_absence_allowed": false,
+  "no_brightness_ratio_measurement_from_this_coordinate_table": true,
+  "independent_registration_diagnostics": [
+    {
+      "image": "A1",
+      "p_q_separation_mas": 2.329517872865542,
+      "new_minus_registered_old_offsets_mas": {
+        "p->I": [
+          1.34270000000003,
+          -0.40240000000002496
+        ],
+        "r->III": [
+          1.395500000000105,
+          -0.5711999999999939
+        ],
+        "s->II": [
+          4.140700000000108,
+          5.543999999999993
+        ]
+      }
+    },
+    {
+      "image": "A2",
+      "p_q_separation_mas": 8.97363033337122,
+      "new_minus_registered_old_offsets_mas": {
+        "p->I": [
+          1.2158999999999365,
+          -0.9058000000001787
+        ],
+        "r->III": [
+          1.0383000000000475,
+          0.15839999999989196
+        ],
+        "s->II": [
+          1.089100000000065,
+          -2.4744000000000987
+        ]
+      }
+    },
+    {
+      "image": "B",
+      "p_q_separation_mas": 10.968271699771185,
+      "new_minus_registered_old_offsets_mas": {
+        "p->I": [
+          -0.0,
+          0.0
+        ],
+        "r->III": [
+          1.1596000000000106,
+          -0.402600000000114
+        ],
+        "s->II": [
+          -0.0699999999998549,
+          -0.043200000000114674
+        ]
+      }
+    },
+    {
+      "image": "C",
+      "p_q_separation_mas": 4.219958217802651,
+      "new_minus_registered_old_offsets_mas": {
+        "p->I": [
+          1.8560000000000798,
+          -0.2804000000000695
+        ],
+        "r->III": [
+          1.1267999999999834,
+          0.22799999999989495
+        ],
+        "s->II": [
+          2.438200000000057,
+          2.394999999999925
+        ]
+      }
+    }
+  ],
+  "source_hashes": {
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\mg0414_pilot_20261204\\catalog\\TROTTER2000_TABLE1.json": "f8123e06b5462a38a103c40891ee5d0a1f51e96fc1f267d9873d1a725adef0c3",
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_counterpart_test_20261204\\registration\\STACEY2020_TABLE1.json": "45f12b1ebad9fb296a8b5655882f6fc824dbc1123cf7e6175485d1131f2267b9"
+  }
+}

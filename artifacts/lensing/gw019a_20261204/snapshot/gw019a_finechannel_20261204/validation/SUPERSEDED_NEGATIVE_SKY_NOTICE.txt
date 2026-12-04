@@ -1,0 +1,13 @@
+The BASELINE_IMPLEMENTATION_CHECK and CONVERGED_TARGET_ONLY paired-loss
+calculations used a negative Fourier exponent attached to physical east/north
+sky positions. Primary AIPS/Obit source tracing and the known-quad registration
+check establish the positive physical convention for the imported AIPS data.
+Those old losses are reproducible numerical implementation checks but are
+SUPERSEDED as physical BHSM/counterpart tests. Their JSON status fields mark
+this explicitly. Do not use their improvement or degradation as scientific
+evidence. The independent native noise audit remains valid.
+
+Corrected fits named POSITIVE_SKY_* and positive_sky_hypothesis* are the basis
+for the next paired held-out evaluation. Fixed-model block bootstraps remain
+conditional predictive-loss diagnostics, not a full-refit posterior or a
+formal physical-source detection.

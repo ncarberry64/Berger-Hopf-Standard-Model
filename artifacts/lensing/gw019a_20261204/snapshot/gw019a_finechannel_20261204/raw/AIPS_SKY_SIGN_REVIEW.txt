@@ -1,0 +1,42 @@
+INDEPENDENT AIPS PHYSICAL SKY PHASE REVIEW
+2026-12-04
+
+The corrected positive-sky kernel is supported independently by the verified
+official AIPS 31DEC25 source and by the separate Obit source audit.
+
+VISDFT sets CONST=DG2RAD*TWOPI and passes positive east/north component
+coefficients to QXXPTS. QXXPTS accumulates model real=flux*cos(PHS) and
+imaginary=flux*sin(PHS). Its header's negative-coefficient comment is
+inconsistent with the caller; it is not a sound basis for choosing the phase
+sign. Exact source excerpts and SHA256 hashes are in AIPS_SKY_SIGN_REVIEW.json.
+
+SHISIN independently starts from physical RA/Dec and computes east l, north m,
+and n, then returns +2pi*(l,m,n-1). PRJMAT is identity at coincident unrotated
+tangent points, so it does not conceal a handedness reversal. P2DMAT has a
+special flattened-plane W transform and is not the general sky-vector rule.
+
+One isolated VISDFT single-component SMODEL branch uses the opposite W sign.
+That branch should not be generalized to SHISIN or the Obit CC model. The
+adopted spherical kernel exp(+2pi*i*(u*l+v*m+w*(n-1))) agrees with both general
+spherical coordinate helpers. This review does not claim historical 2008/2009
+byte identity for the 2025 AIPS source or diagnose the special branch as a bug.
+
+Scanning all 148 immutable native V2 chunks gives max |w|=0.0196620412 seconds,
+or 33,228,653 wavelengths at the dataset's maximum frequency 1.68999 GHz.
+At the largest published macroimage offset from A1 (2.026155 arcsec), the
+absolute W phase is bounded by 0.010073 radians; reversing W would change a
+unit point-source complex visibility by at most 0.020146. For a conservative
+3-arcsec radius, the respective bounds are 0.022083 radians and 0.044162.
+These are conservative unit-visibility bounds, not recovered-flux errors.
+
+The corrected root response passes independent exact time/frequency
+quadrature over 251 actual data-selected geometry/CL samples at all four
+published macroimages with either A1 or A2 averaging center: maximum absolute
+error 7.79e-7, maximum relative error 8.02e-7 where the response exceeds 0.05.
+The correct combined channel/time response uses instrumental PLUS sky delay
+and rate. The tested sinc approximation neglects only quantitatively small
+frequency-time coupling and rotation curvature on these samples.
+
+Prior negative-sky injection fits and held-out losses are superseded as
+physical tests. Recalibrated native data and the model-independent noise
+audit remain valid. New positive-sky fits must supply the scientific test.

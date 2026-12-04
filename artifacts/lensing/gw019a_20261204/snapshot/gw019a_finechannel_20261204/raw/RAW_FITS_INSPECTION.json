@@ -1,0 +1,6125 @@
+[
+  {
+    "file": "gw019a_1_1.IDI1",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 227091,
+      "2": 18736,
+      "5": 51922,
+      "6": 15400
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454624.7083391203,
+      2454624.7805497684
+    ],
+    "baseline_count": 55,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9749652147293091,
+      0.957523763179779,
+      0.9671360850334167,
+      0.9743886590003967,
+      0.9747911095619202,
+      0.9777600169181824
+    ],
+    "sampled_zero_weight_fraction": 0.008618342902395566,
+    "sampled_negative_weight_fraction": 0.012203647792516334,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0007219482678920031,
+      0.0022311460925266147,
+      0.17225200533866986,
+      1.1847420203685757,
+      29.27944564819336
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 1  NPIECE=5",
+      "AIPS  FIRSTVIS= 1",
+      "AIPS  LASTVIS = 313150"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI2",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 234059,
+      "5": 60390,
+      "7": 18700
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454624.7805497684,
+      2454624.8489988428
+    ],
+    "baseline_count": 55,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9749014377593994,
+      0.9577399492263794,
+      0.9671284556388855,
+      0.9743950366973877,
+      0.9747950434684753,
+      0.9750305414199829
+    ],
+    "sampled_zero_weight_fraction": 0.008575034646604633,
+    "sampled_negative_weight_fraction": 0.011906676895664225,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0007489444280508906,
+      0.002285673748701811,
+      0.13444502204656605,
+      1.1765519404411302,
+      29.428632736206055
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 2  NPIECE=5",
+      "AIPS  FIRSTVIS= 313150",
+      "AIPS  LASTVIS = 626299"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI3",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 225644,
+      "2": 18645,
+      "5": 53515,
+      "6": 15345
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454624.8489988428,
+      2454624.923431713
+    ],
+    "baseline_count": 76,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9751487374305725,
+      0.9474471807479858,
+      0.9671534895896912,
+      0.9744413495063782,
+      0.9751253128051758,
+      0.9828259944915771
+    ],
+    "sampled_zero_weight_fraction": 0.04287826667986537,
+    "sampled_negative_weight_fraction": 0.011850994852504454,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0005999838467687368,
+      0.0022959548514336348,
+      0.13713219314813613,
+      1.1760531771183005,
+      12.138664245605469
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 3  NPIECE=5",
+      "AIPS  FIRSTVIS= 626299",
+      "AIPS  LASTVIS = 939448"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI4",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 227025,
+      "5": 55275,
+      "7": 30849
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454624.923431713,
+      2454624.97859375
+    ],
+    "baseline_count": 91,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9751519560813904,
+      0.0,
+      0.9671593308448792,
+      0.9751066565513611,
+      0.9828227758407593,
+      0.982835054397583
+    ],
+    "sampled_zero_weight_fraction": 0.10092679667392596,
+    "sampled_negative_weight_fraction": 0.009620619679271431,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0002162734424928205,
+      0.002096710028126836,
+      0.08125913739204413,
+      1.1639409899711604,
+      26.87896728515625
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 4  NPIECE=5",
+      "AIPS  FIRSTVIS= 939448",
+      "AIPS  LASTVIS = 1252597"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI5",
+    "bytes": 158679360,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 25635
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      25635,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 11220,
+      "5": 14415
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454624.97859375,
+      2454624.983315972
+    ],
+    "baseline_count": 66,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 12818,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9748700857162476,
+      0.487408846616745,
+      0.9671659469604492,
+      0.975119411945343,
+      0.9828233122825623,
+      0.98282790184021
+    ],
+    "sampled_zero_weight_fraction": 0.017529060695896395,
+    "sampled_negative_weight_fraction": 0.009342331096894991,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0007354872941505164,
+      0.0023365548113361,
+      0.06882019713521004,
+      1.1606750428676602,
+      20.274072647094727
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 5  NPIECE=5",
+      "AIPS  FIRSTVIS= 1252597",
+      "AIPS  LASTVIS = 1278232"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI6",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 197810,
+      "2": 51867,
+      "5": 48614,
+      "6": 14858
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454624.98333912,
+      2454625.0274363426
+    ],
+    "baseline_count": 153,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9751311540603638,
+      0.0,
+      0.967156708240509,
+      0.9828007221221924,
+      0.9828281998634338,
+      0.9828364253044128
+    ],
+    "sampled_zero_weight_fraction": 0.12896889229855474,
+    "sampled_negative_weight_fraction": 0.008906033458721044,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0,
+      0.0020067441510036588,
+      0.05601958222687271,
+      1.1458522641658777,
+      26.865747451782227
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 1  NPIECE=8",
+      "AIPS  FIRSTVIS= 1",
+      "AIPS  LASTVIS = 313150"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI7",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 253564,
+      "5": 52643,
+      "6": 6942
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.0274363426,
+      2454625.056892361
+    ],
+    "baseline_count": 165,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828211069107056,
+      0.4841406047344208,
+      0.9747580885887146,
+      0.9828195571899414,
+      0.9828271865844727,
+      0.9828338027000427
+    ],
+    "sampled_zero_weight_fraction": 0.0490960948327064,
+    "sampled_negative_weight_fraction": 0.009323648782419322,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0005733591213356705,
+      0.002051936462521553,
+      0.03393073007464409,
+      1.1358590316772457,
+      27.353063583374023
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 2  NPIECE=8",
+      "AIPS  FIRSTVIS= 313150",
+      "AIPS  LASTVIS = 626299"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI8",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 214812,
+      "5": 40710,
+      "7": 57627
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.056892361,
+      2454625.081128472
+    ],
+    "baseline_count": 171,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828305244445801,
+      0.4803396463394165,
+      0.9747728705406189,
+      0.9828214645385742,
+      0.9828298091888428,
+      0.9828376770019531
+    ],
+    "sampled_zero_weight_fraction": 0.057745372203524055,
+    "sampled_negative_weight_fraction": 0.01164064046723421,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0005204437649808824,
+      0.0020483697298914194,
+      0.025351977720856834,
+      1.1287550103664397,
+      26.296222686767578
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 3  NPIECE=8",
+      "AIPS  FIRSTVIS= 626299",
+      "AIPS  LASTVIS = 939448"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI9",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 195687,
+      "3": 24285,
+      "5": 93177
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.081128472,
+      2454625.106105324
+    ],
+    "baseline_count": 170,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.982813835144043,
+      0.48738425970077515,
+      0.9747758507728577,
+      0.9828225374221802,
+      0.9828324913978577,
+      0.9828428626060486
+    ],
+    "sampled_zero_weight_fraction": 0.037625593941793704,
+    "sampled_negative_weight_fraction": 0.007916130469214017,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0006274775601923467,
+      0.002115514362230897,
+      0.0259790550917387,
+      1.128120285272598,
+      30.912389755249023
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 4  NPIECE=8",
+      "AIPS  FIRSTVIS= 939448",
+      "AIPS  LASTVIS = 1252597"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI10",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 251073,
+      "3": 26010,
+      "4": 36066
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.1061168984,
+      2454625.1307465276
+    ],
+    "baseline_count": 153,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828237295150757,
+      0.48718971014022827,
+      0.9747800230979919,
+      0.9828245639801025,
+      0.9828389883041382,
+      0.9828454256057739
+    ],
+    "sampled_zero_weight_fraction": 0.0415790190061374,
+    "sampled_negative_weight_fraction": 0.013762745000989902,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0006104611326009036,
+      0.0020898646907880902,
+      0.026771822758019002,
+      1.121523389816284,
+      27.279541015625
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 5  NPIECE=8",
+      "AIPS  FIRSTVIS= 1252597",
+      "AIPS  LASTVIS = 1565746"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI11",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 248583,
+      "4": 64566
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.130758102,
+      2454625.1544618057
+    ],
+    "baseline_count": 171,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828153252601624,
+      0.48738858103752136,
+      0.97478187084198,
+      0.9828264117240906,
+      0.9828426241874695,
+      0.9828479886054993
+    ],
+    "sampled_zero_weight_fraction": 0.03444553058800238,
+    "sampled_negative_weight_fraction": 0.008955528608196397,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0006398834870196879,
+      0.0020810399437323213,
+      0.025316416472196606,
+      1.1254710423946377,
+      28.31175994873047
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 6  NPIECE=8",
+      "AIPS  FIRSTVIS= 1565746",
+      "AIPS  LASTVIS = 1878895"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI12",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 245473,
+      "4": 67676
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.1544618057,
+      2454625.179068287
+    ],
+    "baseline_count": 171,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828402400016785,
+      0.4873935282230377,
+      0.9747896790504456,
+      0.9828291535377502,
+      0.9828401207923889,
+      0.9828479886054993
+    ],
+    "sampled_zero_weight_fraction": 0.02939702534151653,
+    "sampled_negative_weight_fraction": 0.00900193031082954,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0006643610715400428,
+      0.002083765808492899,
+      0.025444588623940993,
+      1.1255888760089872,
+      27.626113891601562
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 7  NPIECE=8",
+      "AIPS  FIRSTVIS= 1878895",
+      "AIPS  LASTVIS = 2192044"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI13",
+    "bytes": 1523280960,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 246159
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      246159,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 95055,
+      "4": 23100,
+      "6": 128004
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.179068287,
+      2454625.2013715277
+    ],
+    "baseline_count": 171,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10257,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828333258628845,
+      0.4799526631832123,
+      0.9747997522354126,
+      0.9828329086303711,
+      0.9828436970710754,
+      0.9828466773033142
+    ],
+    "sampled_zero_weight_fraction": 0.05556266452179,
+    "sampled_negative_weight_fraction": 0.005813103246563323,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0006947876303456723,
+      0.002748837345279753,
+      0.8428048968315148,
+      1.18102082490921,
+      28.9583740234375
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 8  NPIECE=8",
+      "AIPS  FIRSTVIS= 2192044",
+      "AIPS  LASTVIS = 2438203"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI14",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 235709,
+      "5": 57695,
+      "7": 19745
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.2013946758,
+      2454625.2685243054
+    ],
+    "baseline_count": 66,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828376173973083,
+      0.2509208023548126,
+      0.9828171730041504,
+      0.9828412532806396,
+      0.9828466773033142,
+      0.9828479886054993
+    ],
+    "sampled_zero_weight_fraction": 0.04317833102355969,
+    "sampled_negative_weight_fraction": 0.0006712779647594536,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0007701993628870696,
+      0.0023968510795384645,
+      0.11635615676641464,
+      1.132857580184936,
+      36.07581329345703
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 1  NPIECE=5",
+      "AIPS  FIRSTVIS= 1",
+      "AIPS  LASTVIS = 313150"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI15",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 211289,
+      "2": 19745,
+      "5": 65835,
+      "6": 16280
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.2685243054,
+      2454625.3345775465
+    ],
+    "baseline_count": 55,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.982819676399231,
+      0.24336309731006622,
+      0.9828102588653564,
+      0.9828387498855591,
+      0.9828466176986694,
+      0.9828479886054993
+    ],
+    "sampled_zero_weight_fraction": 0.06436844189269451,
+    "sampled_negative_weight_fraction": 0.0006836517521282915,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0006625978392548861,
+      0.002352082636207342,
+      0.12252381443977374,
+      1.1302407801151273,
+      30.115488052368164
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 2  NPIECE=5",
+      "AIPS  FIRSTVIS= 313150",
+      "AIPS  LASTVIS = 626299"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI16",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 224950,
+      "2": 5174,
+      "5": 63445,
+      "7": 19580
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.3345891205,
+      2454625.4013252314
+    ],
+    "baseline_count": 55,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828100800514221,
+      0.24402956664562225,
+      0.9828017950057983,
+      0.9828243255615234,
+      0.9828428030014038,
+      0.9828479886054993
+    ],
+    "sampled_zero_weight_fraction": 0.05732466343298357,
+    "sampled_negative_weight_fraction": 0.000887819243714116,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.0007055968220811337,
+      0.0023903208784759045,
+      0.13543900847434998,
+      1.1407690334320062,
+      24.264144897460938
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 3  NPIECE=5",
+      "AIPS  FIRSTVIS= 626299",
+      "AIPS  LASTVIS = 939448"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI17",
+    "bytes": 1937816640,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 313149
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      313149,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 213991,
+      "2": 11070,
+      "5": 51953,
+      "6": 16445,
+      "7": 19690
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.4013368054,
+      2454625.4941261574
+    ],
+    "baseline_count": 55,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10102,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9828132390975952,
+      0.2393309324979782,
+      0.9827978014945984,
+      0.9828134775161743,
+      0.9828317761421204,
+      0.9828479886054993
+    ],
+    "sampled_zero_weight_fraction": 0.05845686497723223,
+    "sampled_negative_weight_fraction": 0.004420535537517323,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.000734319631010294,
+      0.002526277443394065,
+      0.8739911675453191,
+      1.1943367815017698,
+      27.522432327270508
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 4  NPIECE=5",
+      "AIPS  FIRSTVIS= 939448",
+      "AIPS  LASTVIS = 1252597"
+    ]
+  },
+  {
+    "file": "gw019a_1_1.IDI18",
+    "bytes": 65790720,
+    "fits_verify": "passed",
+    "HDUs": [
+      {
+        "name": "PRIMARY",
+        "rows": 0
+      },
+      {
+        "name": "ARRAY_GEOMETRY",
+        "rows": 22
+      },
+      {
+        "name": "FREQUENCY",
+        "rows": 1
+      },
+      {
+        "name": "SOURCE",
+        "rows": 8
+      },
+      {
+        "name": "ANTENNA",
+        "rows": 22
+      },
+      {
+        "name": "UV_DATA",
+        "rows": 10624
+      }
+    ],
+    "UV_header": {
+      "OBJECT": "MG0414",
+      "OBSERVER": "GW019A",
+      "DATE-OBS": "2008-06-07",
+      "REF_FREQ": 1626990000.0,
+      "REF_PIXL": 1.0,
+      "CHAN_BW": 500000.0,
+      "NO_CHAN": 16,
+      "NO_BAND": 8,
+      "NO_STKD": 4,
+      "STK_1": -1,
+      "BUNIT": "UNCALIB"
+    },
+    "UV_columns": [
+      {
+        "name": "UU--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "VV--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "WW--SIN",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "DATE",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "TIME",
+        "format": "1D",
+        "unit": "DAYS",
+        "dim": null
+      },
+      {
+        "name": "BASELINE",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "FREQID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "SOURCE_ID",
+        "format": "1J",
+        "unit": null,
+        "dim": null
+      },
+      {
+        "name": "INTTIM",
+        "format": "1E",
+        "unit": "SECONDS",
+        "dim": null
+      },
+      {
+        "name": "FLUX",
+        "format": "1536E",
+        "unit": "UNCALIB",
+        "dim": "(3,4,16,8,1,1)"
+      }
+    ],
+    "FLUX_numpy_shape": [
+      10624,
+      1,
+      1,
+      8,
+      16,
+      4,
+      3
+    ],
+    "FLUX_axes": "row, singleton DEC, singleton RA, band/IF, channel, RR/LL/RL/LR, real/imag/weight",
+    "sources": [
+      {
+        "SOURCE_ID": 1,
+        "SOURCE": "MG0414",
+        "QUAL": 1,
+        "RAEPO": 63.657195833333326,
+        "DECEPO": 5.578611666666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 2,
+        "SOURCE": "3C84",
+        "QUAL": 1,
+        "RAEPO": 49.950667162500004,
+        "DECEPO": 41.511695525,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 3,
+        "SOURCE": "J0409+1217",
+        "QUAL": 1,
+        "RAEPO": 62.34170298749999,
+        "DECEPO": 12.294402119444445,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 4,
+        "SOURCE": "J0412+0438",
+        "QUAL": 1,
+        "RAEPO": 63.15911291249999,
+        "DECEPO": 4.635010041666667,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 5,
+        "SOURCE": "J0422+0219",
+        "QUAL": 1,
+        "RAEPO": 65.71756108333332,
+        "DECEPO": 2.3241477055555557,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 6,
+        "SOURCE": "0528+134",
+        "QUAL": 1,
+        "RAEPO": 82.7350697875,
+        "DECEPO": 13.531985983333335,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 7,
+        "SOURCE": "DA193",
+        "QUAL": 1,
+        "RAEPO": 88.878356725,
+        "DECEPO": 39.81365694444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "SOURCE_ID": 8,
+        "SOURCE": "3C286",
+        "QUAL": 1,
+        "RAEPO": -157.21546646666667,
+        "DECEPO": 30.509155344444444,
+        "FREQOFF": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "source_row_counts": {
+      "1": 5628,
+      "5": 4996
+    },
+    "frequency": [
+      {
+        "FREQID": 1,
+        "BANDFREQ": [
+          0.0,
+          7500000.0,
+          16000000.0,
+          23500000.0,
+          32000000.0,
+          39500000.0,
+          48000000.0,
+          55500000.0
+        ],
+        "CH_WIDTH": [
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0,
+          500000.0
+        ],
+        "TOTAL_BANDWIDTH": [
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0,
+          8000000.0
+        ],
+        "SIDEBAND": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "integration_seconds": [
+      1.0
+    ],
+    "JD_range": [
+      2454625.4941377314,
+      2454625.4999826388
+    ],
+    "baseline_count": 21,
+    "all_row_freqids": [
+      1
+    ],
+    "sampled_flux_rows": 10624,
+    "sampled_data_finite": true,
+    "sampled_weight_quantiles": [
+      -0.9827954173088074,
+      0.4060846269130707,
+      0.9827941060066223,
+      0.9828090071678162,
+      0.9828221797943115,
+      0.9828479886054993
+    ],
+    "sampled_zero_weight_fraction": 0.0384800922439759,
+    "sampled_negative_weight_fraction": 0.0018678228539156627,
+    "sampled_visibility_amplitude_quantiles_uncalibrated": [
+      0.0,
+      0.000837570196017623,
+      0.00263109861407429,
+      1.008942675590515,
+      1.1764144158363339,
+      12.79228687286377
+    ],
+    "uv_history": [
+      "AIPS  IPIECE= 5  NPIECE=5",
+      "AIPS  FIRSTVIS= 1252597",
+      "AIPS  LASTVIS = 1263221"
+    ]
+  }
+]

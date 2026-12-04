@@ -1,0 +1,132 @@
+{
+  "checks_passed": true,
+  "scope": "Synthetic exact-basis four-image sky, smooth phase corruption and Gaussian noise; not actual data calibration",
+  "samples": 7560,
+  "basis_atoms": 58,
+  "chosen_lambda": 0.0,
+  "lambda_selection": [
+    {
+      "lambda": 0.0,
+      "requested_samples": 1296,
+      "evaluated_samples": 1296,
+      "weighted_mse": 1.3469813259309252e-05,
+      "weighted_data_power": 0.19362027626949524,
+      "weighted_model_power": 0.193606924329252,
+      "weighted_coherent_model_correlation": 0.9999652152972387,
+      "weighted_model_projection": 0.9999996955867758,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    {
+      "lambda": 0.0001,
+      "requested_samples": 1296,
+      "evaluated_samples": 1296,
+      "weighted_mse": 1.3487230813556303e-05,
+      "weighted_data_power": 0.19362027626949524,
+      "weighted_model_power": 0.19355621521889022,
+      "weighted_coherent_model_correlation": 0.9999651788483529,
+      "weighted_model_projection": 1.000130643750536,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    {
+      "lambda": 0.01,
+      "requested_samples": 1296,
+      "evaluated_samples": 1296,
+      "weighted_mse": 8.935798741447651e-05,
+      "weighted_data_power": 0.19362027626949524,
+      "weighted_model_power": 0.19016909804490256,
+      "weighted_coherent_model_correlation": 0.9998075936469454,
+      "weighted_model_projection": 1.008839028716391,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    }
+  ],
+  "repeat_fit_max_model_error": 0.0,
+  "true_image_fluxes": {
+    "A1": 0.4720000000000001,
+    "A2": 0.37760000000000005,
+    "B": 0.1534,
+    "C": 0.05900000000000001
+  },
+  "recovered_image_fluxes": {
+    "A1": 0.47174476724792264,
+    "A2": 0.3777576417554047,
+    "B": 0.15449643201407906,
+    "C": 0.05931682895913539
+  },
+  "relative_flux_errors": {
+    "A1": 0.0005407473560963272,
+    "A2": 0.00041748346240644274,
+    "B": 0.007147535945756456,
+    "C": 0.005369982358226721
+  },
+  "heldout_mse_over_data_power": {
+    "training": 5.274460335373739e-05,
+    "tuning_baselines": 5.888591640531712e-05,
+    "test_baselines": 4.9160836128196035e-05,
+    "test_scans": 0.00010320273753444922
+  },
+  "gain_graph": {
+    "minimum_connected_antennas": 4,
+    "requested_training_samples": 4968,
+    "retained_connected_samples": 4968,
+    "retained_bins": 36,
+    "largest_component_sizes": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "policy": "Only the largest connected component per solution bin is retained."
+  },
+  "injection_refit_results": [
+    {
+      "input_flux": 0.0,
+      "recovered_signed_flux": 0.0,
+      "recovery_fraction": null
+    },
+    {
+      "input_flux": 0.01,
+      "recovered_signed_flux": 0.01010378999804177,
+      "recovery_fraction": 1.010378999804177
+    },
+    {
+      "input_flux": 0.03,
+      "recovered_signed_flux": 0.030281608430083057,
+      "recovery_fraction": 1.0093869476694353
+    }
+  ],
+  "minimum_gradient_penalty_eigenvalue": 7.173829374283202e-07,
+  "phase_only_gain_family": true,
+  "elapsed_seconds": 0.22211527824401855
+}

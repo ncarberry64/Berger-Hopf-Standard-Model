@@ -1,0 +1,60 @@
+GW019A ORIGINAL FINE-CHANNEL FITS-IDI RETRIEVAL
+2026-12-04
+
+COMPLETED: All 18 files, 30,815,000,640 bytes, published MD5 matches and local
+SHA256 receipts; no transfer failures. Retrieval took 718 seconds. All FITS
+structure checks pass; source/frequency tables agree across all files. There
+are 4,979,653 UV rows across all sources. FINAL_RAW_VALIDATION.json summarizes
+completion; RAW_FITS_INSPECTION.json contains all 18 metadata inspections.
+The 199 repeated target keys have complementary cells and require a cellwise
+merge, as detailed in RAW_DUPLICATE_AUDIT.txt/.json.
+
+Public archive index:
+https://archive.jive.nl/scripts/showfits.php?exp=GW019A_080607
+Data directory:
+https://archive.jive.nl/exp/GW019A_080607/fits/
+Observation DOI: https://doi.org/10.48717/f7vn-s471
+
+The archive offers 18 files, 30,815,000,640 bytes total. The retrieval script
+download_raw_idi.py limits concurrency to two streams, downloads IDI18 and
+IDI5 first, writes incomplete streams as .part files, and supports HTTP Range
+resume. A file is renamed to its final IDI name only after its size and the
+published MD5 match. Every completed file receives a local SHA256 and HTTP
+receipt. No archive credentials are needed. The prior diagnostic archive is
+not modified.
+
+The freshly downloaded gw019a.checksum contains 18 digests of 32 hexadecimal
+characters each. No checksum padding or normalization was needed. MD5 is used
+to check agreement with the publisher; SHA256 additionally records the exact
+local bytes. SOURCE_RECEIPTS.json records the index and checksum responses.
+DOWNLOAD_MANIFEST.json is updated after every completed or failed file;
+DOWNLOAD_LOG.jsonl records streaming progress/retries. Per-file progress JSON
+is advisory; the final filename and matching receipt establish completion.
+
+Rerun to resume or verify existing final files:
+C:/Python314/python.exe -B download_raw_idi.py
+
+Inspect existing completed IDI files without modification:
+C:/Python314/python.exe -B inspect_idi.py
+
+Early verified files contain genuine 16-channel-per-IF visibility data, with
+8 IFs, 4 polarization products and 1 second integrations. They are original
+UNCALIB FITS-IDI correlations, not calibrated science visibilities. All source
+and calibration scans remain present. The FLUX ndarray layout is
+[row,1,1,8IF,16channel,4polarization,3real/imag/weight]. The polarization order
+is RR,LL,RL,LR. Baseline UVW columns are seconds, requiring multiplication by
+each physical channel frequency. JD is the sum of DATE and TIME columns.
+
+The raw reference frequency is 1626.99 MHz at channel 1; spacing 0.5 MHz. IF offsets
+are 0, 7.5, 16, 23.5, 32, 39.5, 48, 55.5 MHz with positive sideband. MG0414 has SOURCE_ID 1
+in the first inspected files; verify source tables across the full collection.
+Original per-channel information avoids silently assuming the earlier
+SPLIT product's 8 MHz effective centroid/weighting. Recalibration must still
+handle original flags, amplitude scaling, fringe/delay/bandpass correction,
+source structure and possible duplicate correlations from the three original
+correlation portions. This retrieval alone does not make those choices.
+
+inspect_idi.py records compact metadata, source counts, dates, axes, FITS
+structure validation and sampled quality statistics. Sampled finiteness is
+not an exhaustive science-quality assessment. The published MD5 check covers
+every byte of each completed file.

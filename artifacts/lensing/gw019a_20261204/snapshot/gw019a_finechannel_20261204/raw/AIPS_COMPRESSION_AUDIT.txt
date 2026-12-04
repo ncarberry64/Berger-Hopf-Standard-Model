@@ -1,0 +1,67 @@
+AIPS COMPRESSED VISIBILITY WEIGHTS AND QUANTIZATION
+2026-12-04
+
+Primary sources
+---------------
+Official AIPS Cookbook, Appendix F.1.2:
+https://www.aips.nrao.edu/CookHTML/CookBookse153.html
+Official source distribution linked from the AIPS 31DEC25 release page:
+https://www.aips.nrao.edu/31DEC25/31DEC25.tar.gz
+https://www.aips.nrao.edu/31DEC25/31DEC25.tar.gz.md5sum
+
+The source archive was downloaded and its published MD5 verified; local SHA256
+and HTTP metadata are in aips2025_source/RECEIPT.json. The extracted routines
+are APL/DEV/ZUVPAK.FOR and ZUVXPN.FOR, with copyright years 1995, 1998. Their exact
+local hashes are in AIPS_COMPRESSION_AUDIT.json. The historical 2009 checksum
+endpoint returned FTP 550 Permission denied; it was not accessed by another
+route. Byte identity to the 2009 implementation has not been directly verified.
+
+Exact recovered implementation
+------------------------------
+Each baseline/time row is compressed as one block across IFs, channels and
+polarizations. Among cells with strictly positive weight:
+
+  row_weight = maximum(cell_weight)
+  max_component = maximum(abs(real), abs(imag))
+  stored_step = max_component / 32760
+
+The weight is not the mean or first value. Even an arbitrarily small positive
+weight admits the cell fully into the maximum-component calculation. Negative
+or zero-weight cells do not set the maxima.
+
+Fortran REAL arithmetic is single precision. For step > 1e-10, multiply each
+component by 1/step and round to the nearest integer, with ties away from zero,
+using integer assignment after adding SIGN(0.5,scaled_value). The low-step
+branch uses multiplier 1 instead. Flagged cells are assigned magic integer
+-32767. On expansion, valid integers are multiplied by stored_step and every
+valid cell receives the single row maximum weight. Flagged cells expand to
+real=imag=weight=0. Packing order is machine-specific; this arithmetic review
+does not need to reproduce the byte-level ZIPACK function.
+
+Implication for the pipeline comparison
+--------------------------------------
+Compression destroys original relative weights between IFs, channels and
+polarizations. A large corrupt component in one IF, despite a tiny positive
+weight, can also coarsen quantization of healthy IFs in the same row. The
+Cookbook independently warns about this loss of weight information and about
+large bad-channel values setting a poor shared spectral dynamic range.
+
+Independent raw example
+-----------------------
+gw019a_1_1.IDI13, zero-based row 11850, target MG0414, baseline 3861 (15/21):
+  maximum absolute component = 22.2382984161 native units
+  scale-setting cell = IF8, channel 3, RR imaginary part
+  that cell's weight = 6.25e-8
+  row maximum weight =0.9727331996
+  quantization step =0.0006788247265
+  IF7 LL real/imag RMS quantization error =0.0002147825871 native units
+
+The max complex modulus is not the correct scale statistic; use the largest
+absolute real or imaginary component. A float32 emulation and per-IF errors
+are provided in audit_aips_compression.py and AIPS_COMPRESSION_AUDIT.json.
+
+Use the emulation only to validate why legacy compressed SPLIT output differs
+from the native data. Preserve original unquantized fine-channel samples and
+per-cell weights for science recalibration. Any remaining difference after
+emulating FITLD compression, calibration, averaging and output compression
+must still be measured; this source audit alone does not certify calibration.

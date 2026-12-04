@@ -1,0 +1,118 @@
+GW019A NATIVE-CHANNEL NOISE AND RESPONSE AUDIT
+2026-12-04
+
+Result
+------
+The native relative weights are not absolute inverse variances. On the
+imported amplitude scale, the central per-hand noise is approximately
+
+  Var(Re V) = Var(Im V) = 2.04e-6 / weights_noise_rrll.
+
+The nominal factor 1/(2*channel_width*integration_time) is 1.00e-6 here; the
+empirical factor is about twice that value. No particular correlator or
+quantization mechanism is assigned as the cause. Absolute astrophysical flux
+calibration is a separate issue from this measured pipeline-unit variance.
+
+A high held-out residual/data-power ratio is not, by itself, evidence of
+calibration failure for these noisy 0.5 MHz, 1-second measurements. Conversely,
+the measured central noise scale does not certify an accurate source model
+or rule out coherent calibration errors.
+
+Selection and method
+--------------------
+One immutable middle chunk was selected from each of the 18 completed V2
+file receipts. No counterpart positions, fitted brightnesses or image pixels
+were used. Same-baseline, same-scan triplets have three consecutive 1-second
+samples. Triplets do not overlap in time. Deterministic adjacent triplet pairs
+permit an additional temporal-correlation check.
+
+For each hand/channel, form D=V(t-1)-2V(t)+V(t+1), normalized by
+sqrt(1/wprev+4/wmid+1/wnext). This removes constant and linear sky/gain drift.
+For circular Gaussian noise, median(|normalized D - robust center|^2)/(2 ln2)
+estimates the per-real-component scale alpha. First-time-difference and real/
+imaginary MAD estimates independently check the central scale.
+
+There are 5,594 selected triplets and 595,616 valid IF1-6 hand-channel
+differences. The first-difference alpha is 2.048e-6; second-difference alpha is
+2.043e-6, agreeing within 0.3%. Real and imaginary MAD scales are 2.015e-6 and
+2.063e-6. Across IF1-6 and the two hands, central alpha ranges from about
+2.00e-6 to 2.09e-6. A fixed <=10 pipeline-amplitude sensitivity cut changes
+the central estimate negligibly; it is not used to select the primary result.
+
+The geometric second-difference bound for any positive compact sky confined
+within 3 arcsec is recorded per Jy of total source flux. Most samples have
+a bound below a few percent of the reference thermal noise; a small tail has
+a substantially weaker bound. This bound excludes rapid unmodeled gain
+variation. It uses analytic Earth rotation rather than second-differencing
+the quantized float32 UVW metadata.
+
+Correlations, baselines and tails
+--------------------------------
+Adjacent-channel complex noise correlations are approximately 0.05-0.074.
+Lag-2 and lag-4 correlations are smaller and often slightly negative. RR/LL
+correlation is about 0.027. The correlation between disjoint triplets whose
+centers are 3 seconds apart is about 0.0015. These are subset estimates, not
+a full covariance model.
+
+Dominant sensitive baselines differ from the global scale: EF-WB gives
+alpha=2.60e-6, EF-JB 2.48e-6, and WB-JB 2.20e-6. Using one global variance
+normalization therefore understates variance on some important baselines.
+
+Equal-hand Stokes I, with harmonic inverse-variance weight, gives central
+alpha_I=2.071e-6. Within-IF channel averaging with stable positive-support
+masks and at least eight channels gives effective alpha=2.500e-6 against an
+independent-channel variance denominator. This is about 21% extra central
+variance, with IF-specific changes of about 13-30%. It reflects correlations
+and any remaining common variation; it is not a universal correction factor
+for every fitted source coefficient.
+
+The tails are heavier than a single Gaussian: 0.279% of per-hand differences
+exceed the nominal complex-Gaussian 0.1% threshold. For native Stokes I this
+is 0.404%, and for channel-averaged I it is about 1.90%. The top 0.1% of
+per-hand differences contribute 1.39% of the total difference power.
+
+Consequences for uncertainty
+----------------------------
+Use weights_noise_rrll for the relative statistical weighting, with an
+empirical absolute normalization when reporting thermal uncertainties. Do not
+report a Gaussian detection significance from the nominal weights alone.
+Preserve channels, account for channel and hand covariance, and use scan/
+baseline block controls or appropriate robust resampling for model amplitudes.
+Injected signals must still pass through the complete gain/source fitting
+operation to assess suppression and bias. A recovered artificial injection
+does not by itself establish that the actual-data coefficient is a detection.
+
+Independent joint response check
+-------------------------------
+The same noise-only selection supplied 251 actual geometry/CL samples. For
+the four published macroimage positions and both A1/A2 averaging-center
+assumptions, an independent 32x32 time-frequency quadrature used exact Earth
+rotation, instrumental delay/rate, and the applied rate restoration.
+
+It agrees with injection/response.py's factorized channel/time response to
+7.79e-7 maximum absolute error, or 8.02e-7 relative where response exceeds
+0.05. This quantifies the neglected frequency-time coupling and tiny temporal
+curvature for the tested samples. It does not cover every possible extreme
+CL solution or demonstrate correct calibration itself.
+
+The physical AIPS sky convention is a POSITIVE Fourier exponent for increasing
+east/north sky position. The corrected response therefore uses instrumental
+PLUS sky delay/rate. Independent AIPS runtime source and its spherical SHISIN
+helper agree with the separate Obit source audit. The earlier negative-sky
+quadrature was only an internally consistent mathematical check under an
+incorrect physical handedness; its JSON/script are retained with SUPERSEDED
+in their names. It must not validate old negative-sky physical interpretations.
+The noise measurements above do not depend on this sky convention and remain
+valid. The actual UVW time derivatives agree with
+the code's Earth-rotation sign to 0.05-0.12% relative RMS; reversing that sign
+gives about 200% error. Equal-hand unit-I injection assumes Stokes V=0; unequal
+hand responses can otherwise mix nonzero circular polarization into I.
+
+Files
+-----
+NOISE_AUDIT.json: quantitative noise/correlation/baseline results and inputs.
+NOISE_INPUT_MANIFEST.json: exact immutable V2 manifest snapshot used.
+NOISE_AUDIT_RESPONSE.json: response quadrature and source hash.
+AIPS_SKY_SIGN_REVIEW.json: independent primary-source evidence and W bounds.
+noise_audit.py and review_joint_response.py: reproducible calculations.
+No source data, flags, weights, model parameters or root scripts were changed.

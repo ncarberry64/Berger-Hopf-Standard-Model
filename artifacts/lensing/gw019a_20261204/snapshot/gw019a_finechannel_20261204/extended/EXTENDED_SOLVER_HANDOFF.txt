@@ -1,0 +1,47 @@
+GW019A extended-source calibration handoff, 2026-12-04
+
+Use POSITIVE_SKY_DATA.npz, POSITIVE_SKY_FIT.npz and POSITIVE_SKY_SUMMARY.json.
+The immutable imported visibilities were not conjugated or otherwise changed.
+The corrected physical AIPS sky operator has POSITIVE Fourier phase and the
+corresponding SUM of instrumental/sky delay and rate in the native response.
+Primary AIPS/Obit provenance is in calibration_import/SKY_HANDEDNESS_AUDIT.*.
+All old negative-operator fits are historical diagnostics, not science results.
+
+The primary 58-atom published-only sky fit selects lambda=.01 on development
+baselines. It stops after 38 iterations at relative objective tolerance 1e-8.
+All four compact/broad/distributed source starts reach the same solution.
+Doubling the nested uniform native-channel sample 300k->600k changes every
+image's total flux by less than 0.3%. No sky positions were fitted.
+
+The restrained amplitude+phase sensitivity selects prior strength 10 from
+[.001,.01,.1,1,10]; prior reference flux .5Jy and amplitude bounds [.5,2] were
+explicit assumptions. Actual gains stay .827--1.164; 1st--99th percentiles
+are .954--1.054. Image totals move less than 0.9%. This supersedes the spurious
+weak-image collapse found under the negative sky convention.
+
+All 64,212,198 valid native IF1--6 Stokes-I samples were evaluated with the
+frozen phase-only fit; 51,878,048 had usable gain support/interpolation.
+Held-baseline correlation .71245, projection .87329 and weighted MSE .06801
+agree with the reservoir checks. Temporal holdout is limited: only 2.55M of
+14.09M withheld-scan samples have usable gains, effectively two scans.
+Noise auditors find substantial thermal power but residual excess persists;
+these metrics are descriptive and do not justify a Gaussian significance.
+
+API: solver.prepare(data,protocol,basis=None); solver.fit(data,protocol,seed,
+prepared=context); solver.apply_fit(native_chunk,result). Exact initialization
+can be supplied by initial_source_amplitudes; regularization_scale_override
+preserves the nuisance penalty when fixed hypothesis columns are appended.
+The source fit returns gains, source amplitudes, corrected_vis, model,
+valid_sample_gains, normal matrices, basis, bin mapping and protocol.
+For amplitude-family fits use calibrated_weight=w*abs(g_ab)^2 and V/g_ab.
+Do not reuse unit-gain profiling weights or projection caches unchanged.
+
+I-anchored Gaussian flux is not identified with old q. It remains a conditional
+proxy until the independent q/template identifiability and registration tests
+support that interpretation. Counterpart inference/injection is owned by the
+root injection scripts and must refit gains and source from the same initial
+state. No counterpart positions entered any calibration choices here.
+
+If needed, the next numerical improvement is exact full-native phase/source
+fitting using streamed H=A^H W A and per-bin/baseline Q=sum(w V conj(A)); this
+avoids a 64M-by-58 dense matrix. The current products do not claim that refit.

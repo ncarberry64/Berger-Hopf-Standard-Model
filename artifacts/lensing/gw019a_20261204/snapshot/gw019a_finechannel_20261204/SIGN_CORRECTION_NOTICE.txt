@@ -1,0 +1,30 @@
+RADIO SKY-CONVENTION CORRECTION — 4 December 2026
+
+Independent primary-source inspection establishes that AIPS/UVFITS represents
+physical east/north sky offsets with exp(+2*pi*i*(u*l+v*m+w*(n-1))).
+The previous response used the negative exponent. Matching imported data to
+the archive's SPLIT file validated the file conversion but did not establish
+the physical east/north sky convention. A1/A2's approximate symmetry concealed
+this issue; the independent known-four-image test exposes it.
+
+The native-data import remains valid. The corrected visibility sky operator
+uses a positive exponent, joint instrumental+sky delay/rate (sum, not
+difference), and a negative-exponent dirty-image adjoint. Original visibility
+data are not conjugated in the corrected science analysis.
+
+All earlier counterpart amplitudes, recovery results and predictive loss
+comparisons using the negative sky operator are superseded. They remain
+available solely as diagnostic provenance. This includes the preceding
+gw019a_counterpart_test_20261204 results and this directory's BASELINE,
+STABILITY600K, CONVERGED and early injection/hypothesis products. The copied
+injection/code_phase_300k snapshot preserves the previous implementation.
+
+Raw archive download checks, native channel calibration reconstruction,
+compression investigation and empirical noise audit are unaffected.
+Earlier response quadrature checks verified the mathematics conditional on
+the assumed sign; they did not establish the physical AIPS sky convention.
+
+The frozen BHSM forecast, lens equations and east/north predicted positions
+are unchanged. Corrected science products use the POSITIVE_SKY prefix and
+injection/positive_sky* output directories. Only those outputs may inform
+the final counterpart comparison, subject to their stated limitations.

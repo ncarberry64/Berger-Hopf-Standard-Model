@@ -1,0 +1,126 @@
+{
+  "primary_source_tar": {
+    "url": "https://www.aips.nrao.edu/31DEC25/31DEC25.tar.gz",
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Content-Type": "application/x-gzip",
+      "Date": "Fri, 04 Dec 2026 15:49:53 GMT",
+      "Server": "Apache/2.4.56 (IUS)",
+      "Transfer-Encoding": "chunked"
+    },
+    "bytes": 215897940,
+    "md5": "0d44486364d6e52d26c4b97be1145e22",
+    "sha256": "597dac9a8365b00707f9de0f4258b5a02968055cf7723e88b4c64688b3039052",
+    "published_md5": "0d44486364d6e52d26c4b97be1145e22",
+    "published_md5_match": true,
+    "checksum_url": "https://www.aips.nrao.edu/31DEC25/31DEC25.tar.gz.md5sum",
+    "checksum_headers": {
+      "Accept-Ranges": "bytes",
+      "Content-Length": "49",
+      "Content-Type": "application/x-gzip",
+      "Date": "Fri, 04 Dec 2026 15:53:05 GMT",
+      "Server": "Apache/2.4.56 (IUS)"
+    }
+  },
+  "source_file_hashes": {
+    ".__31DEC25__APL__DEV__ZUVPAK.FOR": "88d92cfe06ca666acd0e66eecdf9e465ede1c9079191f9fe7a422ffd03bc6606",
+    ".__31DEC25__APL__DEV__ZUVXPN.FOR": "50979c9e79f98c4baaf0f8d4548890cc5fe62da973d505362b88027a28ae14be"
+  },
+  "code_copyright_years": [
+    1995,
+    1998
+  ],
+  "historical_2009_byte_identity_verified": false,
+  "historical_access_note": "2009 checksum RETR returned FTP550Permission denied; that resource was not accessed by alternate means.",
+  "scalar_weight": "maximum positive input cell weight over the complete correlation row",
+  "scale": "maximum absolute real or imaginary component among positive-weight cells, divided by32760",
+  "quantization": "Fortran REAL float32 scaling followed by integer truncation of scaled_component+SIGN(0.5,scaled_component): nearest ties away fromzero",
+  "flagging": "Nonpositive-weight cells packed as magic integer-32767 and expanded to real=imag=weight=0",
+  "unpack_weight": "Every positive cell gets the single rowmaximum weight; original percellweight differences are lost",
+  "positive_weight_threshold_for_scale": "strictly>0; a tiny weight still contributes fully toMAXVIS",
+  "low_scale_edge": "SCL reciprocal is used only if storedstep>1e-10; otherwise scaling multiplier1",
+  "example": {
+    "file": "gw019a_1_1.IDI13",
+    "row_zero_based": 11850,
+    "baseline": 3861,
+    "source_id": 1,
+    "JD": 2454625.180202546,
+    "max_weight": 0.972733199596405,
+    "max_abs_real_or_imag": 22.238298416137695,
+    "quantization_step": 0.0006788247264921665,
+    "scale_setting_cell_zero_based_IF_channel_pol_component": [
+      7,
+      2,
+      0,
+      1
+    ],
+    "scale_setting_cell_weight": 6.249999984220267e-08,
+    "by_IF": [
+      {
+        "IF": 1,
+        "positive_cells": 64,
+        "maximum_quantization_error_per_real_or_imag": 0.0003362564602866769,
+        "maximum_input_component": 0.0038947283755987883,
+        "LL_positive_cells": 16,
+        "LL_real_imag_RMS_error": 0.0002006805589189753
+      },
+      {
+        "IF": 2,
+        "positive_cells": 64,
+        "maximum_quantization_error_per_real_or_imag": 0.00033808941952884197,
+        "maximum_input_component": 0.008536460809409618,
+        "LL_positive_cells": 16,
+        "LL_real_imag_RMS_error": 0.00020133670477662235
+      },
+      {
+        "IF": 3,
+        "positive_cells": 64,
+        "maximum_quantization_error_per_real_or_imag": 0.00033873674692586064,
+        "maximum_input_component": 0.012390397489070892,
+        "LL_positive_cells": 16,
+        "LL_real_imag_RMS_error": 0.0001927192643051967
+      },
+      {
+        "IF": 4,
+        "positive_cells": 64,
+        "maximum_quantization_error_per_real_or_imag": 0.00033740000799298286,
+        "maximum_input_component": 0.014328825287520885,
+        "LL_positive_cells": 16,
+        "LL_real_imag_RMS_error": 0.0001932119339471683
+      },
+      {
+        "IF": 5,
+        "positive_cells": 64,
+        "maximum_quantization_error_per_real_or_imag": 0.00032881079823710024,
+        "maximum_input_component": 0.014559777453541756,
+        "LL_positive_cells": 16,
+        "LL_real_imag_RMS_error": 0.00020435816259123385
+      },
+      {
+        "IF": 6,
+        "positive_cells": 64,
+        "maximum_quantization_error_per_real_or_imag": 0.00033869920298457146,
+        "maximum_input_component": 0.013281263411045074,
+        "LL_positive_cells": 16,
+        "LL_real_imag_RMS_error": 0.00019423451158218086
+      },
+      {
+        "IF": 7,
+        "positive_cells": 64,
+        "maximum_quantization_error_per_real_or_imag": 0.0003310106694698334,
+        "maximum_input_component": 0.013108271174132824,
+        "LL_positive_cells": 16,
+        "LL_real_imag_RMS_error": 0.00021478258713614196
+      },
+      {
+        "IF": 8,
+        "positive_cells": 64,
+        "maximum_quantization_error_per_real_or_imag": 0.0003376007080078125,
+        "maximum_input_component": 22.238298416137695,
+        "LL_positive_cells": 16,
+        "LL_real_imag_RMS_error": 0.00018679322965908796
+      }
+    ]
+  },
+  "application": "Emulation is a validation of legacy compression effects; retain original native fine-channel values and weights for science recalibration."
+}

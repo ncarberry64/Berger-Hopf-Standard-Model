@@ -1,0 +1,156 @@
+GW019A native-channel calibration reconstruction -- 2026-12-04
+
+RESULT
+All 18 checksum-verified original FITS-IDI files have been processed. The usable
+MG0414 RR/LL stream contains 1,319,414 rows in 148 bounded NPZ chunks (5,988,308,220
+bytes). Its authoritative inventory is STREAM_MANIFEST_V2.json. Files in chunks/
+and the old STREAM_MANIFEST.json are provisional V1 products and are superseded.
+The science stream retains 16 native 0.5-MHz channels per IF and 1-second time
+samples; it does not copy the precision loss or flattened weights of the older
+8-MHz-per-IF SPLIT export. This reconstructs the archived scalar calibration.
+It is not an independent new fringe/self-calibration solution or a lensing result.
+
+CALIBRATION AND CONVENTIONS
+The archived TASAV provides CL3, BP1, FG1, antenna numbers and source identities.
+MG0414 is source 1; all native antenna mappings agree with the archive. Original
+one-based station IDs are retained. The phase centre is RA 63.6571958333 degrees,
+Dec 5.57861166667 degrees (J2000). No position shift or sky model was introduced.
+
+The native FITS-IDI complex visibilities are conjugated once on import. UVW signs
+are unchanged. This is explicitly required by AIPS Memo 114r section 2.1: the
+FITS-IDI and AIPS visibility phase conventions differ while their baseline
+conventions agree. Direct matched-row tests verify the convention. UVW agreement
+with the SPLIT export is within about 1.23e-9 light-seconds, consistent with its
+stored precision. Flipping UVW or retaining the original complex phase fails.
+
+Per-antenna CL complex gains, delays and rates are interpolated between adjacent
+table times. Endpoint gains are advanced to the data time using the fringe rate;
+complex phase is interpolated and amplitude restored to the linearly interpolated
+amplitude. Invalid endpoints are rejected; different phase-reference antennas
+select the nearer valid endpoint. CL weights indicate solution validity; they are
+not multiplied into the visibility noise weight. Input time is represented at the
+single precision used by the AIPS table application. CL source identity is not
+used to discard adjacent table rows; it is already embodied in the applied CL3.
+
+For a baseline i,j, the complex multiplier at channel offset df is
+
+  C = conj(g_i) g_j exp[-2 pi i (delay_i-delay_j) df]
+      / [ B_i conj(B_j) sinc(nu_IF (rate_i-rate_j) integration_time) ].
+
+sinc(x)=sin(pi*x)/(pi*x). The gain interpolation above includes the time-dependent
+phase at the IF reference frequency. Each BP1 antenna has one spectrum, so DOBAND1
+does not require time averaging multiple bandpasses. Flag rules include source,
+subarray, frequency selection, antenna/baseline, time, IF, channel and hand. Bad
+gains/bandpasses, nonpositive weights, and invalid numerical values are rejected.
+The native science import also rejects exactly zero complex samples. These are
+not confused with positive-weight zeros introduced only by legacy quantization.
+
+The remaining fitted fringe rate causes a 1-second integration attenuation. The
+archived calibration restores it by the sinc factor above. Two originally
+unexplained amplitude ratios, 1.115795 and 1.166487, were independently predicted
+from the archived CL rates and reproduced by this correction. No amplitude factor
+was fitted to the reference SPLIT data. No extra JIVE channel-delay amplitude
+correction or VLBA-correlator segmentation correction was invented.
+
+WEIGHTS
+weights_rrll preserves AIPS-style propagation: native correlator weight divided
+by |g_i g_j|^2. AIPS does not also rescale this weight for BP or the fringe-rate
+amplitude correction. weights_noise_rrll is preferred for statistical analysis:
+it propagates the entire complex multiplier, W_noise = W_native / |C|^2. Both
+weight arrays are relative until the independently measured noise scale is
+established. Their units must not be advertised as validated absolute Jy^-2.
+Parallel hands remain separate; no crosshand/absolute polarization calibration
+is claimed. The existing AN polarization calibration arrays are zero.
+
+LEGACY REPRODUCTION CONTROL
+The independent control emulates the official AIPS ZUVPAK quantization before
+calibration; it is never applied to the science stream. ZUVPAK uses one maximum
+positive weight and one maximum absolute real/imaginary component over all IFs,
+channels and four correlations in each row. The scale is MAXVIS/32760; rounding
+is to nearest integer, ties away from zero. All positive-weight samples acquire
+the same row weight on expansion, including samples with very small original
+weights. Positive-weight values rounded to zero remain valid during averaging.
+The recovered official source is current, with routine copyright dates 1995/1998;
+the 2009 source identity was not assumed. Numerical reconstruction is the check.
+
+COMPRESSION_CONTROL_VALIDATION.json compares 574,726 positive averaged RR/LL cells
+sampled throughout all 18 native files against the actual archived SPLIT export.
+The pooled relative complex RMS using common native/reference weights is
+6.0312363e-5 (0.00603%). Per-file archive-weighted relative complex RMS ranges from
+1.3532e-5 to 2.2834e-4. No matched input has a positive calibrated output without
+an archived reference row. The sample has 11 flag discrepancies: native import is
+more conservative for NL--YY IF8 RR near day offsets 0.93168 and 0.93712. None is
+a native-positive/archive-flagged cell. These are retained as a stated limitation;
+failed calibrations were not filled in to force agreement. This validates the
+calibration/sign conventions to the precision relevant here, not bit equality.
+
+Why native versus old SPLIT differences can be larger: a tiny-weight noisy IF can
+set the compression scale for every otherwise healthy IF. For example IDI13 raw
+row 11850 has a scale-setting IF8 cell with weight 6.25e-8 and maximum absolute
+component 22.2382984. Its shared quantization step is 0.0006788247 in raw units,
+corrupting ordinary raw ~0.005 components before calibration. Separately, some
+calibrated ~1000-Jy noise samples with appropriate weights ~1e-11 acquire old
+export row weights ~1e-4. The original channel stream avoids both effects.
+
+DUPLICATES AND COVERAGE
+The independent raw audit found 199 repeated target time/baseline/frequency keys,
+all multiplicity two and all with disjoint positive IF/channel/hand support.
+UVW and integration times agree exactly. Keeping both records therefore does not
+double-count any positive cell; dropping the second record would lose data.
+The archived SPLIT has 50 duplicate keys with complementary IF coverage. The
+validation matcher selects the reference row with the corresponding flag pattern.
+See raw/RAW_DUPLICATE_AUDIT.json for group membership and independent checks.
+
+FORWARD RESPONSE FIELDS
+Each chunk contains cl_delay_diff_seconds and cl_rate_diff_seconds_per_second
+with shape [row,8,2], rate_decorrelation_factor with that shape, integration_seconds
+with shape [row], and exact channel_frequency_hz [8,16]. IF reference frequencies
+are channel_frequency_hz[:,0]. UVW are in seconds, not wavelengths.
+
+For a sky visibility convention exp[-2 pi i nu tau_sky], a rectangular averaging
+operator must combine instrumental and geometric phases. The native-channel
+factor is sinc[(Delta_delay - tau_sky)*0.5 MHz]. No reciprocal of the instrument-only
+channel attenuation was applied in the reconstruction. The time factor is
+sinc[(nu_channel*Delta_rate - sky_rate_Hz)*integration_time] multiplied by the stored
+rate_decorrelation_factor, whose denominator uses nu_IF as in AIPS. These channel
+and time kernels are rectangular-response approximations; they do not establish
+the exact historical correlator spectral response. A forward model must be
+consistent about this approximation and the sky Fourier sign.
+
+INSTRUMENT_RESPONSE_SUMMARY.json measures practical size using propagated relative
+noise weights. A residual-rate amplitude correction above 1% carries 0.013834% of
+the weight. A phase-centre rectangular channel delay loss above 1% carries 2.5323%
+of the weight (above 10%: 0.62037%). Maximum retained absolute delay is 2.0513 us;
+maximum retained rate correction is 1.32823. These are data-weight fractions, not
+confidence limits on a counterpart.
+
+IMPLEMENTATION, REPRODUCTION AND LIMITS
+calibrate_idi.py is the reusable importer. build_stream.py writes bounded native
+chunks with SHA256 receipts. validate_compression_control.py reproduces the
+archived averaging/quantization control. summarize_response.py measures response
+terms. inspect_tables.py records the table schemas and source/antenna mapping.
+Calibration was not estimated from predicted counterpart positions or brightness.
+No source model, manuscript or frozen prediction was changed.
+
+Windows has no installed AIPS/CASA/ParselTongue runtime, and WSL is not installed.
+The portable reconstruction was used because its conventions could be checked
+against the actual AIPS-produced reference. It is a scalar calibration import;
+new target phase self-calibration, extended-sky modelling, absolute flux-scale
+assessment, empirical uncertainty calibration and injection recovery are separate
+scientific operations handled downstream. The earlier PI-letter warnings about
+station recording, band edges and imperfect pipeline flagging still apply.
+
+PRIMARY SOURCES
+AIPS Memo114r, FITS-IDI convention, sections2.1/3:
+https://www.aips.nrao.edu/FITSIDI.pdf
+AIPS Memo117, table definitions (implementation conventions cross-checked, not
+inferred from prose alone):
+https://www.aoc.nrao.edu/~egreisen/AIPSMEM117.PDF
+Primary Obit calibration implementation, adopted from AIPS routines:
+https://raw.githubusercontent.com/bill-cotton/Obit/master/ObitSystem/Obit/src/ObitUVCalCalibrate.c
+https://raw.githubusercontent.com/bill-cotton/Obit/master/ObitSystem/Obit/src/ObitUVCalBandpass.c
+AIPS SPLIT and DOBAND help:
+https://www.aips.nrao.edu/31DEC23/HELP/SPLIT.HLP
+https://www.aips.nrao.edu/31DEC23/HELP/DOBAND.HLP
+Official ZUVPAK/ZUVXPN source and checksum provenance: sibling raw/aips2025_source,
+raw/AIPS_COMPRESSION_AUDIT.json, and raw/audit_aips_compression.py.

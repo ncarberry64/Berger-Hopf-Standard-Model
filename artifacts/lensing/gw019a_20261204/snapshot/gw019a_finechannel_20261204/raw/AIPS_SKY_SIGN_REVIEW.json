@@ -1,0 +1,99 @@
+{
+  "status": "Independent AIPS source confirms positive physical east/north Fourier phase. General spherical SHISIN W coefficient matches positive (n-1).",
+  "source_url": "https://www.aips.nrao.edu/31DEC25/31DEC25.tar.gz",
+  "receipt": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\RECEIPT.json",
+  "historical_limit": "Verified official 2025 source; historical 2008/2009 byte identity has not been established.",
+  "runtime_chain": "VISDFT CONST=DG2RAD*TWOPI and positive X/Y coefficients feed QXXPTS, which accumulates +i*sin(PHS).",
+  "comment_warning": "QXXPTS header says -2pi coefficients, inconsistent with actual caller. Runtime assignment and sine accumulation establish sign.",
+  "spherical_geometry": "SHISIN directly computes physical increasing-RA east l, increasing-Dec north m, n, then returns +2pi*(l,m,n-1). PRJMAT is identity at coincident unrotated tangent points.",
+  "isolated_branch_difference": "VISDFT single-component SMODEL branch uses -(sqrt(1-l*l-m*m)-1) for W; do not generalize that special branch to SHISIN/Obit spherical coordinate conventions. P2DMAT additionally handles a special flattened plane and is not the general sky-vector convention.",
+  "adopted_kernel": "exp(+2pi*i*(u*l+v*m+w*(n-1))), independently matching Obit source trace and corrected known-quad fits reported by parent agent.",
+  "evidence": {
+    "VISDFT": {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\.__31DEC25__Q__SUB__NOTST__VISDFT.FOR",
+      "sha256": "df3142d994ddfd084a1a896cf41e11866ce1128763ff357d0b233e000fdd0d0e",
+      "line_excerpts": [
+        {
+          "start": 144,
+          "end": 144,
+          "text": "      PARAMETER (CONST = DG2RAD * TWOPI)"
+        },
+        {
+          "start": 549,
+          "end": 558,
+          "text": "                        BUFF1(JNCOMP) = XX * CONST\n                        BUFF1(1024+JNCOMP) = YY * CONST\n                        BUFF1(2048+JNCOMP) = ZZ * CONST\n                     ELSE\n                        XP(1) = (XX + XPOFF(LFIELD)) * CONST\n                        XP(2) = (YY + YPOFF(LFIELD)) * CONST\n                        XP(3) = 0.0\n                        CALL PRJMUL (2, XP, UMAT, XYZ)\n                        BUFF1(JNCOMP) = XYZ(1) + XXOFF\n                        BUFF1(1024+JNCOMP) = XYZ(2) + YYOFF"
+        },
+        {
+          "start": 693,
+          "end": 699,
+          "text": "            BUFF1(2) = PTRAOF * CONST / 3600.D0\n            BUFF1(3) = PTDCOF * CONST / 3600.D0\nC                                       single comp uses W term\n            XPR = PTRAOF / 206264.81D0\n            YPR = PTDCOF / 206264.81D0\n            BUFF1(4) = -(SQRT (1.0D0 - XPR*XPR - YPR*YPR) - 1.0D0) *\n     *         206264.81D0 * CONST / 3600.D0"
+        }
+      ]
+    },
+    "QXXPTS": {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\.__31DEC25__Q__DEV__PSAP__QXXPTS.FOR",
+      "sha256": "60311c9bee4fe88bb10cbcd4512556663a9859cd6888ab42d8aabc980783985c",
+      "line_excerpts": [
+        {
+          "start": 39,
+          "end": 42,
+          "text": "C               0 = Amplitude\nC               1 = -2 * PI * X\nC               2 = -2 * PI * Y\nC               3 = -2 * PI * Z"
+        },
+        {
+          "start": 116,
+          "end": 121,
+          "text": "            JA = JVS + PSAPOF\nC                                        Setup\n            IF (FLAG.LT.0) THEN\n               REMOD = -SUMIM * SCALE\n               IMMOD = SUMRE * SCALE\n            ELSE"
+        }
+      ]
+    },
+    "SHISIN": {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\.__31DEC25__APL__SUB__SHISIN.FOR",
+      "sha256": "b65d99424e9ea8ebcb0017f98d3d127dc74949a628f51618c9d97feca550d620",
+      "line_excerpts": [
+        {
+          "start": 53,
+          "end": 64,
+          "text": "      XXSHFT = COS (DG2RAD*XDEC) * SIN (DG2RAD*(XRA-RA))\n      YYSHFT = SIN (DG2RAD*XDEC) * COS (DG2RAD*DEC) -\n     *   COS (DG2RAD*XDEC) * SIN (DG2RAD*DEC) * COS (DG2RAD*(XRA-RA))\n      ZZSHFT = SIN (DG2RAD*XDEC) * SIN (DG2RAD*DEC) +\n     *   COS (DG2RAD*XDEC) * COS (DG2RAD*DEC) * COS (DG2RAD*(XRA-RA))\nC                                       Undo rotation\n      XSHIFT = (COS (MAPRR) * XXSHFT + SIN (MAPRR) * YYSHFT)\n      YSHIFT = (-SIN (MAPRR) * XXSHFT + COS (MAPRR) * YYSHFT)\nC                                       Prepare phase calc; mult by 2pi\n      DXC = TWOPI * XSHIFT\n      DYC = TWOPI * YSHIFT\n      DZC = TWOPI * (ZZSHFT - 1.0D0)"
+        }
+      ]
+    },
+    "PRJMAT": {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\.__31DEC25__APL__SUB__PRJMAT.FOR",
+      "sha256": "56280505864b9972b1d2a73fb5f959ca18643bb8006dbf0e46df549792c1cdbe",
+      "line_excerpts": [
+        {
+          "start": 71,
+          "end": 79,
+          "text": "      X(1,1) = CA\n      X(1,2) = -SD * SA\n      X(1,3) = CD * SA\n      X(2,1) = SD0 * SA\n      X(2,2) = CD * CD0 + SD * SD0 * CA\n      X(2,3) = SD * CD0 - CD * SD0 * CA\n      X(3,1) = -CD0 * SA\n      X(3,2) = CD * SD0 - SD * CD0 * CA\n      X(3,3) = SD * SD0 + CD * CD0 * CA"
+        }
+      ]
+    },
+    "P2DMAT": {
+      "path": "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\raw\\aips2025_source\\.__31DEC25__APL__SUB__P2DMAT.FOR",
+      "sha256": "08760dc8dba77e3dcfa25733ec4da30e3cfa9d6bcac5df9d17a1f04caecebb78",
+      "line_excerpts": []
+    }
+  },
+  "w_bound": {
+    "manifest_sha256": "99aedf2e9b188fa9a65f17bf29079bc599ae2eb02f018f2710e01f244683bcf5",
+    "all_chunks_scanned": 148,
+    "max_abs_w_seconds": 0.0196620412170887,
+    "max_frequency_hz": 1689990000.0,
+    "max_w_wavelengths": 33228653.03646773,
+    "bounds": [
+      {
+        "scope": "largest published macroimage offset from A1",
+        "radius_arcsec": 2.026155417288615,
+        "one_w_phase_absolute_bound_radians": 0.010072977259544915,
+        "reverse_w_unit_visibility_complex_difference_bound": 0.020145613836372558
+      },
+      {
+        "scope": "conservative three-arcsec field",
+        "radius_arcsec": 3.0,
+        "one_w_phase_absolute_bound_radians": 0.022082836287227584,
+        "reverse_w_unit_visibility_complex_difference_bound": 0.04416208308473078
+      }
+    ],
+    "interpretation": "Conservative absolute complex difference per unit point-source flux. Max W and max frequency may occur in different retained samples. This is not a recovered-flux bias or sensitivity claim; fitting can absorb some phase."
+  }
+}

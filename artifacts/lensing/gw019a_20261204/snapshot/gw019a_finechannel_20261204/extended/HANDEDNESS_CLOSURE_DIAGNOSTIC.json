@@ -1,0 +1,63 @@
+{
+  "scope": "Counterpart-blind handedness check on first three native V2 chunks, exact-channel sky prediction, 1-second/IF frequency averaging",
+  "chunk_paths": [
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\calibration_import\\chunks_v2\\gw019a_1_1.IDI1.000.npz",
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\calibration_import\\chunks_v2\\gw019a_1_1.IDI1.001.npz",
+    "C:\\Users\\carbe\\OneDrive\\Documents\\CODEX\\BHSM-jackpot-validation-20261202\\gw019a_finechannel_20261204\\calibration_import\\chunks_v2\\gw019a_1_1.IDI1.002.npz"
+  ],
+  "convention_altered": "Conjugated Stokes I only; uvw and all instrumental response metadata deliberately unchanged",
+  "relative_weight": "Harmonic of three aggregated visibility weights, common to both cases; not calibrated closure-phase variance",
+  "limitations": [
+    "Thermal closure bias is not removed; no p-value or significance claim",
+    "Phase cancellation assumes antenna residual phase is constant within an IF and one integration",
+    "Triangle errors are correlated; triangulated count is not independent sample count",
+    "Physical convention must come from archive/software provenance, not lowest diagnostic loss"
+  ],
+  "results": {
+    "all_complete_triangles": {
+      "original_AIPS_visibility": {
+        "triangles": 639107,
+        "absolute_closure_residual_degrees_quantiles": [
+          14.604643815689991,
+          78.40042658417315,
+          158.0573541971652
+        ],
+        "mean_one_minus_cos_error": 0.8977681514423508,
+        "relative_weighted_one_minus_cos_error": 0.7692339424196143
+      },
+      "conjugated_visibility_diagnostic": {
+        "triangles": 639107,
+        "absolute_closure_residual_degrees_quantiles": [
+          8.3612768595024,
+          54.711187632531214,
+          146.657592627706
+        ],
+        "mean_one_minus_cos_error": 0.6848039858471174,
+        "relative_weighted_one_minus_cos_error": 0.42960237072461455
+      }
+    },
+    "top_relative_weight_quartile": {
+      "original_AIPS_visibility": {
+        "triangles": 159777,
+        "absolute_closure_residual_degrees_quantiles": [
+          10.761358214055534,
+          60.726824553340286,
+          147.48387729227807
+        ],
+        "mean_one_minus_cos_error": 0.7330414831253368,
+        "relative_weighted_one_minus_cos_error": 0.7134253891595831
+      },
+      "conjugated_visibility_diagnostic": {
+        "triangles": 159777,
+        "absolute_closure_residual_degrees_quantiles": [
+          4.549294208114995,
+          29.97823087159722,
+          116.41406685070542
+        ],
+        "mean_one_minus_cos_error": 0.42295991015744716,
+        "relative_weighted_one_minus_cos_error": 0.33141981865060816
+      }
+    }
+  },
+  "elapsed_seconds": 42.5996310710907
+}

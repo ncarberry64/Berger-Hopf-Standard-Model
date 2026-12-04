@@ -1,0 +1,209 @@
+{
+  "scope": "Geometry-only samples from noise-selected data; published four macroimage locations, no counterpart coordinates or measured brightnesses used",
+  "samples": 251,
+  "quadrature": "32x32 Gauss-Legendre over0.5MHz and actual1s integration; exact Earth rotation in fixed uvw basis",
+  "joint_integrand": "exp(2pi i [dnu*(instrument_delay-tau_sky(t)) + nu0*(instrument_rate*t-(tau_sky(t)-tau_sky(0))) + dnu*instrument_rate*t])",
+  "rate_sign": "instrumental minus sky rate for the imported AIPS exp(-2pi i nu tau_sky) convention",
+  "factorization_limit": "Root product of channel and time sinc neglects the small dnu*t coupling and Earth-rotation curvature; tested quantitatively here",
+  "equal_hand_injection_assumption": "Unit StokesI source with V=0; differing handresponses would mix nonzeroV into the mean",
+  "root_source_sha256": "837a7084505f6ad2ca5a61a4f6be7e1357a1e1be6ffea66d6939260bf38ddf12",
+  "delay_seconds_abs_quantiles": [
+    1.9604383582053256e-08,
+    8.599432259121075e-08,
+    1.3674300319102944e-07,
+    1.2487892306012328e-06
+  ],
+  "instrument_rate_Hz_abs_quantiles": [
+    0.001312923880574319,
+    0.004758093412929403,
+    0.0085859679987621,
+    0.030355867632741403
+  ],
+  "cases": [
+    {
+      "source_landmark": "A1",
+      "averaging_center": "A1",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        9.07655732761498e-12,
+        2.6958589133615036e-10,
+        1.5219078320713238e-09,
+        9.864465353194267e-08
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        9.078622751879221e-12,
+        2.7036871381050273e-10,
+        1.5276155550234966e-09,
+        1.3457351963268957e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        9.07655732761498e-12,
+        2.6958589133615036e-10,
+        1.5219078320713238e-09,
+        9.864465353194267e-08
+      ]
+    },
+    {
+      "source_landmark": "A2",
+      "averaging_center": "A1",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        2.6131871108401974e-09,
+        2.9203427208677145e-08,
+        5.299502722793029e-08,
+        9.150727409122025e-08
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        2.61479099691661e-09,
+        2.9251040335528648e-08,
+        5.3019274217326705e-08,
+        1.2233593339096424e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        1.2934832336230398e-06,
+        1.6112680994976824e-05,
+        3.8421789973255326e-05,
+        5.381146950386229e-05
+      ]
+    },
+    {
+      "source_landmark": "B",
+      "averaging_center": "A1",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        1.144613653102485e-08,
+        1.354949079008886e-07,
+        1.9955167192981658e-07,
+        2.1711652821817552e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        1.1447913127502404e-08,
+        1.3734953512358987e-07,
+        2.0534008451892086e-07,
+        2.180979316743221e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        7.259365604946265e-06,
+        6.688127128670183e-05,
+        0.00023136494732494084,
+        0.00034230140668957735
+      ]
+    },
+    {
+      "source_landmark": "C",
+      "averaging_center": "A1",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        3.273039130878238e-08,
+        4.107191448551502e-07,
+        6.394651296398339e-07,
+        7.140701679065356e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        3.2735162549863144e-08,
+        4.22259264883534e-07,
+        6.829343820626737e-07,
+        7.622841074390319e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        2.499142422579938e-05,
+        0.00022475844125298942,
+        0.000635677331397359,
+        0.0009561887787389845
+      ]
+    },
+    {
+      "source_landmark": "A1",
+      "averaging_center": "A2",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        2.3942474884543256e-09,
+        2.9450992916068843e-08,
+        5.3634253995135514e-08,
+        1.0537263732289954e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        2.394326111242375e-09,
+        2.954272063941908e-08,
+        5.3908584745949104e-08,
+        1.4700525284705987e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        1.293362068832312e-06,
+        1.6109576673449103e-05,
+        3.749828815359575e-05,
+        5.3844514678330175e-05
+      ]
+    },
+    {
+      "source_landmark": "A2",
+      "averaging_center": "A2",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        9.097869227032426e-12,
+        2.6947254879648544e-10,
+        1.5219078322084937e-09,
+        9.864457014106964e-08
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        9.099939500945338e-12,
+        2.702550421472071e-10,
+        1.5276155552217587e-09,
+        1.345734058687613e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        9.097869227032426e-12,
+        2.6947254879648544e-10,
+        1.5219078322084937e-09,
+        9.864457014106964e-08
+      ]
+    },
+    {
+      "source_landmark": "B",
+      "averaging_center": "A2",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        1.3908337632892655e-08,
+        1.6225853784089583e-07,
+        2.4520149328725234e-07,
+        2.7083722283122534e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        1.3917874431792067e-08,
+        1.6428441902752185e-07,
+        2.521832569143062e-07,
+        2.731272888145821e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        9.087584631500137e-06,
+        8.018851075844236e-05,
+        0.00025859185188309853,
+        0.000396727777450273
+      ]
+    },
+    {
+      "source_landmark": "C",
+      "averaging_center": "A2",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        3.5735594692169595e-08,
+        4.358863628505765e-07,
+        6.791836969018848e-07,
+        7.54939129709644e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        3.574379754363624e-08,
+        4.507331657883998e-07,
+        7.304205260948331e-07,
+        8.1707891506917e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        2.662027351470763e-05,
+        0.00023948374024085358,
+        0.0006664275225817524,
+        0.0010077026078653256
+      ]
+    }
+  ],
+  "status": "SUPERSEDED: internal mathematics check under negative sky exponent; not a physical AIPS east/north convention validation"
+}

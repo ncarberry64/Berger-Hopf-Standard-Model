@@ -1,0 +1,905 @@
+{
+  "status": "Corrected positive-AIPS sky stage complete; counterpart inference is a separate stage",
+  "native_visibilities_and_geometry_unchanged": true,
+  "primary_prefix": "POSITIVE_SKY",
+  "primary_physics_operator": "exp(+2pi i [u*l+v*m+w*(n-1)]); per-hand sinc(delay+tauSky), sinc(rate+skyRate), archived rate restoration",
+  "model": "58 fixed published-component and jet Gaussian atoms, nonnegative fluxes;120-second/IF phase gains; gradient smoothness chosen on tuning baselines",
+  "selected_lambda": 0.01,
+  "primary_iterations": 38,
+  "image_total_flux_jy": {
+    "POSITIVE_SKY": {
+      "A1": 0.7771296852370246,
+      "A2": 0.7385388907469836,
+      "B": 0.2455171595065033,
+      "C": 0.08831335056695899
+    },
+    "POSITIVE_SKY600K": {
+      "A1": 0.7762816749212742,
+      "A2": 0.7399976748271668,
+      "B": 0.24620930108719472,
+      "C": 0.08816556648546123
+    },
+    "POSITIVE_SKY_AMPLITUDE": {
+      "A1": 0.7701991570455841,
+      "A2": 0.7368341910517313,
+      "B": 0.24347856810577423,
+      "C": 0.08886189506558276
+    }
+  },
+  "I_anchored_basis_flux_jy": {
+    "POSITIVE_SKY": {
+      "A1": 0.26521651949565356,
+      "A2": 0.2622783555474949,
+      "B": 0.08679231261930917,
+      "C": 0.02157269524177776
+    },
+    "POSITIVE_SKY600K": {
+      "A1": 0.2668550522081794,
+      "A2": 0.26436747842883773,
+      "B": 0.08727412694412133,
+      "C": 0.023070505432906875
+    },
+    "POSITIVE_SKY_AMPLITUDE": {
+      "A1": 0.26905092559164295,
+      "A2": 0.25919744552662066,
+      "B": 0.08834037583825555,
+      "C": 0.021815151996516506
+    }
+  },
+  "I_anchor_warning": "Basis partition is not a physical measurement of old q; p/q identity, frequency/epoch changes and unresolved mixing remain conditional",
+  "relative_total_flux_change_600k": {
+    "A1": -0.0010912082395768685,
+    "A2": 0.001975229874093376,
+    "B": 0.0028191169288640516,
+    "C": -0.0016734058955867326
+  },
+  "relative_total_flux_change_amplitude_sensitivity": {
+    "A1": -0.008918110224198639,
+    "A2": -0.0023082057243162257,
+    "B": -0.008303254260625614,
+    "C": 0.006211342850228174
+  },
+  "amplitude_prior_selection": [
+    {
+      "amplitude_prior_strength": 0.001,
+      "iterations": 120,
+      "requested_samples": 48084,
+      "evaluated_samples": 47180,
+      "weighted_mse": 0.5685416213293365,
+      "weighted_data_power": 0.3292412863942064,
+      "weighted_model_power": 1.2573652681202507,
+      "weighted_coherent_model_correlation": 0.7911477697236359,
+      "weighted_model_projection": 0.4048405658234533,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    {
+      "amplitude_prior_strength": 0.01,
+      "iterations": 120,
+      "requested_samples": 48084,
+      "evaluated_samples": 47180,
+      "weighted_mse": 0.41441407272926617,
+      "weighted_data_power": 0.3292412863942064,
+      "weighted_model_power": 0.973986877812963,
+      "weighted_coherent_model_correlation": 0.7847787555152692,
+      "weighted_model_projection": 0.4562762146619928,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    {
+      "amplitude_prior_strength": 0.1,
+      "iterations": 120,
+      "requested_samples": 48084,
+      "evaluated_samples": 47180,
+      "weighted_mse": 0.1364125064350918,
+      "weighted_data_power": 0.3292412863942064,
+      "weighted_model_power": 0.3938893761673308,
+      "weighted_coherent_model_correlation": 0.8146203472131365,
+      "weighted_model_projection": 0.7447752993942107,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    {
+      "amplitude_prior_strength": 1.0,
+      "iterations": 59,
+      "requested_samples": 48084,
+      "evaluated_samples": 47180,
+      "weighted_mse": 0.06820454968624479,
+      "weighted_data_power": 0.3292412863942064,
+      "weighted_model_power": 0.3153649022386854,
+      "weighted_coherent_model_correlation": 0.8943991698555422,
+      "weighted_model_projection": 0.9138645975740108,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    {
+      "amplitude_prior_strength": 10.0,
+      "iterations": 70,
+      "requested_samples": 48084,
+      "evaluated_samples": 47180,
+      "weighted_mse": 0.055971641631061664,
+      "weighted_data_power": 0.3292412863942064,
+      "weighted_model_power": 0.3732493546622269,
+      "weighted_coherent_model_correlation": 0.922135239123343,
+      "weighted_model_projection": 0.8660684758724378,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    }
+  ],
+  "selected_amplitude_prior_strength": 10.0,
+  "amplitude_diagnostics": {
+    "minimum": 0.8268120142916479,
+    "maximum": 1.1640266368625845,
+    "quantiles": [
+      0.8268120142916479,
+      0.9541599891564361,
+      0.9843784965083897,
+      0.9998768082175471,
+      1.0155763077161608,
+      1.054163847349142,
+      1.1640266368625845
+    ],
+    "max_abs_log_gauge_sum": 6.433051574078474e-12,
+    "scope": "Assumed restrained calibration family; not measured instrument amplitude uncertainty"
+  },
+  "primary_subset_metrics": {
+    "training": {
+      "requested_samples": 142606,
+      "evaluated_samples": 140468,
+      "weighted_mse": 0.046206907430820274,
+      "weighted_data_power": 0.41241152853223617,
+      "weighted_model_power": 0.34110701450204495,
+      "weighted_coherent_model_correlation": 0.9429096558756858,
+      "weighted_model_projection": 1.0367884645175194,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    "tuning_baselines": {
+      "requested_samples": 48084,
+      "evaluated_samples": 47246,
+      "weighted_mse": 0.02703004366646378,
+      "weighted_data_power": 0.3208973490679546,
+      "weighted_model_power": 0.3234622505434041,
+      "weighted_coherent_model_correlation": 0.9580588961266151,
+      "weighted_model_projection": 0.9542528608945945,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    "test_baselines": {
+      "requested_samples": 43280,
+      "evaluated_samples": 42584,
+      "weighted_mse": 0.06989787733558459,
+      "weighted_data_power": 0.13786028779627912,
+      "weighted_model_power": 0.09178792982578464,
+      "weighted_coherent_model_correlation": 0.7100671453422506,
+      "weighted_model_projection": 0.8702143113462115,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    },
+    "test_scans": {
+      "requested_samples": 66030,
+      "evaluated_samples": 11797,
+      "weighted_mse": 0.10436159844768446,
+      "weighted_data_power": 0.4963730201008525,
+      "weighted_model_power": 0.4763122198071547,
+      "weighted_coherent_model_correlation": 0.8928976587662314,
+      "weighted_model_projection": 0.911506786254489,
+      "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+    }
+  },
+  "full_native_evaluation": {
+    "scope": "Frozen subset fit evaluated on all valid IF1-6 V2 native channels; no full-data refitting",
+    "prefix": "POSITIVE_SKY",
+    "chunks": 148,
+    "total_native_samples": 64212198,
+    "valid_gain_samples": 51878048,
+    "metrics": {
+      "all": {
+        "requested_samples": 64212198,
+        "evaluated_samples": 51878048,
+        "sum_relative_weight": 10100.57206270947,
+        "weighted_mse": 0.04690376662184906,
+        "weighted_data_power": 0.35721821812167304,
+        "weighted_model_power": 0.3178219928336648,
+        "weighted_coherent_model_correlation": 0.9321058271221201,
+        "weighted_model_projection": 0.9881890783156582,
+        "weighted_mse_before_residual_gain_correction": 0.24283693289841243
+      },
+      "training": {
+        "requested_samples": 30543939,
+        "evaluated_samples": 30076522,
+        "sum_relative_weight": 5010.8150878016795,
+        "weighted_mse": 0.04952231720024916,
+        "weighted_data_power": 0.40906299140075864,
+        "weighted_model_power": 0.33896546230773816,
+        "weighted_coherent_model_correlation": 0.9379234849266226,
+        "weighted_model_projection": 1.0303500122884082,
+        "weighted_mse_before_residual_gain_correction": 0.26680146900499285
+      },
+      "tuning_baselines": {
+        "requested_samples": 10290029,
+        "evaluated_samples": 10112999,
+        "sum_relative_weight": 3660.6991608573862,
+        "weighted_mse": 0.028983401593814316,
+        "weighted_data_power": 0.318497623450205,
+        "weighted_model_power": 0.31930263344837256,
+        "weighted_coherent_model_correlation": 0.9545580041122541,
+        "weighted_model_projection": 0.9533539525335637,
+        "weighted_mse_before_residual_gain_correction": 0.2304274522828109
+      },
+      "test_baselines": {
+        "requested_samples": 9286213,
+        "evaluated_samples": 9138653,
+        "sum_relative_weight": 884.9710434882865,
+        "weighted_mse": 0.06800831453877336,
+        "weighted_data_power": 0.1351796084994745,
+        "weighted_model_power": 0.0899726829124587,
+        "weighted_coherent_model_correlation": 0.712453979150065,
+        "weighted_model_projection": 0.8732871566476282,
+        "weighted_mse_before_residual_gain_correction": 0.11100313226867607
+      },
+      "test_scans": {
+        "requested_samples": 14092017,
+        "evaluated_samples": 2549874,
+        "sum_relative_weight": 544.0867705621145,
+        "weighted_mse": 0.10903186917919368,
+        "weighted_data_power": 0.5014187768344605,
+        "weighted_model_power": 0.48374009769925824,
+        "weighted_coherent_model_correlation": 0.889468824439808,
+        "weighted_model_projection": 0.9055761653019033,
+        "weighted_mse_before_residual_gain_correction": 0.320057359059683
+      }
+    },
+    "held_baseline_per_IF_channel": {
+      "0:1": {
+        "samples": 100442,
+        "weighted_mse": 0.1414361952733777,
+        "coherent_projection": 0.7494453062823022
+      },
+      "0:2": {
+        "samples": 100446,
+        "weighted_mse": 0.1558163446749344,
+        "coherent_projection": 0.8421205685717424
+      },
+      "0:3": {
+        "samples": 100444,
+        "weighted_mse": 0.13126489334664684,
+        "coherent_projection": 0.8245923467208247
+      },
+      "0:4": {
+        "samples": 100446,
+        "weighted_mse": 0.12917404274861252,
+        "coherent_projection": 0.8163553271509975
+      },
+      "0:5": {
+        "samples": 100346,
+        "weighted_mse": 0.1234029313965363,
+        "coherent_projection": 0.8013218517033541
+      },
+      "0:6": {
+        "samples": 100445,
+        "weighted_mse": 0.12551111969688464,
+        "coherent_projection": 0.8036515591677349
+      },
+      "0:7": {
+        "samples": 100435,
+        "weighted_mse": 0.12357870309796709,
+        "coherent_projection": 0.7882009680087281
+      },
+      "0:8": {
+        "samples": 100446,
+        "weighted_mse": 0.12413176558811738,
+        "coherent_projection": 0.7982807934805431
+      },
+      "0:9": {
+        "samples": 100443,
+        "weighted_mse": 0.12259045495838523,
+        "coherent_projection": 0.7828627308112839
+      },
+      "0:10": {
+        "samples": 100343,
+        "weighted_mse": 0.16982393513802935,
+        "coherent_projection": 0.7997921105289258
+      },
+      "0:11": {
+        "samples": 100443,
+        "weighted_mse": 0.1275739643272327,
+        "coherent_projection": 0.774360788458952
+      },
+      "0:12": {
+        "samples": 100446,
+        "weighted_mse": 0.12813522291121443,
+        "coherent_projection": 0.8111132471508464
+      },
+      "0:13": {
+        "samples": 100443,
+        "weighted_mse": 0.12522376424311887,
+        "coherent_projection": 0.7555846265329753
+      },
+      "0:14": {
+        "samples": 100445,
+        "weighted_mse": 0.12360061850785176,
+        "coherent_projection": 0.8105282669518985
+      },
+      "1:1": {
+        "samples": 103685,
+        "weighted_mse": 0.12901706700067025,
+        "coherent_projection": 0.9191587163509595
+      },
+      "1:2": {
+        "samples": 103685,
+        "weighted_mse": 0.12219757134483074,
+        "coherent_projection": 0.8507873482173379
+      },
+      "1:3": {
+        "samples": 103686,
+        "weighted_mse": 0.12866270205628824,
+        "coherent_projection": 0.9105813926301547
+      },
+      "1:4": {
+        "samples": 103683,
+        "weighted_mse": 0.12244212133242693,
+        "coherent_projection": 0.871270424335293
+      },
+      "1:5": {
+        "samples": 103686,
+        "weighted_mse": 0.12976418774545115,
+        "coherent_projection": 0.8934993219745545
+      },
+      "1:6": {
+        "samples": 103686,
+        "weighted_mse": 0.13030487027825596,
+        "coherent_projection": 0.8758495679564448
+      },
+      "1:7": {
+        "samples": 103686,
+        "weighted_mse": 0.13218935786271935,
+        "coherent_projection": 0.8908394479894495
+      },
+      "1:8": {
+        "samples": 103684,
+        "weighted_mse": 0.12077146717108861,
+        "coherent_projection": 0.8804101096502485
+      },
+      "1:9": {
+        "samples": 103686,
+        "weighted_mse": 0.12751090208576302,
+        "coherent_projection": 0.8861336994135751
+      },
+      "1:10": {
+        "samples": 103683,
+        "weighted_mse": 0.12149325000403488,
+        "coherent_projection": 0.8775025897843145
+      },
+      "1:11": {
+        "samples": 103676,
+        "weighted_mse": 0.13954247659575805,
+        "coherent_projection": 0.8821510128029995
+      },
+      "1:12": {
+        "samples": 103685,
+        "weighted_mse": 0.12894314203622825,
+        "coherent_projection": 0.8862799299301969
+      },
+      "1:13": {
+        "samples": 103673,
+        "weighted_mse": 0.1610809785890681,
+        "coherent_projection": 0.9080429939049638
+      },
+      "1:14": {
+        "samples": 103683,
+        "weighted_mse": 0.14388212678348816,
+        "coherent_projection": 0.7902673842445743
+      },
+      "2:1": {
+        "samples": 105334,
+        "weighted_mse": 0.08436388252566099,
+        "coherent_projection": 0.7676209021056097
+      },
+      "2:2": {
+        "samples": 105336,
+        "weighted_mse": 0.09230863984011883,
+        "coherent_projection": 0.8596975373750664
+      },
+      "2:3": {
+        "samples": 105335,
+        "weighted_mse": 0.08093581118230767,
+        "coherent_projection": 0.8468192047019444
+      },
+      "2:4": {
+        "samples": 105337,
+        "weighted_mse": 0.07978983977902852,
+        "coherent_projection": 0.8427060747475684
+      },
+      "2:5": {
+        "samples": 105336,
+        "weighted_mse": 0.07414146148083373,
+        "coherent_projection": 0.8367447026264712
+      },
+      "2:6": {
+        "samples": 105337,
+        "weighted_mse": 0.07696483038268485,
+        "coherent_projection": 0.8415238842766438
+      },
+      "2:7": {
+        "samples": 105336,
+        "weighted_mse": 0.07309556806756823,
+        "coherent_projection": 0.8270517847786499
+      },
+      "2:8": {
+        "samples": 105337,
+        "weighted_mse": 0.0762233314114304,
+        "coherent_projection": 0.8364879699135596
+      },
+      "2:9": {
+        "samples": 105335,
+        "weighted_mse": 0.07430174430242635,
+        "coherent_projection": 0.8242472856392203
+      },
+      "2:10": {
+        "samples": 105337,
+        "weighted_mse": 0.07687015643338728,
+        "coherent_projection": 0.8439703602927114
+      },
+      "2:11": {
+        "samples": 105335,
+        "weighted_mse": 0.07325968802978906,
+        "coherent_projection": 0.8220655030946732
+      },
+      "2:12": {
+        "samples": 105337,
+        "weighted_mse": 0.07752403192190237,
+        "coherent_projection": 0.8618125117839925
+      },
+      "2:13": {
+        "samples": 105334,
+        "weighted_mse": 0.0758926104465202,
+        "coherent_projection": 0.8042838964702208
+      },
+      "2:14": {
+        "samples": 105337,
+        "weighted_mse": 0.08485415572088294,
+        "coherent_projection": 0.854826741083599
+      },
+      "3:1": {
+        "samples": 105588,
+        "weighted_mse": 0.06439772470356639,
+        "coherent_projection": 0.9001323197911091
+      },
+      "3:2": {
+        "samples": 105586,
+        "weighted_mse": 0.061037351959880075,
+        "coherent_projection": 0.8382089817595262
+      },
+      "3:3": {
+        "samples": 105588,
+        "weighted_mse": 0.06304462992052763,
+        "coherent_projection": 0.9016512305714559
+      },
+      "3:4": {
+        "samples": 105585,
+        "weighted_mse": 0.05740674864764981,
+        "coherent_projection": 0.8617560849782375
+      },
+      "3:5": {
+        "samples": 105588,
+        "weighted_mse": 0.059208379976148535,
+        "coherent_projection": 0.8942777371067675
+      },
+      "3:6": {
+        "samples": 105585,
+        "weighted_mse": 0.05518008609053635,
+        "coherent_projection": 0.8760772774421868
+      },
+      "3:7": {
+        "samples": 105588,
+        "weighted_mse": 0.05650391955497745,
+        "coherent_projection": 0.8967721025964058
+      },
+      "3:8": {
+        "samples": 105584,
+        "weighted_mse": 0.054151055855740975,
+        "coherent_projection": 0.8816073399678432
+      },
+      "3:9": {
+        "samples": 105588,
+        "weighted_mse": 0.05889858500362908,
+        "coherent_projection": 0.8954132023774598
+      },
+      "3:10": {
+        "samples": 105586,
+        "weighted_mse": 0.05732937528466443,
+        "coherent_projection": 0.8881541398101271
+      },
+      "3:11": {
+        "samples": 105588,
+        "weighted_mse": 0.06292542244997613,
+        "coherent_projection": 0.8919052517733088
+      },
+      "3:12": {
+        "samples": 105586,
+        "weighted_mse": 0.06419966316912926,
+        "coherent_projection": 0.8964034456284036
+      },
+      "3:13": {
+        "samples": 105588,
+        "weighted_mse": 0.07362061398188015,
+        "coherent_projection": 0.9140077013427879
+      },
+      "3:14": {
+        "samples": 105586,
+        "weighted_mse": 0.06867132026571453,
+        "coherent_projection": 0.8189636381575338
+      },
+      "4:1": {
+        "samples": 120401,
+        "weighted_mse": 0.05406083496535854,
+        "coherent_projection": 0.8346441215504482
+      },
+      "4:2": {
+        "samples": 120402,
+        "weighted_mse": 0.058353381609739276,
+        "coherent_projection": 0.9212140510107113
+      },
+      "4:3": {
+        "samples": 120401,
+        "weighted_mse": 0.05205568563972879,
+        "coherent_projection": 0.9047448616945231
+      },
+      "4:4": {
+        "samples": 120401,
+        "weighted_mse": 0.0540079403984134,
+        "coherent_projection": 0.8976353957267069
+      },
+      "4:5": {
+        "samples": 120401,
+        "weighted_mse": 0.049498335864936065,
+        "coherent_projection": 0.8879232487440224
+      },
+      "4:6": {
+        "samples": 120402,
+        "weighted_mse": 0.04900833243658434,
+        "coherent_projection": 0.8975955637539892
+      },
+      "4:7": {
+        "samples": 120400,
+        "weighted_mse": 0.0498285687912111,
+        "coherent_projection": 0.8850375733258504
+      },
+      "4:8": {
+        "samples": 120402,
+        "weighted_mse": 0.04663650946410391,
+        "coherent_projection": 0.8940184562211744
+      },
+      "4:9": {
+        "samples": 120400,
+        "weighted_mse": 0.04342983219598205,
+        "coherent_projection": 0.8785854572847609
+      },
+      "4:10": {
+        "samples": 120402,
+        "weighted_mse": 0.04680667028150627,
+        "coherent_projection": 0.8965415839272376
+      },
+      "4:11": {
+        "samples": 120402,
+        "weighted_mse": 0.04371592086078293,
+        "coherent_projection": 0.8726436911784821
+      },
+      "4:12": {
+        "samples": 120402,
+        "weighted_mse": 0.04723643855796335,
+        "coherent_projection": 0.9025855671290097
+      },
+      "4:13": {
+        "samples": 120401,
+        "weighted_mse": 0.04512164446752924,
+        "coherent_projection": 0.8520173521341786
+      },
+      "4:14": {
+        "samples": 120402,
+        "weighted_mse": 0.04810098088324472,
+        "coherent_projection": 0.9000786558294838
+      },
+      "5:1": {
+        "samples": 117324,
+        "weighted_mse": 0.06012873166349709,
+        "coherent_projection": 0.9406459322596342
+      },
+      "5:2": {
+        "samples": 117322,
+        "weighted_mse": 0.05535233785957404,
+        "coherent_projection": 0.8912338901991445
+      },
+      "5:3": {
+        "samples": 117324,
+        "weighted_mse": 0.05586467725544644,
+        "coherent_projection": 0.951460306038397
+      },
+      "5:4": {
+        "samples": 117325,
+        "weighted_mse": 0.05294853417674379,
+        "coherent_projection": 0.9202606686186273
+      },
+      "5:5": {
+        "samples": 117325,
+        "weighted_mse": 0.0515886233359175,
+        "coherent_projection": 0.9512686727100679
+      },
+      "5:6": {
+        "samples": 117323,
+        "weighted_mse": 0.04805672745083935,
+        "coherent_projection": 0.9359534811483752
+      },
+      "5:7": {
+        "samples": 117325,
+        "weighted_mse": 0.04983121727247769,
+        "coherent_projection": 0.9469935763051462
+      },
+      "5:8": {
+        "samples": 117325,
+        "weighted_mse": 0.047083111947891325,
+        "coherent_projection": 0.9339602803409709
+      },
+      "5:9": {
+        "samples": 117325,
+        "weighted_mse": 0.050069143482475625,
+        "coherent_projection": 0.9406999213325757
+      },
+      "5:10": {
+        "samples": 117324,
+        "weighted_mse": 0.049444201215086615,
+        "coherent_projection": 0.9338450682249494
+      },
+      "5:11": {
+        "samples": 117324,
+        "weighted_mse": 0.0529495601701421,
+        "coherent_projection": 0.9412189533973385
+      },
+      "5:12": {
+        "samples": 117324,
+        "weighted_mse": 0.05225502382778012,
+        "coherent_projection": 0.952259034126977
+      },
+      "5:13": {
+        "samples": 117324,
+        "weighted_mse": 0.0574191975264441,
+        "coherent_projection": 0.9702229890982721
+      },
+      "5:14": {
+        "samples": 117323,
+        "weighted_mse": 0.05182957458612856,
+        "coherent_projection": 0.869991676526518
+      }
+    },
+    "elapsed_seconds": 386.1118242740631,
+    "caveat": "Relative weights are not assumed to be absolutely calibrated inverse noise variance; phase-only gains and fixed published source supports remain conditional."
+  },
+  "source_start_check": {
+    "scope": "Fixed published-only source starts; no counterpart coordinates or held-out scores used to choose minimum",
+    "selection": "Minimum development penalized objective at frozen training-selected lambda and penalty scale",
+    "lowest_development_objective_start": "compact_I_canonical",
+    "results": [
+      {
+        "name": "compact_I_canonical",
+        "objective": 0.03943622544036981,
+        "iterations": 38,
+        "image_flux": {
+          "A1": 0.7771296852370246,
+          "A2": 0.7385388907469836,
+          "B": 0.2455171595065033,
+          "C": 0.08831335056695899
+        },
+        "validation_metrics": {
+          "training": {
+            "requested_samples": 142606,
+            "evaluated_samples": 140468,
+            "weighted_mse": 0.046206907430820274,
+            "weighted_data_power": 0.41241152853223617,
+            "weighted_model_power": 0.34110701450204495,
+            "weighted_coherent_model_correlation": 0.9429096558756858,
+            "weighted_model_projection": 1.0367884645175194,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "tuning_baselines": {
+            "requested_samples": 48084,
+            "evaluated_samples": 47246,
+            "weighted_mse": 0.02703004366646378,
+            "weighted_data_power": 0.3208973490679546,
+            "weighted_model_power": 0.3234622505434041,
+            "weighted_coherent_model_correlation": 0.9580588961266151,
+            "weighted_model_projection": 0.9542528608945945,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "test_baselines": {
+            "requested_samples": 43280,
+            "evaluated_samples": 42584,
+            "weighted_mse": 0.06989787733558459,
+            "weighted_data_power": 0.13786028779627912,
+            "weighted_model_power": 0.09178792982578464,
+            "weighted_coherent_model_correlation": 0.7100671453422506,
+            "weighted_model_projection": 0.8702143113462115,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "test_scans": {
+            "requested_samples": 66030,
+            "evaluated_samples": 11797,
+            "weighted_mse": 0.10436159844768446,
+            "weighted_data_power": 0.4963730201008525,
+            "weighted_model_power": 0.4763122198071547,
+            "weighted_coherent_model_correlation": 0.8928976587662314,
+            "weighted_model_projection": 0.911506786254489,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          }
+        }
+      },
+      {
+        "name": "I_width4mas",
+        "objective": 0.03943622544657063,
+        "iterations": 38,
+        "image_flux": {
+          "A1": 0.7771296583409328,
+          "A2": 0.7385388481452652,
+          "B": 0.2455171627220009,
+          "C": 0.08831335797647266
+        },
+        "validation_metrics": {
+          "training": {
+            "requested_samples": 142606,
+            "evaluated_samples": 140468,
+            "weighted_mse": 0.04620690780375421,
+            "weighted_data_power": 0.41241152853223617,
+            "weighted_model_power": 0.34110702623508293,
+            "weighted_coherent_model_correlation": 0.9429096548031163,
+            "weighted_model_projection": 1.0367884455069862,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "tuning_baselines": {
+            "requested_samples": 48084,
+            "evaluated_samples": 47246,
+            "weighted_mse": 0.027030042377902366,
+            "weighted_data_power": 0.3208973490679546,
+            "weighted_model_power": 0.32346223297623566,
+            "weighted_coherent_model_correlation": 0.9580588968791729,
+            "weighted_model_projection": 0.9542528875568022,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "test_baselines": {
+            "requested_samples": 43280,
+            "evaluated_samples": 42584,
+            "weighted_mse": 0.06989789796747209,
+            "weighted_data_power": 0.13786028779627912,
+            "weighted_model_power": 0.09178792071482125,
+            "weighted_coherent_model_correlation": 0.7100670483805724,
+            "weighted_model_projection": 0.8702142357051614,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "test_scans": {
+            "requested_samples": 66030,
+            "evaluated_samples": 11797,
+            "weighted_mse": 0.10436158880637425,
+            "weighted_data_power": 0.4963730201008525,
+            "weighted_model_power": 0.47631225888522755,
+            "weighted_coherent_model_correlation": 0.8928976722364075,
+            "weighted_model_projection": 0.911506762614037,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          }
+        }
+      },
+      {
+        "name": "I_width12mas",
+        "objective": 0.03943622559533391,
+        "iterations": 38,
+        "image_flux": {
+          "A1": 0.7771309194910658,
+          "A2": 0.7385366534535697,
+          "B": 0.24551757929617027,
+          "C": 0.08831303008270773
+        },
+        "validation_metrics": {
+          "training": {
+            "requested_samples": 142606,
+            "evaluated_samples": 140468,
+            "weighted_mse": 0.04620689800502827,
+            "weighted_data_power": 0.41241152853223617,
+            "weighted_model_power": 0.341107232934361,
+            "weighted_coherent_model_correlation": 0.9429096577287314,
+            "weighted_model_projection": 1.036788134594725,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "tuning_baselines": {
+            "requested_samples": 48084,
+            "evaluated_samples": 47246,
+            "weighted_mse": 0.027030040300195294,
+            "weighted_data_power": 0.3208973490679546,
+            "weighted_model_power": 0.3234619224621095,
+            "weighted_coherent_model_correlation": 0.9580588780582401,
+            "weighted_model_projection": 0.9542533268381583,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "test_baselines": {
+            "requested_samples": 43280,
+            "evaluated_samples": 42584,
+            "weighted_mse": 0.06989836138017938,
+            "weighted_data_power": 0.13786028779627912,
+            "weighted_model_power": 0.09178773162975107,
+            "weighted_coherent_model_correlation": 0.710064879496988,
+            "weighted_model_projection": 0.8702124739842206,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "test_scans": {
+            "requested_samples": 66030,
+            "evaluated_samples": 11797,
+            "weighted_mse": 0.10436137918378977,
+            "weighted_data_power": 0.4963730201008525,
+            "weighted_model_power": 0.4763139703822541,
+            "weighted_coherent_model_correlation": 0.8928980435343752,
+            "weighted_model_projection": 0.9115055040296878,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          }
+        }
+      },
+      {
+        "name": "distributed_published_supports",
+        "objective": 0.03943622544814471,
+        "iterations": 37,
+        "image_flux": {
+          "A1": 0.777132189695662,
+          "A2": 0.7385372097637748,
+          "B": 0.24551762441406993,
+          "C": 0.08831268697297483
+        },
+        "validation_metrics": {
+          "training": {
+            "requested_samples": 142606,
+            "evaluated_samples": 140468,
+            "weighted_mse": 0.04620688305464123,
+            "weighted_data_power": 0.41241152853223617,
+            "weighted_model_power": 0.3411069416406337,
+            "weighted_coherent_model_correlation": 0.9429096919446137,
+            "weighted_model_projection": 1.036788614908052,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "tuning_baselines": {
+            "requested_samples": 48084,
+            "evaluated_samples": 47246,
+            "weighted_mse": 0.027030079449010935,
+            "weighted_data_power": 0.3208973490679546,
+            "weighted_model_power": 0.3234623582567261,
+            "weighted_coherent_model_correlation": 0.9580588482415496,
+            "weighted_model_projection": 0.9542526543161269,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "test_baselines": {
+            "requested_samples": 43280,
+            "evaluated_samples": 42584,
+            "weighted_mse": 0.06989788391618237,
+            "weighted_data_power": 0.13786028779627912,
+            "weighted_model_power": 0.09178794787116915,
+            "weighted_coherent_model_correlation": 0.7100671265024473,
+            "weighted_model_projection": 0.8702142027158444,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          },
+          "test_scans": {
+            "requested_samples": 66030,
+            "evaluated_samples": 11797,
+            "weighted_mse": 0.10436160466313989,
+            "weighted_data_power": 0.4963730201008525,
+            "weighted_model_power": 0.47631335553327203,
+            "weighted_coherent_model_correlation": 0.8928977557237661,
+            "weighted_model_projection": 0.9115057985292304,
+            "metric_domain": "Original calibrated visibility domain; forward residual gains included"
+          }
+        }
+      }
+    ],
+    "elapsed_seconds": 50.50902032852173
+  },
+  "code_sha256": {
+    "extended\\solver.py": "6fb2b483d3e0ef929f0a96698909b1b00ff84a4f61d3438cca0c600384c61f3c",
+    "extended\\amplitude_solver.py": "d58d17c1b994130a65648ce3524410c399540b66d9fb0e3a0bd1832f49ae4965",
+    "extended\\data_adapter.py": "99a1b4f675b7229bc67fc121768bc41339fd8a29a3779795465a0205ef201e9d",
+    "injection\\response.py": "f024384314e0215d8022f823262b943465b28afb679e727eb3ec00ddebac8a44"
+  },
+  "limits": [
+    "Primary gains/source were fitted to a declared300k native-sample reservoir, with nested600k stability; full native stream was evaluated, not refitted",
+    "Only a minority of withheld scans have usable interpolated gains; effectively two scans in the independent audit",
+    "Relative noise weights and residuals are not assumed to define calibrated Gaussian significance",
+    "The amplitude family is explicitly assumed and bounded; strongest tested prior selected by training, not measured instrument uncertainty",
+    "No predicted counterpart coordinates entered this source basis, lambda selection, handedness check or gain-prior selection",
+    "No BHSM validation, nondetection limit or physical brightness ratio is claimed by this source-calibration stage",
+    "Historical BASELINE/CONVERGED and associated negative-convention diagnostics are superseded; preserve for audit only"
+  ]
+}

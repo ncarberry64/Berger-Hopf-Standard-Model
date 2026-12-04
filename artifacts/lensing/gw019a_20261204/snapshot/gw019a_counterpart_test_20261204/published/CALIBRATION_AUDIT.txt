@@ -1,0 +1,145 @@
+GW019A: INDEPENDENT AUDIT OF RETRIEVED PIPELINE RADIO PRODUCTS
+4 December 2026
+
+Scope and result
+The separate archive retrieval has now obtained actual GW019A target UVFITS,
+pipeline CLEAN FITS and calibration-table archive. This supersedes any reading
+of the publication-product report as saying no astronomical files are available.
+That report concerns only the paper/source-package search.
+
+These products are real MG0414 observations, but the 2009 pipeline CLEAN map is
+not the 2020 published wide-field image. The UVFITS has applied scalar gain,
+fringe and bandpass corrections, yet has already averaged each 8 MHz IF to one
+channel. It does not establish calibrated linear polarization or a validated
+absolute noise likelihood. A wide-field intensity test is possible only with
+the averaging/instrument response and calibration limitations retained.
+
+Identity verified from actual files
+All inspected primary headers say OBJECT=MG0414 (or MULTI for TASAV),
+OBSERVER=GW019A, DATE-OBS=2008-06-07, EVN/VLBA and epoch 2000. The single-source
+UV file contains 1,319,840 random groups, 8 IFs, four correlations (-1,-2,-3,-4,
+RR/LL/RL/LR), and one averaged spectral channel per IF. Every stored INTTIM is
+1 second. Recorded dates run JD2454624.708339125 to2454625.49720484, roughly
+2008 June7 05:00 through June8 00:55 UTC. Coordinate reference is
+RA=63.6571958333 degrees, DEC=5.57861166667 degrees.
+
+The target UV file's BUNIT remains UNCALIB, but this legacy keyword is not
+evidence that its numbers are wholly uncalibrated: its HISTORY explicitly
+records SPLIT with GAINUSE=3, DOBAND=1, BPVER=1, FG1 editing and calibrated
+weights. Preceding records contain APCAL using measured system-temperature/
+gain tables, parallactic-angle correction, FRING and BPASS. A trustworthy
+interpretation must use the processing history and calibration products,
+not the unit keyword alone. Actual absolute-flux accuracy has not been
+independently established by this inspection.
+
+The public UVDATA file ends at SPLIT on2009-02-11 04:43:45. It does NOT include
+the later target self-calibration recorded in the CLEAN image history.
+It contains only FQ/AN extension tables. The separate TASAV contains
+CL1/2/3, SN1/2, BP, TY, GC, FG, SU and other tables for the original multichannel
+experiment, with one dummy visibility. TASAV is not a full-resolution target
+visibility substitute.
+
+Polarization status
+The pipeline image is Stokes I. Its IMAGR DOPOL=-1. No PCAL, RLDLY or RLDIF
+operation was found in the inspected histories, and every retrieved AN-table
+POLCALA/POLCALB value is zero. Parallactic-angle correction is recorded, but
+that does not by itself determine leakage, cross-hand delay or absolute EVPA.
+The presence of RL/LR records therefore does not authorize a measured BHSM
+mode fraction or a calibrated q-component Stokes vector from these files.
+
+Image size, beam, CLEAN and self-calibration
+The pipeline ICLN image is512 by512 pixels at0.773049mas per pixel, only
+0.3958arcsec wide. It is a single field with zero RASHIFT/DECSHIFT, centered
+near the A2 component in the published coordinate frame. It does not include
+all four macroimages, unlike the2020 figure. A printed/restored image contains
+Jy/beam, not total component flux without beam-area/source integration.
+
+Restoring beam is recorded in HISTORY rather than ordinary BMAJ/BMIN cards:
+  BMAJ=3.0395e-6deg =10.9422mas,
+  BMIN=1.1528e-6deg =4.15008mas,
+  BPA=-31.01deg.
+The final map used NFIELD1, ROBUST0, NITER300 with242 retained CLEAN components,
+and one window spanning pixels6..507 in both axes. Recorded cleaned flux is
+0.743753Jy, peak residual15.1244mJy/beam; image extrema are approximately
+0.289842 and -0.024489Jy/beam. This is not a deeply cleaned published science
+map with a supplied thermal/correlated-noise model.
+
+Target self-calibration used a one-field CLEAN model: first phase-only with
+52 components, then amplitude-and-phase with256 components, two-minute
+intervals. CPARM(2)=-1 records no gain normalization. Both stages report many
+failed solutions (32412 vs16237good;24525 vs11299good). Failure counts alone
+do not prove bad calibration, since unavailable antenna/IF combinations can
+contribute; they do justify inspecting solution coverage. The target source
+model's field limitation and unnormalized amplitude self-calibration mean
+the final image alone cannot guarantee unbiased all-macroimage flux ratios.
+Use the earlier calibrated target UV export for an independent imaging test.
+
+Spectral averaging and bandwidth smearing
+SPLIT history explicitly averaged channels1..16 for each IF. Original channel
+width was0.5MHz; exported width is8MHz. Original intra-IF channels cannot be
+recovered by regridding this averaged file. A rectangular average responds to
+a point source delay tau=u*l+v*m+w*(sqrt(1-l*l-m*m)-1) by
+  A_band = sinc(Delta_nu*tau), sinc(x)=sin(pi*x)/(pi*x),
+where UVW is in seconds and l,m are direction cosines from the correlation
+center. A scalar correction is inadequate for all baselines and source sizes.
+
+check_averaging_response.py uses the actual UVW and positive parallel-hand
+weights as relative weights, under a uniform8MHz-average assumption. It finds
+the following weighted signed point response (not integrated-flux correction):
+  offset             east            north
+  0.05arcsec         0.99944         0.99968
+  0.20arcsec         0.99107         0.99494
+  0.40arcsec         0.96532         0.98036
+  1.00arcsec         0.82236         0.89907
+  1.50arcsec         0.69452         0.82111
+  2.00arcsec         0.60682         0.75110
+At large offsets some long-baseline responses cross through zero. The same
+calculation finds1-second time-averaging response near unity (weighted mean
+>=0.9998688 at the tested offsets), so bandwidth averaging is the main issue
+in these controlled tests. The actual effective IF response can differ when
+channels were flagged or weighted unequally before averaging. These estimates
+are sensitivity diagnostics, not validated corrections for specific q fluxes.
+
+Exported FQ frequency centers follow the actual header1.62699GHz plus
+[0,11.25,19.75,27.25,35.75,43.25,51.75,59.25]MHz. Before SPLIT, IF offsets were
+[0,7.5,16,23.5,32,39.5,48,55.5]MHz with16channels of0.5MHz. The first-IF
+bookkeeping does not look like applying the same3.75MHz mean shift to every
+entry; do not silently invent a replacement axis. A precision reprocessing
+should reconcile this against the original correlation headers. Using the
+archived axis consistently is necessary to reproduce its map.
+
+Quality information owned by the archive
+The PI letter describes fluctuating VLBA recorder weights, a specific procedure
+for removing duplicate cross-correlation passes, anomalously high amplitude
+visibilities and residual anomalies after automatic flagging. It reports
+missing Pt, dead Nt IF4/L, incomplete Yy frequency coverage and a Br IF7 delay
+offset. Existing flags remove some bad data; these notes make assuming that
+all positive weights are exact inverse variances unjustified without empirical
+checks. Baseline/IF/time-split consistency and injection/recovery are appropriate
+before giving counterpart flux upper limits or a detection significance.
+
+Practical limits for the requested counterpart test
+- Register the correlation frame to the published/feature frame using controls;
+  target fringe fitting/self-calibration do not independently preserve absolute
+  astrometry at the level required for an unqualified direct WCS comparison.
+- The small pipeline map can check only its covered field; it cannot exclude
+  B/C counterparts outside its footprint.
+- Re-image/model calibrated UV with sufficient field size and the channel-
+  averaging kernel; use positive absolute model flux and source morphology.
+- Distinguish peak flux density from integrated Gaussian/component flux.
+- Do not use uncalibrated cross-hand data to assert polarization populations.
+- A negative result applies to the declared fixed, equal-emission/throughput
+  counterpart model and its cross-frequency correspondence, not all BHSM.
+
+Records and reproducibility
+CALIBRATION_HEADERS.json contains actual headers, extension inventory and
+source SHA256 values. Some TASAV OBSCODE cards contain null characters; these
+are preserved as unparsed raw cards. No source FITS byte was changed or
+rewritten to fix this metadata. Per-file HISTORY extracts are adjacent.
+AVERAGING_RESPONSE.json contains all calculated attenuation checks.
+audit_calibration.py and check_averaging_response.py reproduce this inspection.
+
+Primary technical reference for bandwidth-smearing interpretation:
+https://science.nrao.edu/facilities/vla/docs/manuals/oss2016A/performance/fov/bw-smearing
+Primary observation/calibration descriptions are the retrieved archive's
+gw019a.his, gw019a.inp.txt and piletter.html and the actual FITS histories.

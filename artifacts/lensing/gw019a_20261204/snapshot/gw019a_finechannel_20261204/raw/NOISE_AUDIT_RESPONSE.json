@@ -1,0 +1,210 @@
+{
+  "scope": "Geometry-only samples from noise-selected data; published four macroimage locations, no counterpart coordinates or measured brightnesses used",
+  "samples": 251,
+  "quadrature": "32x32 Gauss-Legendre over0.5MHz and actual1s integration; exact Earth rotation in fixed uvw basis",
+  "joint_integrand": "exp(2pi i [dnu*(instrument_delay+tau_sky(t)) + nu0*(instrument_rate*t+(tau_sky(t)-tau_sky(0))) + dnu*instrument_rate*t])",
+  "rate_sign": "instrumental PLUS sky rate for the imported physical AIPS exp(+2pi i nu tau_sky) convention",
+  "physical_sign_basis": "Independent AIPS VISDFT caller plus QXXPTS sine accumulation; SHISIN returns positive2pi(l,m,n-1). Obit source trace independently confirms.",
+  "supersedes": "NOISE_AUDIT_RESPONSE_MINUS_SUPERSEDED.json; the older check validated mathematics conditional on a physically incorrect negative sky convention",
+  "factorization_limit": "Root product of channel and time sinc neglects the small dnu*t coupling and Earth-rotation curvature; tested quantitatively here",
+  "equal_hand_injection_assumption": "Unit StokesI source with V=0; differing handresponses would mix nonzeroV into the mean",
+  "root_source_sha256": "f024384314e0215d8022f823262b943465b28afb679e727eb3ec00ddebac8a44",
+  "delay_seconds_abs_quantiles": [
+    1.9604383582053256e-08,
+    8.599432259121075e-08,
+    1.3674300319102944e-07,
+    1.2487892306012328e-06
+  ],
+  "instrument_rate_Hz_abs_quantiles": [
+    0.001312923880574319,
+    0.004758093412929403,
+    0.0085859679987621,
+    0.030355867632741403
+  ],
+  "cases": [
+    {
+      "source_landmark": "A1",
+      "averaging_center": "A1",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        9.07655732761498e-12,
+        2.6958589133615036e-10,
+        1.5219078320713238e-09,
+        9.864465353194267e-08
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        9.078622751879221e-12,
+        2.7036871381050273e-10,
+        1.5276155550234966e-09,
+        1.3457351963268957e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        9.07655732761498e-12,
+        2.6958589133615036e-10,
+        1.5219078320713238e-09,
+        9.864465353194267e-08
+      ]
+    },
+    {
+      "source_landmark": "A2",
+      "averaging_center": "A1",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        2.3942474904055152e-09,
+        2.9451007063641267e-08,
+        5.363425397007865e-08,
+        1.0537271878392205e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        2.3943261131936287e-09,
+        2.9542734831055365e-08,
+        5.390858472076581e-08,
+        1.4700536649324464e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        1.2933620688009501e-06,
+        1.6109576673432874e-05,
+        3.749828815358441e-05,
+        5.3844514678475255e-05
+      ]
+    },
+    {
+      "source_landmark": "B",
+      "averaging_center": "A1",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        1.1669565703264442e-08,
+        1.3575561230487793e-07,
+        2.033826048446226e-07,
+        2.1475366722941146e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        1.1670549127688312e-08,
+        1.3626508495738794e-07,
+        2.0391846404574944e-07,
+        2.1519052609554723e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        7.262416886384061e-06,
+        6.892565449528744e-05,
+        0.00023407782186294398,
+        0.00034286831687400086
+      ]
+    },
+    {
+      "source_landmark": "C",
+      "averaging_center": "A1",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        3.5234634285730187e-08,
+        4.167737156290993e-07,
+        6.603686108931674e-07,
+        7.325687845410948e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        3.5240804056827766e-08,
+        4.1849785558333634e-07,
+        6.715098276465182e-07,
+        7.480431392227078e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        2.5096869039094577e-05,
+        0.00022565378604645167,
+        0.0006192029711114104,
+        0.0009545845211249239
+      ]
+    },
+    {
+      "source_landmark": "A1",
+      "averaging_center": "A2",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        2.6131871145231178e-09,
+        2.92034271937842e-08,
+        5.299502726552555e-08,
+        9.150735912082444e-08
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        2.6147874898203347e-09,
+        2.9251040320611415e-08,
+        5.301927425493908e-08,
+        1.2233604706691076e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        1.2934832336872847e-06,
+        1.611268099504619e-05,
+        3.842178997327872e-05,
+        5.3811469504002134e-05
+      ]
+    },
+    {
+      "source_landmark": "A2",
+      "averaging_center": "A2",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        9.05522089305549e-12,
+        2.6969921620766346e-10,
+        1.5219078201787552e-09,
+        9.864473692504042e-08
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        9.057281462087946e-12,
+        2.704823677543419e-10,
+        1.5276155431326026e-09,
+        1.3457363339965287e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        9.05522089305549e-12,
+        2.6969921620766346e-10,
+        1.5219078201787552e-09,
+        9.864473692504042e-08
+      ]
+    },
+    {
+      "source_landmark": "B",
+      "averaging_center": "A2",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        1.3710872213562367e-08,
+        1.6372623258068358e-07,
+        2.4964780419190753e-07,
+        2.6925982383882907e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        1.3712391140741776e-08,
+        1.6373005419935747e-07,
+        2.5001484636333193e-07,
+        2.693783371638968e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        9.092829704568316e-06,
+        8.157586176779866e-05,
+        0.0002557577954588398,
+        0.00039714044957626997
+      ]
+    },
+    {
+      "source_landmark": "C",
+      "averaging_center": "A2",
+      "samples": 251,
+      "absolute_error_quantiles": [
+        3.5596063299103606e-08,
+        4.430782827188621e-07,
+        7.032356353745574e-07,
+        7.79353657914785e-07
+      ],
+      "relative_error_where_exact_abs_above0p05_quantiles": [
+        3.559819454216474e-08,
+        4.4514823370102224e-07,
+        7.178110248973868e-07,
+        8.021701023039258e-07
+      ],
+      "wrong_instrument_rate_sign_absolute_error_quantiles": [
+        2.674197478719284e-05,
+        0.0002413769560022823,
+        0.0006603276031899066,
+        0.001005391672039776
+      ]
+    }
+  ]
+}

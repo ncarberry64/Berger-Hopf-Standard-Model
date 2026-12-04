@@ -1,0 +1,118 @@
+GW019A / MG0414 LENSING RESEARCH PROGRESS — 4 DECEMBER 2026
+
+Claim class: calibration reproduction, numerical validation and conditional
+prediction testing. This update does not revise the lensing manuscript, frozen
+BHSM forecast, official prediction registry or wider BHSM completion status.
+
+The current contribution is a reproducible route from the original public GW019A
+radio correlations to a correctly oriented, native-channel MG0414 comparison.
+The corrected data comparison does not yet demonstrate the extra BHSM counterpart
+or better predictive performance than the extended-source reference model.
+
+Data and calibration
+--------------------
+All 18 original FITS-IDI files were retrieved from the public JIVE experiment
+GW019A_080607, archive-listed observation DOI 10.48717/f7vn-s471, and verified
+against published MD5 checksums, with SHA256 receipts.
+Their total size is 30,815,000,640 bytes. The data retain 16 channels per IF,
+0.5 MHz channel width and one-second integrations. The original archived CL3,
+BP1 and FG1 tables supply gain/delay/rate, bandpass and flag information.
+
+The calibration implementation was checked against the existing AIPS SPLIT
+reference. A control that reproduces AIPS legacy visibility compression agrees
+over 574,726 positive averaged parallel-hand cells, with pooled relative complex
+RMS 6.0312363e-5. That compression is used only for this control, not on the native
+science stream. Tiny-weight outliers can set a shared old compression scale and
+corrupt healthy channels; preserving native visibilities and weights avoids
+reintroducing that loss. The new stream has 148 chunks and 1,319,414 usable rows.
+
+The independent duplicate audit found 199 repeated time/baseline/frequency keys.
+All have disjoint positive cell support and identical UVW/integration metadata.
+Blanket row deletion would lose good data. Keeping the complementary records
+does not double-count a positively weighted cell.
+
+Noise and physical response
+---------------------------
+Native weights are proportional noise weights, not calibrated Jy^-2 values.
+Disjoint time-triplet checks give central real/imaginary Stokes-I variance
+approximately 2.071e-6 divided by the propagated relative weight. Channel
+correlations and heavy tails are measured; independent-cell Gaussian error bars
+cannot be used as a detection claim. Channel averaging increases effective
+variance by about 21% compared with the diagonal approximation in the audited
+sample. The dominant baselines have different noise scales.
+
+An independent primary-source audit found an important sky-convention error in
+the first forward model. AIPS/UVFITS uses positive physical sky phase
+exp(+2pi*i*(u*l+v*m+w*(n-1))) for positive east/north direction cosines. The original
+FITS-IDI-to-AIPS conversion was correct; the later negative-exponent sky model
+was reflected. Both official AIPS and pinned Obit runtime code establish the
+correction without using BHSM counterpart coordinates.
+
+The corrected averaging kernel adds the sky and measured instrumental delay/rate
+terms. Independent two-dimensional quadrature on actual instrument samples agrees
+to maximum absolute error 7.79e-7. The corrected sign markedly improves the known
+four-image reconstruction. Earlier negative-sign physical counterpart fits, maps
+and flux inferences are explicitly superseded, while the native data and
+calibration reproduction remain valid. The frozen conditional predicted positions
+remain unchanged; their original forecast SHA256 remains
+5320c453e94b8c3928a7c065957843a7d1db04f9dfe2a002f9a38bdb3f99968d.
+
+The general AIPS spherical helper also establishes the adopted w term. A separate
+legacy point-model branch has an opposite w coefficient. Its sensitivity was
+bounded across all native chunks and evaluated on the 600,000-sample subset:
+weighted RMS kernel differences for the known A2, B and C landmarks are about
+0.0279%, 0.6295% and 0.5921% respectively. These are kernel differences, not fitted
+flux uncertainties. Reference-position translation and calibration phase gauge
+remain separate from the resolved handedness question.
+
+Corrected prediction comparison
+-------------------------------
+The extended-source reference fits fixed published source supports and antenna
+phase gains. Regularization is selected from development data; held baselines
+and held scans provide the recorded predictive checks. Fixed counterpart positions
+and two rotated controls are tested with the same estimator family. Software
+injections require a full source-plus-gain refit, because calibration can absorb
+unmodelled source flux. With the corrected H1 estimator, the two higher tested
+injection levels recover 97.23% to 102.25% of the inserted signal. The low A1
+0.07-level case recovers only about 67.8%. These are estimator-response checks,
+not evidence that an astronomical counterpart is present.
+
+On the common held-baseline mask, adding the proposed counterparts changes weighted
+MSE by +0.04695% at 300,000 samples and -0.02755% at 600,000 samples. Both scan-block
+and baseline-block sensitivity ranges include zero. The actual counterpart fit
+does not demonstrate an advantage over the 240-degree rotated control. Thus the
+present comparison supports neither a counterpart detection nor validated BHSM
+superiority. It also supplies no calibrated exclusion or upper limit.
+
+Only two held-scan blocks have evaluable transferred gains, and one contributes
+about 92% of their weight. The held-scan mean is therefore not robust evidence for
+scan generalization. Baseline weights are also concentrated, with effective
+weight concentration equivalent to about four equally weighted baseline blocks.
+This does not establish their independence. Fixed-fit block resampling describes loss
+sensitivity; it is not a full-refit significance calculation.
+
+What remains
+------------
+Complete reference-position and gain/source robustness checks using the known
+four-image geometry; broaden calibration-aware empirical controls and full-refit
+uncertainty treatment; and require a stable held-data advantage before promoting
+the candidate to a validated physical lensing prediction. Do not tune frozen
+counterpart positions against the tested residuals or reinterpret synthetic
+recovery as an astronomical detection. The original q feature is not identified
+at 1.6 GHz, and physical photon-mode populations remain unfixed. I-anchored fitted
+flux is therefore only a conditional reference, not a measurement of q; an actual
+ordinary/q brightness ratio has not been determined.
+
+Reproduction and provenance
+--------------------------
+The small-file snapshot and replay guide are in
+artifacts/lensing/gw019a_20261204/README.txt. PACKET_MANIFEST.json records reviewed
+original file bytes, hashes and supersession classes. EXTERNAL_DATA.json provides
+public archive URLs and exact hashes; the associated paper is Stacey, Lafontaine
+& McKean (2020), DOI 10.1093/mnras/staa494, arXiv:2002.07186. The official archive
+lists observation DOI 10.48717/f7vn-s471. The 31 GB raw data, 6 GB generated chunks, runtime installations
+and third-party source archives are excluded from Git and remain reconstructible.
+
+This packet is based on repository main commit
+7082bd59b71c6d779d85ff9743196a887e74dd36. It preserves the scientific distinction
+between reproducible measurement/inference progress and a validated BHSM result.

@@ -1,0 +1,134 @@
+GW019A: INDEPENDENT REGISTRATION AND PUBLISHED-COMPONENT CHECK
+4 December 2026
+
+Outcome
+The printed 1.6 GHz catalogue can be registered approximately to the earlier
+5 GHz catalogue using the bright core components, without using the predicted
+ordinary counterparts. It does not establish which 1.6 GHz component is q,
+nor supply a complete component census or component flux measurements.
+The ordinary-counterpart positions therefore remain conditional targets for
+a resolved radio image/visibility test, not catalogue nondetections.
+
+Source verification
+Downloaded https://arxiv.org/pdf/2002.07186 as Stacey2020_2002.07186.pdf.
+The complete relevant pages 2 and 3 were rendered and visually inspected.
+Page 3 Table 1 was independently transcribed into STACEY2020_TABLE1.json.
+The table x coordinate is west-positive, as established from its relative
+macroimage geometry and the RA labels in Figure 1. Transform to east/north
+with diag(-1,1); positions are arcseconds relative to component B-I.
+
+Two apparent anomalies occur in the actual PDF, not only HTML conversion:
+- B-IV x is printed -0.72623 arcsec. The B inset shows compact structure on
+  a much smaller scale. This value was preserved and flagged, not silently
+  changed to -0.072623 or another guessed value.
+- C-II and C-IV have almost identical positions (0.04 mas separation), with
+  different formal errors. They are not treated as independent candidates.
+The primary nearest-feature comparison excludes flagged B-IV and duplicated
+C-IV, retaining all original numbers in the source table. This choice has
+no role in choosing a favorable correspondence or registration.
+
+Independent feature correspondence
+Stacey et al. identify I as likely core emission. The Trotter compact features
+p,q,r were named by decreasing brightness, with s extended. Bright p is a
+plausible approximate counterpart of I, r of III, and s of II. The p/I and
+r/III inter-image geometry agrees at roughly 1-2 mas after anchoring Bp to
+B-I. Extended s/II differences reach 6.9 mas. This supports an approximate
+coordinate registration, not a unique cross-frequency physical identity.
+
+The p-q separations in the old catalogue are:
+  A1 2.330 mas; A2 8.974 mas; B 10.968 mas; C 4.220 mas.
+The newer reported synthesized beam is about 7 by 11 mas. Thus I may be a
+frequency-dependent p/q blend; q is not separately tabulated. The 1995-to-2008
+epoch and 5-to-1.6 GHz frequency differences also permit brightness evolution,
+core shift and source-morphology differences. No spectral or temporal model
+was used to turn those possibilities into an invented positional error bar.
+
+Frozen registration
+REGISTRATION_FREEZE.json was written before matching predicted ordinary
+counterparts to the new catalogue. SHA256:
+d0409642a2956287895aea69b222f00df171c027d42a5f33eaecd4289bf5afda
+
+Primary: global_Bp_to_BI
+  theta_new = theta_old - theta_Bp_old.
+No rotation, scale change, shear or lens parameter was fitted.
+
+Retained sensitivity cases:
+  local_p_to_I: theta_new_i=theta_old_i-theta_p_old_i+theta_I_new_i.
+  local_q_to_I: theta_new_i=theta_old_i-theta_q_old_i+theta_I_new_i.
+The latter is an explicit alternative parent identification, not evidence
+that I is q. All three are retained without selecting by counterpart match.
+The local cases preserve each within-macroimage offset and show sensitivity
+to parent assignment. They are not statistical confidence bounds; a real
+core shift or emission change need not lie between them.
+
+Using the primary B anchor, the observed I minus registered p offsets are
+(east,north): A1(+1.343,-0.402), A2(+1.216,-0.906), B(0,0),
+C(+1.856,-0.280) mas. These are substantially larger than the very small
+printed thermal centroid errors. Within-coordinate, shared B-reference and
+cross-epoch systematics are not supplied. Hence the formal errors alone must
+not be used to claim highly significant counterpart exclusion.
+
+Conditional primary counterpart locations
+Using the frozen primary optical model, no recalibration, the ordinary q
+positions relative to the new I cores are (east,north):
+  A1 (-6.513,+35.154) mas
+  A2 (-39.726,-35.145) mas
+  B  (-7.879,+4.225) mas
+  C  (+294.118,+85.786) mas.
+The calculated ordinary/affected flux ratios remain respectively
+1.635,1.983,1.004,5.493 under equal emitted powers and throughput. Those
+ratios were not compared with an observed flux table because none is supplied
+for these VLBI components in Stacey Table 1.
+
+Distances to nearest selected listed components, in mas:
+Registration       A1             A2             B            C
+global_Bp_to_BI     III 14.484     III 38.784     I 8.940      II 300.949
+local_p_to_I       III 14.166     III 37.605     I 8.940      II 302.705
+local_q_to_I       III 13.243     I   44.666     I 2.048      II 302.988
+
+These distances compare predictions with the finite list of components used
+for the published lens model. They are not a complete-image detection test.
+B's two modes are predicted to be separated by only 0.168 mas, well below
+the GW019A beam; nearest-I agreement would not independently detect the
+ordinary mode. A1/A2 predicted locations lie among resolved jet structure,
+so morphology/component assignment must accompany any claimed association.
+C is about 0.3 arcsec east of its parent and its prediction is geometrically
+distinct from every listed C component under all retained registrations.
+The published C inset is only roughly 0.3 arcsec wide, so that predicted
+counterpart may lie outside the inset. Use the full-field data and coverage,
+not absence in the printed zoom, for a limit.
+
+All three optical training-weight sensitivity cases (0,0.1,1 mas added floor)
+and all three registrations are retained in CATALOG_COMPARISON.json. The
+primary model was not replaced by a case that happens to look more favorable.
+Transferring the frozen optical field from 5 to 1.6 GHz additionally assumes
+the relevant response is effectively achromatic and the source feature can
+be identified. Those assumptions remain conditional; the component table
+alone cannot validate them.
+
+How to use actual image data
+1. Verify GW019A target, observing frequency, WCS axis signs and flux units.
+2. Identify B-I from the calibrated image, then carry the published relative
+   positions and frozen target locations into that image frame.
+3. Preserve the primary and local-parent sensitivity locations; propagate
+   measured registration errors rather than optimizing location on a bright
+   residual at a predicted counterpart.
+4. Check field coverage, source extension, restoring/dirty beam, correlated
+   noise and calibration residuals at each target. A declared matched filter
+   or source fit with injection/recovery is needed for a brightness limit.
+5. Distinguish a nearby existing jet knot from a new mode counterpart using
+   frequency, morphology and polarization information where available.
+6. A failure of this conditional profile/occupation/achromatic assignment
+   does not by itself falsify the entire BHSM framework.
+
+Reproduction
+From this directory:
+  C:/Python314/python.exe -B build_registration.py
+  C:/Python314/python.exe -B compare_catalog.py
+The first script recreates the exact table and registration freeze; the second
+asserts its hash before reading and comparing the frozen counterpart record.
+No previous source, frozen lens model, prediction or manuscript was edited.
+
+Primary sources
+Stacey, Lafontaine & McKean: https://arxiv.org/abs/2002.07186
+Trotter, Winn & Hewitt: https://arxiv.org/abs/astro-ph/0001022

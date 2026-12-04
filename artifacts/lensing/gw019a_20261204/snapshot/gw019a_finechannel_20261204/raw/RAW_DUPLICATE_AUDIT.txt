@@ -1,0 +1,29 @@
+GW019A RAW TARGET ROW BOUNDARIES
+2026-12-04
+
+All 18 public files were examined independently of calibration, image data and
+counterpart positions. MG0414 has 3,518,663 raw rows, including 536,356
+autocorrelations. Keys use time rounded to 1 millisecond, baseline and FREQID;
+actual timestamps are half-second centers and rounding changes them by less
+than a microsecond.
+
+There are 3,518,464 unique target keys and 199 repeated-key groups. Each group
+contains exactly two rows. Of these, 178 are cross-correlations and 21 are
+autocorrelations. Every group has exactly equal UVW and integration time.
+
+All 199 repeated keys contain complementary, disjoint positive-weight cells
+across IF/channel/polarization. There are ZERO overlapping positive cells and
+ZERO conflicting positive overlaps. Both rows have positive cells. They are
+pieces of correlation records split at file boundaries, not repeated
+independent measurements that should be averaged.
+
+File-boundary group counts:
+  IDI1/2: 20; IDI2/3: 4; IDI3/4: 17; IDI4/5: 15;
+  IDI7/8: 55; IDI11/12: 3; IDI12/13: 51; IDI14/15: 34.
+
+Correct handling is a lossless cellwise merge of positive-weight support.
+Do not discard the second row at a repeated key. Do not average missing cells
+as zero-intensity measurements. Original files remain unchanged. Full group
+membership, zero-based row indices, per-IF positive-cell counts and geometry
+comparisons are in RAW_DUPLICATE_AUDIT.json; compact membership is also in
+RAW_DUPLICATE_ROW_KEYS.npz. Reproduce with audit_raw_duplicates.py.

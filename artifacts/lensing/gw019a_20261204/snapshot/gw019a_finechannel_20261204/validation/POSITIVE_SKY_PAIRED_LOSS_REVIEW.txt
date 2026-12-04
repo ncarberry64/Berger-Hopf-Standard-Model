@@ -1,0 +1,99 @@
+GW019A CORRECTED PHYSICAL-SKY PAIRED PREDICTIVE LOSS
+2026-12-04
+
+Finding
+-------
+The corrected counterpart fit does not establish a predictive improvement
+over the extended-source H0 model or the rotated-position controls. Changes
+in held-baseline loss are small, cross zero under both block resamplings, and
+the target-versus-H0 mean changes sign when the data subset doubles. This is
+not a detection, a calibrated upper limit, or a claim that BHSM is excluded.
+
+The physical positive AIPS Fourier convention is used in all current fits.
+Old negative-sky loss results are superseded as physical tests. The positive
+convention improves the known-quad fit substantially; that correction alone
+does not establish the extra counterpart component.
+
+Method and checks
+-----------------
+For each stored, fixed gain-plus-sky fit, residuals were reconstructed in the
+ORIGINAL calibrated visibility domain: V - gain_factor * sky_model. Both
+models use exactly the same valid held-out sample intersection and weights.
+Every reconstructed requested/evaluated count and individual weighted MSE
+matches its saved fit metrics. Unit-modulus gain factors and the identity
+corrected_vis * gain_factor = original_vis were checked numerically.
+
+The reported difference is candidate MSE minus reference MSE: negative is
+better. Whole scans and whole baselines were resampled separately 20,000
+times. No fits were repeated in the bootstrap. Thus ranges are conditional
+fixed-model predictive-loss sensitivity estimates, not a full-refit posterior,
+crossed-cluster covariance treatment, significance test, or physical-source
+detection probability. Baselines share antennas and scans can correlate.
+
+300,000-sample fit: held-baseline comparison
+------------------------------------------
+The paired evaluation contains 42,584 native samples, 35 scan blocks and 28
+baseline blocks. H0 weighted MSE is 0.0698978773.
+
+Candidate       Change vs H0       Relative change
+Actual H1        +0.0000328164      +0.04695%
+120deg control   +0.0009054492      +1.29539%
+240deg control   -0.0000167057      -0.02390%
+
+Actual H1 minus H0 block percentile ranges:
+  Scan blocks:     [-0.0001253827, +0.0002471006]
+  Baseline blocks: [-0.0003065917, +0.0005461582]
+
+All held-baseline ranges for both controls versus H0, and actual H1 versus
+each control, also include zero. Actual H1 is slightly worse than the 240deg
+control on both held splits. Two rotated controls are a limited diagnostic,
+not a full search-adjusted empirical-null distribution.
+
+Weight is uneven: the 28 baseline blocks have an effective weight count of
+3.92, with 45.6% in one baseline. The 35 scans have effective count 10.40,
+with 22.2% in one scan. The blocks, not the tens of thousands of cells, govern
+the independence available for these uncertainty diagnostics.
+
+600,000-sample subset sensitivity
+--------------------------------
+The separate 600k fit retains the fixed 300k flux reference. Its paired
+held-baseline evaluation has 85,234 samples, the same 35 scans/28 baselines,
+and H0 MSE 0.0669815091. Actual H1 changes MSE by -0.0000184547 (-0.02755%).
+This small mean changes sign compared with the 300k result.
+
+  Scan-block range:     [-0.0001368881, +0.0001534425]
+  Baseline-block range: [-0.0002647138, +0.0003810205]
+
+The largest baseline now supplies 46.6% of held-baseline weight, with effective
+baseline count 3.81. Leave-one-block-out effects also span both signs.
+
+Held-scan caution
+-----------------
+Actual H1 improves the held-scan mean by 0.10866% at 300k and 0.08303% at 600k.
+But only TWO held-scan blocks have evaluated gains; one carries 92.3% and
+91.9% of weight respectively. These are not defensible scan-generalization
+confidence intervals. The separate baseline-block ranges include zero.
+All requested held scans must not be described as successfully evaluated.
+
+Noise scale context
+-------------------
+An independent triplet-based native Stokes-I audit supplies approximate
+central per-component alpha=2.070952e-6 for variance alpha/weight. Applying
+2*sum(alpha_i)/sum(weight_i) to the exact 600k held-baseline mask gives a
+descriptive central noise MSE contribution about 0.0419-0.0434, or 0.0446-0.0459
+using observed triplet second moments. Observed H0 MSE is 0.06698. Thus noise is
+substantial but does not explain the full residual. The excess is not assigned
+to one cause and not converted to a significance: source mismatch, gain error,
+transferred subset estimates, heavy tails and correlations remain relevant.
+
+Files and reproduction
+----------------------
+paired_predictive_loss.py reproduces the paired metrics, checks, block tables
+and resampling from immutable fit/data files recorded by SHA256.
+POSITIVE_SKY_PAIRED_LOSS.json contains the target and both controls.
+POSITIVE_SKY600K_PAIRED_LOSS.json contains the subset-size sensitivity.
+estimate_noise_contribution.py and POSITIVE_SKY_NOISE_CONTRIBUTION.json contain
+the separate descriptive thermal-contribution calculation.
+
+No calibration, model fit, source data, original prediction or manuscript was
+changed by this independent review.
