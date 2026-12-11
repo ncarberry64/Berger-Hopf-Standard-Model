@@ -4,6 +4,7 @@ import { announceExhibit, followExhibit } from '../lib/exhibit-navigation.ts';
 import { createExhibitSoundtrack } from '../lib/exhibit-soundtrack.ts';
 import { manageSoundtrackSession } from '../lib/soundtrack-session.ts';
 import { startSoundtrackOnInteraction } from '../lib/start-soundtrack.ts';
+import { exhibitSoundtracks } from '../lib/exhibit-soundtracks.mjs';
 
 class AudioStub extends EventTarget {
   src = '';
@@ -141,6 +142,65 @@ test('manual pause and mute survive navigation and session suspension', async ()
   assert.equal(s.neededGestures, 0);
   await s.player.play();
   assert.deepEqual(s.audio.played, ['first.mp3', 'next.mp3']);
+  s.player.dispose();
+});
+
+test('all sixteen exhibit selections retain playback and use their own recording', async () => {
+  const s = setup();
+  const target = new EventTarget();
+  // A direct link can arrive before the soundtrack mounts.
+  announceExhibit(target, exhibitSoundtracks[6].slideId);
+  const stop = followExhibit(target, (slideId) => {
+    s.player.select(
+      exhibitSoundtracks.find((track) => track.slideId === slideId).source,
+    );
+  });
+  await s.player.play();
+  assert.equal(s.audio.src, exhibitSoundtracks[6].source);
+  for (const track of exhibitSoundtracks) {
+    announceExhibit(target, track.slideId);
+    await settle();
+    assert.equal(s.audio.src, track.source, track.slideId);
+    assert.equal(s.audio.played.at(-1), track.source, track.slideId);
+    assert.equal(s.playing, true, track.slideId);
+  }
+  s.player.pause();
+  const plays = s.audio.played.length;
+  for (const track of exhibitSoundtracks)
+    announceExhibit(target, track.slideId);
+  assert.equal(
+    s.audio.played.length,
+    plays,
+    'navigation respects explicit Pause',
+  );
+  assert.equal(s.audio.src, exhibitSoundtracks.at(-1).source);
+  stop();
+  s.player.dispose();
+});
+
+test('Play reloads a failed recording and a different exhibit clears the failed resource', async () => {
+  const s = setup();
+  s.player.select('first.mp3');
+  await s.player.play();
+  s.audio.dispatchEvent(new Event('error'));
+  assert.equal(s.audio.paused, true);
+  assert.equal(s.playing, false);
+  assert.equal(s.audio.loads, 1);
+  await s.player.play();
+  assert.equal(
+    s.audio.loads,
+    2,
+    'a failed media resource must be loaded again',
+  );
+  assert.equal(s.audio.src, 'first.mp3');
+  assert.equal(s.playing, true);
+  s.audio.dispatchEvent(new Event('error'));
+  s.player.select('second.mp3');
+  assert.equal(s.audio.loads, 3);
+  await s.player.play();
+  assert.equal(s.audio.loads, 3, 'select already loaded the new recording');
+  assert.equal(s.audio.src, 'second.mp3');
+  assert.equal(s.playing, true);
   s.player.dispose();
 });
 

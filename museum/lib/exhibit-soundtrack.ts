@@ -28,6 +28,7 @@ export function createExhibitSoundtrack({
   let revision = 0;
   let source = '';
   let pending: Promise<void> | undefined;
+  let reloadOnPlay = false;
 
   function stop() {
     revision++;
@@ -84,9 +85,13 @@ export function createExhibitSoundtrack({
     onChange(true);
   };
   const onPause = () => onChange(false);
+  const onError = () => {
+    reloadOnPlay = true;
+    suspend();
+  };
   audio.addEventListener('play', onPlay);
   audio.addEventListener('pause', onPause);
-  audio.addEventListener('error', suspend);
+  audio.addEventListener('error', onError);
 
   return {
     select(nextSource: string) {
@@ -94,6 +99,7 @@ export function createExhibitSoundtrack({
       const resume = requested && !manuallyPaused && isActive();
       stop();
       source = nextSource;
+      reloadOnPlay = false;
       audio.src = nextSource;
       audio.load();
       if (resume) void attempt().catch(() => {});
@@ -101,6 +107,12 @@ export function createExhibitSoundtrack({
     play() {
       if (disposed) return Promise.resolve();
       manuallyPaused = false;
+      // A media error leaves the element in a failed resource state. A new
+      // visitor Play retries that recording instead of reusing its failure.
+      if (reloadOnPlay) {
+        reloadOnPlay = false;
+        audio.load();
+      }
       return attempt();
     },
     pause() {
@@ -114,7 +126,7 @@ export function createExhibitSoundtrack({
       stop();
       audio.removeEventListener('play', onPlay);
       audio.removeEventListener('pause', onPause);
-      audio.removeEventListener('error', suspend);
+      audio.removeEventListener('error', onError);
     },
   };
 }
