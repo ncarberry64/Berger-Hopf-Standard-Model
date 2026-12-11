@@ -9,7 +9,10 @@ import {
 } from 'react';
 
 import { slides } from '../lib/museum-slides.mjs';
-import { announceExhibit } from '../lib/exhibit-navigation';
+import {
+  announceExhibit,
+  EXHIBIT_START_EVENT,
+} from '../lib/exhibit-navigation';
 import { MuseumSoundtrack } from './museum-soundtrack';
 const aliases: Record<string, string> = {
   top: 'potential',
@@ -110,6 +113,13 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       return true;
     };
     const fromHash = () => navigateFragment(location.hash.slice(1));
+    const startExhibit = (event: Event) => {
+      const slideId = (event as CustomEvent<{ slideId: string }>).detail?.slideId;
+      const index = slides.findIndex(([id]) => id === slideId);
+      if (index < 0) return;
+      go(index, false);
+      history.replaceState(null, '', `#${slides[index][0]}`);
+    };
     const click = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -134,6 +144,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
     fromHash();
     announceExhibit(window, slides[activeIndex.current][0]);
     window.addEventListener('hashchange', fromHash);
+    window.addEventListener(EXHIBIT_START_EVENT, startExhibit);
     document.addEventListener('click', click);
     trackWidth.current = element.clientWidth;
     const updateLayout = () => {
@@ -183,6 +194,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       cancelAnimationFrame(focusFrame);
       cancelAnimationFrame(resizeFrame);
       window.removeEventListener('hashchange', fromHash);
+      window.removeEventListener(EXHIBIT_START_EVENT, startExhibit);
       document.removeEventListener('click', click);
       resize.disconnect();
       element.removeEventListener('scrollend', settled);

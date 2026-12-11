@@ -8,7 +8,7 @@ it is not automatically a solved physical history.
 
 | Display | Evidence and animated quantity |
 | --- | --- |
-| Welcome / electron birth and collision | A 21-second sequence connects a conceptual BHSM electron envelope to the existing conventional electron–positron collision demonstration. A low-angle view shows clear water below a continuously moving waterline, with translucent silver membranes and refracted reflections. The display compresses surface depth for visibility while retaining the shared contact heights and event geometry. Shared waveforms gather into an upright crest; its thickened peak forms a narrow neck, pinches off and settles into pilot-wave motion. The incoming envelopes compress and rupture, re-forming as two irregular muon envelopes while ripples spread from the impact. The daughters wobble and pop in turn, launching further surface ripples that visualize the proposed energy release back into the field. The selected 10 GeV, 58-degree two-body event supplies μ⁻ and μ⁺ with reference masses and conserved four-momentum. Ripple amplitudes are uncalibrated; the animation adds no radiative-energy ledger or physical muon-decay sequence. The channel and angle are inputs, not a BHSM prediction, CMS event or interaction probability. The birth, water, envelopes and timing remain illustrative, without a solved formation or fluid law. The theatre stays free of drawn words and pointers; Play/Pause, Restart, an accessible timeline and motion/visibility guards remain. [Scene](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/app/particle-lifecycle-scene.tsx) · [Existing collision inputs](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/collision-scenarios.ts) · [Kinematic calculation](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/collision-demo.ts). |
+| Welcome / electron birth and collision | A 21-second sequence connects a conceptual BHSM electron envelope to the existing conventional electron–positron collision demonstration. A low-angle view shows clear water below a continuously moving waterline, with translucent silver membranes and refracted reflections. The display compresses surface depth for visibility while retaining the shared contact heights and event geometry. Shared waveforms gather into an upright crest; its thickened peak forms a narrow neck, pinches off and settles into pilot-wave motion. The incoming envelopes compress and rupture, re-forming as two irregular muon envelopes while ripples spread from the impact. The daughters wobble and pop in turn, launching further surface ripples that visualize the proposed energy release back into the field. The selected 10 GeV, 58-degree two-body event supplies μ⁻ and μ⁺ with reference masses and conserved four-momentum. Ripple amplitudes are uncalibrated; the animation adds no radiative-energy ledger or physical muon-decay sequence. The channel and angle are inputs, not a BHSM prediction, CMS event or interaction probability. The birth, water, envelopes and timing remain illustrative, without a solved formation or fluid law. The theatre stays free of drawn words and pointers; Start/Pause, Exhibits, Restart, an accessible timeline and motion/visibility guards remain. [Scene](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/app/particle-lifecycle-scene.tsx) · [Existing collision inputs](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/collision-scenarios.ts) · [Kinematic calculation](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/collision-demo.ts). |
 | Historical Children diagrams · retired from Welcome | S³ parameterization, standing-wave sines with fixed nodes, superposed rotated hexagons. [Equations](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/children-geometry.ts). These are mathematical constructions; BHSM’s identification with reality remains a proposition. |
 | Standard Model block | Selectable reference electric charge and quantum spin. Decorative orbital/rotation markers removed. [CERN overview](https://home.cern/science/physics/standard-model). |
 | Hadrons and nuclei | Quark content, schematic gluon exchange, fixed nucleon counts. No calculated QCD trajectories or rotating nucleus. [DOE](https://www.energy.gov/science/doe-explainsquarks-and-gluons). |
@@ -32,9 +32,10 @@ completion definition and gate ledger govern the claims.
 ## From a proposed electron envelope to a conventional collision
 
 The birth sequence uses one visual surface geometry: the waveforms rise into
-the upright rogue crest, whose thickened peak rounds above a narrowing neck.
-The neck pinches closed and the electron envelope separates, with a short
-recoil before settling into pilot-wave motion. This continuity is an
+the upright rogue crest. Its upper thickness rounds first, while the shoulders
+still feed the growing cap; the lower neck then narrows and pinches closed.
+The electron envelope separates with a small recoil close to the water before
+settling into pilot-wave motion. This continuity is an
 illustrative BHSM construction, not a fluid-dynamics solution or a derived
 electron-creation mechanism.
 
@@ -49,7 +50,9 @@ not a recorded CMS event. The two outgoing products are μ⁻ and μ⁺.
 At impact, the incoming envelopes compress and rupture. Two muon envelopes
 re-form at the encounter and depart along the selected outgoing directions.
 Their outlines wobble visibly out of round, then collapse and pop in turn.
-Each rupture launches ripples from its surface location. In the requested
+Each rupture launches stronger, trailing ripple fronts from its surface
+location. Those fronts deform the same water field that sets bubble contact
+heights and the visible waterline. In the requested
 BHSM picture, these disturbances represent energy released back into the
 field and return the scene to its initial rippling state.
 
@@ -68,17 +71,21 @@ The deeper common-frame exhibit keeps its separately sourced interpretation.
 
 ## Music and presentation timing
 
-The welcome begins paused. Its Play control starts the bubble cycle and the
-exhibit's soundtrack together. The welcome uses Scott Buckley's
+The welcome begins paused. Its Start control starts the bubble cycle and the
+exhibit's soundtrack together. Exhibits opens the common-frame exhibit and
+starts its animation and matching music. Previous and Next remain labeled
+on desktop and mobile. Pausing or scrubbing the welcome affects that scene,
+without disabling motion throughout the museum. The welcome uses Scott Buckley's
 [“Catalyst”](https://www.scottbuckley.com.au/library/catalyst/) under CC BY 4.0,
 a darker, driving orchestral adventure theme at its original playback speed. Narration
 reduces already-playing music to 18%
 of the selected volume, then restores that volume when narration ends or is
-paused. The welcome cycle keeps its independent 21-second presentation pace;
-the music does not set its stage timing. This volume change affects
+paused. The welcome cycle keeps its 21-second presentation pace while following
+elapsed media time during playback; musical beats do not retime its stages.
+This volume change affects
 presentation only.
 
-Music controls remain available in the sticky exhibit navigation for all sixteen exhibits. Once started, the same audio element follows the selected exhibit. Native picker and browser-control focus changes do not stop a still-visible page. Hiding or leaving the page, explicitly pausing, or starting music in another museum tab suspends playback. Explicit Play can retry a failed media load.
+Music controls remain available in the sticky exhibit navigation for all sixteen exhibits. Requested musical and cadence scenes wait for the selected recording to load before continuing, so buffering does not run the animation ahead of the soundtrack. Once started, the same audio element follows the selected exhibit. Native picker and browser-control focus changes do not stop a still-visible page. Hiding or leaving the page, explicitly pausing, or starting music in another museum tab suspends playback. Explicit Play can retry a failed media load.
 
 In music-synchronized exhibits, illustrative motion follows the playing audio
 element's playback position. Stable musical pulses align the comparison

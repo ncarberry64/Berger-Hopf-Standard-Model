@@ -89,11 +89,30 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
       const audio = document.querySelector<HTMLAudioElement>(
         'audio[data-exhibit-music]',
       );
+      // A visitor-started recording may still be loading after navigation.
+      // Hold the existing choreography until this exhibit's media can drive
+      // it; keep independent scientific clocks on their established cadence.
+      if (
+        musicMode !== 'independent' &&
+        audio?.dataset.playbackRequested === 'true' &&
+        (audio.dataset.exhibitMusic !== slideId ||
+          audio.paused ||
+          audio.readyState < 3 ||
+          audio.seeking)
+      ) {
+        clock.suspend();
+        sequence?.suspend();
+        chapters?.suspend();
+        impacts?.suspend();
+        scene.dataset.musicSync = 'waiting';
+        return;
+      }
       const synchronized =
         musicMode !== 'independent' &&
         audio &&
         !audio.paused &&
         !audio.ended &&
+        audio.readyState >= 3 &&
         audio.dataset.exhibitMusic === slideId;
       const mediaSeconds = audio?.currentTime ?? 0;
       const next = clock.tick(

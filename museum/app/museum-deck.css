@@ -53,6 +53,7 @@
   flex-shrink: 0;
 }
 .deck-controls button {
+  flex-shrink: 0;
   padding: 0.7rem 1rem;
   border: 1px solid #685373;
   border-radius: 24px;
@@ -278,8 +279,10 @@
   .deck-controls label {
     flex: 1;
   }
-  .deck-controls button span {
-    display: none;
+  .deck-controls button {
+    padding: 0.65rem 0.6rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
   .deck-controls select {
     font-size: 0.95rem;

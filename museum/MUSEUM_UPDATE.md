@@ -1,5 +1,30 @@
 # Museum content update log
 
+## Natural crest pinch-off and explicit exhibit entry — 11 December 2026
+
+The welcome's water crest gathers a rounded cap before its shoulders close
+into a narrow neck. The residual wave drains inside the shrinking attachment,
+so the cap meets the waterline continuously. A small final recoil pinches the
+bubble free close to the surface. Collision and daughter pops now send stronger
+leading and trailing fronts through the same water field that controls bubble
+contact. The clear-water view, selected collision and 21-second pace remain.
+
+Start launches the welcome scene and Catalyst together. Exhibits opens the
+common-frame tour with Helios, including resuming a previously paused tour.
+Welcome pause and scrubbing no longer disable every exhibit's motion.
+Previous and Next retain their full labels on phones. Musical and cadence
+scenes wait for their requested recording during loading or seeking; the
+existing beat, chapter and collision cues, local inspection pauses and
+independent scientific clocks remain. The welcome follows media elapsed time
+at its authored pace without retiming its stages to musical beats.
+
+Validation: 161 museum tests, 13 focused repository tests, TypeScript, scoped
+lint and the Pages build pass. The existing common-frame markup retains five
+pre-existing accessibility/link lint findings outside the added start listener.
+Browser checks cover cap/neck continuity, collision ripples, Start, paused-tour
+entry through Exhibits, Previous/Next, all sixteen recording handoffs, actual
+media-backed scene timing and readable mobile controls without overflow.
+
 ## Clear-water lifecycle and exhibit music repair — 11 December 2026
 
 The welcome animation uses a bright, low-angle waterline, translucent silver

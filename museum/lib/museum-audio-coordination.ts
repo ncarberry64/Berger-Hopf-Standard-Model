@@ -1,3 +1,5 @@
+import { EXHIBIT_START_EVENT } from './exhibit-navigation.ts';
+
 type MusicAudio = Pick<HTMLAudioElement, 'volume'>;
 type MusicController = {
   play: () => Promise<void>;
@@ -39,6 +41,7 @@ export function coordinateMuseumAudio({
     // No play() here: explicit pause, hidden tabs and suspended sessions win.
   };
   const events = [
+    [EXHIBIT_START_EVENT, playMusic],
     ['bhsm:play-music', playMusic],
     ['bhsm:lifecycle-play', playLifecycle],
     ['bhsm:lifecycle-pause', pauseLifecycle],

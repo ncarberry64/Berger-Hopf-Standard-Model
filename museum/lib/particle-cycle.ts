@@ -225,9 +225,11 @@ export function particleCycleFrame(seconds: number) {
     cycleSmooth((t - 22.8) / 4.2) * incomingFade,
     0,
   );
+  // Only the final neck recoils: the bulb grows out of the crest, rather than
+  // lifting a separate sphere away from the surface during its formation.
   parent.lift =
-    18 * cycleSmooth((t - 27) / 4) * (1 - cycleSmooth((t - 34) / 3));
-  parent.surfaceCoupling = detach * (1 - (parent.lift / 18) * 0.65);
+    6 * cycleSmooth((t - 31) / 3) * (1 - cycleSmooth((t - 34) / 3));
+  parent.surfaceCoupling = detach * (1 - (parent.lift / 6) * 0.35);
   parent.wobble = 0.01 * cycleSmooth((t - 38) / 6);
   parent.squeeze = -0.26 * cycleSmooth((t - 55.5) / 3.5);
   parent.ruptureProgress = incomingRupture;
@@ -384,7 +386,10 @@ export function fluidCrestPoints(frame: ReturnType<typeof particleCycleFrame>) {
     formation: { ...formation, progress: 0 },
     parent: { ...parent, surfaceCoupling: 0 },
   };
-  const capProgress = formation.progress;
+  // The crest rounds first; the lower shoulders keep feeding it until the
+  // narrow neck closes. A single uniform morph made the whole mound shrink
+  // into a ball at once, without a readable fluid bridge below the cap.
+  const capProgress = cycleSmooth((t - 24) / 7.5);
   return Array.from({ length: target.length + 1 }, (_, index) => {
     const point = target[(index + 12) % target.length];
     const u = index / target.length;
@@ -395,7 +400,10 @@ export function fluidCrestPoints(frame: ReturnType<typeof particleCycleFrame>) {
       sourceFrame,
     ).y;
     const endpoint = index === 0 || index === target.length;
-    const blend = endpoint ? formation.progress : capProgress;
+    const angle = ((index + 12) / target.length) * Math.PI * 2;
+    const neckWeight = ((1 + Math.sin(angle)) * 0.5) ** 8;
+    const blend =
+      capProgress * (1 - neckWeight) + formation.progress * neckWeight;
     const x = (sourceX - parent.x) * (1 - blend) + point.x * blend;
     const endpointRetraction = cycleSmooth((t - 33.4) / 0.6);
     const y = endpoint
@@ -425,14 +433,18 @@ export function gatheringWaveHeight(
   frame: ReturnType<typeof particleCycleFrame>,
 ) {
   if (frame.formation.progress >= 1) return 0;
-  const width = 64 - 10 * frame.crest;
-  const edge = Math.exp(-((128 / width) ** 2));
+  // The remaining surface mound drains into the cap inside its narrowing
+  // feet. Keeping its old footprint outside those feet creates two vertical
+  // steps where the waterline meets the forming membrane.
+  const remainder = 1 - frame.formation.progress;
+  const width = (64 - 10 * frame.crest) * remainder;
+  const edge = Math.exp(-(((128 * remainder) / width) ** 2));
   const mound = Math.max(
     0,
     (Math.exp(-(((x - 300) / width) ** 2)) - edge) / (1 - edge),
   );
   const depth = Math.exp(-(((baseY - PARTICLE_SURFACE_Y) / 38) ** 2));
-  return 92 * frame.crest * mound * depth * (1 - frame.formation.progress);
+  return 92 * frame.crest * mound * depth * remainder;
 }
 
 /** Project any water trace through the same field that supplies the birth wave.
@@ -576,21 +588,19 @@ export function particleSurfaceHeight(
     );
     return (
       sum +
-      Math.exp(-(((distance - daughter.ringRadius) / 42) ** 2)) *
-        Math.cos((distance - daughter.ringRadius) * 0.07) *
-        13 *
-        daughter.ringOpacity
+      spreadingWaveHeight(distance, daughter.ringRadius, daughter.ringOpacity, 22)
     );
   }, 0);
   const impactDistance = Math.hypot(
     x - f.impactRipple.x,
     (baseY - f.impactRipple.surfaceY) * 2.5,
   );
-  const impact =
-    Math.exp(-(((impactDistance - f.impactRipple.radius) / 48) ** 2)) *
-    Math.cos((impactDistance - f.impactRipple.radius) * 0.07) *
-    14 *
-    f.impactRipple.opacity;
+  const impact = spreadingWaveHeight(
+    impactDistance,
+    f.impactRipple.radius,
+    f.impactRipple.opacity,
+    25,
+  );
   const pinch = f.formation.pinchRipple;
   const pinchDistance = Math.hypot(x - pinch.x, (baseY - pinch.surfaceY) * 2.5);
   const recoil =
@@ -599,4 +609,27 @@ export function particleSurfaceHeight(
     7 *
     pinch.opacity;
   return baseline + packets + contacts + returning + impact + recoil;
+}
+
+/** A strong leading front followed by two smaller water waves after rupture. */
+function spreadingWaveHeight(
+  distance: number,
+  radius: number,
+  opacity: number,
+  amplitude: number,
+) {
+  return [0, 38, 76].reduce((height, offset, index) => {
+    const front = radius - offset;
+    const birth = cycleSmooth(front / 18);
+    const displacement = distance - Math.max(0, front);
+    return (
+      height +
+      Math.exp(-((displacement / 26) ** 2)) *
+        Math.cos(displacement * 0.075) *
+        amplitude *
+        (1 - index * 0.28) *
+        opacity *
+        birth
+    );
+  }, 0);
 }
