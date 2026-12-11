@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { announceExhibit, followExhibit } from '../lib/exhibit-navigation.ts';
+import {
+  announceExhibit,
+  followExhibit,
+  startExhibit,
+} from '../lib/exhibit-navigation.ts';
+import { coordinateMuseumAudio } from '../lib/museum-audio-coordination.ts';
 import { createExhibitSoundtrack } from '../lib/exhibit-soundtrack.ts';
 import { manageSoundtrackSession } from '../lib/soundtrack-session.ts';
 import { startSoundtrackOnInteraction } from '../lib/start-soundtrack.ts';
@@ -43,6 +48,7 @@ function setup() {
     active: true,
     playing: false,
     neededGestures: 0,
+    requested: false,
   };
   state.player = createExhibitSoundtrack({
     audio: state.audio,
@@ -52,6 +58,9 @@ function setup() {
     },
     onNeedGesture: () => {
       state.neededGestures++;
+    },
+    onRequest: (requested) => {
+      state.requested = requested;
     },
   });
   return state;
@@ -178,6 +187,38 @@ test('all sixteen exhibit selections retain playback and use their own recording
   s.player.dispose();
 });
 
+test('Start and Exhibits select the destination before synchronous music playback', async () => {
+  const s = setup();
+  const target = new EventTarget();
+  let selected;
+  const stopFollowing = followExhibit(target, (slideId) => {
+    selected = slideId;
+    s.player.select(
+      exhibitSoundtracks.find((track) => track.slideId === slideId).source,
+    );
+  });
+  const stopAudio = coordinateMuseumAudio({
+    target,
+    audio: { volume: 0.8 },
+    player: s.player,
+    isLifecycleActive: () => selected === 'potential',
+  });
+  for (const track of exhibitSoundtracks) {
+    s.player.pause();
+    const previousStarts = s.audio.played.length;
+    startExhibit(target, track.slideId);
+    assert.equal(selected, track.slideId);
+    assert.equal(s.audio.played.length, previousStarts + 1);
+    assert.equal(s.audio.played.at(-1), track.source);
+    assert.equal(s.requested, true, 'request is visible before the next frame');
+    assert.equal(s.audio.paused, false, 'play remains within the click gesture');
+    await settle();
+  }
+  stopAudio();
+  stopFollowing();
+  s.player.dispose();
+});
+
 test('Play reloads a failed recording and a different exhibit clears the failed resource', async () => {
   const s = setup();
   s.player.select('first.mp3');
@@ -209,10 +250,13 @@ test('rapid exhibit changes ignore obsolete play rejections and completions', as
   s.audio.deferred = true;
   s.player.select('first.mp3');
   const first = s.player.play().catch(() => {});
+  assert.equal(s.requested, true, 'scene waits while requested audio loads');
   s.player.select('second.mp3');
   s.player.select('third.mp3');
   assert.deepEqual(s.audio.played, ['first.mp3', 'second.mp3', 'third.mp3']);
   s.audio.requests[0].reject(new Error('Aborted old source'));
+  await settle();
+  assert.equal(s.requested, true, 'obsolete failure cannot release the new scene');
   s.audio.start();
   s.audio.requests[2].resolve();
   await settle();
@@ -232,6 +276,7 @@ test('an explicit pause cancels a pending start and blocks late playback', async
   s.player.select('first.mp3');
   const pending = s.player.play();
   s.player.pause();
+  assert.equal(s.requested, false, 'explicit pause releases pending media intent');
   s.player.select('second.mp3');
   s.audio.start();
   s.audio.requests[0].resolve();

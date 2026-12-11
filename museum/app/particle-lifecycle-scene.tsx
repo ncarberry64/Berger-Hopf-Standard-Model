@@ -71,12 +71,14 @@ function Ripple({
   radius,
   opacity = 1,
   frame,
+  strength = 1,
 }: {
   x: number;
   y: number;
   radius: number;
   opacity?: number;
   frame?: Frame;
+  strength?: number;
 }) {
   if (radius < 2 || opacity < 0.002) return null;
   const path = pathThrough(
@@ -99,11 +101,11 @@ function Ripple({
       <path
         d={path}
         stroke="#31576d"
-        strokeWidth="2.8"
-        opacity=".34"
+        strokeWidth={2.8 * strength}
+        opacity={Math.min(0.6, 0.34 * strength)}
         transform="translate(0 1.4)"
       />
-      <path d={path} stroke="#ffffff" strokeWidth="1.1" opacity=".9" />
+      <path d={path} stroke="#ffffff" strokeWidth={1.1 * strength} opacity=".9" />
     </g>
   );
 }
@@ -112,20 +114,26 @@ function SpreadingRipples({
   y,
   radius,
   opacity,
+  frame,
+  strength = 1,
 }: {
   x: number;
   y: number;
   radius: number;
   opacity: number;
+  frame: Frame;
+  strength?: number;
 }) {
   return (
     <g>
-      {[0, 18, 38, 60].map((offset, index) => (
+      {[0, 38, 76].map((offset, index) => (
         <Ripple
           key={index}
           x={x}
           y={y}
           radius={radius - offset}
+          frame={frame}
+          strength={strength}
           opacity={
             opacity *
             (1 - index * 0.17) *
@@ -630,18 +638,18 @@ export function LifecycleDrawing({
         ))}
         <SpreadingRipples
           x={f.formation.pinchRipple.x}
-          y={surfaceY(
-            f.formation.pinchRipple.x,
-            f.formation.pinchRipple.surfaceY,
-          )}
+          y={f.formation.pinchRipple.surfaceY}
           radius={f.formation.pinchRipple.radius}
           opacity={f.formation.pinchRipple.opacity}
+          frame={f}
         />
         <SpreadingRipples
           x={f.impactRipple.x}
-          y={surfaceY(f.impactRipple.x)}
+          y={f.impactRipple.surfaceY}
           radius={f.impactRipple.radius}
           opacity={f.impactRipple.opacity}
+          frame={f}
+          strength={1.45}
         />
         {f.eventReveal > 0 &&
           collisionEvent.outgoing.map((product, index) => {
@@ -698,9 +706,11 @@ export function LifecycleDrawing({
           <SpreadingRipples
             key={index}
             x={body.x}
-            y={visibleBody(body).contactY}
+            y={body.surfaceY}
             radius={body.ringRadius}
             opacity={body.ringOpacity}
+            frame={f}
+            strength={1.3}
           />
         ))}
         {bodies.map(({ body, id, formation }) => (

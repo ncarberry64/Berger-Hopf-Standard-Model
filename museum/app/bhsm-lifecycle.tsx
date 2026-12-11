@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScienceConsole, useSceneClock } from './science-console';
 import { lifecycleFrame, lifecycleOffset } from '../lib/lifecycle-tour';
+import { EXHIBIT_START_EVENT } from '../lib/exhibit-navigation';
 
 const stages = [
   { name: 'Excitation', verb: 'A disturbance propagates.', question: 'What carries the signal?', text: 'In Norman’s BHSM interpretation, a propagating excitation is the lowest envelope regime. A photon supplies a signal example; this description does not assign it a nonzero invariant rest mass.' },
@@ -176,6 +177,14 @@ export function BHSMLifecycle({ motion, setMotion }: { motion: boolean; setMotio
   const { ref, time } = useSceneClock(motion && tour);
   const position = anchor.offset + (tour ? Math.max(0, time - anchor.time) : 0);
   const { stage, scale, progress, daughtersVisible } = lifecycleFrame(position);
+  useEffect(() => {
+    const start = (event: Event) => {
+      if ((event as CustomEvent<{ slideId: string }>).detail?.slideId === 'bhsm-lifecycle')
+        setTour(true);
+    };
+    window.addEventListener(EXHIBIT_START_EVENT, start);
+    return () => window.removeEventListener(EXHIBIT_START_EVENT, start);
+  }, []);
   const hold = (nextScale: number, nextStage: number) => {
     setAnchor({ offset: lifecycleOffset(nextScale, nextStage, .85), time });
     setTour(false);

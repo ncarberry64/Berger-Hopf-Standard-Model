@@ -116,7 +116,7 @@ test('particles stay on the water except for the brief birth pinch-off', () => {
       );
       if (b.lift > 0) {
         assert.equal(b, frame.parent);
-        assert.ok(t >= 27 && t < 37 && b.lift <= 18);
+        assert.ok(t >= 31 && t < 37 && b.lift <= 6);
       }
       assert.ok(
         Math.abs(
@@ -130,7 +130,8 @@ test('particles stay on the water except for the brief birth pinch-off', () => {
       );
     }
   }
-  assert.equal(frameAt(34).parent.lift, 18);
+  assert.equal(frameAt(30).parent.lift, 0);
+  assert.equal(frameAt(34).parent.lift, 6);
   assert.ok(frameAt(35.5).parent.lift > 0);
   assert.equal(frameAt(37).parent.lift, 0);
   const coupled = frameAt(46);
@@ -352,7 +353,18 @@ test('the upright neck narrows, retracts and joins the briefly separated closed 
         point.y -
         frame.parent.y;
       if (t <= 33.4) assert.ok(Math.abs(separation) < 1e-9);
-      else assert.ok(separation >= 0 && separation <= 18 + 1e-9);
+      else assert.ok(separation >= 0 && separation <= 6 + 1e-9);
+      if (t <= 33.4) {
+        const waterline = particleSurfacePoint(
+          point.x + frame.parent.x,
+          344,
+          frame,
+        );
+        assert.ok(
+          Math.abs(waterline.y - point.y - frame.parent.y) < 1e-8,
+          'the remaining gathering wave must not leave a step at a narrowing foot',
+        );
+      }
     }
   }
   const before = frameAt(33.9999),
@@ -391,6 +403,21 @@ test('the upright neck narrows, retracts and joins the briefly separated closed 
       after.parent.squeeze,
     ),
   );
+});
+
+test('the crest has a rounded bulb above a narrower attached neck before recoil', () => {
+  const frame = frameAt(31);
+  const points = fluidCrestPoints(frame);
+  const neckWidth = points.at(-1).x - points[0].x;
+  const bulbWidth =
+    Math.max(...points.map((p) => p.x)) - Math.min(...points.map((p) => p.x));
+  assert.ok(neckWidth < bulbWidth * 0.45, 'the cap must round before neck release');
+  assert.ok(bulbWidth > frame.parent.r * 1.95);
+  assert.equal(frame.parent.lift, 0, 'the gathering crest must not float away');
+  for (const end of [points[0], points.at(-1)]) {
+    const surface = 344 - surfaceAt(frame.parent.x + end.x, 344, frame);
+    assert.ok(Math.abs(frame.parent.y + end.y - surface) < 1e-9);
+  }
 });
 
 test('the open fluid cap does not cross itself as its base narrows', () => {
@@ -457,9 +484,21 @@ test('pinch-off, collision and daughter pops drive the shared surface waves', ()
     Math.abs(
       particleSurfaceHeight(x, 344, impact) -
         particleSurfaceHeight(x, 344, quietImpact),
-    ) > 6,
+    ) > 18,
   );
   assert.ok(frameAt(63).impactRipple.radius > impact.impactRipple.radius);
+  const train = frameAt(62);
+  const quietTrain = {
+    ...train,
+    impactRipple: { ...train.impactRipple, opacity: 0 },
+  };
+  for (const offset of [0, 38, 76]) {
+    const waveX = train.impactRipple.x + train.impactRipple.radius - offset;
+    assert.ok(
+      surfaceAt(waveX, 344, train) - surfaceAt(waveX, 344, quietTrain) > 5,
+      'the collision must leave trailing water waves behind its leading front',
+    );
+  }
   const pinch = frameAt(35);
   const quietPinch = {
     ...pinch,
@@ -491,7 +530,7 @@ test('pinch-off, collision and daughter pops drive the shared surface waves', ()
       Math.abs(
         surfaceAt(p.x + p.ringRadius, p.surfaceY, returning) -
           surfaceAt(p.x + p.ringRadius, p.surfaceY, quiet),
-      ) > 10,
+      ) > 16,
     );
   }
 });

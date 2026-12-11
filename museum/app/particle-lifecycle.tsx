@@ -5,7 +5,11 @@ import { useSceneClock } from './use-scene-clock';
 import { ExhibitReview } from './exhibit-review';
 import { MuseumVisitorGuide } from './museum-visitor-guide';
 import { MuseumEvidenceGuide } from './museum-evidence-guide';
-import { followExhibit } from '../lib/exhibit-navigation';
+import {
+  EXHIBIT_START_EVENT,
+  followExhibit,
+  startExhibit,
+} from '../lib/exhibit-navigation';
 import {
   PARTICLE_CYCLE_SECONDS,
   particleCycleFrame,
@@ -28,7 +32,7 @@ export function ParticleLifecycle({
     running,
     Infinity,
     0.05,
-    'independent',
+    'cadence',
     undefined,
     undefined,
     undefined,
@@ -47,9 +51,17 @@ export function ParticleLifecycle({
     };
     const stopFollowing = followExhibit(window, (slideId) => {
       // The destination exhibit owns its soundtrack; only reset this scene's
-      // button so returning to it requires one explicit Play gesture.
+      // button so returning to it requires one explicit Start gesture.
       if (slideId !== 'potential') setPlaying(false);
     });
+    const start = (event: Event) => {
+      const slideId = (event as CustomEvent<{ slideId: string }>).detail?.slideId;
+      // Start and Exhibits are explicit motion gestures, including when the
+      // device prefers reduced motion or a previous exhibit was paused.
+      setMotion(true);
+      setPlaying(slideId === 'potential');
+    };
+    window.addEventListener(EXHIBIT_START_EVENT, start);
     // Native exhibit pickers and browser controls can blur a still-visible page.
     // Pause only when the visitor actually leaves the page.
     window.addEventListener('pagehide', pauseWhenAway);
@@ -57,13 +69,14 @@ export function ParticleLifecycle({
     return () => {
       window.removeEventListener('pagehide', pauseWhenAway);
       document.removeEventListener('visibilitychange', visibility);
+      window.removeEventListener(EXHIBIT_START_EVENT, start);
       stopFollowing();
     };
-  }, []);
+  }, [setMotion]);
 
   function pause() {
     setPlaying(false);
-    setMotion(false);
+    // Pause this scene without silently disabling every other exhibit.
     window.dispatchEvent(new Event('bhsm:lifecycle-pause'));
   }
   function seek(next: number) {
@@ -73,10 +86,7 @@ export function ParticleLifecycle({
   function togglePlayback() {
     if (running) pause();
     else {
-      setPlaying(true);
-      setMotion(true);
-      // Dispatch inside the visitor gesture so music can begin on mobile.
-      window.dispatchEvent(new Event('bhsm:lifecycle-play'));
+      startExhibit(window, 'potential');
     }
   }
 
@@ -131,10 +141,18 @@ export function ParticleLifecycle({
             aria-label={
               running
                 ? 'Pause particle lifecycle and music'
-                : 'Play particle lifecycle with music'
+                : 'Start particle lifecycle with music'
             }
           >
-            {running ? 'Pause' : 'Play'}
+            {running ? 'Pause' : 'Start'}
+          </button>
+          <button
+            className="particle-exhibits"
+            type="button"
+            onClick={() => startExhibit(window, 'bhsm-lifecycle')}
+            aria-label="Exhibits: start the tour with music"
+          >
+            Exhibits <span aria-hidden="true">→</span>
           </button>
           <label className="sr-only" htmlFor={`${prefix}-progress`}>
             Explore the {PARTICLE_CYCLE_SECONDS}-second cycle

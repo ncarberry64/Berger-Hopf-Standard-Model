@@ -16,11 +16,13 @@ export function createExhibitSoundtrack({
   isActive,
   onChange,
   onNeedGesture,
+  onRequest,
 }: {
   audio: Player;
   isActive: () => boolean;
   onChange: (playing: boolean) => void;
   onNeedGesture: () => void;
+  onRequest?: (requested: boolean) => void;
 }) {
   let disposed = false;
   let manuallyPaused = false;
@@ -30,10 +32,15 @@ export function createExhibitSoundtrack({
   let pending: Promise<void> | undefined;
   let reloadOnPlay = false;
 
+  function request(value: boolean) {
+    requested = value;
+    onRequest?.(value);
+  }
+
   function stop() {
     revision++;
     pending = undefined;
-    requested = false;
+    request(false);
     audio.pause();
     onChange(false);
   }
@@ -46,7 +53,7 @@ export function createExhibitSoundtrack({
 
   function attempt(): Promise<void> {
     if (disposed || manuallyPaused || !isActive()) return Promise.resolve();
-    requested = true;
+    request(true);
     if (pending) return pending;
     const attemptRevision = ++revision;
     let result: Promise<void>;
@@ -65,7 +72,7 @@ export function createExhibitSoundtrack({
       (error: unknown) => {
         if (attemptRevision === revision && !disposed) {
           pending = undefined;
-          requested = false;
+          request(false);
           onChange(false);
           if (!manuallyPaused) onNeedGesture();
         }

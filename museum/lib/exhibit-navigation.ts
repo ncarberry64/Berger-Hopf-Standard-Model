@@ -1,4 +1,5 @@
 export const EXHIBIT_CHANGE_EVENT = 'bhsm:exhibit-change';
+export const EXHIBIT_START_EVENT = 'bhsm:exhibit-start';
 
 // Retain the latest selection so a subscriber also sees navigation that happened
 // before its effect mounted (including initial deep links).
@@ -9,6 +10,14 @@ export function announceExhibit(target: EventTarget, slideId: string) {
   selections.set(target, slideId);
   target.dispatchEvent(
     new CustomEvent(EXHIBIT_CHANGE_EVENT, { detail: { slideId } }),
+  );
+}
+
+/** Select the correct recording before starting it inside the visitor gesture. */
+export function startExhibit(target: EventTarget, slideId: string) {
+  announceExhibit(target, slideId);
+  target.dispatchEvent(
+    new CustomEvent(EXHIBIT_START_EVENT, { detail: { slideId } }),
   );
 }
 

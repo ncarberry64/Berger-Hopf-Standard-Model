@@ -28,6 +28,11 @@ export function MuseumSoundtrack() {
       audio,
       isActive,
       onChange: setPlaying,
+      // Publish immediately, including while a new exhibit's recording loads.
+      // Scene clocks can then wait for audio without advancing ahead of it.
+      onRequest: (requested) => {
+        audio.dataset.playbackRequested = String(requested);
+      },
       // Only an explicitly requested music action can start or retry playback.
       onNeedGesture: () => {},
     });
