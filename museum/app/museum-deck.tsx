@@ -273,6 +273,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
             </a>
           ))}
         </nav>
+        <MuseumSoundtrack />
         <div className="deck-progress" aria-hidden="true">
           <i style={{ width: `${((active + 1) / slides.length) * 100}%` }} />
         </div>
@@ -334,7 +335,6 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
         {children}
       </section>
       {/* oxlint-enable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
-      <MuseumSoundtrack />
       <span className="sr-only" aria-live="polite">
         {slides[active][1]}, exhibit {active + 1} of {slides.length}
       </span>

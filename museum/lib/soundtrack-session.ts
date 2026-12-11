@@ -65,14 +65,16 @@ export function manageSoundtrackSession({
     const data = (event as MessageEvent).data;
     if (data?.type === 'playing' && data.owner !== owner) suspend();
   };
-  windowTarget.addEventListener('blur', suspend);
+  // Native pickers and browser chrome can take focus while the exhibit stays
+  // visible. Only suspend a blurred window when the page is actually inactive.
+  windowTarget.addEventListener('blur', visibility);
   windowTarget.addEventListener('pagehide', suspend);
   documentTarget.addEventListener('visibilitychange', visibility);
   channel?.addEventListener('message', message);
 
   return () => {
     disposed = true;
-    windowTarget.removeEventListener('blur', suspend);
+    windowTarget.removeEventListener('blur', visibility);
     windowTarget.removeEventListener('pagehide', suspend);
     documentTarget.removeEventListener('visibilitychange', visibility);
     channel?.removeEventListener('message', message);

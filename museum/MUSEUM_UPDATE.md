@@ -1,5 +1,29 @@
 # Museum content update log
 
+## Clear-water lifecycle and exhibit music repair — 11 December 2026
+
+The welcome animation uses a bright, low-angle waterline, translucent silver
+envelopes and cyan water with changing refracted light. The reference image
+informs this original rendering; it is not included as an image asset.
+Surface depth is compressed for the view while birth, pinch-off, pilot waves,
+the two-body collision and sequential rupture ripples retain their geometry
+and 21-second presentation pace. The scientific scope remains unchanged.
+
+Music controls are reachable in the sticky exhibit navigation throughout the
+sixteen exhibits. Playback distinguishes temporary focus changes from actually
+leaving the page, follows the selected exhibit and allows a failed load to be
+retried with Play. Explicit pause, hidden-page and cross-tab ownership guards
+remain. Existing song selections, recordings, cues and narration are retained.
+
+Validation: 159 museum tests and 13 museum repository tests pass, along with
+TypeScript, scoped lint and the Pages production build. All sixteen local
+recordings match their metadata and cue hashes; every deployed MP3 returns
+the correct audio length and supports byte-range streaming. Browser checks
+confirm all sixteen exhibit-to-track selections, continued playback through
+the mobile native picker, intentional Pause and Mute across navigation, and
+reachable controls without horizontal overflow at 375 pixels. Clear-water
+formation, pilot travel, rupture and return were inspected on desktop/mobile.
+
 ## Continuous flowing water and an adventure soundtrack — 28 November 2026
 
 The welcome cycle now takes 21 seconds, about 14% faster than the previous

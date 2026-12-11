@@ -86,6 +86,21 @@ test('late playback cannot start while the museum is inactive', async () => {
   s.dispose();
 });
 
+test('a native picker or browser control taking focus does not stop a visible exhibit', async () => {
+  const s = session();
+  await s.players[0].play();
+  s.windowTarget.dispatchEvent(new Event('blur'));
+  assert.equal(s.playing, true);
+  assert.equal(s.players[0].paused, false);
+  assert.equal(s.suspensions, 0);
+  // Actually leaving the page still cancels playback, even without a preceding
+  // visibility event (as can happen during mobile navigation).
+  s.windowTarget.dispatchEvent(new Event('pagehide'));
+  assert.equal(s.players[0].paused, true);
+  assert.equal(s.suspensions, 1);
+  s.dispose();
+});
+
 test('starting another track stops the prior track without marking playback stopped', async () => {
   const s = session();
   await s.players[0].play();

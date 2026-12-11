@@ -50,10 +50,12 @@ export function ParticleLifecycle({
       // button so returning to it requires one explicit Play gesture.
       if (slideId !== 'potential') setPlaying(false);
     });
-    window.addEventListener('blur', pauseWhenAway);
+    // Native exhibit pickers and browser controls can blur a still-visible page.
+    // Pause only when the visitor actually leaves the page.
+    window.addEventListener('pagehide', pauseWhenAway);
     document.addEventListener('visibilitychange', visibility);
     return () => {
-      window.removeEventListener('blur', pauseWhenAway);
+      window.removeEventListener('pagehide', pauseWhenAway);
       document.removeEventListener('visibilitychange', visibility);
       stopFollowing();
     };
