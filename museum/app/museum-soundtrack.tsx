@@ -21,7 +21,9 @@ export function MuseumSoundtrack() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    const isActive = () => !document.hidden && document.hasFocus();
+    // A native exhibit picker can temporarily own focus on mobile. Visibility,
+    // page departure and the shared session determine when music must stop.
+    const isActive = () => !document.hidden;
     const player = createExhibitSoundtrack({
       audio,
       isActive,
@@ -107,7 +109,7 @@ export function MuseumSoundtrack() {
         <Music2 />
       </div>
       <div className="soundtrack-copy" aria-live="polite" aria-atomic="true">
-        <small>
+        <small className="sr-only">
           Exhibit music · {trackIndex + 1}/{exhibitSoundtracks.length}
         </small>
         <strong title={track.title}>{track.title}</strong>
