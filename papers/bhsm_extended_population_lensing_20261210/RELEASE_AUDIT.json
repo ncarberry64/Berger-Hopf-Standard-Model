@@ -1,0 +1,77 @@
+{
+  "audit_date": "2026-12-11",
+  "checks": {
+    "archive_screen": {
+      "docx_files": 8,
+      "leaf_files": 278,
+      "meaning": "No full third-party papers, credential patterns, private correspondence or raw private-reasoning markers detected; DOCX comments empty and no tracked revisions",
+      "nested_zip_members": 2,
+      "pdf_files": 14,
+      "result": "no findings requiring removal",
+      "total_members_including_nested_archives": 280
+    },
+    "citation_metadata": {
+      "meaning": "Top-level and preferred-citation field names and work types checked against official CFF 1.2.0 schema; required fields present. Full third-party YAML/schema validator not installed.",
+      "result": "pass for field/type review",
+      "schema": "https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json"
+    },
+    "deterministic_materialization": {
+      "method": "Construct metadata twice and compare bytes; write complete folder twice and compare complete hash maps",
+      "result": "pass"
+    },
+    "duplicate_sources": {
+      "meaning": "Final Downloads base PDF/DOCX match (1) duplicate copies",
+      "result": "pass"
+    },
+    "forbidden_claims": {
+      "meaning": "Metadata confines results to conditional standard-GR calculations; no detection, established dominant abundance, viable formation history or broader-framework validation claimed",
+      "result": "pass"
+    },
+    "frozen_integrity": {
+      "meaning": "Three scientific artifacts match pre-recorded hashes; all three ZIP containers pass integrity checks; no archived file edited",
+      "result": "pass"
+    },
+    "manuscript_identity": {
+      "meaning": "Final documents copied without edits or re-rendering; public correspondence address is author-approved",
+      "pdf_pages": 31,
+      "result": "pass"
+    },
+    "precision": {
+      "meaning": "Scientific bytes unchanged; numerical precision not recomputed",
+      "result": "pass for byte preservation"
+    },
+    "provenance_paths": {
+      "meaning": "Historical /workspace/scratch/ and /home/agent/ provenance; no personal Windows paths found",
+      "result": "retained"
+    },
+    "public_readiness": {
+      "meaning": "Version and availability distinctions, scoped rights and third-party attribution included",
+      "result": "pass for reviewed contents"
+    },
+    "release_checksums_and_links": {
+      "meaning": "11 SHA256SUMS entries, 10 FILES inventory entries and relative Markdown links verified before final archive construction.",
+      "result": "pass"
+    },
+    "rights_integrity": {
+      "meaning": "Rights notices byte-identical to repository-root originals",
+      "result": "pass"
+    },
+    "status": {
+      "meaning": "Final manuscript, frozen research, historical versions and draft-reserved DOI distinguished",
+      "result": "pass"
+    }
+  },
+  "inventory_conventions": {
+    "FILES.json": "Every release file except FILES.json and SHA256SUMS.txt.",
+    "SHA256SUMS.txt": "Every release file except itself."
+  },
+  "limits": [
+    "No repository-wide physics tests or numerical reruns performed.",
+    "No new visual page review; finalized manuscript copied byte-for-byte.",
+    "Focused screening does not prove absence of every possible sensitive datum.",
+    "Zenodo publication and GitHub push require separate verification by publisher."
+  ],
+  "schema_version": "1.0",
+  "scope": "Package integrity and focused archive suitability; not independent numerical or scientific validation",
+  "status": "packaging checks completed; public-host availability verified separately"
+}
