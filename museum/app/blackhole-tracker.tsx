@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ScienceConsole, useSceneClock } from './science-console';
 import { REPOSITORY } from './exhibits';
 import { EinsteinRingTour } from './einstein-ring-tour';
+import { QuietHalo, HaloPaper } from './quiet-halo';
 import {
   trackerCenter,
   trackerExample,
@@ -62,12 +63,18 @@ export function BlackholeTracker({
   return (
     <ScienceConsole
       id="blackhole-tracker"
-      number="07"
-      label="Blackhole Tracker · BHSM lensing"
-      title="Follow the lens. Test the interpretation."
+      number="08"
+      label="Blackhole Tracker · Galactic lensing"
+      title="A halo of quiet black holes"
+      introAfter={4}
       intro="Blackhole Tracker reconstructs a compact configuration’s effective mass, position and motion from resolved image pairs, magnification ratios and time delays, with the supplied full measurement covariance. Its BHSM description interprets this same exterior response once."
       accent="cyan"
     >
+      <QuietHalo motion={motion} setMotion={setMotion} />
+      <HaloPaper />
+      <h4 className="tracker-lens-title">
+        Follow the lens. Test the interpretation.
+      </h4>
       <EinsteinRingTour motion={motion} setMotion={setMotion} />
       <div className="tracker-theatre" ref={ref}>
         <div className="tracker-scene">

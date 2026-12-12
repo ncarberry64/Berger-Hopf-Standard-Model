@@ -12,6 +12,7 @@ import './exhibit-review.css';
 import './evidence-features.css';
 import './phone-experience.css';
 import './blackhole-tracker.css';
+import './quiet-halo.css';
 import './einstein-ring-tour.css';
 import './bhsm-lifecycle.css';
 // Global exhibit styles must load with the layout so static Pages exports

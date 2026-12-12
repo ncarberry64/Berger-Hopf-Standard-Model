@@ -1,7 +1,8 @@
 # What drives the museum animations
 
-Welcome electron lifecycle and white-hole visual updated 28 November 2026; other entries reviewed
-23 October 2026. Animation speed is a presentation choice unless
+The galactic halo scene was added on 12 December 2026. The Welcome lifecycle
+and white-hole visual were updated on 28 November 2026. Other entries were
+reviewed on 23 October 2026. Animation speed is a presentation choice unless
 an explicit physical readout says otherwise. Motion can reveal a mathematical
 construction, traverse measured records, or explain an established mechanism;
 it is not automatically a solved physical history.
@@ -28,6 +29,35 @@ it is not automatically a solved physical history.
 
 No animation promotes an open physical claim. The original sources, existing
 completion definition and gate ledger govern the claims.
+
+## Quiet black holes in a galactic halo
+
+Exhibit 8 opens with a possible history. Some lower-mass stellar material escapes
+while bound material returns to the rotating disk. Launch speed and direction
+help determine which path it takes. Quiet black holes accumulate on inclined
+orbits above and below the disk. Smaller newcomers outnumber the older, larger
+remnants in this illustration. An older remnant merges with two smaller
+companions in succession, losing energy to gravitational waves. The ages,
+paths and encounters are illustrative.
+
+Norman P. Carberry’s [10 December 2026 preprint](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/b03f1acdc553fa69c9c66861e8973acf93a079f1/papers/bhsm_extended_population_lensing_20261210/manuscript/BHSM_Lensing_Manuscript_MDPI_Final_2026-12-10.pdf)
+asks how a quiet population would affect lensing at fixed mean gravity. Its
+spherical model omits disk rotation and binaries. For reference image D,
+Table 4 assigns 1% of the central population’s mass to black holes, assumes
+black hole masses of 5–50 solar masses and uses a Gaussian background source
+with a half-light radius of 3.053 parsecs.
+
+| Share of extended mass in black holes | Root-mean-square fractional flux scatter |
+| --- | --- |
+| 0% | 0.1320% |
+| 10% | 0.4061% |
+| 50% | 0.8689% |
+| 100% | 1.2217% |
+
+The scatter compares different realizations of the same model. It does not
+measure variability over time or establish how many black holes a galaxy
+contains. The Einstein ring and moving-lens tracker below use separate
+single-lens examples.
 
 ## From a proposed electron envelope to a conventional collision
 
@@ -157,8 +187,8 @@ event. The first silent visit keeps the original eight-second tour. No
 cross-section, event probability or collision kinematics depends on these cues.
 
 Exhibit 8 uses Scott Buckley's `Solace`, with calm strings, synth, piano and
-glass marimba. Its measured waveform paces the lensing presentation; its
-annotated Einstein ring still stops at exact alignment for inspection.
+glass marimba. Its measured swells pace the halo sequence and the lensing
+presentation. The Einstein ring stops at exact alignment for inspection.
 
 Common Frame, Matter, the original cosmology proposal and CMS chart morphs have narrative pacing
 that follows waveform swells; their scene changes are not claimed to fall on
