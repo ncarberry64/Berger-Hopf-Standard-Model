@@ -147,6 +147,13 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       );
       if (!link) return;
       const id = link.hash.slice(1);
+      if (numberLinks.current?.contains(link)) {
+        // Numbered visits share the fresh start, even for the current exhibit.
+        // Handle once here so keyboard focus stays on the selected number.
+        event.preventDefault();
+        restartExhibit(window, id);
+        return;
+      }
       if (!navigateFragment(id)) return;
       event.preventDefault();
       // Direct destinations must not animate through unrelated exhibits or
