@@ -1,5 +1,27 @@
 # Museum content update log
 
+## Top-menu and exhibit links restart together — 11 December 2026
+
+Top-menu and in-exhibit links now restart the destination animation and matching
+recording through the shared fresh-visit path. Aliases such as Science exhibits,
+Comparisons and Home resolve to their owning exhibit. Explicit links to an
+exhibit's opening replay it even when already selected; section links within
+the current exhibit preserve playback and reading navigation. Initial deep
+links remain silent, and modified, new-tab, external and download links retain
+their browser behavior.
+
+After a reset replaces the destination DOM, the requested target is looked up
+again and revealed and focused after the active exhibit becomes interactive.
+Mute stays set and paused/manual scene state resets with the matching music.
+
+Validation: 166 museum tests, 13 repository museum tests, TypeScript, scoped lint
+and the Pages build pass.
+Production browser checks cover initial deep-link silence, the Science exhibits
+alias, top-menu replay after chapter/music Pause, an onward link from Berger/Hopf
+to Forces, Welcome-to-Collisions and Home links at 375 pixels, fresh destination
+focus and preserved mute. The same-Welcome atlas link keeps its visit and music
+position while revealing the atlas. Independent diff review found no defects.
+
 ## Numbered navigation joins the synchronized restart — 11 December 2026
 
 The numbered exhibit links now restart the destination animation and matching
