@@ -3,6 +3,7 @@ import { EXHIBIT_START_EVENT } from './exhibit-navigation.ts';
 type MusicAudio = Pick<HTMLAudioElement, 'volume'>;
 type MusicController = {
   play: () => Promise<void>;
+  restart: () => Promise<void>;
   pause: () => void;
 };
 
@@ -26,6 +27,11 @@ export function coordinateMuseumAudio({
   const playLifecycle = () => {
     if (isLifecycleActive()) playMusic();
   };
+  const startExhibit = (event: Event) => {
+    const restart = (event as CustomEvent<{ restart?: boolean }>).detail?.restart;
+    if (restart) void player.restart().catch(() => {});
+    else playMusic();
+  };
   const pauseLifecycle = () => {
     if (isLifecycleActive()) player.pause();
   };
@@ -41,7 +47,7 @@ export function coordinateMuseumAudio({
     // No play() here: explicit pause, hidden tabs and suspended sessions win.
   };
   const events = [
-    [EXHIBIT_START_EVENT, playMusic],
+    [EXHIBIT_START_EVENT, startExhibit],
     ['bhsm:play-music', playMusic],
     ['bhsm:lifecycle-play', playLifecycle],
     ['bhsm:lifecycle-pause', pauseLifecycle],

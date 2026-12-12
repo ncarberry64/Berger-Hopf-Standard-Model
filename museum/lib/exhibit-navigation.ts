@@ -5,11 +5,19 @@ export const EXHIBIT_START_EVENT = 'bhsm:exhibit-start';
 // before its effect mounted (including initial deep links).
 const selections = new WeakMap<EventTarget, string>();
 
-export function announceExhibit(target: EventTarget, slideId: string) {
-  if (selections.get(target) === slideId) return;
+type SelectionOptions = { restart?: boolean };
+
+export function announceExhibit(
+  target: EventTarget,
+  slideId: string,
+  options: SelectionOptions = {},
+) {
+  if (selections.get(target) === slideId && !options.restart) return;
   selections.set(target, slideId);
   target.dispatchEvent(
-    new CustomEvent(EXHIBIT_CHANGE_EVENT, { detail: { slideId } }),
+    new CustomEvent(EXHIBIT_CHANGE_EVENT, {
+      detail: { slideId, ...options },
+    }),
   );
 }
 
@@ -21,16 +29,29 @@ export function startExhibit(target: EventTarget, slideId: string) {
   );
 }
 
+/** Navigation is a fresh presentation, including a revisit after Pause. */
+export function restartExhibit(target: EventTarget, slideId: string) {
+  // Select without playing first, so the following start performs one rewind
+  // and one gesture-approved play rather than racing an automatic resume.
+  announceExhibit(target, slideId, { restart: true });
+  target.dispatchEvent(
+    new CustomEvent(EXHIBIT_START_EVENT, {
+      detail: { slideId, restart: true },
+    }),
+  );
+}
+
 export function followExhibit(
   target: EventTarget,
-  onSelect: (slideId: string) => void,
+  onSelect: (slideId: string, options: SelectionOptions) => void,
 ) {
   const change = (event: Event) => {
-    const slideId = (event as CustomEvent<{ slideId: string }>).detail?.slideId;
-    if (slideId) onSelect(slideId);
+    const detail = (event as CustomEvent<{ slideId: string } & SelectionOptions>)
+      .detail;
+    if (detail?.slideId) onSelect(detail.slideId, { restart: detail.restart });
   };
   target.addEventListener(EXHIBIT_CHANGE_EVENT, change);
   const current = selections.get(target);
-  if (current) onSelect(current);
+  if (current) onSelect(current, {});
   return () => target.removeEventListener(EXHIBIT_CHANGE_EVENT, change);
 }

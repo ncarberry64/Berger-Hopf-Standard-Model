@@ -1,5 +1,27 @@
 # Museum content update log
 
+## Fresh animation and music on every Previous/Next visit — 11 December 2026
+
+Previous, Next and the carousel's left/right keys now begin the destination
+exhibit again. Its animation clocks, chapter selections, local pause states
+and opening controls are recreated together, while the retained audio player
+rewinds the correct recording and starts it inside the navigation gesture.
+Mute stays set. Other exhibit navigation and within-scene playback controls
+keep their existing behavior.
+
+The reset scopes cover all animated exhibits, including welcome, the three
+science collection slides, finite inspection holds and the research display.
+Fresh independent scientific clocks wait for requested music to start, then
+retain their own cadence. Layout observers reattach to recreated slides and
+keyboard focus stays on Previous/Next for repeated navigation. Animation
+content, scientific inputs, recordings and cue data are unchanged.
+
+Validation: 166 museum tests and 13 repository museum tests pass, along with
+TypeScript, lint of every changed TypeScript/JavaScript file and the Pages
+build. Production browser checks cover all sixteen recordings in both
+directions, paused/manual-state resets, mute retention, mobile controls,
+repeated keyboard navigation and advancing media/animation time after replay.
+
 ## Natural crest pinch-off and explicit exhibit entry — 11 December 2026
 
 The welcome's water crest gathers a rounded cap before its shoulders close

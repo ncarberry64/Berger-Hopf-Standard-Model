@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import cues from '../lib/music-cues.json' with { type: 'json' };
 import { exhibitSoundtracks } from '../lib/exhibit-soundtracks.mjs';
 import { EINSTEIN_CROSSING_SECONDS } from '../lib/einstein-ring.ts';
-import { createPhraseSequence, createSceneTransport, musicBeat, musicPosition } from '../lib/music-motion.ts';
+import { createPhraseSequence, createSceneTransport, musicBeat, musicPosition, shouldWaitForSceneMusic } from '../lib/music-motion.ts';
 
 const highTracks = Object.entries(cues.tracks).filter(([, cue]) => cue.confidence === 'high');
 const ambientTracks = Object.entries(cues.tracks).filter(([, cue]) => cue.confidence !== 'high');
@@ -267,4 +267,34 @@ test('silent fallback and independent scenes keep their wall-time presentation s
   const independent = runTimeline(createSceneTransport('independent'), 8, [0.06, 0.14, 0.23], (now) => sample('details', now * 3));
   near(independent, 8, 'independent scientific clocks ignore soundtrack speed');
   assert.deepEqual(musicPosition('missing-exhibit', 8), { position: 8, grid: false });
+});
+
+test('a fresh independent scene waits for requested music, then keeps its scientific cadence', () => {
+  const transport = createSceneTransport('independent');
+  let started = false;
+  let time = 0;
+  const tick = (now, ready) => {
+    if (shouldWaitForSceneMusic({ mode: 'independent', started, requested: true, ready })) {
+      transport.suspend();
+      return time;
+    }
+    started = true;
+    time = transport.tick(now);
+    return time;
+  };
+  for (let now = 0; now <= 5; now += 0.1) near(tick(now, false), 0, 'loading keeps the opening frame');
+  near(tick(5.1, true), 0, 'the opening joins playback without consuming loading time');
+  near(tick(5.2, true), 0.1, 'independent animation starts at its normal rate');
+  near(tick(5.3, false), 0.2, 'later buffering does not change independent scientific timing');
+  assert.equal(shouldWaitForSceneMusic({ mode: 'independent', started: false, requested: false, ready: false }), false, 'silent first visits still animate');
+});
+
+test('musical and cadence scenes retain their loading hold after the initial frame', () => {
+  for (const mode of ['musical', 'cadence']) {
+    for (const started of [false, true]) {
+      assert.equal(shouldWaitForSceneMusic({ mode, started, requested: true, ready: false }), true);
+      assert.equal(shouldWaitForSceneMusic({ mode, started, requested: true, ready: true }), false);
+      assert.equal(shouldWaitForSceneMusic({ mode, started, requested: false, ready: false }), false);
+    }
+  }
 });

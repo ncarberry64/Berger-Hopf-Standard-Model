@@ -74,7 +74,10 @@ The deeper common-frame exhibit keeps its separately sourced interpretation.
 The welcome begins paused. Its Start control starts the bubble cycle and the
 exhibit's soundtrack together. Exhibits opens the common-frame exhibit and
 starts its animation and matching music. Previous and Next remain labeled
-on desktop and mobile. Pausing or scrubbing the welcome affects that scene,
+on desktop and mobile. Each deliberately starts a fresh visit: the destination
+animation, chapter selections, local pause state and recording return to their
+opening state together. Keyboard left/right exhibit navigation does the same.
+The player keeps its mute setting. Pausing or scrubbing the welcome affects that scene,
 without disabling motion throughout the museum. The welcome uses Scott Buckley's
 [“Catalyst”](https://www.scottbuckley.com.au/library/catalyst/) under CC BY 4.0,
 a darker, driving orchestral adventure theme at its original playback speed. Narration
@@ -104,8 +107,9 @@ precession comparisons and recorded benchmark timing keep independent clocks.
 Tracker observer-year positions and R1 epoch values remain calculated from the
 same models; the music changes presentation pacing only.
 
-Scene pauses, scrubbing, replay, reduced motion and the Einstein ring's
-alignment hold take priority. Hidden and offscreen scenes freeze; returning
+Within a visit, scene pauses, scrubbing, replay, reduced motion and the Einstein
+ring's alignment hold take priority. Previous/Next begins a new visit and clears
+that destination's prior inspection state; other navigation preserves it. Hidden and offscreen scenes freeze; returning
 never fast-forwards through material the visitor has not seen. Seeking or
 looping the music rebases the presentation without rewinding the scene.
 

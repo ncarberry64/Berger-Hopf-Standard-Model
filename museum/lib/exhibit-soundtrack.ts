@@ -1,6 +1,7 @@
 type Player = Pick<
   HTMLAudioElement,
   | 'src'
+  | 'currentTime'
   | 'paused'
   | 'play'
   | 'pause'
@@ -101,9 +102,10 @@ export function createExhibitSoundtrack({
   audio.addEventListener('error', onError);
 
   return {
-    select(nextSource: string) {
+    select(nextSource: string, options: { resume?: boolean } = {}) {
       if (disposed || source === nextSource) return;
-      const resume = requested && !manuallyPaused && isActive();
+      const resume =
+        options.resume !== false && requested && !manuallyPaused && isActive();
       stop();
       source = nextSource;
       reloadOnPlay = false;
@@ -119,6 +121,26 @@ export function createExhibitSoundtrack({
       if (reloadOnPlay) {
         reloadOnPlay = false;
         audio.load();
+      }
+      return attempt();
+    },
+    restart() {
+      if (disposed) return Promise.resolve();
+      // Invalidate a pending start before rewinding the same gesture-approved
+      // element. Its mute/volume and mobile playback permission are retained.
+      stop();
+      manuallyPaused = false;
+      if (reloadOnPlay) {
+        reloadOnPlay = false;
+        audio.load();
+      } else {
+        try {
+          audio.currentTime = 0;
+        } catch {
+          // Some media implementations cannot seek before metadata exists.
+          // Reloading the selected source also guarantees an opening at zero.
+          audio.load();
+        }
       }
       return attempt();
     },

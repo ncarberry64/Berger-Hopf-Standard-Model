@@ -8,6 +8,21 @@ export type MusicSample = {
   seeking?: boolean;
 };
 
+/** Independent demonstrations join the recording's start, then keep their own pace. */
+export function shouldWaitForSceneMusic({
+  mode,
+  started,
+  requested,
+  ready,
+}: {
+  mode: MusicMotionMode;
+  started: boolean;
+  requested: boolean;
+  ready: boolean;
+}) {
+  return requested && !ready && (mode !== 'independent' || !started);
+}
+
 type Cue = {
   tempoBpm: number | null;
   beatOffsetSeconds: number | null;

@@ -15,6 +15,7 @@ import {
   particleCycleFrame,
 } from '../lib/particle-cycle';
 import { LifecycleDrawing } from './particle-lifecycle-scene';
+import { useExhibitRestart } from './exhibit-restart';
 
 export function ParticleLifecycle({
   motion,
@@ -26,7 +27,8 @@ export function ParticleLifecycle({
   children?: ReactNode;
 }) {
   const prefix = useId().replace(/:/g, '');
-  const [playing, setPlaying] = useState(false);
+  const visit = useExhibitRestart('potential');
+  const [playing, setPlaying] = useState(visit > 0);
   const running = playing && motion;
   const { ref, time } = useSceneClock(
     running,
