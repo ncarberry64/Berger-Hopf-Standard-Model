@@ -1,0 +1,344 @@
+.quiet-halo,
+.halo-paper {
+  --ink: #f3f0fa;
+  --muted: #c9c3d9;
+  --mint: #81e6ec;
+  --mono: var(--font-geist-mono), monospace;
+  color: var(--ink);
+}
+#blackhole-tracker .console-intro {
+  padding-bottom: 0;
+}
+.halo-show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(265px, 25%, 338px);
+  border: 1px solid #32374b;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #090f1d;
+}
+.halo-sky {
+  position: relative;
+  isolation: isolate;
+  background: #030610;
+  min-height: clamp(
+    320px,
+    100svh - var(--museum-header-height) - var(--museum-navigation-height) -
+      162px,
+    590px
+  );
+}
+.halo-sky canvas {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.halo-tag,
+.halo-key {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+  font: 11px/1.35 var(--mono);
+}
+.halo-tag {
+  top: 0;
+  padding: 16px 18px 25px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e3def4;
+  background: linear-gradient(#030610ce, transparent);
+}
+.halo-key {
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  padding: 31px 10px 13px;
+  background: linear-gradient(transparent, #030610ee);
+}
+.halo-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.halo-key span::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border: 2px solid #ffc374;
+  border-radius: 50%;
+  background: black;
+}
+.halo-key span:nth-child(2)::before {
+  width: 8px;
+  height: 8px;
+  border-color: #7decff;
+}
+.halo-key span:nth-child(n + 3)::before {
+  width: 16px;
+  height: 3px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #ff8f9e);
+}
+.halo-key span:nth-child(4)::before {
+  background: linear-gradient(90deg, transparent, #fff1c0);
+}
+.halo-reading {
+  padding: clamp(16px, 1.7vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  border-left: 1px solid #282d44;
+  background: linear-gradient(155deg, #101b2e, #0a0e19);
+}
+.halo-label {
+  font: 500 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+  margin: 0;
+}
+.halo-reading h4,
+.halo-paper h4,
+.tracker-lens-title {
+  font-size: clamp(1.35rem, 1.9vw, 1.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 14px 0 12px;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.halo-reading p:not(.halo-label),
+.halo-paper p:not(.halo-label),
+.halo-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.91rem, 1.07vw, 1rem);
+  line-height: 1.6;
+}
+.quiet-halo fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.halo-views,
+.halo-chapters,
+.halo-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#blackhole-tracker .quiet-halo button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #374158;
+  background: #0d1423;
+  color: #e5dfef;
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.82rem;
+  flex: 1;
+}
+#blackhole-tracker .halo-views button {
+  font-size: 0.76rem;
+  padding: 6px 3px;
+  white-space: nowrap;
+}
+#blackhole-tracker .quiet-halo button[aria-pressed='true'] {
+  color: #b9f9ff;
+  background: #132c36;
+  border-color: #69dce7;
+}
+#blackhole-tracker .halo-controls button {
+  flex: 0 0 44px;
+  border-radius: 50%;
+}
+#blackhole-tracker .halo-controls button:first-child {
+  background: var(--mint);
+  color: #051219;
+}
+.halo-controls {
+  padding: 12px 0;
+  gap: 10px;
+}
+.halo-controls svg {
+  width: 18px;
+  height: 18px;
+}
+.halo-controls span {
+  font: 12px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+#blackhole-tracker .halo-controls input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--mint);
+  height: 40px;
+  cursor: pointer;
+}
+.quiet-halo .halo-note {
+  font-size: 0.84rem;
+  margin: 13px 0 0;
+  color: #b2adbf;
+}
+.halo-paper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 2.6rem;
+  margin: 1.7rem 0 2.5rem;
+  padding: 1.6rem 0 1rem;
+  border-block: 1px solid #32374b;
+}
+.halo-paper a {
+  display: inline-block;
+  color: var(--mint);
+  margin: 12px 20px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.halo-paper figure {
+  margin: 0;
+  min-width: 0;
+}
+.halo-paper table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+#blackhole-tracker .halo-paper :is(th, td) {
+  color: #eeeaf5;
+  padding: 8px 5px;
+  font: 13px var(--mono);
+  text-align: right;
+  border: 0;
+}
+#blackhole-tracker .halo-paper thead th {
+  color: #c3bed7;
+  font:
+    500 0.83rem/1.3 var(--font-geist-sans),
+    sans-serif;
+}
+#blackhole-tracker .halo-paper th:first-child {
+  width: 30%;
+  text-align: left;
+}
+#blackhole-tracker .halo-paper td {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.halo-bars {
+  flex: 1;
+  background: #141c2a;
+  border-radius: 3px;
+}
+.halo-bars i {
+  display: block;
+  height: 10px;
+  background: linear-gradient(90deg, #50b7ca, #92f4e5);
+  border-radius: 3px;
+}
+.halo-paper figcaption {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #bbb6cb;
+  margin-top: 12px;
+}
+.halo-paper details {
+  grid-column: 1/-1;
+  color: var(--mint);
+  font-size: 0.9rem;
+}
+.halo-paper summary {
+  cursor: pointer;
+  padding: 0.6rem 0;
+}
+.halo-paper details p + p {
+  padding-top: 12px;
+}
+@media (max-width: 1000px) {
+  .halo-reading {
+    padding: 16px;
+  }
+  .halo-key {
+    font-size: 10px;
+    column-gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .quiet-halo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .halo-show {
+    display: contents;
+  }
+  .halo-controls {
+    grid-row: 2;
+    padding: 6px 0;
+  }
+  .halo-paper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .halo-sky {
+    min-height: 0;
+    height: clamp(
+      254px,
+      min(
+        86vw,
+        100svh - var(--museum-header-height) - var(--museum-navigation-height) -
+          188px
+      ),
+      420px
+    );
+    border: 1px solid #32374b;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .halo-key {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 20px;
+  }
+  .halo-reading {
+    flex-direction: column-reverse;
+    gap: 12px;
+    border: 1px solid #282d44;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    padding: 14px;
+  }
+  .halo-reading h4 {
+    margin: 6px 0 8px;
+  }
+  .halo-reading p:not(.halo-label) {
+    line-height: 1.45;
+    min-height: 6em;
+  }
+  .halo-chapters {
+    flex-wrap: wrap;
+  }
+  #blackhole-tracker .halo-chapters button {
+    flex: 1 1 28%;
+    font-size: 0.78rem;
+  }
+  .halo-controls {
+    gap: 7px;
+  }
+  .halo-controls span {
+    font-size: 11px;
+  }
+  .halo-tag {
+    font-size: 10px;
+    padding: 12px;
+  }
+}

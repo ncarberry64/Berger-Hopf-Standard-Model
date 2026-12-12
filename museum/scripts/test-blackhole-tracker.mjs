@@ -4,6 +4,13 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { inflateRawSync } from 'node:zlib';
 import {
+  remnants,
+  remnantAt,
+  markerRadius,
+  material,
+  materialAt,
+} from '../lib/quiet-halo.ts';
+import {
   trackerFrame,
   trackerCenter,
   trackerExample,
@@ -13,6 +20,46 @@ import {
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const near = (a, b) => assert(Math.abs(a - b) < 2e-11, `${a} != ${b}`);
+
+test('the halo builds from disk crossings into a three-dimensional population', () => {
+  const young = remnants.filter((body) => !body.older);
+  assert(young.length > remnants.length / 2);
+  for (const body of young) near(remnantAt(body, body.born).z, 0);
+  const heights = young.map((body) => remnantAt(body, 33).z);
+  assert(heights.some((z) => z > 0.5) && heights.some((z) => z < -0.5));
+});
+
+test('stellar material leaves the disk and either returns or keeps moving away', () => {
+  assert(material.some((p) => p.escapes) && material.some((p) => !p.escapes));
+  for (const p of material) {
+    near(materialAt(p, p.start).z, 0);
+    const mid = materialAt(p, p.start + p.duration / 2);
+    const end = materialAt(p, p.start + p.duration);
+    assert(Math.abs(mid.z) > 0.1);
+    if (p.escapes) {
+      assert(Math.abs(end.z) > Math.abs(mid.z));
+      assert(Math.hypot(end.x, end.y) > 1);
+    } else {
+      near(end.z, 0);
+      assert(Math.hypot(end.x, end.y) < 1);
+    }
+  }
+});
+
+test('both companions meet the older remnant and disappear only at coalescence', () => {
+  const [primary] = remnants;
+  const partners = remnants.filter((body) => body.mergeAt);
+  assert.equal(partners.length, 2);
+  for (const body of partners) {
+    const t = body.mergeAt;
+    const a = remnantAt(primary, t),
+      b = remnantAt(body, t);
+    near(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), 0);
+    assert(markerRadius(body, t - 0.01) > 0);
+    assert.equal(markerRadius(body, t), 0);
+    assert(markerRadius(primary, t + 1) > markerRadius(primary, t - 1));
+  }
+});
 
 test('Museum point-lens view matches all nine pinned product forward rows', () => {
   assert.equal(trackerExample.source_revision, trackerCodeRevision);

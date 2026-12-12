@@ -187,12 +187,17 @@ const topics = {
   },
   'blackhole-tracker': {
     keywords:
-      'blackhole black hole tracker compact lens lensing gravitational mass motion astrometry magnification delay BHSM boundary envelope R1 research app export replay covariance',
+      'blackhole black hole tracker quiet galactic halo stellar disk remnant orbits mergers extended population flux scatter Einstein ring compact lens lensing gravitational mass motion astrometry magnification delay BHSM boundary envelope R1 research app export replay covariance',
     summary:
-      'A computed, noise-free synthetic point-lens animation shows three fixed source positions, their image pairs and the declared 2015–2025 moving center. Visitors can pause, choose an observer year and change the supplied mass. Downloadable Python research software performs the full fit, export and replay workflow; it runs on the visitor’s computer.',
+      'A 3D galaxy illustrates how quiet black holes might accumulate on inclined halo orbits. The December 2026 preprint compares four extended black-hole mass fractions at fixed mean gravity. Table 4 gives ensemble flux scatter of 0.1320%, 0.4061%, 0.8689% and 1.2217% for 0%, 10%, 50% and 100%, respectively. Visitors can also inspect an Einstein ring and track three synthetic image pairs as a lens moves from 2015 to 2025. The downloadable Python app fits the lens and exports a replay.',
     scope:
-      'The animation is a forward illustration rather than an optimizer or observation. The ordinary Einstein/GHY exterior has an explicit BHSM same-potential interpretation. A supplied radius does not measure a hard surface or horizon, and an unresolved conditional R1 state is not a detected deformation. No new observed black-hole discovery is claimed.',
+      'The rotating disk, escape and return of stellar material and two mergers illustrate a possible history. The spherical preprint model computes conditional scatter across realizations at image D. It does not establish a formation history, merger rate or measured abundance. The separate tracker illustrates the ordinary Einstein/GHY exterior with a BHSM interpretation of the same potential. A supplied radius does not measure a horizon, and an unresolved R1 response does not establish a deformation.',
     sources: [
+      repoSource(
+        'Norman P. Carberry, Lensing Signatures of Spatially Extended Black-Hole Populations in Galaxies (10 December 2026 preprint, Table 4 and §§7.2–7.3)',
+        'papers/bhsm_extended_population_lensing_20261210/manuscript/BHSM_Lensing_Manuscript_MDPI_Final_2026-12-10.pdf',
+        'b03f1acdc553fa69c9c66861e8973acf93a079f1',
+      ),
       repoSource(
         'Formal product reviewer guide',
         'products/blackhole_tracker/REVIEWER.md',

@@ -50,12 +50,11 @@ export const reviewEntries = {
       'Does the exported transition record conserve the stated quantities, and which boundary inputs are needed to determine branch probabilities or rates?',
   },
   'blackhole-tracker': {
-    classification:
-      'BHSM compact-lens interpretation · synthetic demonstration',
+    classification: 'Halo hypothesis · conditional lensing results',
     statement:
-      'Blackhole Tracker reconstructs an effective compact-lens mass, position and motion and interprets the same exterior response within the declared BHSM sector. A separate conditional response is tested only with its supplied matching data.',
+      'Quiet black holes still bend light. At fixed mean gravity, changing how much halo mass is in black holes changes the predicted scatter in brightness across model galaxies. The animation illustrates one possible history. Blackhole Tracker separately reconstructs a single lens’s mass, position and motion from synthetic data.',
     question:
-      'Can you reproduce the mass and motion fit with its full covariance and replay bundle, and distinguish the same-potential BHSM interpretation from an independently identified boundary state or black-hole horizon?',
+      'How could you distinguish a larger share of halo mass in black holes from a change in the size of the background source or the masses of the lenses?',
   },
   'cosmology-original': {
     classification: 'BHSM cosmology proposal',
