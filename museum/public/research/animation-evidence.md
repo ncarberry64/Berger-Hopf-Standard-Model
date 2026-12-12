@@ -76,8 +76,9 @@ exhibit's soundtrack together. Exhibits opens the common-frame exhibit and
 starts its animation and matching music. Previous and Next remain labeled
 on desktop and mobile. Each deliberately starts a fresh visit: the destination
 animation, chapter selections, local pause state and recording return to their
-opening state together. The exhibit dropdown, completed swipes and keyboard
-left/right exhibit navigation do the same. A swipe commits only at its final
+opening state together. The numbered exhibit links, exhibit dropdown, completed
+swipes and keyboard left/right exhibit navigation do the same. Selecting the
+current exhibit's number also restarts it. A swipe commits only at its final
 snapped exhibit; passing intermediate slides or snapping back does not restart.
 The player keeps its mute setting. Pausing or scrubbing the welcome affects that scene,
 without disabling motion throughout the museum. The welcome uses Scott Buckley's
@@ -110,9 +111,9 @@ Tracker observer-year positions and R1 epoch values remain calculated from the
 same models; the music changes presentation pacing only.
 
 Within a visit, scene pauses, scrubbing, replay, reduced motion and the Einstein
-ring's alignment hold take priority. Previous/Next, the exhibit dropdown and
-completed swipes begin a new visit and clear that destination's prior inspection
-state; ordinary links preserve it. Hidden and offscreen scenes freeze; returning
+ring's alignment hold take priority. Previous/Next, numbered exhibit links, the
+exhibit dropdown and completed swipes begin a new visit and clear that destination's
+prior inspection state; other content links preserve it. Hidden and offscreen scenes freeze; returning
 never fast-forwards through material the visitor has not seen. Seeking or
 looping the music rebases the presentation without rewinding the scene.
 

@@ -1,5 +1,21 @@
 # Museum content update log
 
+## Numbered navigation joins the synchronized restart — 11 December 2026
+
+The numbered exhibit links now restart the destination animation and matching
+recording together, just like Previous/Next, the dropdown and completed swipes.
+Selecting the current number also starts it again, including after a scene
+selection or music pause. Mute remains set and keyboard focus stays on the
+number. Modified clicks retain normal browser link behavior; content anchors
+keep their existing navigation.
+
+Validation: 166 museum tests, 13 repository museum tests, TypeScript, scoped lint
+and the Pages production build pass. Browser checks cover a distant numbered jump, repeated
+same-exhibit replay, reset after manual chapter selection and Pause, Enter-key
+activation with retained focus, mute retention and synchronized opening clocks.
+At 375 pixels wide the selected number stays visible with a 44-pixel touch target
+and no document overflow. Independent diff review found no defects.
+
 ## Dropdown and swipe visits restart together — 11 December 2026
 
 Choosing an exhibit from the dropdown and completing a horizontal swipe now
