@@ -8,6 +8,7 @@ import {
   createSceneTransport,
   createPhraseSequence,
   musicBeat,
+  shouldWaitForSceneMusic,
   type MusicMotionMode,
 } from '../lib/music-motion';
 
@@ -24,6 +25,7 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
   framesPerSecond = 20,
 ) {
   const ref = useRef<T>(null);
+  const hasStarted = useRef(false);
   const [clock] = useState(() => createSceneTransport(musicMode));
   const [sequence] = useState(() =>
     phraseSeconds ? createPhraseSequence(phraseSeconds) : null,
@@ -91,14 +93,21 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
       );
       // A visitor-started recording may still be loading after navigation.
       // Hold the existing choreography until this exhibit's media can drive
-      // it; keep independent scientific clocks on their established cadence.
+      // it. Independent scientific clocks join only the initial start, then
+      // retain their established cadence through later music interruptions.
       if (
-        musicMode !== 'independent' &&
-        audio?.dataset.playbackRequested === 'true' &&
-        (audio.dataset.exhibitMusic !== slideId ||
-          audio.paused ||
-          audio.readyState < 3 ||
-          audio.seeking)
+        shouldWaitForSceneMusic({
+          mode: musicMode,
+          started: hasStarted.current,
+          requested: audio?.dataset.playbackRequested === 'true',
+          ready: Boolean(
+            audio &&
+              audio.dataset.exhibitMusic === slideId &&
+              !audio.paused &&
+              audio.readyState >= 3 &&
+              !audio.seeking,
+          ),
+        })
       ) {
         clock.suspend();
         sequence?.suspend();
@@ -107,6 +116,7 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
         scene.dataset.musicSync = 'waiting';
         return;
       }
+      hasStarted.current = true;
       const synchronized =
         musicMode !== 'independent' &&
         audio &&

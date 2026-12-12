@@ -45,7 +45,7 @@ export function MuseumSoundtrack() {
       player,
       isLifecycleActive: () => currentSlide === 'potential' && isActive(),
     });
-    const stopFollowing = followExhibit(window, (slideId) => {
+    const stopFollowing = followExhibit(window, (slideId, options) => {
       currentSlide = slideId;
       const index = exhibitSoundtracks.findIndex(
         (soundtrack) => soundtrack.slideId === slideId,
@@ -53,7 +53,9 @@ export function MuseumSoundtrack() {
       if (index < 0) return;
       setTrackIndex(index);
       audio.dataset.exhibitMusic = exhibitSoundtracks[index].slideId;
-      player.select(exhibitSoundtracks[index].source);
+      player.select(exhibitSoundtracks[index].source, {
+        resume: !options.restart,
+      });
     });
     let channel: BroadcastChannel | undefined;
     try {

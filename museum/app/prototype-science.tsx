@@ -9,6 +9,7 @@ import { MuonResult } from './muon-result';
 import { ForceTree } from './force-tree';
 import { ScienceConsole } from './science-console';
 import { FamilyStudy } from './family-study';
+import { ExhibitRestartBoundary } from './exhibit-restart';
 type Result = {
   classification: string;
   value: number | number[];
@@ -110,187 +111,197 @@ export function PrototypeScience({
           </a>
         ))}
       </nav>
-      <ScienceConsole
-        id="science-predictions"
-        number="04"
-        label="Matter from geometry"
-        title="Three families in the BHSM framework."
-        introAfter={2}
-        intro="The repeating pattern is three particle families: each contains a charged lepton, a neutrino, an up-type quark and a down-type quark. The electric charges repeat across families, while the charged particles have different masses. Select a family to explore the pattern."
-        accent="lavender"
-      >
-        <FamilyStudy motion={motion} />
-        <MassStudy motion={motion} />
-        <p className="console-caption">
-          <b>Conditional BHSM structure</b> · The family selector shows the
-          established charge pattern. The mass study pairs the displaced-energy
-          picture with BHSM’s relative-energy definition; neither display
-          assigns a measured particle to an arbitrary animated fiber.
-        </p>
-        <details className="console-details">
-          <summary>
-            Explore the science · historical ledger & conditional SM structure
-          </summary>
-          <div className="prototype-controls">
-            <label htmlFor="prediction-sector">Ledger sector</label>
-            <select
-              id="prediction-sector"
-              value={sector}
-              onChange={(e) => setSector(e.target.value)}
-            >
-              <option value="all">
-                All {catalog.prediction_ledger.length} entries
-              </option>
-              {Array.from(
-                new Set(catalog.prediction_ledger.map((r) => r.sector)),
-              ).map((s) => (
-                <option key={s} value={s}>
-                  {s.replaceAll('_', ' ')}
-                </option>
-              ))}
-            </select>
-          </div>
-          <details className="reference-details">
-            <summary>Explore all 34 retained BHSM ledger entries</summary>
-            <div className="table-scroll">
-              <table>
-                <caption>
-                  BHSM ledger values, with their original authority
-                </caption>
-                <thead>
-                  <tr>
-                    <th>Quantity</th>
-                    <th>BHSM value</th>
-                    <th>Classification</th>
-                    <th>Limits / conventions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr key={r.id}>
-                      <th>{r.quantity}</th>
-                      <td className="numeric-ledger">
-                        {value(r.predicted as number)}
-                      </td>
-                      <td>{r.status.replaceAll('_', ' ')}</td>
-                      <td>{r.limitations.join(' ')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </details>
-          <Outputs exhibit="predictions" />
-          <p>
-            Names such as “predicted” in a historical source do not override its
-            SCREEN or PROXY classification. Effective neutrino entries extend
-            the minimal Standard Model. Physical mass spectra, rates and moment
-            predictions remain open where no promoted record exists.
+      <ExhibitRestartBoundary slideId="science-predictions">
+        <ScienceConsole
+          id="science-predictions"
+          number="04"
+          label="Matter from geometry"
+          title="Three families in the BHSM framework."
+          introAfter={2}
+          intro="The repeating pattern is three particle families: each contains a charged lepton, a neutrino, an up-type quark and a down-type quark. The electric charges repeat across families, while the charged particles have different masses. Select a family to explore the pattern."
+          accent="lavender"
+        >
+          <FamilyStudy motion={motion} />
+          <MassStudy motion={motion} />
+          <p className="console-caption">
+            <b>Conditional BHSM structure</b> · The family selector shows the
+            established charge pattern. The mass study pairs the
+            displaced-energy picture with BHSM’s relative-energy definition;
+            neither display assigns a measured particle to an arbitrary animated
+            fiber.
           </p>
-          <a href={`${SCIENCE}/theory/bhsm_prediction_ledger.json`}>
-            Full ledger, reference values and source conventions ↗
-          </a>{' '}
-          ·{' '}
-          <a href="./data/science-collection.json" download>
-            Download the source-bound collection
-          </a>
-          <div id="science-equivalence" className="sm-equivalence">
-            <h4>Standard Model equivalence</h4>
-            <h3>
-              Recovering the same particles is one part of recovering the same
-              physics.
-            </h3>
-            <p>
-              <strong>In plain language.</strong> Matching the particle labels
-              and cancelling mathematical inconsistencies are substantial
-              structural checks. Full equivalence also requires the right
-              interactions, normalization and observable behavior.
-            </p>
-            <p className="data-label">
-              Retained conditional SM-bundle result · full physical equivalence
-              remains open
-            </p>
-            <div className="equivalence-columns">
-              <div>
-                <h4>Retained representation ledger</h4>
+          <details className="console-details">
+            <summary>
+              Explore the science · historical ledger & conditional SM structure
+            </summary>
+            <div className="prototype-controls">
+              <label htmlFor="prediction-sector">Ledger sector</label>
+              <select
+                id="prediction-sector"
+                value={sector}
+                onChange={(e) => setSector(e.target.value)}
+              >
+                <option value="all">
+                  All {catalog.prediction_ledger.length} entries
+                </option>
+                {Array.from(
+                  new Set(catalog.prediction_ledger.map((r) => r.sector)),
+                ).map((s) => (
+                  <option key={s} value={s}>
+                    {s.replaceAll('_', ' ')}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <details className="reference-details">
+              <summary>Explore all 34 retained BHSM ledger entries</summary>
+              <div className="table-scroll">
                 <table>
                   <caption>
-                    {bundle.chiral_bundle.families} families ·{' '}
-                    {bundle.chiral_bundle.faithful_gauge_group}
+                    BHSM ledger values, with their original authority
                   </caption>
                   <thead>
                     <tr>
-                      <th>Multiplet</th>
-                      <th>Representation</th>
-                      <th>Hypercharge</th>
+                      <th>Quantity</th>
+                      <th>BHSM value</th>
+                      <th>Classification</th>
+                      <th>Limits / conventions</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {bundle.chiral_bundle.multiplets.map((r) => (
-                      <tr key={r.name}>
-                        <th>{r.name}</th>
-                        <td>{r.representation}</td>
-                        <td>{r.Y}</td>
+                    {rows.map((r) => (
+                      <tr key={r.id}>
+                        <th>{r.quantity}</th>
+                        <td className="numeric-ledger">
+                          {value(r.predicted as number)}
+                        </td>
+                        <td>{r.status.replaceAll('_', ' ')}</td>
+                        <td>{r.limitations.join(' ')}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                <p>
-                  The neutral singlet belongs to the stated extension; anomaly
-                  cancellation does not determine its mass.
-                </p>
               </div>
-              <div>
-                <h4>Equivalence checks</h4>
-                {Object.entries(bundle.validation)
-                  .filter(([k]) => k !== 'USB_untouched')
-                  .map(([k, v]) => (
-                    <p className="equivalence-check" key={k}>
-                      <span>{v ? '✓ Retained check' : 'Open'}</span>
-                      {k.replaceAll('_', ' ')}
-                    </p>
-                  ))}
-                <p className="pending-output">
-                  Physical masses and mixing, renormalized gauge couplings and
-                  the complete effective reduction remain open in this source.
-                </p>
-              </div>
-            </div>
-            <a
-              href={`${SCIENCE}/artifacts/BHSM_aether_hybrid_standard_model_bundle_v15_53.json`}
-            >
-              Representation and anomaly evidence ↗
+            </details>
+            <Outputs exhibit="predictions" />
+            <p>
+              Names such as “predicted” in a historical source do not override
+              its SCREEN or PROXY classification. Effective neutrino entries
+              extend the minimal Standard Model. Physical mass spectra, rates
+              and moment predictions remain open where no promoted record
+              exists.
+            </p>
+            <a href={`${SCIENCE}/theory/bhsm_prediction_ledger.json`}>
+              Full ledger, reference values and source conventions ↗
             </a>{' '}
             ·{' '}
-            <a href={`${SCIENCE}/docs/bhsm_effective_standard_model_v11_0.md`}>
-              Full effective-SM equivalence requirements ↗
+            <a href="./data/science-collection.json" download>
+              Download the source-bound collection
             </a>
-          </div>
-        </details>
-      </ScienceConsole>
-      <ScienceConsole
-        id="science-magnetic"
-        number="05"
-        label="Magnetic moments in motion"
-        title="The muon: from charge to magnetic response."
-        intro="Explore conventional measured moments for four spin-½ particles. Watch their precession in a shared demonstration field, then inspect the values and conventions below."
-        accent="lavender"
-      >
-        <MagneticLab motion={motion} />
-        <MuonResult />
-        <Outputs exhibit="magnetic" />
-      </ScienceConsole>
-      <ScienceConsole
-        id="science-decays"
-        number="06"
-        label="Collision theatre"
-        title="Energy in. New particles out."
-        intro="Watch a collision unfold. Click the chamber to freeze the tracks and discover what came out."
-        accent="cyan"
-      >
-        <CollisionTheatre motion={motion} />
-        <Outputs exhibit="decays" />
-      </ScienceConsole>
+            <div id="science-equivalence" className="sm-equivalence">
+              <h4>Standard Model equivalence</h4>
+              <h3>
+                Recovering the same particles is one part of recovering the same
+                physics.
+              </h3>
+              <p>
+                <strong>In plain language.</strong> Matching the particle labels
+                and cancelling mathematical inconsistencies are substantial
+                structural checks. Full equivalence also requires the right
+                interactions, normalization and observable behavior.
+              </p>
+              <p className="data-label">
+                Retained conditional SM-bundle result · full physical
+                equivalence remains open
+              </p>
+              <div className="equivalence-columns">
+                <div>
+                  <h4>Retained representation ledger</h4>
+                  <table>
+                    <caption>
+                      {bundle.chiral_bundle.families} families ·{' '}
+                      {bundle.chiral_bundle.faithful_gauge_group}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th>Multiplet</th>
+                        <th>Representation</th>
+                        <th>Hypercharge</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {bundle.chiral_bundle.multiplets.map((r) => (
+                        <tr key={r.name}>
+                          <th>{r.name}</th>
+                          <td>{r.representation}</td>
+                          <td>{r.Y}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p>
+                    The neutral singlet belongs to the stated extension; anomaly
+                    cancellation does not determine its mass.
+                  </p>
+                </div>
+                <div>
+                  <h4>Equivalence checks</h4>
+                  {Object.entries(bundle.validation)
+                    .filter(([k]) => k !== 'USB_untouched')
+                    .map(([k, v]) => (
+                      <p className="equivalence-check" key={k}>
+                        <span>{v ? '✓ Retained check' : 'Open'}</span>
+                        {k.replaceAll('_', ' ')}
+                      </p>
+                    ))}
+                  <p className="pending-output">
+                    Physical masses and mixing, renormalized gauge couplings and
+                    the complete effective reduction remain open in this source.
+                  </p>
+                </div>
+              </div>
+              <a
+                href={`${SCIENCE}/artifacts/BHSM_aether_hybrid_standard_model_bundle_v15_53.json`}
+              >
+                Representation and anomaly evidence ↗
+              </a>{' '}
+              ·{' '}
+              <a
+                href={`${SCIENCE}/docs/bhsm_effective_standard_model_v11_0.md`}
+              >
+                Full effective-SM equivalence requirements ↗
+              </a>
+            </div>
+          </details>
+        </ScienceConsole>
+      </ExhibitRestartBoundary>
+      <ExhibitRestartBoundary slideId="science-magnetic">
+        <ScienceConsole
+          id="science-magnetic"
+          number="05"
+          label="Magnetic moments in motion"
+          title="The muon: from charge to magnetic response."
+          intro="Explore conventional measured moments for four spin-½ particles. Watch their precession in a shared demonstration field, then inspect the values and conventions below."
+          accent="lavender"
+        >
+          <MagneticLab motion={motion} />
+          <MuonResult />
+          <Outputs exhibit="magnetic" />
+        </ScienceConsole>
+      </ExhibitRestartBoundary>
+      <ExhibitRestartBoundary slideId="science-decays">
+        <ScienceConsole
+          id="science-decays"
+          number="06"
+          label="Collision theatre"
+          title="Energy in. New particles out."
+          intro="Watch a collision unfold. Click the chamber to freeze the tracks and discover what came out."
+          accent="cyan"
+        >
+          <CollisionTheatre motion={motion} />
+          <Outputs exhibit="decays" />
+        </ScienceConsole>
+      </ExhibitRestartBoundary>
     </section>
   );
 }

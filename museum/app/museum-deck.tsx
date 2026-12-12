@@ -4,6 +4,7 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
@@ -12,8 +13,10 @@ import { slides } from '../lib/museum-slides.mjs';
 import {
   announceExhibit,
   EXHIBIT_START_EVENT,
+  restartExhibit,
 } from '../lib/exhibit-navigation';
 import { MuseumSoundtrack } from './museum-soundtrack';
+import { ExhibitRestarts } from './exhibit-restart';
 const aliases: Record<string, string> = {
   top: 'potential',
   exhibits: 'science-predictions',
@@ -34,7 +37,9 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
   const activeIndex = useRef(0);
   const trackWidth = useRef(0);
   const navigationTarget = useRef<number | null>(null);
+  const initialFragmentRead = useRef(false);
   const [active, setActive] = useState(0);
+  const [restarts, setRestarts] = useState<Record<string, number>>({});
   const sizeTrack = useCallback(() => {
     const element = track.current;
     const slide = document.getElementById(slides[activeIndex.current][0]);
@@ -114,9 +119,18 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
     };
     const fromHash = () => navigateFragment(location.hash.slice(1));
     const startExhibit = (event: Event) => {
-      const slideId = (event as CustomEvent<{ slideId: string }>).detail?.slideId;
+      const detail = (
+        event as CustomEvent<{ slideId: string; restart?: boolean }>
+      ).detail;
+      const slideId = detail?.slideId;
       const index = slides.findIndex(([id]) => id === slideId);
       if (index < 0) return;
+      if (detail.restart) {
+        setRestarts((current) => ({
+          ...current,
+          [slideId]: (current[slideId] ?? 0) + 1,
+        }));
+      }
       go(index, false);
       history.replaceState(null, '', `#${slides[index][0]}`);
     };
@@ -141,7 +155,12 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       // race a second numbered selection against an unfinished swipe.
       history.replaceState(null, '', `#${id}`);
     };
-    fromHash();
+    // Rebinding observers after a scene reset must not steal keyboard focus
+    // from Previous/Next or replay the initial deep-link navigation.
+    if (!initialFragmentRead.current) {
+      initialFragmentRead.current = true;
+      fromHash();
+    }
     announceExhibit(window, slides[activeIndex.current][0]);
     window.addEventListener('hashchange', fromHash);
     window.addEventListener(EXHIBIT_START_EVENT, startExhibit);
@@ -199,9 +218,11 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       resize.disconnect();
       element.removeEventListener('scrollend', settled);
     };
-  }, [go, sizeTrack, revealInDocument]);
+    // A restarted exhibit has new DOM nodes: attach the size observer again.
+  }, [go, sizeTrack, revealInDocument, restarts]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    sizeTrack();
     const bar = numberLinks.current;
     const selected = bar?.querySelector<HTMLElement>('a[aria-current]');
     if (bar && selected) {
@@ -228,14 +249,23 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
         );
       }
     });
-  }, [active]);
+  }, [active, restarts, sizeTrack]);
+
+  function visit(index: number) {
+    if (index < 0 || index >= slides.length) return;
+    restartExhibit(window, slides[index][0]);
+  }
 
   return (
-    <div className="museum-deck" data-active-slide={slides[active][0]}>
+    <div
+      className="museum-deck"
+      data-active-slide={slides[active][0]}
+      data-exhibit-visit={restarts[slides[active][0]] ?? 0}
+    >
       <div ref={navigation} className="deck-navigation">
         <nav className="deck-controls" aria-label="Exhibit slides">
           <button
-            onClick={() => go(active - 1)}
+            onClick={() => visit(active - 1)}
             disabled={active === 0}
             aria-label="Previous exhibit"
           >
@@ -261,7 +291,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
             Swipe to explore <span aria-hidden="true">↔</span>
           </p>
           <button
-            onClick={() => go(active + 1)}
+            onClick={() => visit(active + 1)}
             disabled={active === slides.length - 1}
             aria-label="Next exhibit"
           >
@@ -340,11 +370,13 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
             return;
           if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
             event.preventDefault();
-            go(active + (event.key === 'ArrowRight' ? 1 : -1));
+            visit(active + (event.key === 'ArrowRight' ? 1 : -1));
           }
         }}
       >
-        {children}
+        <ExhibitRestarts.Provider value={restarts}>
+          {children}
+        </ExhibitRestarts.Provider>
       </section>
       {/* oxlint-enable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
       <span className="sr-only" aria-live="polite">

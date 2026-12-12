@@ -4,6 +4,7 @@ import {
   announceExhibit,
   followExhibit,
   startExhibit,
+  restartExhibit,
 } from '../lib/exhibit-navigation.ts';
 import { coordinateMuseumAudio } from '../lib/museum-audio-coordination.ts';
 import { createExhibitSoundtrack } from '../lib/exhibit-soundtrack.ts';
@@ -15,15 +16,19 @@ class AudioStub extends EventTarget {
   src = '';
   paused = true;
   muted = false;
+  currentTime = 0;
   played = [];
+  startedAt = [];
   loads = 0;
   deferred = false;
   requests = [];
   load() {
     this.loads++;
+    this.currentTime = 0;
   }
   play() {
     this.played.push(this.src);
+    this.startedAt.push(this.currentTime);
     if (this.deferred)
       return new Promise((resolve, reject) => {
         this.requests.push({ resolve, reject, source: this.src });
@@ -216,6 +221,90 @@ test('Start and Exhibits select the destination before synchronous music playbac
   }
   stopAudio();
   stopFollowing();
+  s.player.dispose();
+});
+
+test('Next and Previous restart every destination once at zero, retaining mute after pause', async () => {
+  const s = setup();
+  const target = new EventTarget();
+  let selected;
+  const stopFollowing = followExhibit(target, (slideId, options) => {
+    selected = slideId;
+    s.player.select(
+      exhibitSoundtracks.find((track) => track.slideId === slideId).source,
+      { resume: !options.restart },
+    );
+  });
+  const stopAudio = coordinateMuseumAudio({
+    target,
+    audio: { volume: 0.8 },
+    player: s.player,
+    isLifecycleActive: () => selected === 'potential',
+  });
+  s.audio.muted = true;
+  for (const track of [...exhibitSoundtracks, ...exhibitSoundtracks.toReversed()]) {
+    s.audio.currentTime = 37;
+    if (selected === track.slideId) s.player.pause();
+    const starts = s.audio.played.length;
+    restartExhibit(target, track.slideId);
+    assert.equal(selected, track.slideId);
+    assert.equal(s.audio.played.length, starts + 1, 'one play per navigation');
+    assert.equal(s.audio.played.at(-1), track.source);
+    assert.equal(s.audio.startedAt.at(-1), 0, 'rewind before gesture-approved play');
+    assert.equal(s.audio.currentTime, 0);
+    assert.equal(s.audio.paused, false);
+    assert.equal(s.audio.muted, true);
+    assert.equal(s.requested, true);
+    assert.equal(s.player.isManuallyPaused(), false);
+    await settle();
+  }
+  // Restart is deliberately different from the existing resume-only Start.
+  s.audio.currentTime = 12;
+  s.player.pause();
+  startExhibit(target, selected);
+  assert.equal(s.audio.startedAt.at(-1), 12);
+  stopAudio();
+  stopFollowing();
+  s.player.dispose();
+});
+
+test('a same-recording restart invalidates pending playback without letting old failures stop it', async () => {
+  const s = setup();
+  s.audio.deferred = true;
+  s.player.select('welcome.mp3');
+  const obsolete = s.player.play().catch(() => {});
+  s.audio.currentTime = 19;
+  const restarted = s.player.restart();
+  assert.equal(s.audio.currentTime, 0);
+  assert.deepEqual(s.audio.startedAt, [0, 0]);
+  assert.equal(s.audio.requests.length, 2);
+  s.audio.requests[0].reject(new Error('Aborted previous visit'));
+  await obsolete;
+  assert.equal(s.requested, true);
+  assert.equal(s.neededGestures, 0);
+  s.audio.start();
+  s.audio.requests[1].resolve();
+  await restarted;
+  assert.equal(s.audio.paused, false);
+  assert.equal(s.playing, true);
+  s.player.dispose();
+});
+
+test('restart retries a failed resource but cannot start while the museum is hidden', async () => {
+  const s = setup();
+  s.player.select('welcome.mp3');
+  await s.player.play();
+  s.audio.currentTime = 22;
+  s.audio.dispatchEvent(new Event('error'));
+  await s.player.restart();
+  assert.equal(s.audio.loads, 2);
+  assert.equal(s.audio.startedAt.at(-1), 0);
+  const starts = s.audio.played.length;
+  s.active = false;
+  await s.player.restart();
+  assert.equal(s.audio.played.length, starts);
+  assert.equal(s.audio.paused, true);
+  assert.equal(s.requested, false);
   s.player.dispose();
 });
 

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import {
   cosmologyExhibit,
   exhibits,
@@ -21,6 +21,8 @@ import { CosmologyRealization } from './cosmology-realization';
 import { BHSMResearchUpdate } from './research-update';
 import { ComputeAchievement } from './compute-achievement';
 import { MuseumDeck } from './museum-deck';
+import { ExhibitRestartBoundary } from './exhibit-restart';
+import { EXHIBIT_START_EVENT } from '../lib/exhibit-navigation';
 import { BergerHopf } from './berger-hopf';
 import { AIAccess } from './ai-access';
 import { BigQuestions } from './big-questions';
@@ -75,6 +77,18 @@ export default function Home() {
   const [motionOverride, setMotion] = useState<boolean | null>(null);
   const motion = motionOverride ?? !reducedMotion;
   const [displayId, setDisplayId] = useState('01');
+  useEffect(() => {
+    const restart = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ slideId: string; restart?: boolean }>
+      ).detail;
+      if (!detail?.restart) return;
+      setMotion(true);
+      if (detail.slideId === 'research-exhibit') setDisplayId('01');
+    };
+    window.addEventListener(EXHIBIT_START_EVENT, restart);
+    return () => window.removeEventListener(EXHIBIT_START_EVENT, restart);
+  }, []);
   const display =
     researchDisplays.find((row) => row.number === displayId) ??
     researchDisplays[0];
@@ -115,14 +129,24 @@ export default function Home() {
         </nav>
       </header>
       <MuseumDeck>
-        <ParticleLifecycle motion={motion} setMotion={setMotion}>
-          <BHSMScaleSlices />
-        </ParticleLifecycle>
-        <BHSMLifecycle motion={motion} setMotion={setMotion} />
-        <BergerHopf motion={motion} setMotion={setMotion} />
-        <UnificationConsole motion={motion} setMotion={setMotion} />
+        <ExhibitRestartBoundary slideId="potential">
+          <ParticleLifecycle motion={motion} setMotion={setMotion}>
+            <BHSMScaleSlices />
+          </ParticleLifecycle>
+        </ExhibitRestartBoundary>
+        <ExhibitRestartBoundary slideId="bhsm-lifecycle">
+          <BHSMLifecycle motion={motion} setMotion={setMotion} />
+        </ExhibitRestartBoundary>
+        <ExhibitRestartBoundary slideId="berger-hopf">
+          <BergerHopf motion={motion} setMotion={setMotion} />
+        </ExhibitRestartBoundary>
+        <ExhibitRestartBoundary slideId="science-unification">
+          <UnificationConsole motion={motion} setMotion={setMotion} />
+        </ExhibitRestartBoundary>
         <PrototypeScience motion={motion} setMotion={setMotion} />
-        <BlackholeTracker motion={motion} setMotion={setMotion} />
+        <ExhibitRestartBoundary slideId="blackhole-tracker">
+          <BlackholeTracker motion={motion} setMotion={setMotion} />
+        </ExhibitRestartBoundary>
         <section
           id="cosmology-original"
           className="other-work-wing"
@@ -134,7 +158,9 @@ export default function Home() {
               Geometry, light and the cosmic cycle.
             </h2>
           </div>
-          <CosmicEnclosure motion={motion} />
+          <ExhibitRestartBoundary slideId="cosmology-original">
+            <CosmicEnclosure motion={motion} />
+          </ExhibitRestartBoundary>
           <p>
             Follow the animated BHSM proposal from a sea of light through the
             cosmic web to black holes sharing one core, heat death, and one
@@ -184,7 +210,9 @@ export default function Home() {
               Revisit the original cosmology proposal ←
             </a>
           </div>
-          <CosmologyRealization motion={motion} setMotion={setMotion} />
+          <ExhibitRestartBoundary slideId="other-work">
+            <CosmologyRealization motion={motion} setMotion={setMotion} />
+          </ExhibitRestartBoundary>
           <ExhibitStatement id="other-work" />
           <p>
             Geometry Before Fields connects a proposed geometric framework with
@@ -198,65 +226,69 @@ export default function Home() {
           </details>
           <ExhibitReview id="other-work" />
         </section>
-        <ScienceGallery motion={motion} />
-        <ScienceConsole
-          id="research-exhibit"
-          number="11"
-          label="CMS · Data & discovery"
-          title="More computation from a better coordinate map."
-          intro="Follow real muons through two coordinate descriptions. The picture changes; the recorded event stays the same."
-          accent="amber"
-        >
-          <ComputeAchievement motion={motion} />
-          <div
-            className="console-selector cms-display-selector"
-            aria-label="Data exhibit displays"
+        <ExhibitRestartBoundary slideId="science-test">
+          <ScienceGallery motion={motion} />
+        </ExhibitRestartBoundary>
+        <ExhibitRestartBoundary slideId="research-exhibit">
+          <ScienceConsole
+            id="research-exhibit"
+            number="11"
+            label="CMS · Data & discovery"
+            title="More computation from a better coordinate map."
+            intro="Follow real muons through two coordinate descriptions. The picture changes; the recorded event stays the same."
+            accent="amber"
           >
-            {researchDisplays.map((row) => (
-              <button
-                key={row.number}
-                aria-pressed={displayId === row.number}
-                onClick={() => setDisplayId(row.number)}
-              >
-                {row.number === '01'
-                  ? 'CMS collision data'
-                  : 'Numerical research'}
-              </button>
-            ))}
-          </div>
-          {displayId === '01' ? (
-            <>
-              <p className="console-caption">
-                <b>Real experimental data · CMS Open Data Record 303 · CC0</b>
-              </p>
-              <CMSExplorer motion={motion} />
-              <details className="console-details cms-original">
-                <summary>Original CMS animation · source record</summary>
-                <MotionImage motion={motion} exhibit={display} />
-              </details>
-            </>
-          ) : (
-            <div className="cms-original">
-              <p className="console-caption">{display.dataLabel}</p>
-              <MotionImage motion={motion} exhibit={display} />
-              <p>{display.lay}</p>
-              <BHSMResearchUpdate />
-            </div>
-          )}
-          <details className="console-details">
-            <summary>Explore the science · data, method and research</summary>
-            <p>{display.seen}</p>
-            <p>{display.matters}</p>
-            <p className="console-caption">{display.statusLabel}</p>
-            <div className="record-links">
-              {display.links.map((link) => (
-                <a key={link.href} href={link.href}>
-                  {link.label} ↗
-                </a>
+            <ComputeAchievement motion={motion} />
+            <div
+              className="console-selector cms-display-selector"
+              aria-label="Data exhibit displays"
+            >
+              {researchDisplays.map((row) => (
+                <button
+                  key={row.number}
+                  aria-pressed={displayId === row.number}
+                  onClick={() => setDisplayId(row.number)}
+                >
+                  {row.number === '01'
+                    ? 'CMS collision data'
+                    : 'Numerical research'}
+                </button>
               ))}
             </div>
-          </details>
-        </ScienceConsole>
+            {displayId === '01' ? (
+              <>
+                <p className="console-caption">
+                  <b>Real experimental data · CMS Open Data Record 303 · CC0</b>
+                </p>
+                <CMSExplorer motion={motion} />
+                <details className="console-details cms-original">
+                  <summary>Original CMS animation · source record</summary>
+                  <MotionImage motion={motion} exhibit={display} />
+                </details>
+              </>
+            ) : (
+              <div className="cms-original">
+                <p className="console-caption">{display.dataLabel}</p>
+                <MotionImage motion={motion} exhibit={display} />
+                <p>{display.lay}</p>
+                <BHSMResearchUpdate />
+              </div>
+            )}
+            <details className="console-details">
+              <summary>Explore the science · data, method and research</summary>
+              <p>{display.seen}</p>
+              <p>{display.matters}</p>
+              <p className="console-caption">{display.statusLabel}</p>
+              <div className="record-links">
+                {display.links.map((link) => (
+                  <a key={link.href} href={link.href}>
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            </details>
+          </ScienceConsole>
+        </ExhibitRestartBoundary>
         <section
           id="details"
           className="museum-details"
@@ -381,7 +413,9 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <BigQuestions motion={motion} />
+        <ExhibitRestartBoundary slideId="big-questions">
+          <BigQuestions motion={motion} />
+        </ExhibitRestartBoundary>
         <footer id="museum-exit">
           <p>
             <strong>BHSM Museum</strong>

@@ -18,6 +18,11 @@ function setup() {
         playing = true;
         return Promise.resolve();
       },
+      restart: () => {
+        starts++;
+        playing = true;
+        return Promise.resolve();
+      },
       pause: () => {
         playing = false;
       },
