@@ -1,5 +1,21 @@
 # Museum content update log
 
+## Dropdown and swipe visits restart together — 11 December 2026
+
+Choosing an exhibit from the dropdown and completing a horizontal swipe now
+use the same fresh animation-and-music restart as Previous/Next. Native scrolling
+commits only after the final snap, avoiding intermediate recordings and scene
+resets during a gesture. A swipe that returns to its starting exhibit and layout
+resizing leave playback alone. Programmatic alignment does not restart twice.
+Mute remains set, and a revisit clears the destination's manual scene or pause.
+
+Validation: 166 museum tests, 13 repository museum tests, TypeScript, scoped lint
+and the Pages production build pass. Production browser checks cover dropdown revisits after scene/music
+pause, forward/backward native swipes, snap-back without rewinding, one restart
+per completed visit, mute retention and a 375-pixel mobile viewport. Resizing
+does not reset playback; the reopened Berger/Hopf animation and audio advance
+together from their opening state.
+
 ## Fresh animation and music on every Previous/Next visit — 11 December 2026
 
 Previous, Next and the carousel's left/right keys now begin the destination
