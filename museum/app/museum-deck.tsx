@@ -36,7 +36,6 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
   const numberLinks = useRef<HTMLElement>(null);
   const activeIndex = useRef(0);
   const trackWidth = useRef(0);
-  const navigationTarget = useRef<number | null>(null);
   const initialFragmentRead = useRef(false);
   const [active, setActive] = useState(0);
   const [restarts, setRestarts] = useState<Record<string, number>>({});
@@ -76,7 +75,6 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       setActive(next);
       activeIndex.current = next;
       sizeTrack();
-      navigationTarget.current = next;
       announceExhibit(window, slides[next][0]);
       const reduce = window.matchMedia(
         '(prefers-reduced-motion: reduce)',
@@ -199,9 +197,18 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
     if (navigation.current) resize.observe(navigation.current);
     updateLayout();
     const settled = () => {
-      navigationTarget.current = null;
+      if (!element.clientWidth || element.clientWidth !== trackWidth.current)
+        return;
       const index = Math.round(element.scrollLeft / element.clientWidth);
       if (index < 0 || index >= slides.length) return;
+      // Commit a native swipe only after it snaps. Crossing a midpoint must
+      // not play intermediate tracks or remount a scene under the gesture.
+      // go() already commits button, picker, link and resize destinations,
+      // so their scrollend cannot trigger a second restart.
+      if (index !== activeIndex.current) {
+        restartExhibit(window, slides[index][0]);
+        return;
+      }
       activeIndex.current = index;
       sizeTrack();
       setActive(index);
@@ -278,7 +285,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
             <select
               aria-label="Choose an exhibit"
               value={active}
-              onChange={(event) => go(Number(event.target.value), false)}
+              onChange={(event) => visit(Number(event.target.value))}
             >
               {slides.map(([id, title], index) => (
                 <option value={index} key={id}>
@@ -328,39 +335,6 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
         aria-roledescription="carousel"
         aria-label="Museum exhibits"
         tabIndex={0}
-        onScroll={() => {
-          const el = track.current;
-          if (!el) return;
-          if (el.clientWidth !== trackWidth.current) return;
-          const index = Math.round(el.scrollLeft / el.clientWidth);
-          // Smooth next/previous movement must not briefly select the slide
-          // being left. A new swipe releases this destination immediately.
-          if (
-            navigationTarget.current !== null &&
-            Math.abs(
-              el.scrollLeft - navigationTarget.current * el.clientWidth,
-            ) >= 2
-          )
-            return;
-          navigationTarget.current = null;
-          if (index >= 0 && index < slides.length) {
-            const changed = activeIndex.current !== index;
-            activeIndex.current = index;
-            sizeTrack();
-            if (changed) revealInDocument(el);
-            setActive(index);
-            announceExhibit(window, slides[index][0]);
-            if (Math.abs(el.scrollLeft - index * el.clientWidth) < 2)
-              retainSlideFragment(index);
-          }
-        }}
-        onPointerDown={() => {
-          navigationTarget.current = null;
-        }}
-        onWheel={(event) => {
-          if (Math.abs(event.deltaX) > Math.abs(event.deltaY))
-            navigationTarget.current = null;
-        }}
         onKeyDown={(event) => {
           if (
             (event.target as HTMLElement).closest(
