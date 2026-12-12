@@ -80,6 +80,11 @@ opening state together. The numbered exhibit links, exhibit dropdown, completed
 swipes and keyboard left/right exhibit navigation do the same. Selecting the
 current exhibit's number also restarts it. A swipe commits only at its final
 snapped exhibit; passing intermediate slides or snapping back does not restart.
+Top-menu and in-exhibit links to another exhibit also start a fresh visit, as do
+links to an exhibit's opening even when it is already selected. Links to a section
+within the current exhibit preserve playback. A link into another exhibit's
+section reveals that section after restarting its owner. Initial deep links do
+not automatically request music; external and new-tab links retain browser behavior.
 The player keeps its mute setting. Pausing or scrubbing the welcome affects that scene,
 without disabling motion throughout the museum. The welcome uses Scott Buckley's
 [“Catalyst”](https://www.scottbuckley.com.au/library/catalyst/) under CC BY 4.0,
@@ -112,8 +117,9 @@ same models; the music changes presentation pacing only.
 
 Within a visit, scene pauses, scrubbing, replay, reduced motion and the Einstein
 ring's alignment hold take priority. Previous/Next, numbered exhibit links, the
-exhibit dropdown and completed swipes begin a new visit and clear that destination's
-prior inspection state; other content links preserve it. Hidden and offscreen scenes freeze; returning
+exhibit dropdown, completed swipes and exhibit-entry links begin a new visit and
+clear that destination's prior inspection state. Local section links preserve it.
+Hidden and offscreen scenes freeze; returning
 never fast-forwards through material the visitor has not seen. Seeking or
 looping the music rebases the presentation without rewinding the scene.
 

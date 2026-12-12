@@ -37,6 +37,9 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
   const activeIndex = useRef(0);
   const trackWidth = useRef(0);
   const initialFragmentRead = useRef(false);
+  const fragmentAfterRestart = useRef<{ id: string; slideId: string } | null>(
+    null,
+  );
   const [active, setActive] = useState(0);
   const [restarts, setRestarts] = useState<Record<string, number>>({});
   const sizeTrack = useCallback(() => {
@@ -93,7 +96,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
     if (!element) return;
     let focusFrame = 0;
     let resizeFrame = 0;
-    const navigateFragment = (hash: string) => {
+    const navigateFragment = (hash: string, freshVisit = false) => {
       const id = aliases[hash] ?? hash;
       const target = document.getElementById(id);
       const index = slides.findIndex(
@@ -102,6 +105,14 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
           (target && document.getElementById(slideId)?.contains(target)),
       );
       if (index < 0) return false;
+      const slideId = slides[index][0];
+      if (freshVisit && (index !== activeIndex.current || id === slideId)) {
+        // Restart replaces the destination DOM. Reveal its fresh target after
+        // the reset commits, while starting audio inside this link gesture.
+        fragmentAfterRestart.current = { id, slideId };
+        restartExhibit(window, slideId);
+        return true;
+      }
       go(index, false);
       // Shared atlas/tour links reveal their owner, then scroll the document
       // below the sticky navigation, including same-exhibit destinations.
@@ -145,7 +156,12 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
         'a[href^="#"]',
       );
-      if (!link) return;
+      if (
+        !link ||
+        link.hasAttribute('download') ||
+        (link.target && link.target.toLowerCase() !== '_self')
+      )
+        return;
       const id = link.hash.slice(1);
       if (numberLinks.current?.contains(link)) {
         // Numbered visits share the fresh start, even for the current exhibit.
@@ -154,7 +170,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
         restartExhibit(window, id);
         return;
       }
-      if (!navigateFragment(id)) return;
+      if (!navigateFragment(id, true)) return;
       event.preventDefault();
       // Direct destinations must not animate through unrelated exhibits or
       // race a second numbered selection against an unfinished swipe.
@@ -263,7 +279,19 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
         );
       }
     });
-  }, [active, restarts, sizeTrack]);
+    const pending = fragmentAfterRestart.current;
+    fragmentAfterRestart.current = null;
+    if (pending?.slideId === slides[active][0]) {
+      const target =
+        document.getElementById(pending.id) ??
+        document.getElementById(pending.slideId);
+      if (target) {
+        revealInDocument(target);
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    }
+  }, [active, restarts, sizeTrack, revealInDocument]);
 
   function visit(index: number) {
     if (index < 0 || index >= slides.length) return;
