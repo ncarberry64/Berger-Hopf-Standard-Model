@@ -1,4 +1,5 @@
 import { gasAt } from '../lib/atlas-water';
+import { HydrogenPlasma } from './atlas-plasma';
 type Point = { x: number; y: number };
 type Frame = { uid: string; t: number };
 
@@ -322,6 +323,30 @@ function WaterVapor({ t, uid }: Frame) {
   );
 }
 
+// Pause the water scene behind a separate ionization example, then resume
+// the same vapor trajectories so the next slice opens on the same sample.
+function Molecules({ t, uid }: Frame) {
+  const compare = ease(t, 0.345, 0.43) * (1 - ease(t, 0.8, 0.88));
+  const waterTime = t > 0.8 ? 1 - (1 - t) / 0.63 : Math.min(0.43, t) / 0.63;
+  return (
+    <g>
+      {compare < 1 && (
+        <g opacity={1 - compare}>
+          <WaterVapor uid={uid} t={waterTime} />
+        </g>
+      )}
+      {compare > 0 && (
+        <g
+          opacity={ease(compare, 0, 0.2)}
+          transform={`translate(180 98) scale(${0.4 + 0.6 * compare}) translate(-180 -98)`}
+        >
+          <HydrogenPlasma uid={uid} t={t} />
+        </g>
+      )}
+    </g>
+  );
+}
+
 export function ChemistryBuild({ level, t, uid }: Frame & { level: number }) {
   return (
     <g>
@@ -329,7 +354,7 @@ export function ChemistryBuild({ level, t, uid }: Frame & { level: number }) {
       {level === 3 ? (
         <AssembleWater uid={uid} t={t} />
       ) : (
-        <WaterVapor uid={uid} t={t} />
+        <Molecules uid={uid} t={t} />
       )}
     </g>
   );

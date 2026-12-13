@@ -62,9 +62,16 @@ single-lens examples.
 
 ## Music and presentation timing
 
-Each atlas close-up shows a 10–16 second sequence. Pause, replay, drag the
+**Play All** follows all nine slices from the core to the cosmic scale.
+The playhead of Scott Buckley’s [Catalyst](https://www.scottbuckley.com.au/library/catalyst/)
+sets the frame and the caption. The tour uses the first 138.77 seconds
+with a short fade. The nine starts in seconds are 0, 13.55, 26.07, 38.59,
+51.11, 71.98, 88.68, 109.55 and 122.07. Pausing, seeking and skipping
+slices move picture and sound together. Closing the tour stops playback.
+
+Each individual atlas close-up shows a 10–20 second sequence. Pause, replay, drag the
 timeline or select a comparison view. Reduced motion starts the sequence
-paused. These controls leave the exhibit soundtrack alone.
+paused. The individual close-ups leave the exhibit soundtrack alone.
 
 - **01–03** take the proposed BHSM core through field ripples, interference
   and three family paths. The paths organize the known particle families.
@@ -74,6 +81,9 @@ paused. These controls leave the exhibit soundtrack alone.
 - **04–05** pick hydrogen and oxygen from the periodic table, assemble a
   diagram of H₂O and pull back to nine molecules of vapor. The illustration
   shows molecular geometry and omits the chemistry of synthesis.
+  Slice 05 also depicts a separate sample of atomic hydrogen. Ionization
+  produces a [plasma of positive ions and free electrons](https://www.energy.gov/science/doe-explainsplasma).
+  The view returns to the original neutral water molecules before cooling.
 - **06** follows the same nine molecules as [water vapor cools and condenses](https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson3.html).
   Dots indicate temporary hydrogen bonds and gold strokes illustrate
   [energy transfer](https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-2/lesson-3/ch2-l3-teacher-background.pdf#page=2).

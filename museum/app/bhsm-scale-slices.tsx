@@ -3,11 +3,15 @@
 
 import {
   useId,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
 } from 'react';
+import { AtlasTour } from './atlas-tour';
+import { startAtlasTour, type AtlasTourSession } from '../lib/atlas-tour';
+import { PlasmaCloseup } from './atlas-plasma';
 import { AtlasFilm, AtlasNotes } from './atlas-film';
 import { atlasFilms } from '../lib/atlas-motion';
 import { ZoomIn, X, Play } from 'lucide-react';
@@ -112,7 +116,7 @@ const layers = [
   },
   {
     name: 'Molecules',
-    short: 'Bonds & chemistry',
+    short: 'Bonds, handedness & plasma',
     color: '#96dfb1',
     views: [
       [
@@ -127,12 +131,16 @@ const layers = [
         'Right',
         'The cyan group now points right. The dashed bond still points away. Rotation alone cannot superimpose this pair.',
       ],
+      [
+        'Plasma',
+        'Energy frees electrons from hydrogen atoms. The gold ions carry positive charge. The blue electrons carry negative charge.',
+      ],
     ],
-    category: 'Established organization of matter',
+    category: 'Molecules and ionized gases',
     description:
-      'Atoms join through chemical bonds. Their arrangements create molecules, with properties that depend on structure and environment.',
+      'Water vapor contains neutral H₂O molecules. For comparison, the plasma view shows a separate sample of hydrogen gas with free electrons and positive ions.',
     detail:
-      'The white fork illustrates possible left/right mirror arrangements of the same ingredients. Some molecules are chiral; many are not. This is a new level of organization, not particle generations or particle chirality turning into molecular handedness.',
+      'The white fork on the atlas shows how some molecules can have two mirror-image forms. This property is called molecular handedness. Water itself has no handedness.',
   },
   {
     name: 'Thermodynamics',
@@ -965,6 +973,7 @@ function SliceCloseup({ level, step }: { level: number; step: number }) {
       );
     }
     case 4:
+      if (step === 3) return <PlasmaCloseup />;
       return (
         <g
           transform={
@@ -1106,6 +1115,17 @@ export function BHSMScaleSlices() {
   const layer = layers[selected];
 
   const dialog = useRef<HTMLDialogElement>(null);
+  const theater = useRef<HTMLDialogElement>(null);
+  const [tour, setTour] = useState<AtlasTourSession | null>(null);
+  const [tourError, setTourError] = useState(false);
+  useEffect(() => () => tour?.close(), [tour]);
+  function playAll() {
+    const session = startAtlasTour(window, () => theater.current?.close());
+    setTourError(!session);
+    if (!session) return;
+    setTour(session);
+    theater.current?.showModal();
+  }
   function moveSlice(delta: 1 | -1) {
     dialog.current?.focus({ preventScroll: true });
     setSelected((previous) => Math.max(0, previous + delta) % layers.length);
@@ -1132,12 +1152,56 @@ export function BHSMScaleSlices() {
       <div className="scale-section-heading">
         <div>
           <h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>
-          <p>Tap a slice to watch it build into the next.</p>
+          <p>Watch all nine slices with music or tap one to explore.</p>
         </div>
-        <a className="scale-exhibits" href="#bhsm-lifecycle">
-          Exhibits →
-        </a>
+        <div className="atlas-actions">
+          <button
+            type="button"
+            className="atlas-play-all"
+            aria-label="Play All"
+            aria-haspopup="dialog"
+            aria-controls="scale-atlas-tour"
+            onClick={playAll}
+          >
+            <Play aria-hidden="true" size={16} fill="currentColor" />
+            Play All
+          </button>
+          <a className="scale-exhibits" href="#bhsm-lifecycle">
+            Exhibits →
+          </a>
+        </div>
       </div>
+      {tourError && (
+        <output>
+          The soundtrack is loading. Press Play All again in a moment.
+        </output>
+      )}
+      <dialog
+        ref={theater}
+        id="scale-atlas-tour"
+        className="atlas-dialog atlas-tour"
+        aria-label="BHSM Scale Atlas tour"
+        onKeyDown={(event) => {
+          if (event.target instanceof HTMLInputElement) return;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.stopPropagation();
+            event.preventDefault();
+            tour?.jump(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        }}
+        onClose={() => {
+          tour?.close();
+          setTour(null);
+        }}
+      >
+        {tour && (
+          <AtlasTour
+            session={tour}
+            layers={layers}
+            exit={() => theater.current?.close()}
+          />
+        )}
+      </dialog>
       <figure className="scale-sculpture-frame">
         <div className="scale-thread-controls" aria-label="Atlas thread view">
           {[
@@ -1195,8 +1259,9 @@ export function BHSMScaleSlices() {
         <figcaption>
           Family paths connect the proposed core and modes to three generations
           of particles. The first generation continues to atoms and mirror-image
-          molecules. Dotted lines trace charges within matter. Slices 06 and 07
-          explore processes at the molecular scale. Spacing is illustrative.
+          molecules. Slice 05 also compares water vapor with hydrogen plasma.
+          Dotted lines trace charges within matter. Slices 06 and 07 explore
+          processes at the molecular scale. Spacing is illustrative.
         </figcaption>
       </figure>
       <dialog

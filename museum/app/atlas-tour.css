@@ -1,0 +1,210 @@
+.atlas-tour {
+  width: min(96vw, 1060px, 132dvh);
+  max-height: 96dvh;
+  background: #08121e;
+  border-color: #354c60;
+  color: #edf8ff;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.tour-screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  height: min(95dvh, calc(52vw + 276px), 850px);
+}
+.tour-screen header,
+.tour-transport,
+.tour-navigation {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1.2rem;
+}
+.tour-heading {
+  margin-right: auto;
+}
+.tour-heading p {
+  font:
+    0.72rem/1.5 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.09em;
+  color: var(--slice-color);
+  margin: 0;
+}
+.tour-heading h2 {
+  font-size: clamp(1.25rem, 3.8vw, 1.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  font-weight: 550;
+  margin: 0.12rem 0 0;
+}
+.tour-credit,
+.tour-next {
+  font-size: 0.84rem;
+  color: #aec4d5;
+}
+.tour-art {
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #12263b, #030b16 75%);
+  border-block: 1px solid #1f3346;
+}
+.tour-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.tour-caption {
+  margin: 0 auto;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  width: min(90%, 65ch);
+  min-height: 4.3em;
+  font-size: clamp(1rem, 1.8vw, 1.14rem);
+  line-height: 1.42;
+}
+.tour-transport {
+  padding-block: 0.15rem 0.75rem;
+}
+.tour-screen header button,
+.tour-transport button {
+  border-radius: 50%;
+  padding: 0;
+  flex: none;
+  background: transparent;
+}
+.tour-transport .tour-play {
+  border-color: var(--slice-color);
+  background: var(--slice-color);
+  color: #071421;
+}
+.tour-time {
+  font:
+    0.82rem var(--font-geist-mono),
+    monospace;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tour-time span {
+  color: #9eb7cc;
+}
+.tour-track {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.tour-track input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 44px;
+  accent-color: var(--slice-color);
+  cursor: pointer;
+}
+.tour-markers {
+  display: flex;
+  position: absolute;
+  inset: auto 7px 5px;
+  height: 3px;
+  gap: 3px;
+  pointer-events: none;
+}
+.tour-markers i {
+  border-radius: 1rem;
+}
+.tour-navigation {
+  border-top: 1px solid #263647;
+  justify-content: space-between;
+}
+@media (max-width: 650px) {
+  .atlas-tour {
+    width: calc(100vw - 16px);
+  }
+  .tour-screen {
+    height: min(94dvh, calc(54vw + 286px));
+  }
+  .tour-screen header,
+  .tour-transport,
+  .tour-navigation {
+    padding: 0.55rem 0.8rem;
+    gap: 0.4rem;
+  }
+  .tour-navigation button {
+    flex: 1;
+    font-size: 0.83rem;
+    padding: 0.4rem 0.1rem;
+  }
+  .tour-heading h2 {
+    font-size: clamp(1rem, 4.7vw, 1.25rem);
+  }
+  .tour-heading p {
+    font-size: 0.65rem;
+  }
+  .tour-time {
+    font-size: 0.69rem;
+  }
+  .tour-credit,
+  .tour-next {
+    display: none;
+  }
+  .tour-caption {
+    width: calc(100% - 1.6rem);
+    font-size: 0.95rem;
+    min-height: 6.4em;
+    text-align: left;
+  }
+}
+@media (max-width: 370px) {
+  .tour-time span {
+    display: none;
+  }
+}
+@media (min-width: 520px) and (max-height: 535px) {
+  .atlas-tour {
+    width: min(96vw, 1000px);
+  }
+  .tour-screen {
+    height: 94dvh;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(125px, 1fr) auto;
+  }
+  .tour-screen header,
+  .tour-transport {
+    grid-column: 1/-1;
+    padding: 0.32rem 0.75rem;
+  }
+  .tour-heading h2 {
+    font-size: 1.12rem;
+  }
+  .tour-art {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .tour-caption {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 0.85rem;
+    text-align: left;
+    width: auto;
+    padding: 0.3rem 0.8rem;
+    min-height: 0;
+    align-self: start;
+  }
+  .tour-next {
+    display: none;
+  }
+  .tour-navigation {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: end;
+    padding: 0.35rem 0.65rem;
+    gap: 0.3rem;
+    border-top: 0;
+  }
+  .tour-navigation button {
+    flex: 1;
+    padding: 0.2rem;
+    font-size: 0.72rem;
+  }
+}

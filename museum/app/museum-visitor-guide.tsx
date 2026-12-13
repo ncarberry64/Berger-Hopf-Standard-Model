@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { tourEvent } from '../lib/atlas-tour';
 import { followExhibit } from '../lib/exhibit-navigation';
 import {
   maleEnglishNarrationVoices,
@@ -13,7 +14,7 @@ const tourStops = [
     label: 'Nine slices',
     title: 'Read the map from the core upward.',
     caption:
-      'Tap a slice to watch it lead into the next. Pause, drag the timeline or replay. Follow water through slices 05, 06 and 07.',
+      'Choose Play All for a continuous tour with music, or tap a slice to explore it. Compare water vapor with hydrogen plasma in slice 05, then follow the water through slices 06 and 07.',
     narration:
       'Read the scale map from bottom to top: hypersphere core; excitations and moiré-like modes; Standard Model particles; atoms and the periodic table; molecules; planets and stars; and cosmic structure. The Standard Model occupies one slice in this broader BHSM picture. The core is a proposed foundation without an assigned ordinary diameter or internal travel time. The slices organize ideas across scales, while the moiré pattern illustrates the proposed organization of modes. Select each slice to see its meaning and evidence status. Each connection still needs its own physical explanation and tests.',
     prompt:
@@ -233,11 +234,21 @@ export function MuseumVisitorGuide() {
       if (slideId !== 'potential')
         stopNarration('Narration stopped when you moved to another exhibit.');
     });
+    const stopForAtlas = () => {
+      if (
+        audioActiveRef.current ||
+        utteranceRef.current ||
+        narrationPausedRef.current
+      )
+        stopNarration('Narration stopped for the animated atlas tour.');
+    };
+    window.addEventListener(tourEvent, stopForAtlas);
     window.addEventListener('blur', stopWhenBlurred);
     document.addEventListener('visibilitychange', stopWhenHidden);
     return () => {
       // React may clear the ref before passive unmount cleanup runs.
       audio?.pause();
+      window.removeEventListener(tourEvent, stopForAtlas);
       window.removeEventListener('blur', stopWhenBlurred);
       document.removeEventListener('visibilitychange', stopWhenHidden);
       if (voiceAvailable)

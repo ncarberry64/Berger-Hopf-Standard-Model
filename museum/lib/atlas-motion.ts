@@ -61,17 +61,25 @@ export const atlasFilms = [
     ],
   },
   {
-    seconds: 10,
+    seconds: 20,
     destination: 'Thermodynamics',
     cues: [
       [0, 'Each water molecule holds its bent shape as it turns and travels.'],
       [
-        0.32,
-        'Pull back to see a sample of water vapor. Its molecules move in different directions.',
+        0.2,
+        'Pull back to see neutral water vapor. Each molecule is still H₂O.',
       ],
       [
-        0.65,
-        'Hotter vapor has more kinetic energy per molecule on average. What happens as the vapor cools?',
+        0.39,
+        'Compare a different gas. Each neutral hydrogen atom has one proton and one electron.',
+      ],
+      [
+        0.55,
+        'Energy frees electrons from hydrogen atoms. The positive ions and free electrons form a plasma.',
+      ],
+      [
+        0.84,
+        'Back to water vapor. What happens when these molecules lose energy?',
       ],
     ],
   },

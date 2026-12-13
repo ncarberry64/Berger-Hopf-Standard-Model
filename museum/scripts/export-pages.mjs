@@ -146,6 +146,9 @@ try {
   );
   for (const expected of [
     'id="bhsm-scale-map"',
+    'aria-label="Play All"',
+    'id="scale-atlas-tour"',
+    'hydrogen plasma',
     '<h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>',
     'class="scale-sculpture"',
     'href="#bhsm-lifecycle"',
