@@ -18,6 +18,7 @@ import './bhsm-lifecycle.css';
 // Global exhibit styles must load with the layout so static Pages exports
 // do not request route CSS from the hostname root during lazy hydration.
 import './bhsm-scale-slices.css';
+import './atlas-tour.css';
 import './museum-visitor-guide.css';
 import './museum-evidence-guide.css';
 

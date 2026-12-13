@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { dirname, relative, resolve } from 'node:path';
@@ -66,6 +66,15 @@ async function fetchWhenReady() {
 
 try {
   const sourceHtml = await fetchWhenReady();
+  // The lazy page loader resolves its route CSS from the hostname root.
+  // GitHub Pages serves this project under a subdirectory. Keep exhibit
+  // styles in the layout so the relative links below cover every stylesheet.
+  const styles = await readdir(resolve(clientRoot, '_next/static/css'));
+  if (styles.some((name) => /^page[.-].*\.css$/.test(name))) {
+    throw new Error(
+      'Import exhibit CSS from app/layout.tsx for the GitHub Pages subdirectory.',
+    );
+  }
   await rm(pagesRoot, { recursive: true, force: true });
   await mkdir(pagesRoot, { recursive: true });
   await cp(clientRoot, pagesRoot, { recursive: true });
