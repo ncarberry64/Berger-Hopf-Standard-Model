@@ -51,8 +51,8 @@ export function MassStudy({ motion }: { motion: boolean }) {
         field: its energy is the cost of maintaining that displacement.
       </p>
       <p className="console-caption">
-        Author’s conceptual formation sequence. Two up quarks and one down quark
-        label the proton’s valence content; one proton and one electron make
+        Two up quarks and one down quark are the proton’s valence quarks.
+        One proton and one electron make
         hydrogen. Color bonds and the electron’s arrival are schematic. The
         enlarged cloud depicts a bound electron’s probability distribution, not
         an orbit. Emergence from the field illustrates the BHSM proposal, not a

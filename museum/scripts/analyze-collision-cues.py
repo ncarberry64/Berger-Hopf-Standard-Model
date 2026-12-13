@@ -72,6 +72,20 @@ def analyze(ffmpeg):
             selected.append(index)
     selected.sort()
 
+    # The recording fades in. Score its opening separately so a quieter
+    # attack can start the tour without displacing a full-volume accent.
+    # Keep enough time for both the incoming beams and the first reading.
+    intro_end = times[selected[0]] - MINIMUM_CUE_GAP
+    intro = np.flatnonzero((times >= 1.4) & (times <= intro_end))
+    if len(intro):
+        peaks, _ = signal.find_peaks(
+            strength[intro], height=0.02, prominence=0.015, distance=50,
+        )
+        if len(peaks):
+            opening = intro[peaks]
+            candidates = np.union1d(opening, candidates)
+            selected.insert(0, max(opening, key=lambda i: strength[i]))
+
     def attack_start(index, fraction):
         # Measure the local rising front instead of taking the later crest.
         # The baseline is the 20th percentile from 120 to 60 ms before the
@@ -109,7 +123,7 @@ def analyze(ffmpeg):
         "source": "./audio/scott-buckley-race-the-sun.mp3",
         "audioSha256": hashlib.sha256(AUDIO.read_bytes()).hexdigest(),
         "durationSeconds": round(duration, 6),
-        "method": "Local MP3 decoded mono at 11025 Hz. Fourth-order Butterworth bandpasses at 35-180, 180-2000 and 2000-5000 Hz are applied forward/backward (zero group delay), followed by centered Gaussian RMS with 8 ms sigma. At 5 ms analysis steps, each band's positive 60 ms RMS rise is divided by that band's whole-recording 98th-percentile rise. The combined attack score weights low percussion 0.5, orchestral range 0.25 and bright range 0.25. Candidate crests require score>=0.2, prominence>=0.15 and separation>=250 ms. Strongest-neighbour exclusion retains actual strong accents with at least six seconds between crests for approach, reveal and inspection. The impact is the last 10% crossing of the combined local RMS rise before the crest, using a 20th-percentile baseline from 120 to 60 ms before the crest and linear interpolation; 5% and 20% crossings document timing sensitivity. No BPM, tempo grid, fixed interval, synthetic opening event or guessed latency lead is used. Presentation timing only, not scientific data.",
+        "method": "Local MP3 decoded mono at 11025 Hz. Fourth-order Butterworth bandpasses at 35-180, 180-2000 and 2000-5000 Hz are applied forward/backward (zero group delay), followed by centered Gaussian RMS with 8 ms sigma. At 5 ms analysis steps, each band's positive 60 ms RMS rise is divided by that band's whole-recording 98th-percentile rise. The combined attack score weights low percussion 0.5, orchestral range 0.25 and bright range 0.25. Candidate crests require score>=0.2, prominence>=0.15 and separation>=250 ms. Strongest-neighbour exclusion retains actual strong accents with at least six seconds between crests for approach, reveal and inspection. The opening fade uses its strongest peak with score>=0.02 and prominence>=0.015 between 1.4 seconds and six seconds before the first strong accent, with the same peak separation. The impact is the last 10% crossing of the combined local RMS rise before the crest, using a 20th-percentile baseline from 120 to 60 ms before the crest and linear interpolation. The 5% and 20% crossings document timing sensitivity. Presentation timing only.",
         "confidence": {
             "timing": "Measured recorded-attack starts; 5 ms analysis resolution with per-impact threshold sensitivity below",
             "instrument": "Mixed low percussion and orchestral rises; isolated instrument stems are unavailable",

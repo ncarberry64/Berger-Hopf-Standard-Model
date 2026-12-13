@@ -10,17 +10,6 @@ import {
 
 const tourStops = [
   {
-    label: 'Electron collision',
-    title: 'An electron enters a collision.',
-    caption:
-      'Follow pinch-off, pilot-wave travel, a muon-pair collision and unstable envelopes popping into surface ripples.',
-    narration:
-      'Start with overlapping ripples. A rogue wave thickens at its peak, forms a narrow neck and pinches off as an electron envelope. It settles into pilot-wave motion along the surface. A positron approaches. Their envelopes compress and rupture, then re-form as two muon envelopes while a strong ripple spreads from the collision. The daughter envelopes wobble, lose their rounded shape and pop in turn, sending more ripples across the surface. In this BHSM picture, those ripples represent energy released back into the field. The chosen collision reuses the museum’s conventional two-body calculation. Bubble shapes and pops remain conceptual, with no calculated radiated energy or physical muon-decay sequence.',
-    prompt: 'Watch each rupture launch a ripple from its contact with the surface.',
-    href: '#particle-lifecycle-theatre',
-    link: 'Explore the electron collision',
-  },
-  {
     label: 'Seven scales',
     title: 'Read the map from the core upward.',
     caption:
@@ -33,10 +22,10 @@ const tourStops = [
     link: 'Explore the seven slices',
   },
   {
-    label: 'Claims & context',
+    label: 'Standard Model',
     title: 'Distinguish the framework from the proposal.',
     caption:
-      'The particle chart presents the conventional Standard Model; its placement in BHSM is a proposed connection.',
+      'The particle chart shows the Standard Model. The atlas shows where BHSM proposes it fits.',
     narration:
       'Open the Standard Model chart and look at the quarks, leptons, interaction bosons and Higgs. This is the established particle framework used as a reference in the museum. BHSM proposes a geometric interpretation and conditionally reproduces the matter and gauge ledger under stated assumptions. That conditional structural result has a specific scope. Particle masses, interaction probabilities and cosmological responses each require further physical constructions and independent checks. The conventional minimal Standard Model also leaves neutrino masses outside its original field content. Use the exhibit labels to keep established references, conditional results and proposed interpretations distinct.',
     prompt:
@@ -56,11 +45,14 @@ const tourStops = [
     link: 'Inspect the evidence guide',
   },
 ] as const;
-const narrationRevision = '20261128-rupture';
+const narrationRevision = '20261213-atlas';
 
 export function MuseumVisitorGuide() {
   const [stopIndex, setStopIndex] = useState(0);
-  const [voiceAvailable, setVoiceAvailable] = useState(false);
+  const voiceAvailable =
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    'SpeechSynthesisUtterance' in window;
   const [maleVoices, setMaleVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [voicePreference, setVoicePreference] = useState('');
   const [narrationSource, setNarrationSource] = useState<'recorded' | 'device'>(
@@ -84,6 +76,10 @@ export function MuseumVisitorGuide() {
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const voiceTimeoutRef = useRef<number | null>(null);
   const stop = tourStops[stopIndex];
+  const finishedMessage =
+    stopIndex === tourStops.length - 1
+      ? 'Tour complete. Explore the evidence guide or replay any stop.'
+      : 'Narration finished. Continue to the next stop when you are ready.';
   const recordedTrack = `./learn/narration/tour-${String(stopIndex + 1).padStart(2, '0')}-andrew`;
   const recordedAudio = `${recordedTrack}.mp3?v=${narrationRevision}`;
   const recordedCaptions = `${recordedTrack}.vtt?v=${narrationRevision}`;
@@ -144,8 +140,6 @@ export function MuseumVisitorGuide() {
     const element = captionTrackRef.current;
     if (!element) return;
     const track = element.track;
-    setCaption('');
-    setCaptionFailed(false);
     // Audio elements do not draw a caption overlay. Hidden mode loads and
     // advances cues; render the active text in the visible pane below instead.
     track.mode = 'hidden';
@@ -170,11 +164,8 @@ export function MuseumVisitorGuide() {
 
   useEffect(() => {
     const audio = audioRef.current;
-    const available =
-      'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-    setVoiceAvailable(available);
     const refreshVoices = () => {
-      if (!available) return;
+      if (!voiceAvailable) return;
       let discovered: SpeechSynthesisVoice[];
       try {
         discovered = maleEnglishNarrationVoices(
@@ -226,7 +217,7 @@ export function MuseumVisitorGuide() {
     };
     refreshVoicesRef.current = refreshVoices;
     refreshVoices();
-    if (available)
+    if (voiceAvailable)
       window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
     const stopWhenBlurred = () =>
       stopNarration(
@@ -249,7 +240,7 @@ export function MuseumVisitorGuide() {
       audio?.pause();
       window.removeEventListener('blur', stopWhenBlurred);
       document.removeEventListener('visibilitychange', stopWhenHidden);
-      if (available)
+      if (voiceAvailable)
         window.speechSynthesis.removeEventListener(
           'voiceschanged',
           refreshVoices,
@@ -258,10 +249,11 @@ export function MuseumVisitorGuide() {
       stopFollowing();
       stopNarration();
     };
-  }, [stopNarration]);
+  }, [stopNarration, voiceAvailable]);
 
   function selectStop(next: number) {
     stopNarration('Narration stopped. Select Play to hear the selected stop.');
+    if (next !== stopIndex) setCaptionFailed(false);
     setStopIndex(next);
   }
 
@@ -377,9 +369,7 @@ export function MuseumVisitorGuide() {
       utteranceRef.current = null;
       narrationPausedRef.current = false;
       setNarrating(false);
-      setVoiceStatus(
-        'Narration finished. Continue to the next stop when you are ready.',
-      );
+      setVoiceStatus(finishedMessage);
       window.dispatchEvent(new Event('bhsm:narration-end'));
     };
     utterance.onerror = () => {
@@ -452,13 +442,13 @@ export function MuseumVisitorGuide() {
         }}
       >
         <summary>
-          <span>First visit? Take the three-minute tour.</span>
-          <small>4 stops · about 45 seconds each</small>
+          <span>Take the narrated tour of the BHSM Scale Atlas</span>
+          <small>{tourStops.length} stops · 2 min 21 sec</small>
         </summary>
         <div className="visitor-tour-body">
           <p className="visitor-tour-intro">
-            Read a stop, explore its exhibit, then return here for the next.
-            Move at your own pace; the tour advances only when you choose.
+            Read or listen to each stop, then follow its link to explore. Return
+            here when you’re ready for the next stop.
           </p>
           <div className="visitor-tour-stops" aria-label="Tour stops">
             {tourStops.map((item, index) => (
@@ -481,7 +471,9 @@ export function MuseumVisitorGuide() {
             aria-live="polite"
             aria-atomic="true"
           >
-            <p className="visitor-tour-counter">STOP {stopIndex + 1} OF 4</p>
+            <p className="visitor-tour-counter">
+              STOP {stopIndex + 1} OF {tourStops.length}
+            </p>
             <h3>{stop.title}</h3>
             <p className="visitor-tour-caption">{stop.caption}</p>
             <p className="visitor-tour-narration">{stop.narration}</p>
@@ -533,9 +525,7 @@ export function MuseumVisitorGuide() {
               }}
               onEnded={() => {
                 if (!audioActiveRef.current) return;
-                stopNarration(
-                  'Narration finished. Continue to the next stop when you are ready.',
-                );
+                stopNarration(finishedMessage);
               }}
               onError={() => {
                 if (audioActiveRef.current)
@@ -638,9 +628,7 @@ export function MuseumVisitorGuide() {
                 Refresh voices
               </button>
             )}
-            <p className="visitor-voice-status" role="status">
-              {voiceStatus}
-            </p>
+            <output className="visitor-voice-status">{voiceStatus}</output>
             <div className="visitor-narration-downloads">
               <a
                 href={recordedAudio}

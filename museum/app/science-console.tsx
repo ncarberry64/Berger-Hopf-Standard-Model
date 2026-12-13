@@ -243,8 +243,7 @@ export function EngineHero({
           This is a shared pregeometric foundation, rather than a destination
           located elsewhere in space. Localized envelopments give rise to
           particle structure, and mass is interpreted through displaced energy.
-          The common-core interpretation is an author proposition; its physical
-          core-to-spacetime map remains to be derived.
+          A physical map from the shared core to spacetime remains to be derived.
         </p>
         <p>
           The research record includes conditional Standard Model structure,

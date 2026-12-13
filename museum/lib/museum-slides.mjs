@@ -1,6 +1,6 @@
 // Navigation and static-export validation share the visitor's science journey.
 export const slides = [
-  ['potential', 'Welcome'],
+  ['potential', 'Scale Atlas'],
   ['bhsm-lifecycle', 'The common frame'],
   ['berger-hopf', 'Berger & Hopf'],
   ['science-unification', 'Forces'],

@@ -564,10 +564,9 @@ export function CosmicEnclosure({ motion }: { motion: boolean }) {
             does not begin at one location and travel across the cosmos.
           </p>
           <p>
-            This is the author’s BHSM cosmological proposal, clarified on 1
-            October 2026. The shared-core connection and zero-differential
-            transition are proposed physical interpretations; this exhibit
-            supplies no derived metric or evolution law for them. They remain
+            The 1 October 2026 proposal describes the shared-core connection and
+            the transition at zero differential. This exhibit supplies no
+            derived metric or evolution law for either. Both ideas remain
             distinct from the late-time cosmology preprint and the numerical
             results in the next exhibit.
           </p>

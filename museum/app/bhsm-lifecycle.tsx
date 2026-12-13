@@ -1,4 +1,5 @@
 'use client';
+/* oxlint-disable next/no-html-link-for-pages -- Research links open static Markdown files. */
 
 import { useEffect, useState } from 'react';
 import { ScienceConsole, useSceneClock } from './science-console';
@@ -6,7 +7,7 @@ import { lifecycleFrame, lifecycleOffset } from '../lib/lifecycle-tour';
 import { EXHIBIT_START_EVENT } from '../lib/exhibit-navigation';
 
 const stages = [
-  { name: 'Excitation', verb: 'A disturbance propagates.', question: 'What carries the signal?', text: 'In Norman’s BHSM interpretation, a propagating excitation is the lowest envelope regime. A photon supplies a signal example; this description does not assign it a nonzero invariant rest mass.' },
+  { name: 'Excitation', verb: 'A disturbance propagates.', question: 'What carries the signal?', text: 'BHSM treats a propagating excitation as the lowest envelope regime. A photon is one example of a signal. This description does not assign it a nonzero invariant rest mass.' },
   { name: 'Envelope organization', verb: 'An interface forms around organization.', question: 'What sustains the distinction?', text: 'An ordinary envelope can develop an operative interface around its organization without full encapsulation. The inherited organization—the “baton”—belongs to its spacetime history.' },
   { name: 'Full encapsulation', verb: 'Boundary support becomes dominant.', question: 'What supports the boundary?', text: 'At a declared scale and in a declared environment, the formed boundary becomes the dominant support relative to the continuing differential. The object can persist in this regime.' },
   { name: 'Decay', verb: 'A parent changes into successors.', question: 'Which outgoing channels are available?', text: 'An organized parent can relax or transform through permitted channels. A decay is not automatically complete boundary loss, and an unresolved channel is not a forbidden one.' },
@@ -109,7 +110,7 @@ function LifecycleScene({ stage, scale, time, progress }: { stage: number; scale
     ['Structures', 'Radiation', 'Dispersed'],
   ][scale];
   return (
-    <svg className="lifecycle-scene" viewBox="0 0 760 310" role="img" aria-labelledby="lifecycle-scene-title lifecycle-scene-desc">
+    <svg className="lifecycle-scene" viewBox="0 0 760 310" aria-labelledby="lifecycle-scene-title lifecycle-scene-desc">
       <title id="lifecycle-scene-title">{`${stages[stage].name} at the ${scales[scale].name.toLowerCase()} scale`}</title>
       <desc id="lifecycle-scene-desc">A conceptual spacetime-side animation. A propagating excitation is the lowest envelope regime; an ordinary envelope develops organization, boundary support strengthens, decay transforms the parent and reveals daughter products within the decay scene, two incoming histories collide, and an opening contour represents de-encapsulation. No physical time, size, core interior or calculated rate is shown.</desc>
       <path className="lifecycle-guide" d="M30 155H730" />
@@ -197,10 +198,9 @@ export function BHSMLifecycle({ motion, setMotion }: { motion: boolean; setMotio
   return (
     <ScienceConsole id="bhsm-lifecycle" number="02" label="Fundamental BHSM · the common frame" title="One frame. Across the scales." intro="Excitation, maintained organization and boundary change: BHSM uses a common frame to connect signals, matter, stars and cosmic structure. Follow the same questions as the scale changes." accent="cyan">
       <div className="lifecycle" ref={ref} data-stage={stage} data-scale={scale} data-playing={tour && motion}>
-        <p className="lifecycle-proposal">BHSM — author interpretation clarified 10 November 2026</p>
-        <div className="lifecycle-scale" role="group" aria-label="Choose a scale">
+        <fieldset className="lifecycle-scale" aria-label="Choose a scale">
           {scales.map((s, i) => <button key={s.name} type="button" onClick={() => hold(i, stage)} aria-pressed={scale === i}>{s.name}</button>)}
-        </div>
+        </fieldset>
         <div className="lifecycle-playback" aria-live="polite"><span>{tour && motion ? 'Auto-playing' : 'Paused'} · {scales[scale].name} · {stage + 1} / {stages.length}</span><span>Next scale: {scales[(scale + 1) % scales.length].name}</span></div>
         <div className="lifecycle-theatre">
           <LifecycleScene stage={stage} scale={scale} time={time} progress={progress} />
@@ -218,9 +218,9 @@ export function BHSMLifecycle({ motion, setMotion }: { motion: boolean; setMotio
           </div>
         </div>
         <p className="lifecycle-diagram-caption">Spacetime-side schematic · shapes identify the selected scale; no physical size or time scale is shown.</p>
-        <div className="lifecycle-stages" role="group" aria-label="Explore the common frame">
+        <fieldset className="lifecycle-stages" aria-label="Explore the common frame">
           {stages.map((s, i) => <button type="button" key={s.name} aria-pressed={stage === i} onClick={() => hold(scale, i)}>{s.name}{i === 3 && <small>Result: daughters</small>}</button>)}
-        </div>
+        </fieldset>
         <div className="lifecycle-tour">
           <p>The tour starts automatically, then repeats at the next scale. Select a scene or scale to pause and inspect it. Presentation order is a reading guide; physical histories can branch.</p>
           <button type="button" onClick={toggleTour} aria-pressed={tour && motion}>{tour && motion ? 'Pause tour' : 'Play tour'}</button>
@@ -233,7 +233,7 @@ export function BHSMLifecycle({ motion, setMotion }: { motion: boolean; setMotio
         <div className="lifecycle-common">
           <p className="eyebrow">What stays common</p>
           <h4>What propagates? What maintains the boundary? What survives?</h4>
-          <p>In Norman’s interpretation, propagating excitations, ordinary envelopes and fully encapsulated configurations can all exhibit mass in a given environment. An ordinary envelope is not full encapsulation. These regime names supply neither a mass value nor a spectral gap.</p>
+          <p>In BHSM, propagating excitations, ordinary envelopes and fully encapsulated configurations can all exhibit mass in a given environment. An ordinary envelope is not full encapsulation. These regime names supply neither a mass value nor a spectral gap.</p>
           <p>The frame repeats these questions across scales. The mechanisms, environment, interaction channels and physical equations must be specified for each system.</p>
           <p className="lifecycle-selected-question">Now asking: {stages[stage].question}</p>
         </div>
@@ -244,7 +244,7 @@ export function BHSMLifecycle({ motion, setMotion }: { motion: boolean; setMotio
           <p>A hard boundary means bilateral noninteraction through the specified interior/exterior channels. An ordinary transmitting surface is different. Exterior gravity and boundary response are separate questions.</p>
           <p>The exceptional terminal proposal can have exactly zero newly produced spacetime daughters. It requires a derived core correspondence and conservation accounting; it does not erase earlier radiation or matter, and cannot be inferred from silence in a detector.</p>
           <p>These are configuration, environment and scale regimes, not exclusive particle-statistics classes or a mandatory sequence. The animation supplies no physical rate, lifetime or threshold.</p>
-          <p><a href="./research/lifecycle-envelope-clarification-20261110.md">Read Norman’s 10 November envelope clarification</a></p>
+          <p><a href="./research/lifecycle-envelope-clarification-20261110.md">Read the 10 November 2026 envelope clarification</a></p>
           <a href="./research/lifecycle-core-surface-amendment-20261022.md">Read the complete October 22 core/surface source ↗</a>
         </details>
         <div className="lifecycle-next"><a href="#berger-hopf">Explore the geometry behind the frame →</a><a href="#science-decays">Follow collisions and daughters →</a><a href="#cosmology-original">Explore the cosmic proposal →</a></div>

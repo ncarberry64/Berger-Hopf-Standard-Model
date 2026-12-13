@@ -206,7 +206,6 @@ test('Start and Exhibits select the destination before synchronous music playbac
     target,
     audio: { volume: 0.8 },
     player: s.player,
-    isLifecycleActive: () => selected === 'potential',
   });
   for (const track of exhibitSoundtracks) {
     s.player.pause();
@@ -239,7 +238,6 @@ test('Next and Previous restart every destination once at zero, retaining mute a
     target,
     audio: { volume: 0.8 },
     player: s.player,
-    isLifecycleActive: () => selected === 'potential',
   });
   s.audio.muted = true;
   for (const track of [...exhibitSoundtracks, ...exhibitSoundtracks.toReversed()]) {

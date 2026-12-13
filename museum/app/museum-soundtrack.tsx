@@ -38,15 +38,12 @@ export function MuseumSoundtrack() {
     });
     controller.current = player;
     player.select(exhibitSoundtracks[0].source);
-    let currentSlide = exhibitSoundtracks[0].slideId;
     const stopAudioCoordination = coordinateMuseumAudio({
       target: window,
       audio,
       player,
-      isLifecycleActive: () => currentSlide === 'potential' && isActive(),
     });
     const stopFollowing = followExhibit(window, (slideId, options) => {
-      currentSlide = slideId;
       const index = exhibitSoundtracks.findIndex(
         (soundtrack) => soundtrack.slideId === slideId,
       );

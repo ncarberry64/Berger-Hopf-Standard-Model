@@ -1,14 +1,16 @@
-# Norman's envelope clarification - 10 November 2026
+# BHSM envelope clarification - 10 November 2026
 
-**Author interpretation: Norman P. Carberry.** This note paraphrases his later
-clarification of the BHSM regime vocabulary. The Museum correction was prepared
-on 11 November 2026. It changes explanatory wording, not equations, acceptance
-gates, measured values or the scientific status of a result.
+**Clarification by Norman P. Carberry**
 
-## The clarified interpretation
+This note paraphrases the clarification of the BHSM regime vocabulary.
+The Museum correction was prepared on 11 November 2026. It changes only
+the explanatory wording. Equations, acceptance gates, measured values
+and the scientific status of each result remain unchanged.
 
-- A propagating excitation is the lowest form of an envelope in Norman's BHSM
-  interpretation. "Lowest" names the regime; it does not rank energies.
+## Envelope regimes
+
+- In BHSM, a propagating excitation is the lowest form of an envelope.
+  "Lowest" names the regime. It does not rank energies.
 - An ordinary envelope is distinct from full encapsulation. Full encapsulation
   retains the proposed boundary-dominated meaning at a declared scale and in a
   declared environment.
@@ -16,8 +18,8 @@ gates, measured values or the scientific status of a result.
   configurations can all exhibit mass in a given environment in this account.
   The regime name alone does not assign a mass value.
 
-These are author-defined configuration/environment regimes, not an established
-mass law or a mandatory sequence through which every particle must pass. A
+These regimes depend on configuration and environment. They establish
+neither a mass law nor a mandatory sequence for every particle. A
 physical application still needs its action, environment, state, normalization
 and observable. Effective inertia, invariant rest mass and a spectral gap are
 distinct readouts. This clarification does not assign nonzero invariant rest

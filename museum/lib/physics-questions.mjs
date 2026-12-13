@@ -12,7 +12,7 @@ const source = {
     path: 'docs/BHSM_CANONICAL_SYNTHESIS_v11_0.md',
   },
   axioms: {
-    title: 'Author axioms and derived status',
+    title: 'BHSM axioms and derived status',
     path: 'docs/BHSM_AUTHOR_AXIOMS_AND_DERIVED_STATUS_v11_0.md',
   },
   plain: {
@@ -310,10 +310,10 @@ export const physicsQuestions = [
     answer:
       'BHSM starts with one all-encompassing parent system and common core. It seeks one physical realization selected by that system rather than an explanation chosen from many universes.',
     detail:
-      'The author calls the selection requirement Unique Actualization: a completed theory must have one physical equivalence class after genuine gauge freedoms are removed. Multiple mathematical possibilities presently signal an incomplete selection law.',
+      'BHSM calls this selection requirement Unique Actualization. A completed theory must have one physical equivalence class after genuine gauge freedoms are removed. Multiple mathematical possibilities presently signal an incomplete selection law.',
     status: 'Framework position',
     boundary:
-      'Unique Actualization is an author completion principle; the number of completed physical solutions is still undefined.',
+      'Unique Actualization is a proposed completion principle. The number of completed physical solutions is still undefined.',
     formula: null,
     sources: [source.parent, source.actualization],
     visual: 'geometry',
@@ -325,7 +325,7 @@ export const physicsQuestions = [
     topic: 'big-puzzles',
     title: 'What makes the universe expand?',
     answer:
-      'BHSM explores expansion as a response of the common cosmic geometry to redistributed energy. The author proposes that black-hole de-envelopment can transfer enclosure content into the receiving cosmic surface.',
+      'BHSM explores expansion as a response of the common cosmic geometry to redistributed energy. In this proposal, black-hole de-envelopment can transfer enclosure content into the receiving cosmic surface.',
     detail:
       'A candidate response would connect black-hole activity to changes in the cosmic geometric state. The audit distinguishes this proposed transfer from ordinary accretion: positive black-hole energy does not generically imply outward expansion in general relativity.',
     status: 'BHSM proposal',
@@ -429,7 +429,7 @@ export const physicsQuestions = [
     answer:
       'The BHSM picture treats the vacuum and localized matter as organizations of one underlying system. In the mass exhibit, the virtual particle field represents the surrounding vacuum response.',
     detail:
-      'The moving sea is a visitor-facing illustration of the author’s displacement picture. It is not a literal population of observed particles, and its blinking marks are not a calculation of particle creation or vacuum energy.',
+      'The moving sea illustrates field displacement. Its blinking marks represent neither observed particles nor a calculation of particle creation or vacuum energy.',
     status: 'BHSM interpretation',
     boundary:
       'A physical vacuum state and its response must come from the common action; animated dot density cannot determine vacuum energy or mass.',
@@ -463,7 +463,7 @@ export const physicsQuestions = [
     answer:
       'BHSM does not insert an unexplained fundamental thermodynamic arrow. It seeks an account of entropy in the relation between resolved structure and degrees of freedom left unresolved.',
     detail:
-      'The author describes local entropy through unresolved breathing of the common system. Real derivative terms and a chosen forward clock do not by themselves produce a coarse-graining map or prove that entropy must increase.',
+      'BHSM describes local entropy through unresolved breathing of the common system. Real derivative terms and a chosen forward clock do not by themselves produce a coarse-graining map or prove that entropy must increase.',
     status: 'Open derivation',
     boundary:
       'A microscopic measure, subsystem, entropy functional and monotonicity or recurrence analysis remain missing.',
@@ -495,7 +495,7 @@ export const physicsQuestions = [
     topic: 'matter-forces',
     title: 'Why does a particle have mass?',
     answer:
-      'In the author’s BHSM picture, mass is the bubble holding back the surrounding virtual particle field. Formally, its mass belongs to the energy of the localized configuration relative to its matched parent.',
+      'In the BHSM displacement picture, mass is the bubble holding back the surrounding virtual particle field. Formally, its mass belongs to the energy of the localized configuration relative to its matched parent.',
     detail:
       'The existing exhibit shows quark clearings combining into a proton, followed by an electron and a hydrogen atom. The formal energy includes the configuration, boundaries and reference subtraction; empty volume alone is not an independent mass formula.',
     status: 'BHSM interpretation',
@@ -532,7 +532,7 @@ export const physicsQuestions = [
     answer:
       'BHSM interprets the interactions as manifestations of one system at different degrees of concentration and spacetime support. Strong, weak, electromagnetic and gravitational regimes appear through progressively stretched support.',
     detail:
-      'The force hierarchy is the author’s geometric interpretation of how the common foundation is organized. Existing effective Standard Model machinery stays in place until a common-action replacement is derived.',
+      'The proposed force hierarchy describes how the common geometry is organized. Existing effective Standard Model machinery stays in place until a common-action replacement is derived.',
     status: 'BHSM proposal',
     boundary:
       'A spectral map, normalized interaction vertices and scale dependence must still establish the proposed physical hierarchy.',
@@ -725,7 +725,7 @@ export const physicsQuestions = [
       'BHSM proposes an order-three synchronization structure for the family slots. The recurring families are intended to arise from the organization of the common geometry.',
     detail:
       'The three-slot ledger is retained as an upstream structure. Family-common localization alone cannot split it. The newer attached charged-lepton action includes a noncentral Yukawa operator and three distinct conditional local tree mass shells; this advances the hierarchy while retaining the inherited scale and mode assumptions.',
-    status: 'Author family axiom · conditional local hierarchy',
+    status: 'Family axiom · conditional local hierarchy',
     boundary:
       'Independent physical mode identification and the global, dressed mass readout remain open; the conditional tree shells are not completed physical pole-mass predictions.',
     formula: null,
@@ -746,7 +746,7 @@ export const physicsQuestions = [
     answer:
       'BHSM interprets antimatter through complementary orientation in the common structure. The intended particle–antiparticle relation must carry the physical charges and interaction data consistently.',
     detail:
-      'Complementary orientation is an author axiom, not a completed action involution. A reversed arrow in the illustration does not by itself establish physical charge conjugation, masses or annihilation dynamics.',
+      'BHSM assumes complementary orientation as an axiom. An action involution remains to be derived. A reversed arrow in the illustration does not by itself establish physical charge conjugation, masses or annihilation dynamics.',
     status: 'BHSM proposal',
     boundary:
       'The complete physical antimatter involution, sector cycles and normalized state map remain open.',
@@ -840,8 +840,8 @@ export const physicsQuestions = [
     answer:
       'BHSM proposes that every black hole leads to one shared pregeometric core. Many black-hole concentrations are entrances to that common foundation rather than separate terminal singularities.',
     detail:
-      'The author clarified this common-core picture on 1 October 2026. The core has no ordinary spacetime support, so “the same place” is intuitive wording rather than an ordinary spatial destination.',
-    status: 'Author cosmological hypothesis',
+      'The 1 October 2026 clarification describes a common core. The core has no ordinary spacetime support, so “the same place” is intuitive wording rather than an ordinary spatial destination.',
+    status: 'Cosmological hypothesis',
     boundary:
       'A physical core-to-spacetime correspondence and transfer law remain open; no traversable connection is demonstrated.',
     formula: null,
@@ -872,10 +872,10 @@ export const physicsQuestions = [
     topic: 'cosmos',
     title: 'How did the universe begin?',
     answer:
-      'The author’s BHSM picture proposes a whole-cosmos white-hole origin event, followed by cooling and the organization of cosmic structure. Spacetime formation is interpreted as a scaled process in the common system.',
+      'BHSM proposes a whole-cosmos white-hole origin event, followed by cooling and the organization of cosmic structure. Spacetime formation is interpreted as a scaled process in the common system.',
     detail:
       'The exhibit’s plasma and acoustic imagery supplies a conceptual chronology. The early release, hot-plasma production and connection to the later cosmic state have not been derived from a completed common action.',
-    status: 'Author cosmological hypothesis',
+    status: 'Cosmological hypothesis',
     boundary:
       'An action-derived release history, initial state and physical cosmic normalization remain open.',
     formula: null,
@@ -891,25 +891,25 @@ export const physicsQuestions = [
     answer:
       'BHSM’s proposed white-hole event is one instantaneous release of the whole cosmos. It occurs when the core–surface differential vanishes, rather than at a separate local source for each black hole.',
     detail:
-      'The author’s October clarification makes the whole-cosmos transition simultaneous in the conceptual picture. There is no spreading release front or physical waiting period after the differential vanishes; a pause in the display is only for reading.',
-    status: 'Author cosmological hypothesis',
+      'The October clarification describes a simultaneous transition across the whole cosmos. There is no spreading release front or physical waiting period after the differential vanishes; a pause in the display is only for reading.',
+    status: 'Cosmological hypothesis',
     boundary:
       'The differential, metric and transition dynamics remain undefined; this is not an asserted exact white-hole spacetime solution.',
     formula: null,
     sources: [source.cosmicCycle],
     visual: 'cycle',
     caption:
-      'The full schematic surface brightens together to represent the author’s global event; it is not a causal-front simulation.',
+      'The entire surface brightens at once to illustrate a global event. No front travels across it.',
   },
   {
     id: 'cosmic-fate',
     topic: 'cosmos',
     title: 'Will the universe end—or begin again?',
     answer:
-      'In the author’s cycle, concentrations relax until the cosmic surface becomes smooth, described as heat death. At zero core–surface differential, the whole cosmos releases again and the cycle restarts.',
+      'In the proposed cycle, concentrations relax until the cosmic surface becomes smooth, described as heat death. At zero core–surface differential, the whole cosmos releases again and the cycle restarts.',
     detail:
       'The Museum links cooling, structure, black-hole concentration and relaxation into this proposed sequence. A smooth drawing is a visual endpoint, not a thermodynamic proof or a calculation of the universe’s future.',
-    status: 'Author cyclic hypothesis',
+    status: 'Cyclic hypothesis',
     boundary:
       'No entropy theorem, recurrence analysis or action-derived smooth-to-release transition presently proves the cycle.',
     formula: null,

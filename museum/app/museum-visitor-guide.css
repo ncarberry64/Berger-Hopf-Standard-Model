@@ -114,7 +114,7 @@
 }
 .visitor-tour-stops {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid #414256;
   border-radius: 5px;
   overflow: hidden;
@@ -253,7 +253,8 @@
   opacity: 0.45;
   cursor: default;
 }
-.visitor-tour-voice p {
+.visitor-tour-voice p,
+.visitor-tour-voice output {
   flex: 1 1 220px;
   margin: 0;
   color: #a4aabe;
@@ -445,16 +446,14 @@
     padding: 1rem;
   }
   .visitor-tour-stops {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
   .visitor-tour-stops button {
     justify-content: flex-start;
     padding: 0.8rem 0.65rem;
-  }
-  .visitor-tour-stops button:nth-child(2) {
     border-right: 0;
   }
-  .visitor-tour-stops button:nth-child(-n + 2) {
+  .visitor-tour-stops button:not(:last-child) {
     border-bottom: 1px solid #414256;
   }
   .visitor-tour-controls {

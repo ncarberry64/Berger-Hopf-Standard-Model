@@ -30,12 +30,13 @@ function playback(sequence, start = 0, wall = 0, extra = {}) {
   };
 }
 
-test('incoming tracks start 1.4 seconds before each measured attack and meet on that attack', () => {
+test('incoming tracks use the entire fade-in and the usual 1.4 seconds for later attacks', () => {
   const player = playback(createImpactSequence(cues));
   for (let i = 0; i < cues.length; i++) {
-    const start = cues[i] - 1.4;
+    const start = i === 0 ? 0 : cues[i] - 1.4;
     near(player.to(start), i * 8, `incoming approach ${i} begins at the actual cue lead`);
-    near(player.to(cues[i] - 0.001), i * 8 + 1.399, 'incoming tracks do not meet before the soundtrack attack');
+    near(player.to((start + cues[i]) / 2), i * 8 + 0.7, 'the beams are halfway to the center');
+    assert.ok(player.to(cues[i] - 0.001) < i * 8 + 1.4, 'incoming tracks do not meet before the soundtrack attack');
     near(player.to(cues[i]), i * 8 + 1.4, 'the impact phase lands on the measured attack');
     near(player.to(cues[i] + 0.001), i * 8 + 1.401, 'an attack is not repeated by the following render');
   }
@@ -71,22 +72,23 @@ test('ordinary playback is continuous and independent of render interval or fixe
   }
 });
 
-test('first music joins wait for an attack with enough time for the complete incoming approach', () => {
+test('a late paint or brief buffer resumes the opening approach in time for the first attack', () => {
   const sequence = createImpactSequence(cues);
   const player = playback(sequence, 2.2, 7.3);
-  assert.equal(player.to(3), 0, 'an attack less than 1.4 seconds away cannot truncate the incoming tracks');
-  assert.equal(player.to(9.3999), 0);
-  assert.equal(player.to(9.4), 0);
-  near(player.to(10.8), 1.4, 'the next eligible recorded attack gets the complete approach');
+  near(player.to(2.2), (2.2 / 3) * 1.4, 'the first visible frame follows the music position');
+  sequence.suspend();
+  const resumed = playback(sequence, 2.2, 16);
+  near(resumed.to(2.5), (2.5 / 3) * 1.4, 'resumption does not skip the opening attack');
+  near(resumed.to(3), 1.4, 'the first collision still meets the recorded attack');
 });
 
-test('starting music resets a partial silent approach before waiting for its recorded impact', () => {
+test('starting music after a silent preview immediately follows the recording', () => {
   const sequence = createImpactSequence(cues);
   sequence.tick(0);
   for (let time = 0.125; time <= 3.5; time += 0.125) sequence.tick(time);
-  assert.equal(sequence.tick(3.6, music(0.1)), 0);
+  near(sequence.tick(3.6, music(0.1)), (0.1 / 3) * 1.4, 'the opening is already moving');
   const player = playback(sequence, 0.1, 3.6);
-  assert.equal(player.to(1.599), 0, 'the incoming tracks wait at their start until the authored lead-in');
+  near(player.to(1.5), 0.7, 'the opening follows the soundtrack');
   near(player.to(3), 1.4, 'first contact still lands on the recording after a silent preview');
 });
 
@@ -160,15 +162,26 @@ test('natural audio loops re-arm the opening attacks while retaining the current
   near(loop.to(3), 17.4, 'looping neither invents an impact nor jumps the event playlist');
 });
 
-test('mid-song replay returns to event zero and waits for a complete approach to a future attack', () => {
+test('mid-song replay starts moving immediately towards the next eligible attack', () => {
   const sequence = createImpactSequence(cues);
   const player = playback(sequence);
   player.to(15);
   sequence.restart();
   const replay = playback(sequence, 15, 30);
-  assert.equal(replay.to(17.6999), 0);
-  near(replay.to(cues[2] - 1.4), 0, 'replay starts the incoming approach at its cue-relative boundary');
+  assert.equal(replay.to(15), 0);
+  assert.ok(replay.to(15.1) > 0, 'a newly selected collision moves immediately');
+  near(replay.to((15 + cues[2]) / 2), 0.7, 'replay uses all available approach time');
   near(replay.to(19.1), 1.4, 'replay follows a real future attack rather than a reset timer');
+});
+
+test('choosing a new event with the music stopped restores silent playback', () => {
+  const sequence = createImpactSequence(cues);
+  const player = playback(sequence);
+  const inspected = player.to(4);
+  assert.equal(sequence.tick(4.1), inspected, 'pausing music holds the current event');
+  sequence.restart();
+  assert.equal(sequence.tick(4.2), 0);
+  near(sequence.tick(4.3), 0.1, 'manual restart cannot leave the next collision frozen');
 });
 
 test('the quiet outro holds the last event without inventing more soundtrack impacts', () => {
@@ -214,13 +227,24 @@ test('recorded collision accents identify the exact delivered soundtrack and ret
   });
 });
 
+test('the delivered tour starts moving immediately on entry and revisit, then collides within 2.5 seconds', () => {
+  const sequence = createImpactSequence(collision.impactTimesSeconds);
+  for (let visit = 0; visit < 2; visit++) {
+    const player = playback(sequence, 0, visit * 30, { source: collision.source });
+    assert.equal(player.to(0), 0);
+    assert.ok(player.to(0.05) > 0, 'incoming beams move within the first 50 ms of playback');
+    near(player.to(2.322), 1.4, 'the first measured opening accent drives the collision');
+    assert.ok(player.to(2.5) > 1.4, 'outgoing tracks are already visible');
+    sequence.restart();
+  }
+});
+
 test('all delivered collision impacts meet on their recorded accents with a full approach and outgoing reveal', () => {
-  assert.deepEqual(collision.impactTimesSeconds.slice(0, 5), [8.892, 16.784, 24.64, 32.441, 40.21]);
+  assert.deepEqual(collision.impactTimesSeconds.slice(0, 6), [2.322, 8.892, 16.784, 24.64, 32.441, 40.21]);
   const player = playback(createImpactSequence(collision.impactTimesSeconds), 0, 0, { source: collision.source });
-  assert.equal(player.to(collision.impactTimesSeconds[0] - 1.4 - 0.001), 0, 'the opening cannot invent an early collision');
   collision.impactTimesSeconds.forEach((seconds, i) => {
-    near(player.to(seconds - 1.4, [0.05]), i * 8, `recorded event ${i} starts the full incoming approach`);
-    near(player.to(seconds - 0.001), i * 8 + 1.399, 'incoming tracks remain separated until the attack');
+    near(player.to(i === 0 ? 0 : seconds - 1.4, [0.05]), i * 8, `recorded event ${i} starts the full incoming approach`);
+    assert.ok(player.to(seconds - 0.001) < i * 8 + 1.4, 'incoming tracks remain separated until the attack');
     near(player.to(seconds), i * 8 + 1.4, `recorded impact ${i} lands at ${seconds} seconds`);
     near(player.to(seconds + 2.2), i * 8 + 3.6, 'the full outgoing reveal survives variable soundtrack spacing');
   });
