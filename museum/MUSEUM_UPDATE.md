@@ -1,5 +1,14 @@
 # Museum content update log
 
+## Animated atlas close-ups — 13 December 2026
+
+Each of the nine close-ups plays a short, captioned sequence. Visitors can
+pause, seek, replay, inspect a single stage or move to the next slice.
+Reduced motion starts each sequence paused. The exhibit soundtrack continues
+independently. Follow water from a bent molecule to a vapor, condensation
+and two possible collision outcomes. The last slice moves from the cosmic
+web into the proposed BHSM cycle and offers a return to the core.
+
 ## Nine interactive slices — 13 December 2026
 
 Select a slice or its label to open a close-up. Explore heat and phase changes
