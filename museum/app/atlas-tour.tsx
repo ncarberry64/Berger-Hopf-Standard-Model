@@ -5,7 +5,6 @@ import { Pause, Play, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
 import { filmCaption, smooth } from '../lib/atlas-motion';
 import { sliceStarts, tourEnd, type AtlasTourSession } from '../lib/atlas-tour';
 import { Artwork } from './atlas-film';
-import './atlas-tour.css';
 
 type Frame = ReturnType<AtlasTourSession['sample']>;
 type Slice = { name: string; color: string };
