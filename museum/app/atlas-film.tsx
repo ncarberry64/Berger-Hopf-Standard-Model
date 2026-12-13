@@ -8,7 +8,15 @@ import { ChemistryBuild } from './atlas-chemistry';
 import { WaterBuild } from './atlas-condensation';
 import { CosmicBuild } from './atlas-cosmos';
 
-function Artwork({ level, t, uid }: { level: number; t: number; uid: string }) {
+export function Artwork({
+  level,
+  t,
+  uid,
+}: {
+  level: number;
+  t: number;
+  uid: string;
+}) {
   const Build =
     level <= 2
       ? OriginBuild

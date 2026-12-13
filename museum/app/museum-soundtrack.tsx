@@ -6,6 +6,7 @@ import { exhibitSoundtracks } from '../lib/exhibit-soundtracks.mjs';
 import { followExhibit } from '../lib/exhibit-navigation';
 import { createExhibitSoundtrack } from '../lib/exhibit-soundtrack';
 import { manageSoundtrackSession } from '../lib/soundtrack-session';
+import { offerAtlasSoundtrack } from '../lib/atlas-tour';
 import { coordinateMuseumAudio } from '../lib/museum-audio-coordination';
 
 export function MuseumSoundtrack() {
@@ -43,6 +44,9 @@ export function MuseumSoundtrack() {
       audio,
       player,
     });
+    const releaseAtlas = offerAtlasSoundtrack(window, { audio, player });
+    const syncMute = () => setMuted(audio.muted);
+    audio.addEventListener('volumechange', syncMute);
     const stopFollowing = followExhibit(window, (slideId, options) => {
       const index = exhibitSoundtracks.findIndex(
         (soundtrack) => soundtrack.slideId === slideId,
@@ -73,6 +77,8 @@ export function MuseumSoundtrack() {
       onSuspend: () => {},
     });
     return () => {
+      releaseAtlas();
+      audio.removeEventListener('volumechange', syncMute);
       stopAudioCoordination();
       stopFollowing();
       player.dispose();

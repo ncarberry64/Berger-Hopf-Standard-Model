@@ -34,6 +34,11 @@
   line-height: 1.45;
   margin: 0.4rem 0 0;
 }
+.scale-section-heading .atlas-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+.scale-section-heading .atlas-play-all,
 .scale-section-heading a.scale-exhibits {
   display: inline-flex;
   align-items: center;
@@ -47,8 +52,27 @@
   border-radius: 6px;
   white-space: nowrap;
 }
-.scale-section-heading a.scale-exhibits:hover {
+.scale-section-heading .atlas-play-all {
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border: 1px solid #a2f9ff;
+}
+.scale-section-heading .atlas-play-all:focus-visible {
+  outline: 2px solid #fbdeb0;
+  outline-offset: 3px;
+}
+.scale-section-heading .atlas-play-all:hover {
   background: #c7f7fa;
+}
+.scale-section-heading a.scale-exhibits {
+  color: #a8f3f7;
+  background: #112530;
+  border: 1px solid #3f6774;
+  justify-content: center;
+}
+.scale-section-heading a.scale-exhibits:hover {
+  background: #173743;
 }
 /* The list overlays the drawing so the whole cross-section, including its
    label, is a single native button. Rows share the SVG's equal interval. */
@@ -769,13 +793,13 @@ body:has(.atlas-dialog[open]) {
   }
   .scale-section-heading {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.3rem 0.45rem;
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
     align-items: center;
     margin-bottom: 0.65rem;
   }
-  .scale-section-heading > div {
-    display: contents;
+  .scale-section-heading .atlas-actions {
+    margin-top: 0.4rem;
   }
   .scale-section-heading h1 {
     font-size: clamp(1.08rem, 6.15vw, 2rem);
@@ -786,10 +810,14 @@ body:has(.atlas-dialog[open]) {
     margin: 0;
     font-size: 0.84rem;
   }
+  .scale-section-heading .atlas-play-all,
   .scale-section-heading a.scale-exhibits {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: 0.8rem;
+    flex: 1;
+    font-size: 0.86rem;
+  }
+  .atlas-views:has(button:nth-child(4)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
   .scale-thread-controls {
     gap: 0.35rem;

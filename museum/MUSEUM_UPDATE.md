@@ -1,5 +1,14 @@
 # Museum content update log
 
+## Play All and hydrogen plasma — 13 December 2026
+
+Exhibit 01 now offers a continuous nine-slice tour. The existing Catalyst
+recording drives the animation, captions and timeline from the core to
+the cosmic scale. The tour fades out at 2 minutes 19 seconds. Individual
+slice controls still work independently. Slice 05 compares water vapor
+with ionization in a separate sample of atomic hydrogen. The Plasma
+button also opens this comparison directly.
+
 ## Animated atlas close-ups — 13 December 2026
 
 Each of the nine close-ups plays a short, captioned sequence. Visitors can

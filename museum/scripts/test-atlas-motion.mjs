@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import {
+  offerAtlasSoundtrack,
+  startAtlasTour,
+  tourFrame,
+  sliceStarts,
+  tourEnd,
+} from '../lib/atlas-tour.ts';
+import { announceExhibit } from '../lib/exhibit-navigation.ts';
 import { atlasFilms, encounter, filmCaption } from '../lib/atlas-motion.ts';
 import {
   cluster,
@@ -8,6 +16,134 @@ import {
   gasAt,
   neighbors,
 } from '../lib/atlas-water.ts';
+
+test('Play All covers all nine slices exactly once and ends on the cosmic frame', () => {
+  assert.equal(sliceStarts.length, atlasFilms.length);
+  for (const [level, start] of sliceStarts.entries()) {
+    const next = sliceStarts[level + 1] ?? tourEnd;
+    assert.ok(next > start);
+    assert.equal(tourFrame(start).level, level);
+    assert.equal(tourFrame(start).t, 0);
+    assert.equal(tourFrame(next - 0.001).level, level);
+    assert.ok(tourFrame(next - 0.001).t > 0.999);
+    let previous = -1;
+    for (let i = 0; i < 1000; i++) {
+      const frame = tourFrame(start + ((next - start) * i) / 1000);
+      assert.ok(frame.t > previous && frame.t <= 1);
+      previous = frame.t;
+    }
+  }
+  assert.equal(tourFrame(tourEnd + 1).t, 1);
+  assert.match(filmCaption(4, 0.67), /plasma/);
+  assert.match(filmCaption(4, 0.95), /water vapor/);
+});
+
+function openTour() {
+  const target = new EventTarget();
+  const audio = {
+    dataset: { exhibitMusic: 'potential' },
+    paused: true,
+    muted: true,
+    volume: 0.7,
+    currentTime: 77,
+    readyState: 4,
+    seeking: false,
+  };
+  const calls = [];
+  const player = {
+    pause() {
+      calls.push('pause');
+      audio.paused = true;
+    },
+    async restart() {
+      calls.push('restart');
+      audio.paused = false;
+      audio.currentTime = 0;
+    },
+    async play() {
+      calls.push('play');
+      audio.paused = false;
+    },
+  };
+  const release = offerAtlasSoundtrack(target, { audio, player });
+  const tour = startAtlasTour(target, () => calls.push('dismiss'));
+  return { target, audio, player, tour, calls, release };
+}
+
+test('Catalyst drives the whole tour through audio stalls, seeks, mute, pause and replay', () => {
+  const { audio, calls, tour } = openTour();
+  assert.equal(tour.sample().time, 0);
+  assert.equal(tour.sample().muted, true);
+  for (const [i, at] of sliceStarts.entries()) {
+    audio.currentTime = at + 0.5;
+    assert.equal(tour.sample().level, i);
+  }
+  assert.deepEqual(calls, ['restart']);
+  audio.readyState = 2;
+  assert.equal(tour.sample().waiting, true);
+  audio.readyState = 4;
+  audio.seeking = true;
+  tour.seek(65);
+  assert.equal(tour.sample().level, 4);
+  assert.equal(audio.currentTime, 65);
+  audio.seeking = false;
+  tour.pause();
+  tour.jump(1);
+  assert.equal(tour.sample().playing, false);
+  assert.equal(audio.currentTime, sliceStarts[5]);
+  tour.toggleMute();
+  assert.equal(audio.muted, false);
+  tour.play();
+  assert.equal(audio.currentTime, sliceStarts[5]);
+  tour.jump(-1);
+  assert.equal(audio.currentTime, sliceStarts[4]);
+  tour.replay();
+  assert.equal(tour.sample().time, 0);
+  assert.deepEqual(calls, ['restart', 'pause', 'play', 'restart']);
+  tour.close();
+  assert.equal(audio.paused, true);
+});
+
+test('early seeks wait for metadata and the tour fades and stops once at the last frame', () => {
+  const { audio, calls, tour } = openTour();
+  audio.readyState = 0;
+  tour.seek(68);
+  assert.equal(audio.currentTime, 0);
+  audio.readyState = 4;
+  assert.equal(tour.sample().time, 68);
+  assert.equal(audio.currentTime, 68);
+  audio.currentTime = tourEnd - 1.7;
+  tour.sample();
+  assert.ok(audio.volume < 0.7 && audio.volume > 0);
+  audio.currentTime = tourEnd + 0.02;
+  assert.equal(tour.sample().ended, true);
+  assert.equal(tour.sample().playing, false);
+  assert.equal(audio.volume, 0.7);
+  assert.deepEqual(calls, ['restart', 'pause']);
+  tour.play();
+  assert.equal(tour.sample().time, 0);
+  assert.equal(audio.paused, false);
+  tour.close();
+});
+
+test('leaving the atlas cannot stop or seek the destination exhibit', () => {
+  const { target, audio, tour, calls, release } = openTour();
+  audio.currentTime = tourEnd - 1;
+  tour.sample();
+  audio.dataset.exhibitMusic = 'bhsm-lifecycle';
+  announceExhibit(target, 'bhsm-lifecycle');
+  tour.close();
+  tour.replay();
+  tour.seek(27);
+  assert.deepEqual(calls, ['restart', 'dismiss']);
+  assert.equal(audio.currentTime, tourEnd - 1);
+  assert.equal(audio.volume, 0.7);
+  assert.equal(
+    startAtlasTour(target, () => {}),
+    null,
+  );
+  release();
+});
 
 test('every atlas slice has timed captions and points to the next slice, including the return to the core', () => {
   const source = readFileSync(
