@@ -100,6 +100,14 @@
   .deck-controls button {
     padding: 0.4rem 0.7rem;
   }
+  @media (max-width: 360px) {
+    .deck-controls button {
+      padding-inline: 0.37rem;
+    }
+    .deck-controls label > span {
+      letter-spacing: 0;
+    }
+  }
   .deck-numbers {
     scrollbar-width: none;
     padding-block: 0;

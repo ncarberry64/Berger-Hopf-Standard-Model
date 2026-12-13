@@ -10,16 +10,16 @@ import {
 
 const tourStops = [
   {
-    label: 'Seven scales',
+    label: 'Nine slices',
     title: 'Read the map from the core upward.',
     caption:
-      'Seven slices connect the proposed foundation with familiar structures at increasingly large scales.',
+      'Tap or click any slice to zoom in. The narration follows the main scales. Slices 06 and 07 take a closer look at molecules.',
     narration:
       'Read the scale map from bottom to top: hypersphere core; excitations and moiré-like modes; Standard Model particles; atoms and the periodic table; molecules; planets and stars; and cosmic structure. The Standard Model occupies one slice in this broader BHSM picture. The core is a proposed foundation without an assigned ordinary diameter or internal travel time. The slices organize ideas across scales, while the moiré pattern illustrates the proposed organization of modes. Select each slice to see its meaning and evidence status. Each connection still needs its own physical explanation and tests.',
     prompt:
       'Notice where the labels change from BHSM proposal to established science.',
     href: '#bhsm-scale-map',
-    link: 'Explore the seven slices',
+    link: 'Explore the nine slices',
   },
   {
     label: 'Standard Model',
@@ -415,7 +415,7 @@ export function MuseumVisitorGuide() {
             <strong>
               Explore the idea <span aria-hidden="true">↗</span>
             </strong>
-            <small>See how the seven scales fit into the BHSM picture.</small>
+            <small>Explore nine slices, from core to cosmos.</small>
           </span>
         </a>
         <a
@@ -480,6 +480,21 @@ export function MuseumVisitorGuide() {
             <p className="visitor-tour-prompt">
               <strong>Look closer.</strong> {stop.prompt}
             </p>
+            {stop.href === '#bhsm-scale-map' && (
+              <>
+                <p className="visitor-tour-prompt">
+                  <strong>06 · Thermodynamics.</strong> Compare liquid water
+                  with its vapor. Heating and cooling change how the molecules
+                  move and how far apart they are. Each molecule stays H₂O.
+                </p>
+                <p className="visitor-tour-prompt">
+                  <strong>07 · Inertia.</strong> Compare Rebound and Combine.
+                  The single water molecule changes velocity more than the
+                  heavier cluster. Attraction and energy transfer can help the
+                  molecule stay with the cluster.
+                </p>
+              </>
+            )}
             <a className="visitor-tour-exhibit" href={stop.href}>
               {stop.link} <span aria-hidden="true">→</span>
             </a>

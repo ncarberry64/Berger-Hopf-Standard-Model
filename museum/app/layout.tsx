@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   ),
   title: 'BHSM Museum | Geometry, Evidence and Open Questions',
   description:
-    'Explore the BHSM Scale Atlas from the proposed hypersphere core to the cosmos. Trace particle families and electric charge, then inspect the evidence and open questions.',
+    'Zoom into nine slices of the BHSM Scale Atlas, from the proposed core to the cosmos. Explore particle families, electric charge, heat and molecular collisions.',
   icons: {
     icon: './bhsm-symbol.svg',
   },

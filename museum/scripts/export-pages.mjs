@@ -155,6 +155,9 @@ try {
     'id="standard-model-chart"',
     'Periodic table',
     'Molecules',
+    'Thermodynamics',
+    'Inertia',
+    '<dialog id="scale-layer-detail"',
     'Cosmic scale',
     'id="museum-visitor-guide"',
     'id="museum-evidence-guide"',
@@ -183,10 +186,32 @@ try {
     throw new Error('Exhibits should omit author interpretation labels.');
   if (!written.includes('data-white-hole-shape="sphere"'))
     throw new Error('Cosmic white-hole event lost its sphere.');
+  const targets = [
+    ...welcome.matchAll(/<button\b[^>]*data-slice="(\d+)"[^>]*>/g),
+  ];
+  if (
+    targets.length !== 9 ||
+    targets.some(
+      ([button, number], index) =>
+        Number(number) !== 9 - index ||
+        !button.includes('aria-haspopup="dialog"') ||
+        !button.includes('aria-controls="scale-layer-detail"'),
+    )
+  )
+    throw new Error('Each of the nine atlas slices must open its close-up.');
+  if (!welcome.includes('<title>Standard Model · Family I</title>'))
+    throw new Error('The initial close-up needs a server-rendered SVG title.');
   for (const file of ['bhsm-scale-atlas.svg', 'bhsm-visitor-guide.html']) {
     const resource = await readFile(resolve(pagesRoot, 'learn', file), 'utf8');
     if (!resource.includes('BHSM'))
       throw new Error(`Missing visitor resource: ${file}`);
+    if (!/thermodynamics/i.test(resource) || !/inertia/i.test(resource))
+      throw new Error(`Missing molecular views in ${file}`);
+    if (
+      file.endsWith('.svg') &&
+      targets.some(([, n]) => !resource.includes(`id="slice-${n}"`))
+    )
+      throw new Error('The poster must include all nine atlas slices.');
   }
   const narration = resolve(pagesRoot, 'learn/narration');
   const { tracks } = JSON.parse(

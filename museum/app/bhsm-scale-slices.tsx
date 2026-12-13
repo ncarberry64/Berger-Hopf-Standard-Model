@@ -1,13 +1,29 @@
 'use client';
 /* oxlint-disable next/no-html-link-for-pages -- Research links open static Markdown files. */
 
-import { useId, useState, type CSSProperties } from 'react';
+import { useId, useRef, useState, type CSSProperties } from 'react';
+import { ZoomIn, X } from 'lucide-react';
+import {
+  ClusterCollision,
+  MolecularProcesses,
+  ThermalWater,
+} from './atlas-molecules';
 
 const layers = [
   {
     name: 'Hypersphere core',
     short: 'Core → fields',
     color: '#ffbc77',
+    views: [
+      [
+        'Core',
+        'BHSM places the common core beneath the field description. The rings are a schematic of that idea.',
+      ],
+      [
+        'Field',
+        'The highlighted wave represents an excitation on the spacetime side of the proposed connection.',
+      ],
+    ],
     category: 'BHSM proposal',
     description:
       'The proposed common core underlies the possibility of excitations on spacetime fields. It is the foundation of this conceptual map, not a tiny object assigned a physical diameter.',
@@ -18,6 +34,20 @@ const layers = [
     name: 'Excitations & modes',
     short: 'Moiré organization',
     color: '#ff968a',
+    views: [
+      [
+        'Aligned',
+        'Two identical sets of rings overlap. Their crests coincide.',
+      ],
+      [
+        'Offset',
+        'Separate the centers and watch the spacing between overlapping rings change.',
+      ],
+      [
+        'Wider offset',
+        'The crossing pattern changes again. The moiré pattern illustrates how a larger structure can emerge from repetition.',
+      ],
+    ],
     category: 'BHSM interpretation',
     description:
       'Overlapping excitations make a moiré-like pattern: a visual way to introduce the proposed organization of modes.',
@@ -28,9 +58,23 @@ const layers = [
     name: 'Standard Model',
     short: 'Fundamental particles',
     color: '#71e5eb',
+    views: [
+      [
+        'Family I',
+        'Up and down quarks and the electron supply ordinary atoms. The electron neutrino carries no electric charge.',
+      ],
+      [
+        'Family II',
+        'The charm and strange quarks share this generation with the muon and its neutrino.',
+      ],
+      [
+        'Family III',
+        'The top and bottom quarks share this generation with the tau and its neutrino.',
+      ],
+    ],
     category: 'Established particle framework · BHSM connection conditional',
     description:
-      'Quarks, leptons, interaction bosons and the Higgs occupy one slice of the larger BHSM picture. Explore their conventional organization in the chart below.',
+      'Quarks, leptons, interaction bosons and the Higgs occupy one slice of the larger BHSM picture. The chart beneath the atlas also shows the shared bosons.',
     detail:
       'BHSM conditionally reproduces the Standard Model matter and gauge ledger under stated assumptions. This scale map is not a first-principles derivation of the Standard Model.',
   },
@@ -38,6 +82,20 @@ const layers = [
     name: 'Periodic table',
     short: 'Atoms & elements',
     color: '#bda7f5',
+    views: [
+      [
+        'Hydrogen',
+        'One proton identifies hydrogen. A neutral hydrogen atom has one electron.',
+      ],
+      [
+        'Carbon',
+        'Six protons identify carbon. Its bonding arrangements form the backbone of many complex molecules.',
+      ],
+      [
+        'Oxygen',
+        'Eight protons identify oxygen. Two hydrogen atoms can bond with one oxygen atom to form water.',
+      ],
+    ],
     category: 'Established organization of matter',
     description:
       'Quarks bind into nucleons; nuclei and electrons form atoms. Elements are organized by atomic number in the periodic table.',
@@ -48,6 +106,20 @@ const layers = [
     name: 'Molecules',
     short: 'Bonds & chemistry',
     color: '#96dfb1',
+    views: [
+      [
+        'Mirror pair',
+        'Four different groups surround the center. Compare the two arrangements across the vertical mirror.',
+      ],
+      [
+        'Left',
+        'On the left, the cyan group points outward to the left. The filled wedge comes toward you.',
+      ],
+      [
+        'Right',
+        'The cyan group now points right. The dashed bond still points away. Rotation alone cannot superimpose this pair.',
+      ],
+    ],
     category: 'Established organization of matter',
     description:
       'Atoms join through chemical bonds. Their arrangements create molecules, with properties that depend on structure and environment.',
@@ -55,9 +127,71 @@ const layers = [
       'The white fork illustrates possible left/right mirror arrangements of the same ingredients. Some molecules are chiral; many are not. This is a new level of organization, not particle generations or particle chirality turning into molecular handedness.',
   },
   {
+    name: 'Thermodynamics',
+    short: 'Heat & changes of state',
+    color: '#ffb582',
+    views: [
+      [
+        'Liquid',
+        'Molecules stay close and continually exchange neighbors. Dotted lines suggest attractions between molecules.',
+      ],
+      [
+        'Evaporation',
+        'Some molecules leave the liquid. Adding heat helps more molecules escape.',
+      ],
+      [
+        'Vapor',
+        'The same nine H₂O molecules are now far apart. Remove heat to help them condense back into liquid.',
+      ],
+    ],
+    category: 'Molecular matter · heat and phase',
+    description:
+      'Follow the same nine water molecules as liquid turns to vapor. Each red oxygen stays bonded to two white hydrogens. The distances between molecules change.',
+    detail:
+      'Heating can raise the temperature or supply energy for molecules to separate. During condensation, attractions draw them together and they release energy to their surroundings.',
+  },
+  {
+    name: 'Inertia',
+    short: 'Collisions & clustering',
+    color: '#a9a0ff',
+    views: [
+      [
+        'Approach',
+        'The single molecule travels at 5v. The four-molecule cluster starts at rest. The arrows show velocity.',
+      ],
+      [
+        'Rebound',
+        'In an elastic collision, the molecule rebounds at 3v and the cluster moves forward at 2v. Total momentum stays at 5mv.',
+      ],
+      [
+        'Combine',
+        'If they stick, all five move together at v. Some energy of relative motion goes into internal motion or the surroundings. The H₂O molecules remain intact.',
+      ],
+    ],
+    category: 'Molecular matter · motion and momentum',
+    description:
+      'A water molecule meets a cluster four times its mass. Each gives the other an equal and opposite impulse. The lighter molecule changes velocity four times as much.',
+    detail:
+      'Inertia sets the response to an impulse. Attraction and energy transfer can let the molecules stay together. The example uses an ideal head-on collision, with m for one molecule’s mass and v for a speed unit.',
+  },
+  {
     name: 'Planets & stars',
     short: 'Worlds & stellar systems',
     color: '#f4ce77',
+    views: [
+      [
+        'Orbits',
+        'Both worlds orbit the same star. The paths show how a system fits together.',
+      ],
+      [
+        'Inner world',
+        'The smaller world follows the inner orbit. At a smaller orbital radius, a circular orbit around the same star takes less time.',
+      ],
+      [
+        'Outer world',
+        'The ringed world follows the wider orbit and takes longer to circle the star.',
+      ],
+    ],
     category: 'Observed astrophysical systems',
     description:
       'Matter gathers into worlds and stars. Gravity, pressure, radiation and environment shape their histories.',
@@ -68,6 +202,20 @@ const layers = [
     name: 'Cosmic scale',
     short: 'Galaxies & the cosmic web',
     color: '#a7baff',
+    views: [
+      [
+        'Cosmic web',
+        'The brightest nodes represent concentrations of galaxies linked by filaments.',
+      ],
+      [
+        'Cluster',
+        'Look inside one node. Many galaxies occupy this region, bound together by gravity.',
+      ],
+      [
+        'Galaxy',
+        'One of those galaxies can contain billions of stars. The luminous arms here illustrate a spiral galaxy.',
+      ],
+    ],
     category: 'Observed structures · BHSM cosmology proposed',
     description:
       'Galaxies, clusters and the cosmic web form the widest view in this museum: a connected universe of structure and change.',
@@ -153,7 +301,9 @@ function SliceContents({ level, y }: { level: number; y: number }) {
   if (level === 4) {
     return null; // The molecular slice carries the mirror pair.
   }
-  if (level === 5) {
+  if (level === 5 || level === 6)
+    return <MolecularProcesses heat={level === 5} y={y} />;
+  if (level === 7) {
     return (
       <g stroke="currentColor" fill="none">
         <ellipse cx="240" cy={y} rx="115" ry="27" opacity=".4" />
@@ -200,7 +350,7 @@ const familyLanes = [
   },
 ];
 
-function MolecularMirrorPair() {
+function MolecularMirrorPair({ sideShown = 0 }: { sideShown?: number }) {
   return (
     <g className="scale-mirror-pair">
       <path
@@ -213,7 +363,7 @@ function MolecularMirrorPair() {
         { x: 165, side: 1, label: 'left' },
         { x: 315, side: -1, label: 'right' },
       ].map(({ x, side, label }) => (
-        <g key={label}>
+        <g key={label} opacity={!sideShown || sideShown === side ? 1 : 0.12}>
           <g transform={`translate(${x} 264) scale(${side} 1)`}>
             <path
               d="M0 0 V-27 M0 0 L-34 7"
@@ -242,7 +392,7 @@ function MolecularMirrorPair() {
             textAnchor="middle"
             className="scale-mirror-label"
           >
-            {label} · + &amp; −
+            {label}
           </text>
         </g>
       ))}
@@ -399,6 +549,15 @@ function FamilyConnections({ showLines }: { showLines: boolean }) {
   );
 }
 
+// Anchor the family diagram at the core and grow the stack upward.
+const pitch = 85;
+const centerY = (level: number) => 604 - pitch * level;
+const topY = centerY(layers.length - 1);
+const chargeStops = layers.slice(3).map((_, i) => ({
+  y: centerY(i + 3),
+  x: [105, 105, 105, 105, 130, 150][i],
+}));
+
 function ChargeConnections() {
   return (
     <g className="scale-charge-connections">
@@ -409,16 +568,11 @@ function ChargeConnections() {
         strokeDasharray="1 3"
         strokeLinecap="round"
       >
-        <path d="M85 94 V470 H290" />
+        <path d={`M85 ${topY} V470 H290`} />
         {familyLanes.map(({ x }) => (
           <path key={x} d={`M${x - 40} 470 V433 H${x - 25}`} />
         ))}
-        {[
-          [94, 150],
-          [179, 130],
-          [264, 105],
-          [349, 105],
-        ].map(([y, x]) => (
+        {chargeStops.map(({ y, x }) => (
           <path key={y} d={`M85 ${y} H${x - 9}`} />
         ))}
       </g>
@@ -429,20 +583,15 @@ function ChargeConnections() {
         strokeDasharray="1 3"
         strokeLinecap="round"
       >
-        <path d="M397 94 V477 H133" />
+        <path d={`M397 ${topY} V477 H133`} />
         {familyLanes.map(({ x }) => (
           <path
             key={x}
             d={`M${x + 41} 477 V433 H${x + 25} M${x - 17} 477 V455`}
           />
         ))}
-        {[
-          [94, 330],
-          [179, 350],
-          [264, 375],
-          [349, 375],
-        ].map(([y, x]) => (
-          <path key={y} d={`M397 ${y} H${x + 9}`} />
+        {chargeStops.map(({ y, x }) => (
+          <path key={y} d={`M397 ${y} H${480 - x + 9}`} />
         ))}
       </g>
       {familyLanes.map(({ x }) => (
@@ -456,22 +605,13 @@ function ChargeConnections() {
         {
           sign: '+',
           color: '#ff998a',
-          positions: [
-            [94, 150],
-            [179, 130],
-            [264, 105],
-            [349, 105],
-            [470, 85],
-          ],
+          positions: [...chargeStops.map(({ y, x }) => [y, x]), [470, 85]],
         },
         {
           sign: '−',
           color: '#79bfff',
           positions: [
-            [94, 330],
-            [179, 350],
-            [264, 375],
-            [349, 375],
+            ...chargeStops.map(({ y, x }) => [y, 480 - x]),
             [477, 397],
           ],
         },
@@ -514,15 +654,15 @@ function ScaleSculpture({
   return (
     <svg
       className="scale-sculpture"
-      viewBox="0 36 480 648"
+      viewBox={`20 ${topY - pitch / 2} 440 ${pitch * layers.length}`}
       aria-labelledby={`${uid}-title`}
       aria-describedby={`${uid}-description`}
     >
       <title id={`${uid}-title`}>BHSM Scale Atlas</title>
       <desc id={`${uid}-description`}>
-        Seven slices rise from the proposed hypersphere core through modes,
-        Standard Model particles, atoms, molecules, planets and stars to the
-        cosmic scale. The highlighted slice is {layers[selected].name}.
+        Nine slices from the proposed hypersphere core to the cosmos.
+        Thermodynamics and inertia explore two properties of molecular matter.
+        Select any of the nine slices to magnify it.
       </desc>
       <defs>
         {layers.map((layer, i) => (
@@ -540,36 +680,26 @@ function ScaleSculpture({
         ))}
       </defs>
       <path
-        d="M240 54 V647"
+        d={`M240 ${topY - 40} V643`}
         stroke="#8ea2b7"
         strokeDasharray="2 8"
         opacity=".35"
       />
-      <path
-        d="M32 632 V61 l-5 9 m5-9 5 9"
-        fill="none"
-        stroke="#8ea2b7"
-        opacity=".65"
-      />
-      <text
-        transform="translate(20 394) rotate(-90)"
-        className="scale-axis-label"
-      >
-        INCREASING SCALE OF ORGANIZATION
-      </text>
       {[...layers].reverse().map((layer, visualIndex) => {
-        const level = 6 - visualIndex;
-        const y = 94 + visualIndex * 85;
-        const radius = [112, 158, 190, 206, 190, 158, 112][visualIndex];
+        const level = layers.length - 1 - visualIndex;
+        const y = centerY(level);
+        const radius = [112, 158, 184, 198, 206, 198, 184, 158, 112][
+          visualIndex
+        ];
         const active = selected === level;
         return (
           <g
             key={layer.name}
             style={{ color: layer.color }}
-            opacity={active ? 1 : 0.76}
+            opacity={active ? 1 : 0.93}
           >
             <path
-              d={`M${240 - radius} ${y} a${radius} 39 0 0 0 ${radius * 2} 0 v13 a${radius} 39 0 0 1 ${-radius * 2} 0 Z`}
+              d={`M${240 - radius} ${y} a${radius} 39 0 0 0 ${radius * 2} 0 v8 a${radius} 39 0 0 1 ${-radius * 2} 0 Z`}
               fill="currentColor"
               fillOpacity={active ? 0.2 : 0.08}
               stroke="currentColor"
@@ -585,27 +715,11 @@ function ScaleSculpture({
               strokeWidth={active ? 2.5 : 1}
             />
             <SliceContents level={level} y={y} />
-            <path
-              d={`M${240 + radius + 6} ${y + 3} H443`}
-              stroke="currentColor"
-              strokeOpacity=".5"
-            />
-            <text
-              x="450"
-              y={y + 8}
-              fill="currentColor"
-              className="scale-slice-number"
-            >
-              {String(level + 1).padStart(2, '0')}
-            </text>
           </g>
         );
       })}
       <FamilyConnections showLines={threads !== 'charge'} />
       {threads !== 'families' && <ChargeConnections />}
-      <text x="240" y="670" textAnchor="middle" className="scale-diagram-note">
-        Conceptual slices · not to physical scale
-      </text>
     </svg>
   );
 }
@@ -694,12 +808,275 @@ function ParticleChart() {
   );
 }
 
+function SliceCloseup({ level, step }: { level: number; step: number }) {
+  switch (level) {
+    case 0:
+      return (
+        <g transform="translate(160 79)">
+          {Array.from({ length: 9 }, (_, i) => (
+            <ellipse
+              key={i}
+              rx={32 + i * 13}
+              ry={17 + i * 6}
+              stroke="currentColor"
+              fill="none"
+              opacity={1 - i * 0.088}
+            />
+          ))}
+          <ellipse
+            rx="41"
+            ry="65"
+            fill="currentColor"
+            fillOpacity=".08"
+            stroke="currentColor"
+          />
+          <path
+            d="M0 -69 V69 M-143 0 H143"
+            stroke="currentColor"
+            opacity=".42"
+          />
+          <circle r="9" fill="currentColor" />
+          {step === 1 && (
+            <path
+              d="M-148 0 q12 -13 24 0 t24 0 q12 -24 24 0 t24 0 q13 -69 26 0 t26 0 q13 -69 26 0 t26 0 q12 -24 24 0 t24 0 q12 -13 24 0 t24 0"
+              stroke="#71e5eb"
+              strokeWidth="2.3"
+              fill="none"
+            />
+          )}
+        </g>
+      );
+    case 1:
+      return (
+        <g fill="none" transform="translate(160 80)">
+          {[-1, 1].map((side) => (
+            <g
+              key={side}
+              transform={`translate(${step * side * 19} 0)`}
+              stroke={side === 1 ? '#ff968a' : '#71e5eb'}
+            >
+              {Array.from({ length: 22 }, (_, i) => (
+                <ellipse key={i} rx={i * 5 + 9} ry={i * 3 + 6} opacity=".85" />
+              ))}
+            </g>
+          ))}
+        </g>
+      );
+    case 2: {
+      const family = familyLanes[step];
+      const particles = [
+        quarks[step],
+        quarks[step + 3],
+        leptons[step],
+        leptons[step + 3],
+      ];
+      return (
+        <g textAnchor="middle">
+          {particles.map(([symbol, name], i) => (
+            <g
+              key={symbol}
+              transform={`translate(${85 + (i % 2) * 150} ${43 + Math.floor(i / 2) * 74})`}
+            >
+              <rect
+                x="-69"
+                y="-33"
+                width="138"
+                height="66"
+                rx="7"
+                fill={family.color}
+                fillOpacity=".09"
+                stroke={family.color}
+                strokeOpacity=".55"
+              />
+              <text y="0" fill={family.color} fontSize="24" fontWeight="600">
+                {symbol}
+              </text>
+              <text y="20" fill="#f1f5ff" fontSize="12">
+                {name}
+              </text>
+              <text
+                x="48"
+                y="-14"
+                fontSize="11"
+                fill={['#ff998a', '#79bfff', '#79bfff', '#bac6d2'][i]}
+              >
+                {['+⅔', '−⅓', '−1', '0'][i]}
+              </text>
+            </g>
+          ))}
+        </g>
+      );
+    }
+    case 3: {
+      const column = [0, 13, 15][step];
+      const period = step === 0 ? 0 : 1;
+      return (
+        <g transform="translate(9 25)">
+          {Array.from({ length: 18 * 7 }, (_, i) => {
+            const row = Math.floor(i / 18);
+            const col = i % 18;
+            if (
+              (row === 0 && col > 0 && col < 17) ||
+              ((row === 1 || row === 2) && col > 1 && col < 12)
+            )
+              return null;
+            const active = col === column && row === period;
+            return (
+              <rect
+                key={i}
+                x={col * 17}
+                y={row * 16}
+                width="15"
+                height="14"
+                rx="2"
+                fill={active ? '#f7ebff' : 'currentColor'}
+                opacity={active ? 1 : 0.28 + (col % 3) * 0.12}
+              />
+            );
+          })}
+          <text
+            x={column * 17 + 7.5}
+            y={period * 16 + 11}
+            textAnchor="middle"
+            fontWeight="700"
+            fontSize="11"
+            fill="#120c23"
+          >
+            {['H', 'C', 'O'][step]}
+          </text>
+          <text
+            x="120"
+            y="26"
+            fill="currentColor"
+            fontSize="22"
+            textAnchor="middle"
+          >
+            {['1 · H', '6 · C', '8 · O'][step]}
+          </text>
+        </g>
+      );
+    }
+    case 4:
+      return (
+        <g
+          transform={
+            step === 0
+              ? 'translate(160 76) scale(1.35) translate(-240 -264)'
+              : `translate(160 78) scale(1.75) translate(${step === 1 ? -165 : -315} -264)`
+          }
+        >
+          <MolecularMirrorPair sideShown={[0, 1, -1][step]} />
+        </g>
+      );
+    case 5:
+      return <ThermalWater step={step} />;
+    case 6:
+      return <ClusterCollision step={step} />;
+    case 7:
+      return (
+        <g
+          transform={
+            [
+              'translate(160 80) scale(1.23) translate(-240 0)',
+              'translate(160 80) scale(5) translate(-176 -8)',
+              'translate(160 80) scale(5) translate(-338 14)',
+            ][step]
+          }
+        >
+          <SliceContents level={7} y={0} />
+        </g>
+      );
+    default:
+      if (step === 0)
+        return (
+          <g transform="translate(160 80) scale(1.68) translate(-240 0)">
+            <SliceContents level={8} y={0} />
+          </g>
+        );
+      if (step === 1)
+        return (
+          <g transform="translate(160 80)">
+            {Array.from({ length: 62 }, (_, i) => (
+              <ellipse
+                key={i}
+                transform={`rotate(${i * 137.5}) translate(${(i % 17) * 4} 0) rotate(${i * 51})`}
+                rx={(i % 4) + 2}
+                ry="1.5"
+                fill={i % 3 === 0 ? '#ffd69c' : '#b9d4ff'}
+              />
+            ))}
+          </g>
+        );
+      return (
+        <g transform="translate(160 80) rotate(-12) scale(1 .49)">
+          {[0, 90, 180, 270].map((angle) => (
+            <g key={angle} transform={`rotate(${angle})`}>
+              {Array.from({ length: 120 }, (_, i) => (
+                <circle
+                  key={i}
+                  transform={`rotate(${i * 1.9 + Math.sin(22 * i) * 9}) translate(${i * 1.16} 0)`}
+                  r={1 + (i % 5) * 0.5}
+                  fill={i % 4 === 0 ? '#ffd69c' : '#a6c9ff'}
+                  opacity={1 - i / 153}
+                />
+              ))}
+            </g>
+          ))}
+          <circle r="15" fill="#ffe7bd" />
+        </g>
+      );
+  }
+}
+
+function ExploreSlice({ level }: { level: number }) {
+  const [step, setStep] = useState(0);
+  const layer = layers[level];
+  const [label, caption] = layer.views[step];
+  return (
+    <div className="atlas-inspect">
+      <svg viewBox="0 0 320 160" aria-label={`${layer.name} · ${label}`}>
+        <title>{`${layer.name} · ${label}`}</title>
+        <desc>{caption}</desc>
+        <SliceCloseup level={level} step={step} />
+      </svg>
+      <div className="atlas-views">
+        {layer.views.map(([name], i) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={step === i}
+            onClick={() => setStep(i)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <p className="atlas-observation" aria-live="polite">
+        {caption}
+      </p>
+      <div className="scale-layer-detail">
+        <p className="scale-layer-status">{layer.category}</p>
+        <p>{layer.description}</p>
+        <p className="scale-detail-context">{layer.detail}</p>
+      </div>
+    </div>
+  );
+}
+
 export function BHSMScaleSlices() {
   const [selected, setSelected] = useState(2);
   const [threads, setThreads] = useState('both');
   const [shareStatus, setShareStatus] = useState('');
   const [fallbackLink, setFallbackLink] = useState('');
   const layer = layers[selected];
+
+  const dialog = useRef<HTMLDialogElement>(null);
+  function moveSlice(delta: number) {
+    dialog.current?.focus({ preventScroll: true });
+    setSelected((previous) =>
+      Math.min(layers.length - 1, Math.max(0, previous + delta)),
+    );
+  }
 
   async function copyAtlasLink() {
     const url = new URL(window.location.href);
@@ -722,47 +1099,34 @@ export function BHSMScaleSlices() {
       <div className="scale-section-heading">
         <div>
           <h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>
-          <p>Seven scales from the proposed hypersphere core to the cosmos.</p>
+          <p>Tap a slice to zoom in. Read from the core up.</p>
         </div>
         <a className="scale-exhibits" href="#bhsm-lifecycle">
           Exhibits →
         </a>
       </div>
-      <div className="scale-atlas-layout">
-        <figure className="scale-sculpture-frame">
-          <div className="scale-thread-controls" aria-label="Atlas thread view">
-            {[
-              ['both', 'Both threads'],
-              ['families', 'Family paths'],
-              ['charge', 'Electric charge'],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={threads === value}
-                onClick={() => setThreads(value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+      <figure className="scale-sculpture-frame">
+        <div className="scale-thread-controls" aria-label="Atlas thread view">
+          {[
+            ['both', 'Both threads'],
+            ['families', 'Family paths'],
+            ['charge', 'Electric charge'],
+          ].map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={threads === value}
+              onClick={() => setThreads(value)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="scale-atlas-layout">
           <ScaleSculpture selected={selected} threads={threads} />
-          <figcaption>
-            Follow three family paths from the proposed core and modes to their
-            Standard Model slots. The ordinary-matter route continues through
-            atoms to two mirror-image molecular arrangements. Slice spacing is
-            illustrative, not a timeline or measured nested shells. The dotted
-            +/− threads follow charged constituents and carriers, not spin or
-            the net charge of whole neutral objects.
-          </figcaption>
-        </figure>
-        <div className="scale-atlas-reader">
-          <p className="scale-selector-label">
-            Choose a slice to explore <span>↑ Read from the foundation</span>
-          </p>
           <ol className="scale-layer-list" reversed>
             {[...layers].reverse().map((item, i) => {
-              const index = 6 - i;
+              const index = layers.length - 1 - i;
               return (
                 <li
                   key={item.name}
@@ -770,39 +1134,90 @@ export function BHSMScaleSlices() {
                 >
                   <button
                     type="button"
-                    aria-pressed={selected === index}
+                    aria-label={`Zoom into slice ${index + 1}, ${item.name}`}
+                    aria-haspopup="dialog"
                     aria-controls="scale-layer-detail"
-                    onClick={() => setSelected(index)}
+                    data-slice={index + 1}
+                    data-selected={selected === index}
+                    onClick={() => {
+                      setSelected(index);
+                      dialog.current?.showModal();
+                    }}
                   >
                     <span className="scale-layer-number">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span>
+                    <span className="scale-layer-label">
                       <strong>{item.name}</strong>
                       <small>{item.short}</small>
                     </span>
-                    <span className="scale-layer-marker" aria-hidden="true">
-                      {selected === index ? '●' : '○'}
-                    </span>
+                    <ZoomIn size={21} aria-hidden="true" />
                   </button>
                 </li>
               );
             })}
           </ol>
-          <div
-            id="scale-layer-detail"
-            className="scale-layer-detail"
-            style={{ '--slice-color': layer.color } as CSSProperties}
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <p className="scale-layer-status">{layer.category}</p>
-            <h3>{layer.name}</h3>
-            <p>{layer.description}</p>
-            <p className="scale-detail-context">{layer.detail}</p>
+        </div>
+        <figcaption>
+          Family paths connect the proposed core and modes to three generations
+          of particles. The first generation continues to atoms and mirror-image
+          molecules. Dotted lines trace charges within matter. Slices 06 and 07
+          explore processes at the molecular scale. Spacing is illustrative.
+        </figcaption>
+      </figure>
+      <dialog
+        id="scale-layer-detail"
+        aria-labelledby="atlas-detail-title"
+        className="atlas-dialog"
+        ref={dialog}
+        onClose={() =>
+          dialog.current?.querySelector('.atlas-inspect')?.scrollTo(0, 0)
+        }
+        style={{ '--slice-color': layer.color } as CSSProperties}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            event.stopPropagation();
+            moveSlice(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        }}
+      >
+        <div className="atlas-dialog-layout">
+          <header>
+            <div aria-live="polite" aria-atomic="true">
+              <p>
+                SLICE {String(selected + 1).padStart(2, '0')} /{' '}
+                {String(layers.length).padStart(2, '0')}
+              </p>
+              <h2 id="atlas-detail-title">{layer.name}</h2>
+            </div>
+            <button
+              type="button"
+              aria-label="Close slice and return to atlas"
+              onClick={() => dialog.current?.close()}
+            >
+              <X size={22} aria-hidden="true" />
+            </button>
+          </header>
+          <ExploreSlice key={selected} level={selected} />
+          <div className="atlas-paging">
+            <button
+              type="button"
+              disabled={selected === 0}
+              onClick={() => moveSlice(-1)}
+            >
+              ← Previous slice
+            </button>
+            <button
+              type="button"
+              disabled={selected === layers.length - 1}
+              onClick={() => moveSlice(1)}
+            >
+              Next slice →
+            </button>
           </div>
         </div>
-      </div>
+      </dialog>
       <div className="scale-tools">
         <div
           className="scale-share-actions"
@@ -906,9 +1321,21 @@ export function BHSMScaleSlices() {
       </div>
       <ParticleChart />
       <p className="scale-source-note">
-        The lower two slices present the BHSM proposal. The higher slices
-        organize familiar physical systems; placing them in one diagram does not
-        establish a derivation connecting every scale.{' '}
+        The lower two slices present the BHSM proposal. The higher slices show
+        familiar physical systems. Thermodynamics and inertia apply at many
+        scales. Here they describe groups of molecules. See the references on{' '}
+        <a href="https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions">
+          phase changes ↗
+        </a>
+        ,{' '}
+        <a href="https://openstax.org/books/college-physics-2e/pages/8-2-impulse">
+          impulse ↗
+        </a>{' '}
+        and{' '}
+        <a href="https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension">
+          inelastic collisions ↗
+        </a>
+        .{' '}
         <a href="./research/lifecycle-core-surface-amendment-20261022.md">
           Read the BHSM core and surface interpretation ↗
         </a>
