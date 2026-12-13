@@ -1,16 +1,16 @@
 // Public-facing statements retain the scope of the existing exhibit sources.
 export const reviewEntries = {
   potential: {
-    classification: 'BHSM illustration · conventional collision reference',
+    classification: 'BHSM proposal · Standard Model reference',
     statement:
-      'The welcome follows a conceptual BHSM electron envelope from shared surface waves through neck pinch-off and pilot-wave travel into an electron–positron collision. The selected 10 GeV, 58-degree event produces a negative and a positive muon using the existing conventional two-body calculation. Incoming envelopes rupture and re-form as two irregular daughter envelopes, which wobble and pop in turn. Spreading surface ripples visualize the proposed release of energy back into the field. Ripple amplitudes are uncalibrated; the animation adds no radiative-energy ledger, physical muon-decay sequence, particle-creation law or fluid solution. Channel choice, rates and probabilities are not derived by BHSM. The seven-slice map places the established Standard Model within the wider proposed frame; it does not derive the connections between scales.',
+      'The BHSM Scale Atlas places the Standard Model between proposed excitation modes and ordinary atoms. Only the first generation supplies the electrons and quarks in ordinary atoms. The molecular branches show mirror images. The dotted paths trace electric charge. The proposed connection between core geometry and particle families remains an open question.',
     question:
       'Which link from core topology through modes and geometry to a physical observable can you independently reproduce or challenge?',
   },
   'bhsm-lifecycle': {
     classification: 'BHSM · theory in work',
     statement:
-      'In Norman’s BHSM interpretation, a propagating excitation is the lowest envelope regime, an ordinary envelope is distinct from full encapsulation, and all three can exhibit mass in a given environment. The common frame connects those regimes with decay, collisions and de-encapsulation; it supplies no mass prediction or spectral-gap proof. The decay scene shows a parent’s transformation followed by its daughter products. The automatic tour compares the frame across four scales, with different environments and mechanisms.',
+      'In BHSM, a propagating excitation is the lowest envelope regime, an ordinary envelope is distinct from full encapsulation, and all three can exhibit mass in a given environment. The common frame connects those regimes with decay, collisions and de-encapsulation; it supplies no mass prediction or spectral-gap proof. The decay scene shows a parent’s transformation followed by its daughter products. The automatic tour compares the frame across four scales, with different environments and mechanisms.',
     question:
       'At a chosen scale, which boundary channels and outgoing daughters would test this frame, and which transition still needs a physical solution?',
   },

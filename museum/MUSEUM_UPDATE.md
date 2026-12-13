@@ -1,5 +1,17 @@
 # Museum content update log
 
+## Scale Atlas and collision opening — 13 December 2026
+
+Exhibit 1 opens on the BHSM Scale Atlas. Its three-stop narrated tour and
+printable guide follow the atlas, particle chart and evidence desk. The
+welcome water animation and its recording have been retired. The music
+control still plays “Catalyst”. Exhibit text now states proposals directly
+and retains source credits and scientific limits.
+
+Exhibit 7 starts its approach with “Race The Sun” and reaches the first
+impact at 2.322 seconds. The remaining 34 cues and collision calculations
+are unchanged.
+
 ## A halo of quiet black holes — 12 December 2026
 
 Exhibit 8 opens with a 54-second animation of one possible galactic history.

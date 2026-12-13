@@ -17,7 +17,6 @@ import './einstein-ring-tour.css';
 import './bhsm-lifecycle.css';
 // Global exhibit styles must load with the layout so static Pages exports
 // do not request route CSS from the hostname root during lazy hydration.
-import './particle-lifecycle.css';
 import './bhsm-scale-slices.css';
 import './museum-visitor-guide.css';
 import './museum-evidence-guide.css';
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
   ),
   title: 'BHSM Museum | Geometry, Evidence and Open Questions',
   description:
-    'Follow an excitation through decay, explore seven scales from the proposed BHSM core to the cosmos, and inspect the evidence, calculations and open questions.',
+    'Explore the BHSM Scale Atlas from the proposed hypersphere core to the cosmos. Trace particle families and electric charge, then inspect the evidence and open questions.',
   icons: {
     icon: './bhsm-symbol.svg',
   },

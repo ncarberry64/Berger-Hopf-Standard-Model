@@ -14,8 +14,9 @@ import { PrototypeScience, UnificationConsole } from './prototype-science';
 import { CosmicEnclosure } from './cosmic-enclosure';
 import { CMSExplorer } from './cms-explorer';
 import { ScienceConsole } from './science-console';
-import { ParticleLifecycle } from './particle-lifecycle';
 import { BHSMScaleSlices } from './bhsm-scale-slices';
+import { MuseumVisitorGuide } from './museum-visitor-guide';
+import { MuseumEvidenceGuide } from './museum-evidence-guide';
 import { CosmologyUpdate } from './cosmology-update';
 import { CosmologyRealization } from './cosmology-realization';
 import { BHSMResearchUpdate } from './research-update';
@@ -130,9 +131,16 @@ export default function Home() {
       </header>
       <MuseumDeck>
         <ExhibitRestartBoundary slideId="potential">
-          <ParticleLifecycle motion={motion} setMotion={setMotion}>
+          <section
+            id="potential"
+            className="engine-hero"
+            aria-labelledby="bhsm-scale-title"
+          >
             <BHSMScaleSlices />
-          </ParticleLifecycle>
+            <MuseumVisitorGuide />
+            <MuseumEvidenceGuide />
+            <ExhibitReview id="potential" />
+          </section>
         </ExhibitRestartBoundary>
         <ExhibitRestartBoundary slideId="bhsm-lifecycle">
           <BHSMLifecycle motion={motion} setMotion={setMotion} />

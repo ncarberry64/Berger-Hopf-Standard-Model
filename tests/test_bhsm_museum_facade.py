@@ -9,16 +9,17 @@ MUSEUM = ROOT / "museum"
 
 def test_public_order_connects_geometry_particles_cosmology_and_predictive_tests():
     page = (MUSEUM / "app/page.tsx").read_text(encoding="utf-8")
-    positions = [page.index(token) for token in ('<ParticleLifecycle motion={motion} setMotion={setMotion}>', '<BHSMScaleSlices />', '<BHSMLifecycle motion={motion} setMotion={setMotion} />', '<BergerHopf motion={motion} setMotion={setMotion} />', '<UnificationConsole motion={motion} setMotion={setMotion} />', '<PrototypeScience motion={motion} setMotion={setMotion} />', 'id="cosmology-original"', 'id="other-work"', '<ScienceGallery motion={motion} />', 'id="research-exhibit"', 'id="details"', 'id="creator"', '<footer id="museum-exit">')]
+    positions = [page.index(token) for token in ('id="potential"', '<BHSMScaleSlices />', '<MuseumVisitorGuide />', '<MuseumEvidenceGuide />', '<ExhibitReview id="potential" />', '<BHSMLifecycle motion={motion} setMotion={setMotion} />', '<BergerHopf motion={motion} setMotion={setMotion} />', '<UnificationConsole motion={motion} setMotion={setMotion} />', '<PrototypeScience motion={motion} setMotion={setMotion} />', 'id="cosmology-original"', 'id="other-work"', '<ScienceGallery motion={motion} />', 'id="research-exhibit"', 'id="details"', 'id="creator"', '<footer id="museum-exit">')]
     assert positions == sorted(positions)
-    hero = (MUSEUM / "app/particle-lifecycle.tsx").read_text(encoding="utf-8")
-    assert "BHSM proposes" in hero
-    assert '<ExhibitReview id="potential" />' in hero
+    hero = page[positions[0]:page.index('<BHSMLifecycle ')]
+    assert 'aria-labelledby="bhsm-scale-title"' in hero
+    assert "ParticleLifecycle" not in page
     review = (MUSEUM / "app/exhibit-review.tsx").read_text(encoding="utf-8")
     assert "entry.scope" in review and "entry.sources" in review
     guide = json.loads((MUSEUM / "public/ai/index.json").read_text(encoding="utf-8"))
     assert any("conditional results" in rule and "historical numerical screens" in rule for rule in guide["reading_rules"])
     atlas = (MUSEUM / "app/bhsm-scale-slices.tsx").read_text(encoding="utf-8")
+    assert '<h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>' in atlas
     assert "not a first-principles derivation of the Standard Model" in atlas
     assert "<EngineHero" not in page
     assert "GeometryField" not in hero and "ChildrenOfBHSM" not in hero

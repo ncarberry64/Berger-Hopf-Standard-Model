@@ -4,7 +4,7 @@
   "source": "./audio/scott-buckley-race-the-sun.mp3",
   "audioSha256": "ac30f5bd1b42dba8de518474a8c3e4f9841b77656024c4237b9094032e3930c8",
   "durationSeconds": 291.656145,
-  "method": "Local MP3 decoded mono at 11025 Hz. Fourth-order Butterworth bandpasses at 35-180, 180-2000 and 2000-5000 Hz are applied forward/backward (zero group delay), followed by centered Gaussian RMS with 8 ms sigma. At 5 ms analysis steps, each band's positive 60 ms RMS rise is divided by that band's whole-recording 98th-percentile rise. The combined attack score weights low percussion 0.5, orchestral range 0.25 and bright range 0.25. Candidate crests require score>=0.2, prominence>=0.15 and separation>=250 ms. Strongest-neighbour exclusion retains actual strong accents with at least six seconds between crests for approach, reveal and inspection. The impact is the last 10% crossing of the combined local RMS rise before the crest, using a 20th-percentile baseline from 120 to 60 ms before the crest and linear interpolation; 5% and 20% crossings document timing sensitivity. No BPM, tempo grid, fixed interval, synthetic opening event or guessed latency lead is used. Presentation timing only, not scientific data.",
+  "method": "Local MP3 decoded mono at 11025 Hz. Fourth-order Butterworth bandpasses at 35-180, 180-2000 and 2000-5000 Hz are applied forward/backward (zero group delay), followed by centered Gaussian RMS with 8 ms sigma. At 5 ms analysis steps, each band's positive 60 ms RMS rise is divided by that band's whole-recording 98th-percentile rise. The combined attack score weights low percussion 0.5, orchestral range 0.25 and bright range 0.25. Candidate crests require score>=0.2, prominence>=0.15 and separation>=250 ms. Strongest-neighbour exclusion retains actual strong accents with at least six seconds between crests for approach, reveal and inspection. The opening fade uses its strongest peak with score>=0.02 and prominence>=0.015 between 1.4 seconds and six seconds before the first strong accent, with the same peak separation. The impact is the last 10% crossing of the combined local RMS rise before the crest, using a 20th-percentile baseline from 120 to 60 ms before the crest and linear interpolation. The 5% and 20% crossings document timing sensitivity. Presentation timing only.",
   "confidence": {
     "timing": "Measured recorded-attack starts; 5 ms analysis resolution with per-impact threshold sensitivity below",
     "instrument": "Mixed low percussion and orchestral rises; isolated instrument stems are unavailable",
@@ -39,6 +39,7 @@
     0.0131776
   ],
   "impactTimesSeconds": [
+    2.322,
     8.892,
     16.784,
     24.64,
@@ -75,6 +76,18 @@
     264.882
   ],
   "selectedAttackEvidence": [
+    {
+      "timeSeconds": 2.322,
+      "fivePercentRiseSeconds": 2.321,
+      "twentyPercentRiseSeconds": 2.324,
+      "riseCrestSeconds": 2.355,
+      "normalizedAttackStrength": 0.039,
+      "normalizedBandRise": [
+        0.017,
+        0.045,
+        0.077
+      ]
+    },
     {
       "timeSeconds": 8.892,
       "fivePercentRiseSeconds": 8.89,
@@ -485,12 +498,12 @@
     }
   ],
   "summary": {
-    "candidateCount": 636,
-    "selectedCount": 34,
-    "medianCueGapSeconds": 7.794,
+    "candidateCount": 640,
+    "selectedCount": 35,
+    "medianCueGapSeconds": 7.781,
     "minimumCueGapSeconds": 6.079,
     "maximumCueGapSeconds": 11.726,
-    "firstImpactSeconds": 8.892,
+    "firstImpactSeconds": 2.322,
     "holdFinalEventAfterSeconds": 264.882
   }
 }

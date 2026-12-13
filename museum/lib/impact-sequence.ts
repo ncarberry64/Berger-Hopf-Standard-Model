@@ -15,7 +15,7 @@ export function createImpactSequence(cues: readonly number[]) {
   let engaged = false;
   let previousTime: number | undefined;
   let previous: { key: string; seconds: number } | undefined;
-  let anchor: { index: number; base: number } | undefined;
+  let anchor: { index: number; base: number; start?: number } | undefined;
   function suspend() {
     previousTime = undefined;
     previous = undefined;
@@ -25,6 +25,7 @@ export function createImpactSequence(cues: readonly number[]) {
     suspend,
     restart() {
       value = 0;
+      engaged = false;
       suspend();
     },
     tick(time: number, music?: ImpactMusic) {
@@ -41,7 +42,6 @@ export function createImpactSequence(cues: readonly number[]) {
         return value;
       }
       if (!engaged) value = Math.floor(value / cycle) * cycle;
-      engaged = true;
       const key = `${music.slideId}:${music.source}`;
       if (
         !previous ||
@@ -50,12 +50,23 @@ export function createImpactSequence(cues: readonly number[]) {
         music.seconds < previous.seconds ||
         music.seconds - previous.seconds > 0.5
       ) {
-        const index = cues.findIndex((cue) => cue >= music.seconds + lead);
+        // Animate the whole fade-in, even if the first paint or a buffer
+        // recovery arrives partway through it. A manual event change during
+        // playback also has no previous tracks to inspect while waiting.
+        const opening = value < lead && music.seconds <= cues[0];
+        const index = opening
+          ? 0
+          : cues.findIndex((cue) => cue >= music.seconds + lead);
         anchor =
           index < 0
             ? undefined
-            : { index, base: Math.floor(value / cycle) * cycle };
+            : {
+                index,
+                base: Math.floor(value / cycle) * cycle,
+                start: opening ? 0 : engaged ? undefined : music.seconds,
+              };
       }
+      engaged = true;
       previous = { key, seconds: music.seconds };
       if (!anchor || music.seeking) return value;
       while (
@@ -65,8 +76,12 @@ export function createImpactSequence(cues: readonly number[]) {
         anchor = { index: anchor.index + 1, base: anchor.base + cycle };
       }
       const impact = cues[anchor.index];
-      const elapsed = music.seconds - (impact - lead);
-      if (elapsed < 0) return value;
+      const start = anchor.start ?? impact - lead;
+      if (music.seconds < start) return value;
+      const elapsed =
+        music.seconds < impact
+          ? (lead * (music.seconds - start)) / (impact - start)
+          : lead + (music.seconds - impact);
       let phase = elapsed;
       if (elapsed > lead + reveal) {
         const nextStart = cues[anchor.index + 1] - lead;

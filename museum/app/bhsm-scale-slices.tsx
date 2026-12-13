@@ -1,4 +1,5 @@
 'use client';
+/* oxlint-disable next/no-html-link-for-pages -- Research links open static Markdown files. */
 
 import { useId, useState, type CSSProperties } from 'react';
 
@@ -511,7 +512,18 @@ function ScaleSculpture({
 }) {
   const uid = useId().replace(/:/g, '');
   return (
-    <svg className="scale-sculpture" viewBox="0 0 480 690" aria-hidden="true">
+    <svg
+      className="scale-sculpture"
+      viewBox="0 36 480 648"
+      aria-labelledby={`${uid}-title`}
+      aria-describedby={`${uid}-description`}
+    >
+      <title id={`${uid}-title`}>BHSM Scale Atlas</title>
+      <desc id={`${uid}-description`}>
+        Seven slices rise from the proposed hypersphere core through modes,
+        Standard Model particles, atoms, molecules, planets and stars to the
+        cosmic scale. The highlighted slice is {layers[selected].name}.
+      </desc>
       <defs>
         {layers.map((layer, i) => (
           <linearGradient
@@ -706,48 +718,15 @@ export function BHSMScaleSlices() {
   }
 
   return (
-    <section
-      id="bhsm-scale-map"
-      className="bhsm-scale-map"
-      aria-labelledby="bhsm-scale-title"
-    >
+    <div id="bhsm-scale-map" className="bhsm-scale-map">
       <div className="scale-section-heading">
-        <p className="eyebrow">The BHSM scale atlas</p>
-        <h2 id="bhsm-scale-title">One picture, from the core to the cosmos.</h2>
-        <p>
-          Read upward from the proposed hypersphere core through fields,
-          particles and matter to cosmic structure. The Standard Model is one
-          slice in this larger BHSM conceptual map.
-        </p>
-        <div
-          className="scale-share-actions"
-          aria-label="Take the scale atlas with you"
-        >
-          <a
-            href="./learn/bhsm-scale-atlas.svg"
-            download="BHSM-scale-atlas.svg"
-          >
-            Download the atlas poster <span>SVG · printable at any size ↓</span>
-          </a>
-          <button type="button" onClick={copyAtlasLink}>
-            Copy a link to the atlas ↗
-          </button>
+        <div>
+          <h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>
+          <p>Seven scales from the proposed hypersphere core to the cosmos.</p>
         </div>
-        <p className="scale-share-status" role="status">
-          {shareStatus}
-        </p>
-        {fallbackLink && (
-          <label className="scale-share-fallback">
-            Atlas link
-            <input
-              type="url"
-              value={fallbackLink}
-              readOnly
-              onFocus={(event) => event.currentTarget.select()}
-              onClick={(event) => event.currentTarget.select()}
-            />
-          </label>
-        )}
+        <a className="scale-exhibits" href="#bhsm-lifecycle">
+          Exhibits →
+        </a>
       </div>
       <div className="scale-atlas-layout">
         <figure className="scale-sculpture-frame">
@@ -823,6 +802,37 @@ export function BHSMScaleSlices() {
             <p className="scale-detail-context">{layer.detail}</p>
           </div>
         </div>
+      </div>
+      <div className="scale-tools">
+        <div
+          className="scale-share-actions"
+          aria-label="Take the scale atlas with you"
+        >
+          <a href="#museum-visitor-guide">Take the narrated tour ↓</a>
+          <a href="#science-decays">Explore the electron collision →</a>
+          <a
+            href="./learn/bhsm-scale-atlas.svg"
+            download="BHSM-scale-atlas.svg"
+          >
+            Download the atlas poster <span>SVG · printable at any size ↓</span>
+          </a>
+          <button type="button" onClick={copyAtlasLink}>
+            Copy a link to the atlas ↗
+          </button>
+        </div>
+        <output className="scale-share-status">{shareStatus}</output>
+        {fallbackLink && (
+          <label className="scale-share-fallback">
+            Atlas link
+            <input
+              type="url"
+              value={fallbackLink}
+              readOnly
+              onFocus={(event) => event.currentTarget.select()}
+              onClick={(event) => event.currentTarget.select()}
+            />
+          </label>
+        )}
       </div>
       <div
         className="scale-family-key"
@@ -906,6 +916,6 @@ export function BHSMScaleSlices() {
       <a className="scale-tour-link" href="#bhsm-lifecycle">
         Follow formation, persistence and change across the scales →
       </a>
-    </section>
+    </div>
   );
 }

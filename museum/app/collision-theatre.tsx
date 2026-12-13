@@ -261,7 +261,7 @@ export function CollisionTheatre({ motion }: { motion: boolean }) {
                   .join(' ');
                 const end = pts.at(-1)!;
                 return (
-                  <g key={i}>
+                  <g key={i} opacity={Math.min(1, reveal * 8)}>
                     <path
                       d={d}
                       stroke={v.color}
@@ -281,6 +281,7 @@ export function CollisionTheatre({ motion }: { motion: boolean }) {
                       x={end[0].toFixed(2)}
                       y={(end[1] - 17 - i * 4).toFixed(2)}
                       textAnchor="middle"
+                      opacity={Math.min(1, Math.max(0, (reveal - 0.12) * 6))}
                       fill={v.color}
                       fontSize="23"
                     >

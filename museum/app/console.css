@@ -531,6 +531,14 @@
   height: auto;
   max-height: 620px;
 }
+/* Keep the incoming beams and contact point in the opening viewport. */
+#science-decays .console-intro {
+  padding-block: 0;
+  margin-bottom: 0.8rem;
+}
+.collision-theatre .event-stage svg {
+  max-height: clamp(330px, 100svh - 24rem, 620px);
+}
 .science-console .media-toolbar {
   margin: 12px 0;
   gap: 10px;
@@ -669,15 +677,17 @@
 @media (min-width: 1000px) {
   .collision-theatre {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, 1fr);
     gap: 0 24px;
   }
   .collision-theatre > .media-toolbar:first-child {
-    grid-column: 1/-1;
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
   }
   .collision-theatre > .event-stage {
     grid-column: 1;
-    grid-row: 2/5;
+    grid-row: 1/5;
     align-self: start;
   }
   .collision-theatre > .event-story {
@@ -698,6 +708,25 @@
   }
   .collision-theatre .science-readout strong {
     font-size: 21px;
+  }
+}
+@media (max-width: 999px) {
+  /* Keep the event provenance above the detector and the picker just below. */
+  .collision-theatre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collision-theatre > .media-toolbar:first-child {
+    display: contents;
+  }
+  .collision-theatre > .media-toolbar:first-child .data-label {
+    padding-block: 0 0.5rem !important;
+  }
+  .collision-theatre > .event-stage {
+    grid-row: 2;
+  }
+  .collision-theatre > .media-toolbar:first-child label {
+    margin-top: 0.8rem;
   }
 }
 @media (max-width: 850px) {

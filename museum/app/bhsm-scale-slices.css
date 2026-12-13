@@ -1,16 +1,18 @@
 .bhsm-scale-map {
   --scale-muted: #b4bdce;
-  max-width: 1440px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(2.5rem, 6vw, 6rem) clamp(1rem, 4vw, 4rem);
+  padding-bottom: 2.5rem;
   color: #eef3f6;
   scroll-margin-top: 90px;
 }
 .scale-section-heading {
-  max-width: 850px;
-  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
-.scale-section-heading .eyebrow,
 .scale-chart-heading .eyebrow {
   color: #71e5eb;
   font-size: 0.73rem;
@@ -18,18 +20,35 @@
   text-transform: uppercase;
   margin: 0 0 0.85rem;
 }
-.scale-section-heading h2 {
-  font-size: clamp(2rem, 4.5vw, 3.8rem);
+.scale-section-heading h1 {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  max-width: none;
   line-height: 1.08;
   letter-spacing: -0.045em;
   font-weight: 550;
-  margin: 0 0 1.2rem;
+  margin: 0;
 }
-.scale-section-heading > p:not(.eyebrow):not(.scale-share-status) {
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
+.scale-section-heading p {
+  font-size: clamp(0.88rem, 1.4vw, 1.1rem);
   color: #c1c9d7;
-  line-height: 1.7;
-  max-width: 70ch;
+  line-height: 1.45;
+  margin: 0.4rem 0 0;
+}
+.scale-section-heading a.scale-exhibits {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem clamp(0.75rem, 2vw, 1.4rem);
+  color: #08171c;
+  background: #87e5e9;
+  font-size: 0.93rem;
+  font-weight: 650;
+  text-decoration: none;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.scale-section-heading a.scale-exhibits:hover {
+  background: #c7f7fa;
 }
 .scale-atlas-layout {
   display: grid;
@@ -46,6 +65,7 @@
   display: block;
   width: 100%;
   max-width: 580px;
+  max-height: clamp(405px, 100svh - 24.75rem, 760px);
   height: auto;
   margin: 0 auto;
 }
@@ -406,7 +426,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.45rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.25rem;
 }
 .bhsm-scale-map .scale-thread-controls button {
   background: #10212c;
@@ -512,6 +532,7 @@
   border-color: #71e5eb;
 }
 .scale-share-status {
+  display: block;
   color: #bbd6dc;
   font-size: 0.8rem;
   min-height: 1.4em;
@@ -534,6 +555,37 @@
   margin-top: 0.4rem;
   font: inherit;
 }
+@media (min-width: 901px) and (max-height: 950px) {
+  .scale-layer-list button {
+    min-height: clamp(44px, 100svh / 16, 58px);
+    padding-block: 0.45rem;
+  }
+  .scale-layer-list strong,
+  .scale-layer-list small {
+    display: inline;
+  }
+  .scale-layer-list small {
+    margin-left: 0.75rem;
+  }
+}
+@media (min-width: 901px) and (max-height: 780px) {
+  .scale-section-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .scale-section-heading h1 {
+    font-size: 2.15rem;
+  }
+  .scale-section-heading p {
+    max-width: 34ch;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .scale-sculpture {
+    max-height: 365px;
+  }
+}
 @media (max-width: 900px) {
   .scale-atlas-layout {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
@@ -548,16 +600,50 @@
   }
 }
 @media (max-width: 650px) {
+  .scale-section-heading {
+    align-items: flex-start;
+    position: relative;
+  }
+  .scale-section-heading h1 {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-right: 6.3rem;
+    font-size: clamp(1.1rem, 6.25vw, 2rem);
+  }
+  .scale-section-heading a.scale-exhibits {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 0.83rem;
+  }
+  .scale-section-heading p {
+    margin-top: 0.25rem;
+  }
+  .scale-thread-controls {
+    order: 1;
+    gap: 0.3rem;
+    margin-bottom: 0;
+  }
+  .bhsm-scale-map .scale-thread-controls button {
+    flex: 1;
+    padding: 0.35rem 0.15rem;
+    font-size: clamp(0.7rem, 3.25vw, 0.78rem);
+  }
   .scale-atlas-layout {
     grid-template-columns: 1fr;
   }
   .scale-sculpture-frame {
-    position: static;
+    display: flex;
+    flex-direction: column;
   }
   .scale-sculpture {
     max-width: 430px;
+    max-height: clamp(354px, 100svh - 18.75rem, 610px);
   }
   .scale-sculpture-frame figcaption {
+    order: 2;
+    margin-top: 1rem;
     max-width: none;
   }
   .scale-layer-list {
@@ -586,5 +672,13 @@
   }
   .scale-particle-family li span {
     font-size: 0.7rem;
+  }
+}
+@media (max-width: 650px) and (max-height: 785px) {
+  .scale-section-heading {
+    margin-bottom: 0.35rem;
+  }
+  .scale-section-heading p {
+    display: none;
   }
 }

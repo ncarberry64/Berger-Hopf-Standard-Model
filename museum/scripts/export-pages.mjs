@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slides } from '../lib/museum-slides.mjs';
@@ -138,16 +139,17 @@ try {
       throw new Error(`Static export is missing: ${expected}`);
   }
   const sections = slides.map(([id]) => id);
-  // The landing exhibit has one lifecycle scene and a static scale atlas.
+  // The scale atlas opens Exhibit 1, ahead of the tour and evidence desk.
   const welcome = written.slice(
     written.indexOf('id="potential"'),
     written.indexOf('id="bhsm-lifecycle"'),
   );
   for (const expected of [
-    'particle-theatre',
-    'data-lifecycle-phase',
-    'id="particle-lifecycle-theatre"',
     'id="bhsm-scale-map"',
+    '<h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>',
+    'class="scale-sculpture"',
+    'href="#bhsm-lifecycle"',
+    'href="#science-decays"',
     'Hypersphere core',
     'Moiré organization',
     'id="standard-model-chart"',
@@ -162,29 +164,23 @@ try {
     if (!welcome.includes(expected))
       throw new Error(`Welcome exhibit is missing: ${expected}`);
   }
-  for (const retired of ['class="geometry-field', 'class="children-of-bhsm']) {
-    if (welcome.includes(retired))
-      throw new Error(`Welcome retained a retired animation: ${retired}`);
-  }
-  if (!/<title[^>]*>Particle lifecycle: ripples<\/title>/.test(welcome))
-    throw new Error('Lifecycle SVG needs a server-rendered accessible title.');
-  const lifecycleDrawing = [...welcome.matchAll(/<svg\b[\s\S]*?<\/svg>/g)]
-    .map(([svg]) => svg)
-    .find((svg) => svg.includes('Particle lifecycle: ripples'));
-  if (!lifecycleDrawing || !/<desc\b/.test(lifecycleDrawing))
-    throw new Error(
-      'Lifecycle drawing needs its accessible scene description.',
-    );
   if (
-    /<text\b|particle-scene-label|particle-scene-annotation|particle-callout/.test(
-      lifecycleDrawing,
-    )
+    welcome.indexOf('class="scale-sculpture"') >
+    welcome.indexOf('id="museum-visitor-guide"')
   )
-    throw new Error(
-      'Lifecycle drawing must remain free of captions and callout lines.',
-    );
-  if (/particle-phase-buttons|particle-phase-copy/.test(welcome))
-    throw new Error('Welcome theatre retained its retired phase captions.');
+    throw new Error('Show the atlas before the visitor guide.');
+  for (const retired of [
+    'class="geometry-field',
+    'class="children-of-bhsm',
+    'particle-theatre',
+    'data-lifecycle-phase',
+    'particle-lifecycle-theatre',
+  ]) {
+    if (welcome.includes(retired))
+      throw new Error('Welcome retained a retired animation: ' + retired);
+  }
+  if (/author(?:['’]s)?\s+interpretation/i.test(written))
+    throw new Error('Exhibits should omit author interpretation labels.');
   if (!written.includes('data-white-hole-shape="sphere"'))
     throw new Error('Cosmic white-hole event lost its sphere.');
   for (const file of ['bhsm-scale-atlas.svg', 'bhsm-visitor-guide.html']) {
@@ -192,17 +188,32 @@ try {
     if (!resource.includes('BHSM'))
       throw new Error(`Missing visitor resource: ${file}`);
   }
-  for (let stop = 1; stop <= 4; stop += 1) {
+  const narration = resolve(pagesRoot, 'learn/narration');
+  const { tracks } = JSON.parse(
+    await readFile(resolve(narration, 'credits.json'), 'utf8'),
+  );
+  if (
+    tracks.length !== 3 ||
+    tracks[0].title !== 'Read the map from the core upward.'
+  )
+    throw new Error('The three-stop tour must start with the atlas.');
+  const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+  for (const [index, track] of tracks.entries()) {
+    const stop = index + 1;
     const name = `tour-${String(stop).padStart(2, '0')}-andrew`;
-    const clip = await readFile(
-      resolve(pagesRoot, 'learn/narration', `${name}.mp3`),
-    );
-    const captions = await readFile(
-      resolve(pagesRoot, 'learn/narration', `${name}.vtt`),
-      'utf8',
-    );
-    if (clip.length < 1000 || !captions.startsWith('WEBVTT'))
-      throw new Error(`Missing narration or captions for stop ${stop}.`);
+    const clip = await readFile(resolve(narration, `${name}.mp3`));
+    const captions = await readFile(resolve(narration, `${name}.vtt`), 'utf8');
+    if (
+      track.stop !== stop ||
+      track.audio_file !== `${name}.mp3` ||
+      track.captions_file !== `${name}.vtt` ||
+      !captions.startsWith('WEBVTT') ||
+      sha256(clip) !== track.sha256 ||
+      sha256(captions.replaceAll('\r\n', '\n')) !== track.captions_sha256
+    )
+      throw new Error(
+        `Narration or captions disagree with credits at stop ${stop}.`,
+      );
   }
   const positions = sections.map((id) => written.indexOf(`id="${id}"`));
   if (
