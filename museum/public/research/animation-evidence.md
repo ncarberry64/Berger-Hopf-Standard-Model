@@ -10,7 +10,7 @@ it is not automatically a solved physical history.
 
 | Display | Evidence and animated quantity |
 | --- | --- |
-| Welcome / BHSM Scale Atlas | The [seven-slice diagram](../learn/bhsm-scale-atlas.svg) places the Standard Model within a proposed hierarchy. Family paths, electric charge and molecular handedness illustrate separate relationships. The spacing has no physical units. |
+| Welcome / BHSM Scale Atlas | The [nine-slice diagram](../learn/bhsm-scale-atlas.svg) places the Standard Model within a proposed hierarchy. Family paths, electric charge and molecular handedness illustrate separate relationships. The spacing has no physical units. |
 | Historical Children diagrams · retired from Welcome | S³ parameterization, standing-wave sines with fixed nodes, superposed rotated hexagons. [Equations](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/children-geometry.ts). These are mathematical constructions; BHSM’s identification with reality remains a proposition. |
 | Standard Model block | Selectable reference electric charge and quantum spin. Decorative orbital/rotation markers removed. [CERN overview](https://home.cern/science/physics/standard-model). |
 | Hadrons and nuclei | Quark content, schematic gluon exchange, fixed nucleon counts. No calculated QCD trajectories or rotating nucleus. [DOE](https://www.energy.gov/science/doe-explainsquarks-and-gluons). |
@@ -62,7 +62,18 @@ single-lens examples.
 
 ## Music and presentation timing
 
-The atlas is static. Play starts its music. Exhibits opens the common-frame
+The atlas opens a close-up when a visitor selects a slice. Its diagrams
+change on request. The thermodynamics view tracks nine H₂O molecules
+through [changes of state](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions).
+The inertia view uses a one-dimensional comparison between one molecule
+and a cluster of four. The velocity pairs (5, 0), (−3, 2) and (1, 1)
+give the same total momentum in relative units. The last two pairs are
+alternative outcomes of a single encounter. See [impulse](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)
+and [inelastic collisions](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension).
+These views illustrate familiar physics at the molecular scale. They give
+no BHSM prediction of molecular binding or chemical reaction rates.
+
+Play starts the atlas music. Exhibits opens the common-frame
 exhibit and starts its animation and matching music. Previous and Next remain labeled
 on desktop and mobile. Each deliberately starts a fresh visit: the destination
 animation, chapter selections, local pause state and recording return to their

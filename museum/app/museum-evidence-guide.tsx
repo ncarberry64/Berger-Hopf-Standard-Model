@@ -119,6 +119,7 @@ export function MuseumEvidenceGuide() {
           </li>
         </ol>
         <p>
+          {/* oxlint-disable-next-line next/no-html-link-for-pages -- Static Markdown document in the Pages export. */}
           <a href="./research/animation-evidence.md">
             Animation methods and limitations ↗
           </a>
@@ -134,7 +135,7 @@ export function MuseumEvidenceGuide() {
           <p className="eyebrow">Take the museum with you</p>
           <h3>A poster, a conversation, a classroom.</h3>
           <p>
-            Print the seven-scale atlas or use a 20-minute activity to
+            Print the nine-slice atlas or use a 20-minute activity to
             distinguish observations, models and open tests. The guide includes
             a narration transcript, worksheet and teacher notes.
           </p>
@@ -142,7 +143,7 @@ export function MuseumEvidenceGuide() {
         <div className="museum-learning-links">
           <a
             href="./learn/bhsm-scale-atlas.svg"
-            download="BHSM-seven-scale-atlas.svg"
+            download="BHSM-nine-slice-atlas.svg"
           >
             Download the scale poster ↓{' '}
             <small>SVG · scalable for printing</small>

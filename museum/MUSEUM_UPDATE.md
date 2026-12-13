@@ -1,5 +1,13 @@
 # Museum content update log
 
+## Nine interactive slices — 13 December 2026
+
+Select a slice or its label to open a close-up. Explore heat and phase changes
+in slice 06 and compare two collision outcomes in slice 07. The two views
+share the molecular scale. The poster, visitor guide and classroom exercise
+use the new numbering. The three-stop narration retains its overview of the
+main scales, with a written note on the two molecular views.
+
 ## Scale Atlas and collision opening — 13 December 2026
 
 Exhibit 1 opens on the BHSM Scale Atlas. Its three-stop narrated tour and
