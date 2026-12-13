@@ -1,8 +1,16 @@
 'use client';
 /* oxlint-disable next/no-html-link-for-pages -- Research links open static Markdown files. */
 
-import { useId, useRef, useState, type CSSProperties } from 'react';
-import { ZoomIn, X } from 'lucide-react';
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
+import { AtlasFilm, AtlasNotes } from './atlas-film';
+import { atlasFilms } from '../lib/atlas-motion';
+import { ZoomIn, X, Play } from 'lucide-react';
 import {
   ClusterCollision,
   MolecularProcesses,
@@ -48,7 +56,7 @@ const layers = [
         'The crossing pattern changes again. The moiré pattern illustrates how a larger structure can emerge from repetition.',
       ],
     ],
-    category: 'BHSM interpretation',
+    category: 'Proposed BHSM modes',
     description:
       'Overlapping excitations make a moiré-like pattern: a visual way to introduce the proposed organization of modes.',
     detail:
@@ -146,7 +154,7 @@ const layers = [
     ],
     category: 'Molecular matter · heat and phase',
     description:
-      'Follow the same nine water molecules as liquid turns to vapor. Each red oxygen stays bonded to two white hydrogens. The distances between molecules change.',
+      'Follow nine water molecules as vapor condenses. Each red oxygen stays bonded to two white hydrogens. Choose Liquid, Evaporation or Vapor to explore the reverse change.',
     detail:
       'Heating can raise the temperature or supply energy for molecules to separate. During condensation, attractions draw them together and they release energy to their surroundings.',
   },
@@ -1028,42 +1036,69 @@ function SliceCloseup({ level, step }: { level: number; step: number }) {
   }
 }
 
-function ExploreSlice({ level }: { level: number }) {
-  const [step, setStep] = useState(0);
+function ExploreSlice({ level, open }: { level: number; open: boolean }) {
+  const [view, setView] = useState<number | 'auto' | 'play'>(open ? 'auto' : 0);
+  const inspect = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    inspect.current?.scrollTo(0, 0);
+    inspect.current?.querySelector('.atlas-notes')?.scrollTo(0, 0);
+  }, [view]);
   const layer = layers[level];
-  const [label, caption] = layer.views[step];
-  return (
-    <div className="atlas-inspect">
-      <svg viewBox="0 0 320 160" aria-label={`${layer.name} · ${label}`}>
-        <title>{`${layer.name} · ${label}`}</title>
-        <desc>{caption}</desc>
-        <SliceCloseup level={level} step={step} />
-      </svg>
+  const [label, caption] = layer.views[typeof view === 'number' ? view : 0];
+  const options = (
+    <>
+      {' '}
       <div className="atlas-views">
         {layer.views.map(([name], i) => (
           <button
             key={name}
             type="button"
-            aria-pressed={step === i}
-            onClick={() => setStep(i)}
+            aria-pressed={view === i}
+            onClick={() => setView(i)}
           >
             {name}
           </button>
         ))}
       </div>
-      <p className="atlas-observation" aria-live="polite">
-        {caption}
-      </p>
       <div className="scale-layer-detail">
         <p className="scale-layer-status">{layer.category}</p>
         <p>{layer.description}</p>
         <p className="scale-detail-context">{layer.detail}</p>
       </div>
+    </>
+  );
+  return (
+    <div className="atlas-inspect" ref={inspect}>
+      {typeof view === 'number' ? (
+        <>
+          <div className="atlas-visual">
+            <svg viewBox="0 0 320 160" aria-label={`${layer.name} · ${label}`}>
+              <title>{`${layer.name} · ${label}`}</title>
+              <desc>{caption}</desc>
+              <SliceCloseup level={level} step={view} />
+            </svg>
+            <button
+              className="atlas-return"
+              type="button"
+              onClick={() => setView('play')}
+            >
+              <Play size={15} fill="currentColor" aria-hidden="true" /> Play
+              animation
+            </button>
+          </div>
+          <AtlasNotes caption={caption}>{options}</AtlasNotes>
+        </>
+      ) : (
+        <AtlasFilm level={level} name={layer.name} requested={view === 'play'}>
+          {options}
+        </AtlasFilm>
+      )}
     </div>
   );
 }
 
 export function BHSMScaleSlices() {
+  const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(2);
   const [threads, setThreads] = useState('both');
   const [shareStatus, setShareStatus] = useState('');
@@ -1071,11 +1106,9 @@ export function BHSMScaleSlices() {
   const layer = layers[selected];
 
   const dialog = useRef<HTMLDialogElement>(null);
-  function moveSlice(delta: number) {
+  function moveSlice(delta: 1 | -1) {
     dialog.current?.focus({ preventScroll: true });
-    setSelected((previous) =>
-      Math.min(layers.length - 1, Math.max(0, previous + delta)),
-    );
+    setSelected((previous) => Math.max(0, previous + delta) % layers.length);
   }
 
   async function copyAtlasLink() {
@@ -1099,7 +1132,7 @@ export function BHSMScaleSlices() {
       <div className="scale-section-heading">
         <div>
           <h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>
-          <p>Tap a slice to zoom in. Read from the core up.</p>
+          <p>Tap a slice to watch it build into the next.</p>
         </div>
         <a className="scale-exhibits" href="#bhsm-lifecycle">
           Exhibits →
@@ -1141,6 +1174,7 @@ export function BHSMScaleSlices() {
                     data-selected={selected === index}
                     onClick={() => {
                       setSelected(index);
+                      setOpen(true);
                       dialog.current?.showModal();
                     }}
                   >
@@ -1170,11 +1204,10 @@ export function BHSMScaleSlices() {
         aria-labelledby="atlas-detail-title"
         className="atlas-dialog"
         ref={dialog}
-        onClose={() =>
-          dialog.current?.querySelector('.atlas-inspect')?.scrollTo(0, 0)
-        }
+        onClose={() => setOpen(false)}
         style={{ '--slice-color': layer.color } as CSSProperties}
         onKeyDown={(event) => {
+          if (event.target instanceof HTMLInputElement) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
             event.preventDefault();
             event.stopPropagation();
@@ -1187,7 +1220,11 @@ export function BHSMScaleSlices() {
             <div aria-live="polite" aria-atomic="true">
               <p>
                 SLICE {String(selected + 1).padStart(2, '0')} /{' '}
-                {String(layers.length).padStart(2, '0')}
+                {String(layers.length).padStart(2, '0')}{' '}
+                <span className="atlas-destination">
+                  {' '}
+                  → {atlasFilms[selected].destination}
+                </span>
               </p>
               <h2 id="atlas-detail-title">{layer.name}</h2>
             </div>
@@ -1199,7 +1236,11 @@ export function BHSMScaleSlices() {
               <X size={22} aria-hidden="true" />
             </button>
           </header>
-          <ExploreSlice key={selected} level={selected} />
+          <ExploreSlice
+            key={open ? selected : 'closed'}
+            level={selected}
+            open={open}
+          />
           <div className="atlas-paging">
             <button
               type="button"
@@ -1208,12 +1249,10 @@ export function BHSMScaleSlices() {
             >
               ← Previous slice
             </button>
-            <button
-              type="button"
-              disabled={selected === layers.length - 1}
-              onClick={() => moveSlice(1)}
-            >
-              Next slice →
+            <button type="button" onClick={() => moveSlice(1)}>
+              {selected === layers.length - 1
+                ? 'Back to core ↺'
+                : 'Next slice →'}
             </button>
           </div>
         </div>

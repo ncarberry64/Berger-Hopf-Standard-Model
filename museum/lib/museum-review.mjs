@@ -3,7 +3,7 @@ export const reviewEntries = {
   potential: {
     classification: 'BHSM proposal · Standard Model reference',
     statement:
-      'The nine-slice BHSM Scale Atlas places the Standard Model between proposed excitation modes and ordinary atoms. Only the first generation supplies the electrons and quarks in ordinary atoms. The molecular branches show mirror images. The dotted paths trace electric charge. The thermodynamics and inertia slices show how water molecules rearrange and how small clusters respond to collisions. The proposed connection between core geometry and particle families remains an open question.',
+      'The nine-slice BHSM Scale Atlas places the Standard Model between proposed excitation modes and ordinary atoms. Only the first generation supplies the electrons and quarks in ordinary atoms. The molecular branches show mirror images. The dotted paths trace electric charge. Each close-up animates the connection to the next slice. Watch water condense, then compare rebound and capture in a collision with a cluster of four molecules. The proposed connection between core geometry and particle families remains an open question.',
     question:
       'Which link from core topology through modes and geometry to a physical observable can you independently reproduce or challenge?',
   },

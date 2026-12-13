@@ -10,7 +10,7 @@ it is not automatically a solved physical history.
 
 | Display | Evidence and animated quantity |
 | --- | --- |
-| Welcome / BHSM Scale Atlas | The [nine-slice diagram](../learn/bhsm-scale-atlas.svg) places the Standard Model within a proposed hierarchy. Family paths, electric charge and molecular handedness illustrate separate relationships. The spacing has no physical units. |
+| Welcome / BHSM Scale Atlas | The [nine-slice diagram](../learn/bhsm-scale-atlas.svg) places the Standard Model within a proposed hierarchy. Family paths, electric charge and molecular handedness illustrate separate relationships. Tap a slice for a captioned animation. The spacing has no physical units. |
 | Historical Children diagrams · retired from Welcome | S³ parameterization, standing-wave sines with fixed nodes, superposed rotated hexagons. [Equations](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/children-geometry.ts). These are mathematical constructions; BHSM’s identification with reality remains a proposition. |
 | Standard Model block | Selectable reference electric charge and quantum spin. Decorative orbital/rotation markers removed. [CERN overview](https://home.cern/science/physics/standard-model). |
 | Hadrons and nuclei | Quark content, schematic gluon exchange, fixed nucleon counts. No calculated QCD trajectories or rotating nucleus. [DOE](https://www.energy.gov/science/doe-explainsquarks-and-gluons). |
@@ -62,16 +62,34 @@ single-lens examples.
 
 ## Music and presentation timing
 
-The atlas opens a close-up when a visitor selects a slice. Its diagrams
-change on request. The thermodynamics view tracks nine H₂O molecules
-through [changes of state](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions).
-The inertia view uses a one-dimensional comparison between one molecule
-and a cluster of four. The velocity pairs (5, 0), (−3, 2) and (1, 1)
-give the same total momentum in relative units. The last two pairs are
-alternative outcomes of a single encounter. See [impulse](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)
-and [inelastic collisions](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension).
-These views illustrate familiar physics at the molecular scale. They give
-no BHSM prediction of molecular binding or chemical reaction rates.
+Each atlas close-up shows a 10–16 second sequence. Pause, replay, drag the
+timeline or select a comparison view. Reduced motion starts the sequence
+paused. These controls leave the exhibit soundtrack alone.
+
+- **01–03** take the proposed BHSM core through field ripples, interference
+  and three family paths. The paths organize the known particle families.
+  They do not establish that the geometry produces those families. The
+  proton view highlights its three valence quarks. A bound electron and
+  proton give neutral hydrogen.
+- **04–05** pick hydrogen and oxygen from the periodic table, assemble a
+  diagram of H₂O and pull back to nine molecules of vapor. The illustration
+  shows molecular geometry and omits the chemistry of synthesis.
+- **06** follows the same nine molecules as [water vapor cools and condenses](https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson3.html).
+  Dots indicate temporary hydrogen bonds and gold strokes illustrate
+  [energy transfer](https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-2/lesson-3/ch2-l3-teacher-background.pdf#page=2).
+  The comparison views show the reverse [change of state](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions).
+  The paths and links are schematic.
+- **07** isolates a four-molecule cluster. In an ideal head-on encounter
+  with one molecule, the incoming velocity pair (5, 0) becomes either
+  (−3, 2) for rebound or (1, 1) for capture. Both conserve total momentum.
+  Inertia sets the response to [impulse](https://openstax.org/books/college-physics-2e/pages/8-2-impulse).
+  Attraction and energy transfer can enable sticking. In the [inelastic example](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension),
+  four fifths of the initial translational kinetic energy goes into other
+  forms. The illustration gives no molecular binding or reaction rates.
+- **08–09** change scale from [dust and ice in a young planetary system](https://science.nasa.gov/astrobiology/learning-resources/alp/how-did-our-solar-system-form/)
+  to planets, galaxies and the cosmic web. Planet formation also involves
+  gravity and a disk environment. The return from observed structure to a
+  shared core and white sphere illustrates the proposed BHSM cycle.
 
 Play starts the atlas music. Exhibits opens the common-frame
 exhibit and starts its animation and matching music. Previous and Next remain labeled

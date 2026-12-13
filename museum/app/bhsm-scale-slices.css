@@ -258,7 +258,7 @@ body:has(.atlas-dialog[open]) {
   overscroll-behavior: contain;
   padding: 0 1.35rem 1.25rem;
 }
-.atlas-inspect > svg {
+.atlas-visual > svg {
   width: 100%;
   height: auto;
   display: block;
@@ -271,9 +271,66 @@ body:has(.atlas-dialog[open]) {
     transparent 73%
   );
 }
+.atlas-destination {
+  color: #c0d3e6;
+  letter-spacing: 0.025em;
+}
+.atlas-film {
+  margin: 0.8rem 0 0.4rem;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #8bcef51c;
+  background: radial-gradient(ellipse at center, #112337, #040c18 80%);
+}
+.atlas-film svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: max(135px, 37dvh);
+}
+.atlas-transport {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #c1d6e7;
+  font:
+    0.74rem var(--font-geist-mono),
+    monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.atlas-transport input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--slice-color);
+  cursor: pointer;
+}
+.atlas-transport button {
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+}
+.atlas-transport button:first-child,
+.atlas-dialog .atlas-return {
+  color: #071421;
+  background: var(--slice-color);
+  border-color: var(--slice-color);
+}
+.atlas-dialog .atlas-return {
+  width: 100%;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.atlas-dialog :is(button, input):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
 .atlas-views {
   display: flex;
   gap: 0.45rem;
+  margin-bottom: 1.1rem;
 }
 .atlas-views button {
   flex: 1;
@@ -286,7 +343,8 @@ body:has(.atlas-dialog[open]) {
   font-weight: 600;
 }
 .atlas-observation {
-  margin: 1rem 0;
+  margin: 0.75rem 0;
+  min-height: 3.1em;
   font-size: 1rem;
   line-height: 1.55;
   color: #edf5f9;
@@ -757,6 +815,15 @@ body:has(.atlas-dialog[open]) {
   }
   .atlas-observation {
     font-size: 0.95rem;
+    min-height: 4.65em;
+  }
+  .atlas-transport {
+    gap: 0.45rem;
+    font-size: 0.68rem;
+  }
+  .atlas-dialog-layout > header p {
+    font-size: clamp(0.58rem, 2.85vw, 0.7rem);
+    letter-spacing: 0.045em;
   }
   .atlas-dialog-layout > .atlas-paging button {
     flex: 1;
@@ -775,6 +842,60 @@ body:has(.atlas-dialog[open]) {
   }
   .scale-layer-detail > p:not(.scale-layer-status) {
     font-size: 0.85rem;
+  }
+}
+@media (min-width: 550px) and (max-height: 520px) {
+  .atlas-dialog {
+    width: min(96vw, 880px);
+  }
+  .atlas-dialog-layout {
+    max-height: calc(100dvh - 16px);
+  }
+  .atlas-dialog-layout > header,
+  .atlas-dialog-layout > .atlas-paging {
+    padding: 0.3rem 0.75rem;
+  }
+  .atlas-dialog-layout h2 {
+    font-size: 1.25rem;
+  }
+  .atlas-inspect {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 1rem;
+    padding: 0 0.75rem 0.5rem;
+  }
+  .atlas-notes {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #50667c #0c141f;
+    padding: 0 0.28rem 0.4rem;
+  }
+  .atlas-visual > svg,
+  .atlas-film {
+    margin: 0.4rem 0;
+  }
+  .atlas-visual > svg,
+  .atlas-film > svg {
+    max-height: min(43dvh, 100dvh - 198px);
+  }
+  .atlas-transport {
+    gap: 0.4rem;
+    font-size: 0.68rem;
+  }
+  .atlas-observation {
+    min-height: 4.65em;
+    font-size: 0.86rem;
+    margin: 0.6rem 0;
+  }
+  .atlas-views button {
+    padding: 0.25rem 0.12rem;
+    font-size: 0.74rem;
+  }
+}
+@media (max-width: 410px) {
+  .atlas-observation {
+    min-height: 6.2em;
   }
 }
 @media (max-width: 900px) {
