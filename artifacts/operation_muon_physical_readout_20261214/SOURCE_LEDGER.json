@@ -1,0 +1,79 @@
+{
+  "base": "1e77086dc0c86922ae83d1bc9bf1df32b058116a",
+  "local_ledger": {
+    "HLbL_sigma": "7.9E-11",
+    "HVP_HLbL_cross_covariance": null,
+    "full_native_allowance": null,
+    "g_subtotal": "2.0023318372359107",
+    "hadronic_sigma_interval": [
+      "3.1422964803041446E-10",
+      "4.722296480304144E-10"
+    ],
+    "path": "artifacts/muon_observable_combination_20261011/contribution_error_table.json",
+    "physical_a_mu": null,
+    "physical_g_mu": null,
+    "provenance": "Numerical excerpt of prior local research snapshot. Raw source is not required for replay.",
+    "rows": [
+      {
+        "a_mu": "0.0011655419088320725",
+        "component": "retained local QED alpha1,alpha2 and literal fixed-Y H1",
+        "in_subtotal": true
+      },
+      {
+        "a_mu": "3.052798240740239E-7",
+        "component": "local leptonic QED alpha3-alpha5",
+        "in_subtotal": true
+      },
+      {
+        "a_mu": "1.7592934564604527E-9",
+        "component": "rematched leading EW, fermionic-rest, VVA and fixed-Y lepton Hgamma/HZ",
+        "in_subtotal": true
+      },
+      {
+        "a_mu": "6.883273877717739E-8",
+        "component": "hadronic two-current LO,NLO,NNLO",
+        "in_subtotal": true
+      },
+      {
+        "a_mu": "1.019E-9",
+        "component": "published connected hadronic four-current projection",
+        "in_subtotal": true
+      },
+      {
+        "a_mu": "6.096275717098775E-14",
+        "component": "lowest electromagnetic top two-current VP",
+        "in_subtotal": true
+      },
+      {
+        "a_mu": "-2.1415901496597387E-10",
+        "component": "bosonic EW2 leading logarithm, closed fermion loops excluded",
+        "in_subtotal": true
+      },
+      {
+        "a_mu": "3.2364905504452555E-11",
+        "component": "finite transverse W/Hgamma projection with fixed Y_mu",
+        "in_subtotal": true
+      },
+      {
+        "a_mu": null,
+        "component": "remaining matched finite bosonic weak and quark Hgamma/HZ sectors",
+        "in_subtotal": false
+      },
+      {
+        "a_mu": null,
+        "component": "disjoint same-background native Pauli remainder",
+        "in_subtotal": null
+      }
+    ],
+    "sha256": "19b7ce5b3a863a0b79bd952e20ab7e0a0e553a92a607f0d34db2a9ba864cce36",
+    "subtotal": "0.0011659186179552334",
+    "total_uncertainty": null,
+    "weak_full_bosonic_remaining": null,
+    "weak_quark_Hgamma_HZ_remaining": null
+  },
+  "note": "No experimental muon anomaly or comparison prediction is used to select a contribution.",
+  "predecessor_sha256": {
+    "operation_muon_scalar_transfer_20261214": "1694c3d9f574796b0290a7e0d58d89c8729188252a6bdeece650214edc21dc4e",
+    "operation_muon_transverse_probe_20261214": "0bf6876730e628b5df9090188f40d5635e5266e0b2faed5a812279fbbb715463"
+  }
+}
