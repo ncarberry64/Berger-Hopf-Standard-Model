@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 10084,
+      "path": "README.md",
+      "sha256": "84b576385da4be11f3c166ba6c6ba59a1cf6b359a1b06a9d34418aa56cea95c4"
+    },
+    {
+      "bytes": 1106,
+      "path": "REPLAY_RECEIPT.json",
+      "sha256": "91d320de68456421047d46893de5f53ccc3e8e6f56fa6a251f2642a17d00f035"
+    },
+    {
+      "bytes": 17146,
+      "path": "RESULT.json",
+      "sha256": "07066858d3955616734cdd1f0bcf38fdbb05e75d19da3dc0b5cfb63d4baa9d3b"
+    },
+    {
+      "bytes": 4254,
+      "path": "SOURCE_LEDGER.json",
+      "sha256": "7e30bf0f39c9f2b5376f3843a355e37b1dba1864a097cc15bf511c8afd11903b"
+    },
+    {
+      "bytes": 12828,
+      "path": "verify_momentum.py",
+      "sha256": "a8c2c1501e9fc2257b5e98ab16e66a278a7dcf3fffd6c0157c80a07bc22a2468"
+    }
+  ],
+  "review": {
+    "excluded": [
+      "external reference comparisons",
+      "other worktrees and local-only code",
+      "private paths and links",
+      "raw archives and binaries",
+      "unrelated research"
+    ],
+    "findings": [],
+    "passed": true,
+    "patterns": [
+      "private_key",
+      "token",
+      "personal_path",
+      "private_link",
+      "email_address",
+      "library_identifier",
+      "measured_anomaly"
+    ],
+    "scope": "Seven reviewed text files only. A pattern scan cannot exclude all sensitive material."
+  },
+  "self_excluded": true
+}
