@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 15326,
+      "path": "README.md",
+      "sha256": "98ab828e502a2244065839e96db8333c4098dc1b992f2bf7524261a19fbc509a"
+    },
+    {
+      "bytes": 1146,
+      "path": "REPLAY_RECEIPT.json",
+      "sha256": "4cd208e19107f1c5a0de483515358a4efbb3a318df42ba89804f1cfcdf277d13"
+    },
+    {
+      "bytes": 220317,
+      "path": "RESULT.json",
+      "sha256": "0d8d274ad1deb6c3c9383a343405e498ee6401bea724622af62441f6e4def45c"
+    },
+    {
+      "bytes": 2327,
+      "path": "SOURCE_LEDGER.json",
+      "sha256": "8d51efcc0a0e3f266acae9d766a31fc74ee9761a48f5934066f728e673ec6383"
+    },
+    {
+      "bytes": 32006,
+      "path": "verify_pair.py",
+      "sha256": "1cc169892a6afdad30312f53f825ae55befcb5655a7b3f5e23a52d045906b973"
+    }
+  ],
+  "review": {
+    "excluded": [
+      "external reference comparisons",
+      "other worktrees and local-only code",
+      "private paths and links",
+      "raw archives and binaries",
+      "unrelated research"
+    ],
+    "findings": [],
+    "passed": true,
+    "patterns": [
+      "private_key",
+      "token",
+      "personal_path",
+      "private_link",
+      "email_address",
+      "library_identifier",
+      "measured_anomaly"
+    ],
+    "scope": "Seven reviewed text files only. A pattern scan cannot exclude all sensitive material."
+  },
+  "self_excluded": true
+}

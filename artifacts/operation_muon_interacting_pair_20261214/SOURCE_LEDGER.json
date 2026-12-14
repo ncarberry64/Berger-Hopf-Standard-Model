@@ -1,0 +1,28 @@
+{
+  "base": "e55252b0b19464ed76a1231c53c4874a9dce2d90",
+  "earlier_pole_review_sha256": {
+    "artifacts/muon_pole_observable_continuation_20261014/CONTINUATION.txt": "4ebefa407f28ba3c931e64c744b057086db4a05f4d5de09438f55d429c22d7d1"
+  },
+  "numerical_inputs": [
+    "incoming_history.npz hi_raw_fields",
+    "incoming_spin_operators.npz H_coordinate_time, direct_magnetic_insertions_per_e and family_yukawa",
+    "independent_review/n0_spin_pair_audit.npz incoming_approximate_n0_spin_pair",
+    "operation_muon_transverse_probe_20261214/RESULT.json static_n1.wall_trace and derivative-norm checks"
+  ],
+  "offline_action_source_sha256": {
+    "src/bhsm/interface/muon_affine_magnetic_band_response.py": "15f37ea4e8ad3e14b5fc5d214263ba3a206eca55416e8b0cd82abcb9608de21a",
+    "src/bhsm/interface/muon_c6_external_pole_jet.py": "3cd121a3366c2e2e9c1fd5b9e4279ef68502116538731548eb6e3de54c309f6f",
+    "src/bhsm/interface/muon_native_dirac_hamiltonian.py": "7344b1dfc0358962a281fffea59c8d40c1449a6fbcf9b171f514a28eb7b26ccd",
+    "src/bhsm/interface/muon_native_local_overlap_matching.py": "5a5c5f2f01f21b8b2c7fdbe41d549c2b49596e6499916da1584c878b1dadc488"
+  },
+  "predecessor_sha256": {
+    "operation_muon_incominghi_20261120/evidence/PROJECTED_PAULI_POLE_PHOTON_INPUTS.md": "c27990d7c0c2d4c82df86828125662bcd047ab7967bd06a10ccfec3e58fa4916",
+    "operation_muon_incominghi_20261120/evidence/SAME_DOMAIN_GAUGE_SEAM_M4_OWNER_AUDIT.md": "01c560225d1f489afd09b001c2add5b378167766aaf1944d9c5ee35c7fb738ac",
+    "operation_muon_incominghi_20261120/evidence/SHA256SUMS": "7f527c2a7a507afc078b36b38e2bac54383a96c539cb5d4b1fd6978eefd18c9b",
+    "operation_muon_intrinsic_readout_20261213/RESULT.json": "5c371678961747b667072934770318ce1c686bea8f435f527d8a33cc36d4832a",
+    "operation_muon_transverse_probe_20261214/RESULT.json": "0bf6876730e628b5df9090188f40d5635e5266e0b2faed5a812279fbbb715463",
+    "operation_muon_transverse_probe_20261214/verify_transverse_probe.py": "fd03838e1b47057df0de9831045668d28a1ee7f70145bc16e6260e6e58d7b5ec"
+  },
+  "scope": "Local action snapshot hashes are provenance only. The finite calculation excludes measured and calibrated moments and calibrated pole masses.",
+  "verified_basis": "Code reuses pinned wall coefficients and proper-clock angular frame conventions of the transverse calculation."
+}
