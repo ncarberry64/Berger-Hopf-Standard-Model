@@ -606,11 +606,11 @@ body:has(.atlas-dialog[open]) {
   stroke: #10212c;
   stroke-width: 3px;
 }
-.scale-charge-sign {
-  font:
-    12px var(--font-geist-mono),
-    monospace;
-  font-weight: 700;
+.scale-sculpture-frame .core-key {
+  color: #ffca84;
+}
+.scale-sculpture-frame .charge-key {
+  color: #89eff2;
 }
 .scale-thread-controls {
   display: flex;
@@ -629,6 +629,25 @@ body:has(.atlas-dialog[open]) {
   font: inherit;
   font-size: 0.78rem;
   cursor: pointer;
+}
+.scale-thread-controls button[data-path='holes']::before,
+.scale-thread-controls button[data-path='charge']::before,
+.scale-thread-controls button[data-path='families']::before {
+  content: '';
+  display: inline-block;
+  width: 1.4rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  border-top: 2px solid #ffca84;
+}
+.scale-thread-controls button[data-path='charge']::before {
+  border-top: 3px dotted #71e5eb;
+}
+.scale-thread-controls button[data-path='families']::before {
+  border-top: 2px dashed #d1b8ff;
+}
+.scale-thread-controls button[aria-pressed='true']::before {
+  border-color: currentColor;
 }
 .bhsm-scale-map .scale-thread-controls button[aria-pressed='true'] {
   background: #d2e8ed;
@@ -820,12 +839,18 @@ body:has(.atlas-dialog[open]) {
     grid-template-columns: 1fr 1fr;
   }
   .scale-thread-controls {
-    gap: 0.35rem;
+    display: grid;
+    grid-template-columns: 0.82fr 1fr 1.11fr 1fr;
+    gap: 0.26rem;
   }
   .bhsm-scale-map .scale-thread-controls button {
-    flex: 1;
-    padding: 0.35rem 0.14rem;
-    font-size: clamp(0.68rem, 3.25vw, 0.8rem);
+    padding: 0.35rem 0.12rem;
+    font-size: clamp(0.7rem, 3.12vw, 0.82rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .scale-thread-controls button[data-path]::before {
+    display: none;
   }
   .atlas-dialog {
     width: calc(100vw - 18px);

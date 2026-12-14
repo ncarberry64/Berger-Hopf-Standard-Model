@@ -50,6 +50,26 @@ server.stderr.on('data', (chunk) => {
   output += chunk;
 });
 
+function atlasPaths(markup) {
+  const charge = markup.match(
+    /<g data-atlas-path="charge">\s*<path d="([^"]+)"/,
+  )?.[1];
+  const core = markup.match(/<path data-to-core="" d="([^"]+)"/)?.[1];
+  if (!charge || markup.match(/data-atlas-path="charge"/g)?.length !== 1)
+    throw new Error('The atlas needs one electric charge path.');
+  if (
+    !core ||
+    markup.match(/data-to-core=/g)?.length !== 1 ||
+    markup.match(/data-black-hole=/g)?.length !== 3
+  )
+    throw new Error('The cosmic black holes must share one path to the core.');
+  if (!markup.includes('data-virtual-field="band"'))
+    throw new Error(
+      'The modes slice is missing the BHSM virtual particle field.',
+    );
+  return { charge, core };
+}
+
 async function fetchWhenReady() {
   const deadline = Date.now() + 30_000;
   while (Date.now() < deadline) {
@@ -213,6 +233,7 @@ try {
     throw new Error('Each of the nine atlas slices must open its close-up.');
   if (!welcome.includes('<title>Standard Model · Family I</title>'))
     throw new Error('The initial close-up needs a server-rendered SVG title.');
+  const paths = atlasPaths(welcome);
   for (const file of ['bhsm-scale-atlas.svg', 'bhsm-visitor-guide.html']) {
     const resource = await readFile(resolve(pagesRoot, 'learn', file), 'utf8');
     if (!resource.includes('BHSM'))
@@ -224,6 +245,11 @@ try {
       targets.some(([, n]) => !resource.includes(`id="slice-${n}"`))
     )
       throw new Error('The poster must include all nine atlas slices.');
+    if (file.endsWith('.svg')) {
+      const poster = atlasPaths(resource);
+      if (poster.charge !== paths.charge || poster.core !== paths.core)
+        throw new Error('The poster and interactive atlas paths must match.');
+    }
   }
   const narration = resolve(pagesRoot, 'learn/narration');
   const { tracks } = JSON.parse(

@@ -34,8 +34,13 @@ test('Play All covers all nine slices exactly once and ends on the cosmic frame'
     }
   }
   assert.equal(tourFrame(tourEnd + 1).t, 1);
+  assert.match(filmCaption(1, 0.12), /BHSM virtual particle field/);
   assert.match(filmCaption(4, 0.67), /plasma/);
   assert.match(filmCaption(4, 0.95), /water vapor/);
+  assert.match(
+    filmCaption(8, 0.5),
+    /every black hole connects to the same hypersphere core/,
+  );
 });
 
 function openTour() {
