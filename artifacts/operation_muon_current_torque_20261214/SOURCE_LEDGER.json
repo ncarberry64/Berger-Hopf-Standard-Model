@@ -1,0 +1,21 @@
+{
+  "base": "e8f86c187f14940a47e1c6f65874c8e9680330a0",
+  "evidence": [
+    "src/bhsm/interface/retained_response/finite_time_response.py lines 108-188 for retained operator, response and conditional measurement",
+    "src/bhsm/interface/retained_response/compatible_source.py lines 221-265 for lapse, spatial factor and even-harmonic load",
+    "src/bhsm/interface/retained_response/operator_current_system.py lines 1-58 for the open occupation and Hermitian current contraction",
+    "artifacts/muon_physical_incoming_trace_20261029/covariance_projection/PROJECTED_PAIR_COVARIANCE.md lines 1-10 for the incoming electron-positron assignment"
+  ],
+  "offline_evidence_sha256": {
+    "artifacts/muon_physical_incoming_trace_20261029/covariance_projection/PROJECTED_PAIR_COVARIANCE.md": "f5569852f79f5fdc16981d985b54c0043739279acd8b9e3d4d2d1608af26ee0f",
+    "src/bhsm/interface/retained_response/compatible_source.py": "53067b4553c51ddf41b4d42ce852b81b14e9550c9dd7d58e49499d95ef60b51f",
+    "src/bhsm/interface/retained_response/finite_time_response.py": "67ee50896804951f4b73f80dc02634f9f459ac7262b39f45823bee6600a846f4",
+    "src/bhsm/interface/retained_response/operator_current_system.py": "ebba03235167eda8b6805b8606114bda6e5b502a5c3f5884ac62980c8a161939"
+  },
+  "predecessor_sha256": {
+    "operation_muon_moving_response_20261214/RESULT.json": "b30164bd55c17848c1072d769e244626198c2a2c915f78ca5f25b83255fd8bf4",
+    "operation_muon_moving_response_20261214/SOURCE_LEDGER.json": "ee1755c8887f60e7cb03c2d654a6179ce9ab92face252bd3d2dc1caac8874ed4",
+    "operation_muon_moving_response_20261214/verify_moving.py": "77bbdd498d058509845e2a9111148bc318da77dd3484590953ae873a49248feb"
+  },
+  "scope": "Retained Hamiltonian and direct perturbation of the incoming six-sample trial. No supplied anomaly or occupation."
+}
