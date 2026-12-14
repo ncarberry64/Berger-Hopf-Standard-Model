@@ -1,0 +1,100 @@
+{
+  "base": "0e31eb413def9ecab03627f94dbddd93b33f2c0c",
+  "previous_dir": "operation_muon_quark_pauli_20261214",
+  "previous_sha256": {
+    "SOURCE_LEDGER.json": "bdd67e90536adbf7e507e472e88b0fc671470c0d1b2ee430c05a71193bde33a0",
+    "RESULT.json": "3ab6dafbfb820d71dfda4b471e3cfd6c1f9e59fb281880bd938c47d2efea3b92"
+  },
+  "git_blobs": {
+    "theory/ae31_c2_quark_parent_third_variation.md": "a2899158044c72742c7e3a1e7ac1f1890a8bef12",
+    "theory/ae31_charged_lepton_pole_dressing_invariant.md": "30b17fd9da610356c16964d4c4f5231fed33ceca",
+    "theory/common_scale_quark_rg_closure_note.md": "4aadfeef5dd6fcc11bab950c865f7e3fa827661d",
+    "data/reference_common_scale_quark_ratios_mz.json": "85dee59fcb7fd30e0c2bde0919fbd2235e26d9e3",
+    "src/bhsm/interface/ae4_existing_asset_system_integration.py": "98e5971acd01537e5901f972f51ec94a76bbf8bc"
+  },
+  "comparison_only": {
+    "older_MZ_GeV": {
+      "t": 173.3,
+      "c": 0.619,
+      "b": 2.89
+    },
+    "running_inputs": "https://arxiv.org/pdf/2009.04851#page=10 | Huang and Zhou, Table 2, full SM effective running masses [central, quoted error] in GeV. Their fixed v_F convention is used.",
+    "v_F_GeV": 246,
+    "running_GeV": {
+      "MZ": {
+        "t": [
+          168.26,
+          0.75
+        ],
+        "c": [
+          0.62,
+          0.017
+        ],
+        "b": [
+          2.839,
+          0.026
+        ]
+      },
+      "MH": {
+        "t": [
+          165.05,
+          0.75
+        ],
+        "c": [
+          0.607,
+          0.017
+        ],
+        "b": [
+          2.768,
+          0.026
+        ]
+      },
+      "Mt": {
+        "t": [
+          161.98,
+          0.75
+        ],
+        "c": [
+          0.594,
+          0.017
+        ],
+        "b": [
+          2.702,
+          0.025
+        ]
+      }
+    },
+    "H_GeV": 125.1,
+    "modifiers": "https://arxiv.org/pdf/2608.07332#page=20 | ATLAS, section 6.2 and Table 5. Two distinct free-charm fits with SM decays. Top and bottom [central, down, up] at 68 percent, charm magnitude upper at 95 percent. Sensitivity boxes only.",
+    "fits": {
+      "resolved": {
+        "t": [
+          0.93,
+          0.07,
+          0.09
+        ],
+        "abs_b": [
+          0.92,
+          0.11,
+          0.13
+        ],
+        "abs_c_upper": 4.1
+      },
+      "effective": {
+        "t": [
+          0.87,
+          0.09,
+          0.11
+        ],
+        "abs_b": [
+          0.95,
+          0.12,
+          0.13
+        ],
+        "abs_c_upper": 4.2
+      }
+    },
+    "point_kernels": "https://arxiv.org/pdf/1306.5546#page=5 | Eqs. 12-17. Retain external fixed scalar-muon vertex and original alpha, m_mu, MW and MZ."
+  },
+  "scope": "External conditional projection only. Neither a fit to lepton magnetic data nor a modification to the calibrated subtotal."
+}
