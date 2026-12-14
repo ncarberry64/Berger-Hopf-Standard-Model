@@ -1,3 +1,5 @@
+import { VirtualField } from './atlas-virtual';
+
 // The first two slices share a wave field. Their boundary frames coincide.
 // These are changes of representation, with no microscopic time or length scale.
 type Scene = { t: number; uid: string };
@@ -155,6 +157,14 @@ function Generations({ t, uid }: Scene) {
         opacity={1 - 0.72 * gather}
       >
         <WaveField t={1 + Math.min(0.66, t)} uid={uid} />
+        {t > 0 && t < 0.36 && (
+          <g
+            transform="translate(180 98)"
+            opacity={ease(0, 0.05, t) * (1 - ease(0.25, 0.36, t))}
+          >
+            <VirtualField t={t} />
+          </g>
+        )}
       </g>
       {families.map(({ color, numeral, symbols }, i) => {
         const x = 180 + (i - 1) * 115 * route;

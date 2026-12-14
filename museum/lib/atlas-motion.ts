@@ -18,7 +18,7 @@ export const atlasFilms = [
     cues: [
       [
         0,
-        'Overlapping waves form a moiré pattern. BHSM uses it to illustrate different modes.',
+        'Gold flecks illustrate the BHSM virtual particle field. Overlapping waves form a moiré pattern.',
       ],
       [
         0.32,
@@ -155,8 +155,8 @@ export const atlasFilms = [
         'Astronomers observe galaxies tracing a web of filaments around enormous voids.',
       ],
       [
-        0.28,
-        'The BHSM proposal begins here. Many black holes connect to one shared core.',
+        0.37,
+        'BHSM proposes that every black hole connects to the same hypersphere core.',
       ],
       [
         0.66,

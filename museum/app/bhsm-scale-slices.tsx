@@ -11,6 +11,12 @@ import {
 } from 'react';
 import { AtlasTour } from './atlas-tour';
 import { startAtlasTour, type AtlasTourSession } from '../lib/atlas-tour';
+import {
+  ChargeConnections,
+  CoreConnection,
+  SharedCoreCloseup,
+} from './atlas-connections';
+import { VirtualFieldBand, VirtualFieldCloseup } from './atlas-virtual';
 import { PlasmaCloseup } from './atlas-plasma';
 import { AtlasFilm, AtlasNotes } from './atlas-film';
 import { atlasFilms } from '../lib/atlas-motion';
@@ -44,7 +50,7 @@ const layers = [
   },
   {
     name: 'Excitations & modes',
-    short: 'Moiré organization',
+    short: 'Moiré organization & virtual particles',
     color: '#ff968a',
     views: [
       [
@@ -59,12 +65,16 @@ const layers = [
         'Wider offset',
         'The crossing pattern changes again. The moiré pattern illustrates how a larger structure can emerge from repetition.',
       ],
+      [
+        'Virtual particles',
+        'The gold flecks represent the virtual particle field in the BHSM picture. They illustrate a proposed vacuum response.',
+      ],
     ],
     category: 'Proposed BHSM modes',
     description:
-      'Overlapping excitations make a moiré-like pattern: a visual way to introduce the proposed organization of modes.',
+      'Overlapping excitations form a moiré pattern. BHSM uses the pattern to illustrate modes and the gold flecks to picture a virtual particle field.',
     detail:
-      'The interference drawing and three family tracks are conceptual. They follow the conditional family interpretation into the Standard Model without deriving particle masses or decay probabilities.',
+      'In quantum field theory, virtual particles appear as internal lines in diagrams used to calculate interactions. They cannot be detected individually. The BHSM illustration does not derive the three particle families.',
   },
   {
     name: 'Standard Model',
@@ -216,7 +226,7 @@ const layers = [
   },
   {
     name: 'Cosmic scale',
-    short: 'Galaxies & the cosmic web',
+    short: 'Black holes → one shared core',
     color: '#a7baff',
     views: [
       [
@@ -231,12 +241,16 @@ const layers = [
         'Galaxy',
         'One of those galaxies can contain billions of stars. The luminous arms here illustrate a spiral galaxy.',
       ],
+      [
+        'Black holes',
+        'BHSM proposes that every black hole connects to the same hypersphere core. The three black holes here illustrate that shared connection.',
+      ],
     ],
     category: 'Observed structures · BHSM cosmology proposed',
     description:
-      'Galaxies, clusters and the cosmic web form the widest view in this museum: a connected universe of structure and change.',
+      'Galaxies form clusters and filaments in the cosmic web. The atlas places three black holes in that web and traces their connections in gold.',
     detail:
-      'The observed cosmic structures and the proposed BHSM cosmic cycle have different evidence status. Use the cosmology exhibits to follow that distinction.',
+      'The shared core is a BHSM proposal. The gold line shows the proposed relationship across scales. Its length has no physical meaning.',
   },
 ];
 
@@ -569,104 +583,39 @@ function FamilyConnections({ showLines }: { showLines: boolean }) {
 const pitch = 85;
 const centerY = (level: number) => 604 - pitch * level;
 const topY = centerY(layers.length - 1);
-const chargeStops = layers.slice(3).map((_, i) => ({
-  y: centerY(i + 3),
-  x: [105, 105, 105, 105, 130, 150][i],
-}));
+const pathFilters = [
+  ['all', 'All paths'],
+  ['families', 'Family paths'],
+  ['charge', 'Electric charge'],
+  ['holes', 'Black holes'],
+] as const;
 
-function ChargeConnections() {
-  return (
-    <g className="scale-charge-connections">
-      <g
-        fill="none"
-        stroke="#ff998a"
-        strokeWidth="1.4"
-        strokeDasharray="1 3"
-        strokeLinecap="round"
-      >
-        <path d={`M85 ${topY} V470 H290`} />
-        {familyLanes.map(({ x }) => (
-          <path key={x} d={`M${x - 40} 470 V433 H${x - 25}`} />
-        ))}
-        {chargeStops.map(({ y, x }) => (
-          <path key={y} d={`M85 ${y} H${x - 9}`} />
-        ))}
-      </g>
-      <g
-        fill="none"
-        stroke="#79bfff"
-        strokeWidth="1.4"
-        strokeDasharray="1 3"
-        strokeLinecap="round"
-      >
-        <path d={`M397 ${topY} V477 H133`} />
-        {familyLanes.map(({ x }) => (
-          <path
-            key={x}
-            d={`M${x + 41} 477 V433 H${x + 25} M${x - 17} 477 V455`}
-          />
-        ))}
-        {chargeStops.map(({ y, x }) => (
-          <path key={y} d={`M397 ${y} H${480 - x + 9}`} />
-        ))}
-      </g>
-      {familyLanes.map(({ x }) => (
-        <g key={x} fill="none" strokeWidth="1">
-          <circle cx={x - 17} cy="433" r="8" stroke="#ff998a" />
-          <circle cx={x + 17} cy="433" r="8" stroke="#79bfff" />
-          <circle cx={x - 17} cy="448" r="7" stroke="#79bfff" />
-        </g>
-      ))}
-      {[
-        {
-          sign: '+',
-          color: '#ff998a',
-          positions: [...chargeStops.map(({ y, x }) => [y, x]), [470, 85]],
-        },
-        {
-          sign: '−',
-          color: '#79bfff',
-          positions: [
-            ...chargeStops.map(({ y, x }) => [y, 480 - x]),
-            [477, 397],
-          ],
-        },
-      ].map(({ sign, color, positions }) => (
-        <g key={sign} fill={color}>
-          {positions.map(([y, x]) => (
-            <g key={y}>
-              <circle
-                cx={x}
-                cy={y}
-                r="9"
-                fill="#10212c"
-                stroke={color}
-                strokeWidth="1.5"
-              />
-              <text
-                x={x}
-                y={y + 4}
-                textAnchor="middle"
-                className="scale-charge-sign"
-              >
-                {sign}
-              </text>
-            </g>
-          ))}
-        </g>
-      ))}
-    </g>
-  );
-}
+type PathFilter = (typeof pathFilters)[number][0];
 
 function ScaleSculpture({
   selected,
   threads,
 }: {
   selected: number;
-  threads: string;
+  threads: PathFilter;
 }) {
   const uid = useId().replace(/:/g, '');
+  const showCharge = threads === 'all' || threads === 'charge';
+  const showHoles = threads === 'all' || threads === 'holes';
+  const showFamilies = threads === 'all' || threads === 'families';
+  const description = [
+    'Nine slices from the proposed hypersphere core to the cosmos.',
+    'Gold flecks on the modes slice illustrate the BHSM virtual particle field.',
+    showFamilies &&
+      'Three family paths reach the Standard Model. Only the first continues into ordinary atoms.',
+    showCharge &&
+      'One dotted line marks both signs of electric charge and skips neutral particles.',
+    showHoles &&
+      'The gold path shows how BHSM links all black holes to one hypersphere core.',
+    'Select any of the nine slices to magnify it.',
+  ]
+    .filter(Boolean)
+    .join(' ');
   return (
     <svg
       className="scale-sculpture"
@@ -675,11 +624,7 @@ function ScaleSculpture({
       aria-describedby={`${uid}-description`}
     >
       <title id={`${uid}-title`}>BHSM Scale Atlas</title>
-      <desc id={`${uid}-description`}>
-        Nine slices from the proposed hypersphere core to the cosmos.
-        Thermodynamics and inertia explore two properties of molecular matter.
-        Select any of the nine slices to magnify it.
-      </desc>
+      <desc id={`${uid}-description`}>{description}</desc>
       <defs>
         {layers.map((layer, i) => (
           <linearGradient
@@ -731,11 +676,13 @@ function ScaleSculpture({
               strokeWidth={active ? 2.5 : 1}
             />
             <SliceContents level={level} y={y} />
+            {level === 1 && <VirtualFieldBand y={y} />}
           </g>
         );
       })}
-      <FamilyConnections showLines={threads !== 'charge'} />
-      {threads !== 'families' && <ChargeConnections />}
+      <FamilyConnections showLines={showFamilies} />
+      {showCharge && <ChargeConnections />}
+      {showHoles && <CoreConnection />}
     </svg>
   );
 }
@@ -863,6 +810,7 @@ function SliceCloseup({ level, step }: { level: number; step: number }) {
         </g>
       );
     case 1:
+      if (step === 3) return <VirtualFieldCloseup />;
       return (
         <g fill="none" transform="translate(160 80)">
           {[-1, 1].map((side) => (
@@ -1004,6 +952,7 @@ function SliceCloseup({ level, step }: { level: number; step: number }) {
         </g>
       );
     default:
+      if (step === 3) return <SharedCoreCloseup />;
       if (step === 0)
         return (
           <g transform="translate(160 80) scale(1.68) translate(-240 0)">
@@ -1109,7 +1058,7 @@ function ExploreSlice({ level, open }: { level: number; open: boolean }) {
 export function BHSMScaleSlices() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(2);
-  const [threads, setThreads] = useState('both');
+  const [threads, setThreads] = useState<PathFilter>('all');
   const [shareStatus, setShareStatus] = useState('');
   const [fallbackLink, setFallbackLink] = useState('');
   const layer = layers[selected];
@@ -1203,15 +1152,12 @@ export function BHSMScaleSlices() {
         )}
       </dialog>
       <figure className="scale-sculpture-frame">
-        <div className="scale-thread-controls" aria-label="Atlas thread view">
-          {[
-            ['both', 'Both threads'],
-            ['families', 'Family paths'],
-            ['charge', 'Electric charge'],
-          ].map(([value, label]) => (
+        <div className="scale-thread-controls" aria-label="Atlas paths">
+          {pathFilters.map(([value, label]) => (
             <button
               key={value}
               type="button"
+              data-path={value}
               aria-pressed={threads === value}
               onClick={() => setThreads(value)}
             >
@@ -1257,11 +1203,11 @@ export function BHSMScaleSlices() {
           </ol>
         </div>
         <figcaption>
-          Family paths connect the proposed core and modes to three generations
-          of particles. The first generation continues to atoms and mirror-image
-          molecules. Slice 05 also compares water vapor with hydrogen plasma.
-          Dotted lines trace charges within matter. Slices 06 and 07 explore
-          processes at the molecular scale. Spacing is illustrative.
+          <strong className="core-key">Gold line</strong> · BHSM proposes that
+          all black holes connect to one hypersphere core.{' '}
+          <strong className="charge-key">Dotted line (±)</strong> · Both signs
+          of electric charge share one path. The family paths trace three
+          particle generations. Only the first continues into ordinary atoms.
         </figcaption>
       </figure>
       <dialog
@@ -1386,26 +1332,24 @@ export function BHSMScaleSlices() {
         <div className="scale-charge-key">
           <h4>Electric charge through the scales</h4>
           <p>
-            <span className="scale-charge-positive">+ positive:</span> up, charm
-            and top quarks (+⅔e).{' '}
-            <span className="scale-charge-negative">− negative:</span> down,
-            strange and bottom quarks (−⅓e), and electron, muon and tau (−1e).
-            Neutrinos have zero electric charge and no charge-thread connection.
+            <span className="scale-charge-positive">Coral rings</span> mark up,
+            charm and top quarks (+⅔e).{' '}
+            <span className="scale-charge-negative">Blue rings</span> mark down,
+            strange and bottom quarks (−⅓e) and the electron, muon and tau
+            (−1e). Neutrinos carry no electric charge and have no ring.
           </p>
           <p>
-            W+ and W− also carry ±1e; they sit in the shared boson group below.
+            W+ and W− carry ±1e and appear in the shared boson group below.
             Photon, gluon, Z and Higgs have zero electric charge, so the
-            electric threads skip them. Gluon color charge is a different
+            electric charge line skips them. Gluon color charge is a different
             property.
           </p>
           <p>
-            At atomic and molecular scales, +/− mark nuclei and electrons. At
-            planetary, stellar and cosmic scales, they mark charged constituents
-            or plasma carriers. A neutral atom, molecule or larger system can
-            contain both; the diagram does not assign it a net charge. The
-            charge paths begin at the Standard Model slice, with no electric
-            charge assigned to the proposed core or modes. Molecular handedness
-            is independent of the +/− sign.
+            One dotted line starts at the Standard Model slice. The ± markers
+            trace both nuclei and electrons in atoms and molecules, and charged
+            matter in planets, stars and galaxies. A system can contain both
+            signs and still have zero net charge. This map assigns no charge to
+            the proposed core or modes.
           </p>
         </div>
         <p>
@@ -1425,9 +1369,18 @@ export function BHSMScaleSlices() {
       </div>
       <ParticleChart />
       <p className="scale-source-note">
-        The lower two slices present the BHSM proposal. The higher slices show
-        familiar physical systems. Thermodynamics and inertia apply at many
-        scales. Here they describe groups of molecules. See the references on{' '}
+        The core, the mode connections and the link from all black holes to one
+        core are BHSM proposals. The gold field marks on Slice 02 illustrate the
+        museum’s{' '}
+        <a href="./research/mass-and-hypersphere-context.md">
+          BHSM virtual particle field ↗
+        </a>
+        . For the standard role of virtual particles, see{' '}
+        <a href="https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2024-27.pdf#page=97">
+          virtual particles in interaction diagrams ↗
+        </a>
+        . Thermodynamics and inertia apply at many scales. Here they describe
+        groups of molecules. See the references on{' '}
         <a href="https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions">
           phase changes ↗
         </a>

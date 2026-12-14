@@ -1,6 +1,6 @@
 # What drives the museum animations
 
-Exhibit 1 opens with the BHSM Scale Atlas as of 13 December 2026. The
+The BHSM Scale Atlas in Exhibit 1 was updated on 14 December 2026. The
 galactic halo scene was added on 12 December 2026. The white-hole visual
 was updated on 28 November 2026. Other entries were
 reviewed on 23 October 2026. Animation speed is a presentation choice unless
@@ -10,7 +10,7 @@ it is not automatically a solved physical history.
 
 | Display | Evidence and animated quantity |
 | --- | --- |
-| Welcome / BHSM Scale Atlas | The [nine-slice diagram](../learn/bhsm-scale-atlas.svg) places the Standard Model within a proposed hierarchy. Family paths, electric charge and molecular handedness illustrate separate relationships. Tap a slice for a captioned animation. The spacing has no physical units. |
+| Welcome / BHSM Scale Atlas | The [nine-slice diagram](../learn/bhsm-scale-atlas.svg) places the Standard Model within a proposed hierarchy. One dotted line with ± markers traces both signs of electric charge and skips neutral particles. The gold line connects the black holes in slice 09 to the [single core proposed by BHSM](mass-and-hypersphere-context.md) in slice 01. Tap a slice for a captioned animation. Slice spacing has no physical units. |
 | Historical Children diagrams · retired from Welcome | S³ parameterization, standing-wave sines with fixed nodes, superposed rotated hexagons. [Equations](https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/museum/lib/children-geometry.ts). These are mathematical constructions; BHSM’s identification with reality remains a proposition. |
 | Standard Model block | Selectable reference electric charge and quantum spin. Decorative orbital/rotation markers removed. [CERN overview](https://home.cern/science/physics/standard-model). |
 | Hadrons and nuclei | Quark content, schematic gluon exchange, fixed nucleon counts. No calculated QCD trajectories or rotating nucleus. [DOE](https://www.energy.gov/science/doe-explainsquarks-and-gluons). |
@@ -74,7 +74,9 @@ timeline or select a comparison view. Reduced motion starts the sequence
 paused. The individual close-ups leave the exhibit soundtrack alone.
 
 - **01–03** take the proposed BHSM core through field ripples, interference
-  and three family paths. The paths organize the known particle families.
+  and three family paths. Slice 02 illustrates the [BHSM virtual particle field](mass-and-hypersphere-context.md).
+  The symbols represent an idea in the model. They supply no direct
+  detection of virtual particles. The paths organize the known particle families.
   They do not establish that the geometry produces those families. The
   proton view highlights its three valence quarks. A bound electron and
   proton give neutral hydrogen.

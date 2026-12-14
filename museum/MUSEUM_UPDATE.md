@@ -1,5 +1,14 @@
 # Museum content update log
 
+## Shared core, charge and virtual particles — 14 December 2026
+
+In the atlas and poster, three black holes illustrate the BHSM proposal
+that every black hole connects to one hypersphere core. A gold line
+traces the connection. Both signs of electric charge now share a single
+dotted path marked ±. Choose a path above the diagram to isolate it.
+Slice 02 adds a virtual particle field illustration to the mode pattern,
+close-up and tour. Slice 09 adds a shared-core comparison.
+
 ## Play All and hydrogen plasma — 13 December 2026
 
 Exhibit 01 now offers a continuous nine-slice tour. The existing Catalyst
