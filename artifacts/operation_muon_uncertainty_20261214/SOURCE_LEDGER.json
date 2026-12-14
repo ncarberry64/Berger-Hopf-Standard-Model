@@ -1,0 +1,204 @@
+{
+  "C4_C5": [
+    "1.746682016755068E-13",
+    "5.82770049652891E-14"
+  ],
+  "GF_response": [
+    "0.00015083985872252958",
+    "-0.000018361039107525323",
+    "0.0000013874113489292791"
+  ],
+  "GF_sigma": "1.997151402453128E-13",
+  "HLbL_exact_gradient": null,
+  "HLbL_projected_reference": "1.019E-9",
+  "HLbL_source": "https://arxiv.org/pdf/2412.00190",
+  "VVA": {
+    "c,s,mu": "2.799999570036081E-12",
+    "t,b,tau": "9.999998464414574E-14",
+    "u,d,e": "2.9999995393243724E-13"
+  },
+  "alpha_inverse": "137.035999206",
+  "base": "bb284ee924297614b7ed5fdf8e6791188480b922",
+  "components": [
+    "retained local QED alpha1,alpha2 and literal fixed-Y H1",
+    "local leptonic QED alpha3-alpha5",
+    "rematched leading EW, fermionic-rest, VVA and fixed-Y lepton Hgamma/HZ",
+    "hadronic two-current LO,NLO,NNLO",
+    "lowest electromagnetic top two-current VP",
+    "bosonic EW2 leading logarithm, closed fermion loops excluded",
+    "finite transverse W/Hgamma projection with fixed Y_mu"
+  ],
+  "estimated_only": {
+    "alpha6": "1E-12",
+    "weak_NLL": "2E-12"
+  },
+  "gammaZ": "3.846091521395926E-14",
+  "hadronic": {
+    "HLbL_publication_standard_uncertainty": "7.9E-11",
+    "combined_marginal_standard_uncertainty_range": [
+      "3.1422964803041446E-10",
+      "4.722296480304144E-10"
+    ]
+  },
+  "jacobian": [
+    [
+      "-0.000008535511958602247",
+      "7.635448348702E-17",
+      "8.410820807942925E-9",
+      "0.0",
+      "-3.189227439319162E-16",
+      "-4.714751112105496E-10",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    [
+      "-6.711323306035686E-9",
+      "2.6455792699951608E-18",
+      "4.550572704214582E-10",
+      "0.0",
+      "0.0",
+      "-1.6336750952958688E-11",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    [
+      "-1.1489740163387502E-11",
+      "-8.01662405250299E-17",
+      "-4.256162772554918E-12",
+      "-4.004046050312416E-16",
+      "8.343327981157216E-16",
+      "9.04116801976776E-12",
+      "-3.929570496093707E-13",
+      "9.05553897773868E-13",
+      "-3.87108181066683E-13"
+    ],
+    [
+      "8.416771143127769E-10",
+      "1.1494185136371663E-14",
+      "6.11055054185853E-10",
+      "0.0",
+      "0.0",
+      "-6.338121446246591E-13",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    [
+      "8.897304730525646E-16",
+      "1.1110651706214211E-20",
+      "5.89670961151702E-16",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "-7.125967818257182E-16"
+    ],
+    [
+      "3.600023562515174E-12",
+      "1.2699530197668482E-17",
+      "6.741835080021043E-13",
+      "4.873940266236659E-17",
+      "-0.0",
+      "3.248718465752971E-19",
+      "-1.157910337597323E-12",
+      "6.664083470467448E-13",
+      "0.0"
+    ],
+    [
+      "-3.545160613123289E-13",
+      "-7.3732679556579915E-19",
+      "-3.914594088235361E-14",
+      "-3.6828852657955735E-18",
+      "-2.2077945517067173E-13",
+      "-2.4548223237618698E-20",
+      "3.437238538032849E-13",
+      "0.0",
+      "0.0"
+    ]
+  ],
+  "kernel_mass_source": "https://arxiv.org/pdf/2504.10582",
+  "local_source_sha256": {
+    "artifacts/muon_calibrated_pauli_20261009/inputs.json": "0b614ab6f26d169ca04a4878f767f78eb3668484840867e46aebbebf186369da",
+    "artifacts/muon_calibrated_weak_decay_20261010/run_1/weak_decay.json": "9c31575ce0889571790f8767cf53ffe043cb9906e0a45a96b194971320a0aad7",
+    "artifacts/muon_observable_combination_20261011/contribution_error_table.json": "19b7ce5b3a863a0b79bd952e20ab7e0a0e553a92a607f0d34db2a9ba864cce36",
+    "scripts/evaluate_muon_calibrated_finite_projection_ledger.py": "09ad6072065c7eae20c3fad3f42ae248c0f349ad5b1558812614b20012ff3cde",
+    "src/bhsm/interface/muon_calibrated_component_ledger.py": "343cd6902e3ee6f298464c16b937bfe9100089e4bb2e9138791641aaccd541be"
+  },
+  "mass_gradient": [
+    "0.0015420535607081295",
+    "9.62830415569653E-9",
+    "0.000510998950905377",
+    "0.0",
+    "0.0",
+    "0.0",
+    "0.0",
+    "0.0",
+    "0.0"
+  ],
+  "muon_mass": "0.10565842526040435",
+  "native_allowance": null,
+  "note": "Extract of numerical source records from a separate read-only snapshot. No attribution to a specific historical commit. Neither those files nor measured moments are needed for replay.",
+  "physical_result": null,
+  "previous": "operation_muon_physical_readout_20261214",
+  "primitive_order": [
+    "alpha_inverse_0",
+    "R_infinity_m_minus1",
+    "muon_electron_mass_ratio",
+    "lifetime_ps",
+    "higgs_GeV",
+    "tau_GeV",
+    "MW_GeV",
+    "MZ_GeV",
+    "top_pole_GeV"
+  ],
+  "prior_result_sha256": "50680389dacfc8104852807219d69e0531ad448f7ab0ec64aba8c9577e69fdad",
+  "saved_GF_combined": "2.673511309107342E-17",
+  "saved_gradient": [
+    "-0.000008541389848136903",
+    "1.1504992272657457E-14",
+    "9.473312597015763E-9",
+    "-3.553480876346706E-16",
+    "-2.2026404511648793E-13",
+    "-4.794045059880416E-10",
+    "-1.2071435334034089E-12",
+    "1.5719622448206128E-12",
+    "-3.8782077784850867E-13"
+  ],
+  "saved_marginals": {
+    "minus": {
+      "absolute": "2.209174178223196E-12",
+      "independent": "1.663382573216949E-12"
+    },
+    "plus": {
+      "absolute": "2.278493878077257E-12",
+      "independent": "1.681369551042913E-12"
+    }
+  },
+  "sigma": {
+    "minus": [
+      "1.1E-8",
+      "0.000096",
+      "0.00017",
+      "2.2",
+      "0.11",
+      "0.00013601470508735444",
+      "0.0099",
+      "0.0021",
+      "1.0295630140987"
+    ],
+    "plus": [
+      "1.1E-8",
+      "0.000096",
+      "0.00017",
+      "2.2",
+      "0.11",
+      "0.00013601470508735444",
+      "0.0099",
+      "0.0021",
+      "1.2083045973594573"
+    ]
+  }
+}

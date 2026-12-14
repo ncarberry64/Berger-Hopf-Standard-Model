@@ -1,0 +1,242 @@
+{
+  "archived_calibrated_subtotal": {
+    "a": "0.0011659186179552334",
+    "decimal_difference": "5.739237275E-20",
+    "exact_g_from_printed_subtotal": "2.0023318372359104668",
+    "g": "2.0023318372359107",
+    "physical_prediction": false,
+    "signed_sum_of_printed_a_inputs": "0.00116591861795523345739237275"
+  },
+  "assumed_complete_covariance": false,
+  "combined_gradient": [
+    "-0.000008541389848136902",
+    "1.150499227265746e-14",
+    "9.473312597015762e-9",
+    "-3.553480876346706e-16",
+    "-2.202640451164879e-13",
+    "-4.794045059880416e-10",
+    "-1.207143533403409e-12",
+    "1.571962244820613e-12",
+    "-3.878207778485087e-13"
+  ],
+  "conditional_first_jet_information_test": {
+    "applies_to": "Probe information only. No physical slope assigned.",
+    "coordinate_unit": "0.00017",
+    "input_coordinate": "muon_electron_mass_ratio",
+    "listed_variance_increment_linear_coefficient": "3.220926282985359e-12",
+    "listed_variance_increment_quadratic_coefficient": 1,
+    "physical_slope": null,
+    "probe_value_and_slope_shifts": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "soft_central_shift": 0,
+    "soft_slope_per_unit": 1
+  },
+  "measured_anomaly_used": false,
+  "model_estimates_separate": {
+    "GF_decay_common": "2.673511309107342e-17",
+    "alpha6": "1e-12",
+    "weak_NLL": "2e-12"
+  },
+  "new_central_terms_added": 0,
+  "non_primitive_marginals": {
+    "HLbL_publication": "7.9e-11",
+    "HVP_all_orders_retained": "3.932296480304144e-10",
+    "QED_C4_integration": "1.746682016755068e-13",
+    "QED_C5_integration": "5.82770049652891e-14",
+    "VVA_c,s,mu": "2.799999570036081e-12",
+    "VVA_t,b,tau": "9.999998464414574e-14",
+    "VVA_u,d,e": "2.999999539324372e-13",
+    "gamma_Z": "3.846091521395926e-14"
+  },
+  "original_guard": "2e-10",
+  "passed": true,
+  "physical_anomaly": null,
+  "physical_g_mu": null,
+  "physical_guard_tested": false,
+  "primitive_order": [
+    "alpha_inverse_0",
+    "R_infinity_m_minus1",
+    "muon_electron_mass_ratio",
+    "lifetime_ps",
+    "higgs_GeV",
+    "tau_GeV",
+    "MW_GeV",
+    "MZ_GeV",
+    "top_pole_GeV"
+  ],
+  "scope": "Partial first-order covariance only",
+  "source_responses": {
+    "minus": {
+      "excluded_HLbL_gradient_at_reference": {
+        "affine_increment_bound": "abs(alpha_cubic_explicit) + abs(eta)*worst_norm_per_eta",
+        "alpha_cubic_explicit": "-2.453880746288430e-19",
+        "eta": null,
+        "included_in_budget": false,
+        "signed_vector_per_eta": [
+          "1.635920497525620e-19",
+          "8.914378795685383e-21",
+          "8.377973459965202e-16",
+          "0e+3",
+          "0e+2",
+          "0e-16",
+          "0",
+          "0",
+          "0e-9"
+        ],
+        "worst_norm_per_eta": "8.379698524250685e-16"
+      },
+      "including_three_estimated_scales_only": {
+        "a_sigma_range": [
+          "3.055490414866107e-10",
+          "4.809102545742181e-10"
+        ],
+        "conditional": {
+          "other_sources_absolute": "8.680606543803706e-12",
+          "share_of_free_range_width_from_hadronic_pair": "0.9009974168065657",
+          "zero_hadronic_correlation_only_a_range": [
+            "3.924061123713501e-10",
+            "4.097673254589575e-10"
+          ]
+        },
+        "g_sigma_range": [
+          "6.110980829732214e-10",
+          "9.618205091484363e-10"
+        ],
+        "illustrative_HVP_variance_fraction": "0.9611107826511154",
+        "illustrative_uncorrelated_a": "4.011063428988660e-10",
+        "illustrative_uncorrelated_g": "8.022126857977320e-10",
+        "n_sources": 20,
+        "range_scope": "Fixed listed marginal scales. All cross correlations allowed."
+      },
+      "listed_marginals": {
+        "a_sigma_range": [
+          "3.085490682217238e-10",
+          "4.779102278391050e-10"
+        ],
+        "conditional": {
+          "other_sources_absolute": "5.680579808690615e-12",
+          "share_of_free_range_width_from_hadronic_pair": "0.9329175612457530",
+          "zero_hadronic_correlation_only_a_range": [
+            "3.954061391064632e-10",
+            "4.067672987238444e-10"
+          ]
+        },
+        "g_sigma_range": [
+          "6.170981364434476e-10",
+          "9.558204556782101e-10"
+        ],
+        "illustrative_HVP_variance_fraction": "0.9611406528346875",
+        "illustrative_uncorrelated_a": "4.011001100893666e-10",
+        "illustrative_uncorrelated_g": "8.022002201787331e-10",
+        "n_sources": 17,
+        "range_scope": "Fixed listed marginal scales. All cross correlations allowed."
+      },
+      "merged_absolute": "2.209174178223196e-12",
+      "primitive_signed_loads": {
+        "MW_GeV": "-1.195072098069375e-14",
+        "MZ_GeV": "3.301120714123287e-15",
+        "R_infinity_m_minus1": "1.104479258175116e-18",
+        "alpha_inverse_0": "-9.395528832950592e-14",
+        "higgs_GeV": "-2.422904496281367e-14",
+        "lifetime_ps": "-7.817657927962753e-16",
+        "muon_electron_mass_ratio": "1.610463141492680e-12",
+        "tau_GeV": "-6.520606249951232e-14",
+        "top_pole_GeV": "-3.992859289718130e-13"
+      },
+      "separate_absolute_before_cancellation": "2.220316397420544e-12"
+    },
+    "plus": {
+      "excluded_HLbL_gradient_at_reference": {
+        "affine_increment_bound": "abs(alpha_cubic_explicit) + abs(eta)*worst_norm_per_eta",
+        "alpha_cubic_explicit": "-2.453880746288430e-19",
+        "eta": null,
+        "included_in_budget": false,
+        "signed_vector_per_eta": [
+          "1.635920497525620e-19",
+          "8.914378795685383e-21",
+          "8.377973459965202e-16",
+          "0e+3",
+          "0e+2",
+          "0e-16",
+          "0",
+          "0",
+          "0e-12"
+        ],
+        "worst_norm_per_eta": "8.379698524250685e-16"
+      },
+      "including_three_estimated_scales_only": {
+        "a_sigma_range": [
+          "3.054797217867567e-10",
+          "4.809795742740722e-10"
+        ],
+        "conditional": {
+          "other_sources_absolute": "8.749926243657767e-12",
+          "share_of_free_range_width_from_hadronic_pair": "0.9002856570003080",
+          "zero_hadronic_correlation_only_a_range": [
+            "3.923367926714961e-10",
+            "4.098366451588116e-10"
+          ]
+        },
+        "g_sigma_range": [
+          "6.109594435735133e-10",
+          "9.619591485481444e-10"
+        ],
+        "illustrative_HVP_variance_fraction": "0.9611104232525285",
+        "illustrative_uncorrelated_a": "4.011064178939113e-10",
+        "illustrative_uncorrelated_g": "8.022128357878225e-10",
+        "n_sources": 20,
+        "range_scope": "Fixed listed marginal scales. All cross correlations allowed."
+      },
+      "listed_marginals": {
+        "a_sigma_range": [
+          "3.084797485218698e-10",
+          "4.779795475389591e-10"
+        ],
+        "conditional": {
+          "other_sources_absolute": "5.749899508544676e-12",
+          "share_of_free_range_width_from_hadronic_pair": "0.9321544976231511",
+          "zero_hadronic_correlation_only_a_range": [
+            "3.953368194066092e-10",
+            "4.068366184236985e-10"
+          ]
+        },
+        "g_sigma_range": [
+          "6.169594970437395e-10",
+          "9.559590950779182e-10"
+        ],
+        "illustrative_HVP_variance_fraction": "0.9611402934137609",
+        "illustrative_uncorrelated_a": "4.011001850855772e-10",
+        "illustrative_uncorrelated_g": "8.022003701711543e-10",
+        "n_sources": 17,
+        "range_scope": "Fixed listed marginal scales. All cross correlations allowed."
+      },
+      "merged_absolute": "2.278493878077257e-12",
+      "primitive_signed_loads": {
+        "MW_GeV": "-1.195072098069375e-14",
+        "MZ_GeV": "3.301120714123287e-15",
+        "R_infinity_m_minus1": "1.104479258175116e-18",
+        "alpha_inverse_0": "-9.395528832950592e-14",
+        "higgs_GeV": "-2.422904496281367e-14",
+        "lifetime_ps": "-7.817657927962753e-16",
+        "muon_electron_mass_ratio": "1.610463141492680e-12",
+        "tau_GeV": "-6.520606249951232e-14",
+        "top_pole_GeV": "-4.686056288258739e-13"
+      },
+      "separate_absolute_before_cancellation": "2.289636097274605e-12"
+    }
+  },
+  "source_sha256": "add8c5d3b2d37cd64a3d3abfc2ab7604431e6c3908e60a4f6605bf9681405224",
+  "total_uncertainty": null,
+  "unresolved": [
+    "remaining matched finite bosonic weak and quark Hgamma/HZ sectors",
+    "disjoint same-background native Pauli remainder"
+  ]
+}
