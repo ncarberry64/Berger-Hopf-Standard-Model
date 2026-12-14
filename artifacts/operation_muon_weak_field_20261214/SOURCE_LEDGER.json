@@ -1,0 +1,60 @@
+{
+  "SI_reference": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+  "base": "54bfdd53bbf807ef2d4f42c3350fb7a352f197fe",
+  "calibration": {
+    "R_infinity": {
+      "source": "H2017",
+      "standard_uncertainty": 9.6e-05,
+      "unit": "m^-1",
+      "value_decimal": "10973731.568076"
+    },
+    "alpha_inverse_0": {
+      "source": "Rb2020",
+      "standard_uncertainty": 1.1e-08,
+      "unit": "1",
+      "value_decimal": "137.035999206"
+    },
+    "muon_electron_mass_ratio": {
+      "source": "Mu1S2S2000",
+      "standard_uncertainty": 0.00017,
+      "unit": "1",
+      "value_decimal": "206.76838"
+    },
+    "positive_muon_lifetime": {
+      "source": "MuLan2013",
+      "standard_uncertainty": 2.2,
+      "unit": "ps",
+      "value_decimal": "2196980.3"
+    }
+  },
+  "exact_SI": {
+    "c_m_s": "299792458",
+    "e_C": "1.602176634e-19",
+    "h_J_s": "6.62607015e-34",
+    "one_GeV_J": "1.602176634e-10"
+  },
+  "local_source_sha256": {
+    "artifacts/muon_present_state_moment_20261104/run_1/result.json": "1e8e5962eecb739c6f980b69c03c3d8a45ae715a5303ac1957eaefc9ece7e9e9",
+    "artifacts/muon_calibrated_pauli_20261009/inputs.json": "0b614ab6f26d169ca04a4878f767f78eb3668484840867e46aebbebf186369da",
+    "artifacts/muon_empirical_photon_normalization_20261104/PHOTON_NORMALIZATION.md": "f203e202806cbb0017118d634331f2d745abcea66d85cc0cbfa36039a66437e6",
+    "artifacts/muon_physical_momentum_correspondence_20261104/MOMENTUM_MAP.md": "5de757ac9d13aae758fd900b91da309c85534dde3e7da365cc450e358271057b",
+    "src/bhsm/interface/muon_unsquared_physical_boundary_pole.py": "9de2cdafea5f2bc9e2795d17ee76eff731d8821dd5f7d3c52c894eae7a5c4b06",
+    "theory/muon_minimum_pauli_readout_20260930.md": "9b3561b30598c01fade16d524a3f228316e130c177ea5ea6dc7b380ed042cd9b"
+  },
+  "november_subtotal_check_only": {
+    "mu_minus_J_per_T": "-4.490446171148258e-26",
+    "anomalous_precession_magnitude_rad_per_s_per_T": "991757.5368839343",
+    "spin_splitting_magnitude_J_per_T": "8.980892342296516e-26"
+  },
+  "physical_moment": null,
+  "physical_total_uncertainty": null,
+  "predecessor_sha256": {
+    "operation_muon_incominghi_20261120/evidence/PROJECTED_PAULI_POLE_PHOTON_INPUTS.md": "c27990d7c0c2d4c82df86828125662bcd047ab7967bd06a10ccfec3e58fa4916",
+    "operation_muon_physical_readout_20261214/RESULT.json": "50680389dacfc8104852807219d69e0531ad448f7ab0ec64aba8c9577e69fdad",
+    "operation_muon_transverse_probe_20261214/RESULT.json": "0bf6876730e628b5df9090188f40d5635e5266e0b2faed5a812279fbbb715463",
+    "operation_muon_uncertainty_20261214/RESULT.json": "c6ba9618faf94d77a6bbfb282439441821cf559b49a076194f640105e83ff255",
+    "operation_muon_uncertainty_20261214/SOURCE_LEDGER.json": "add8c5d3b2d37cd64a3d3abfc2ab7604431e6c3908e60a4f6605bf9681405224"
+  },
+  "scope": "The same independent calibration is applied after the dimensionless calculation. Local snapshot hashes give evidence provenance. No measured moment or magnetic mass ratio was used.",
+  "uniform_field_reference": "https://arxiv.org/abs/1205.5501"
+}
