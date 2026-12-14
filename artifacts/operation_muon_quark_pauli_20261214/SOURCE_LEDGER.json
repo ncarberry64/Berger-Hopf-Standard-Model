@@ -1,0 +1,67 @@
+{
+  "base": "abd9cfd8a977bbd42741815ae22bdb306821a59d",
+  "external_sources": {
+    "CMS": "https://arxiv.org/pdf/2409.13663 | direct on-shell 95% upper and combined 95% upper endpoint in Table 6, with different assumptions",
+    "Higgs_widths": "https://arxiv.org/pdf/hep-ph/0503172 | Eqs. 2.6, 2.46, 2.47 and 2.58",
+    "alpha_s": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf | Eq. 9.25 and one-loop running",
+    "kernels": "https://arxiv.org/pdf/1306.5546#page=5 | Eqs. 12-17, conventions and Eq. 19 comparison",
+    "universal_and_free_charm": "https://arxiv.org/pdf/2207.00092#page=8 | pp. 8-9. Distinct positive-modifier, SM-loop fits. No muon anomaly."
+  },
+  "git_blobs": {
+    "artifacts/action_extension/BHSM_AE31_C2_INTRINSIC_M4_LEPTON_ACTION.json": "4512aed99617883fde2ab8a8f0e35207c0e98840",
+    "artifacts/action_extension/BHSM_AE31_C2_QUARK_PARENT_THIRD_VARIATION.json": "383bdcaebbe6b3ab8fac899935cd0b3e57bb034f",
+    "artifacts/action_extension/BHSM_AE3_C2_QUARK_RESPONSE_SUM_RULES.json": "fff7d2f1eb16e9d4f34926f13b3639dbf239b5ba",
+    "src/bhsm/interface/ae3_c2_hopf_semigroup_transport.py": "5a56cf1580afbf6f0115a852a8b18609a6a8715c",
+    "src/bhsm/interface/ae3_family_harmonic_energy_pullback.py": "df8a461d37406469710bbca128cceb5cc0ab3dde",
+    "src/bhsm/interface/ae4_existing_asset_system_integration.py": "98e5971acd01537e5901f972f51ec94a76bbf8bc",
+    "theory/ae31_c2_quark_higgs_contact_closure.md": "cd7464aac87abc3d3fcd2f44d6396112f96a7542",
+    "theory/ae31_c2_quark_yukawa_normalization_no_go.md": "6a2b5ce62f2743f1874287fb7ce1d6b4b6403ec2",
+    "theory/ae32_c2_einstein_cartan_lr_action.md": "1f25f92f153e3774518dafe3a9de4680d7d984f0"
+  },
+  "inputs": {
+    "CMS_width_MeV": {"direct": "330", "combined": "7.3"},
+    "PDG_alpha_s_MZ": ["0.1180", "0.0009"],
+    "ATLAS_free_charm_upper": "5.7",
+    "ATLAS_universal_kappa_F": [
+      "0.95",
+      "0.05"
+    ],
+    "GF_GeV_minus2": "1.1663774240217167e-05",
+    "charm_response_ratio": "0.008310500554068288",
+    "fixed_Y": {
+      "e": "3.0040743289839823e-06",
+      "mu": "0.0006070420455456903",
+      "tau": "0.010104825496118923"
+    },
+    "frozen_shape": "1.157054135733433",
+    "inverse_alpha": "137.035999206",
+    "mass_GeV": {
+      "H": "125.11",
+      "W": "80.3602",
+      "Z": "91.1876",
+      "b": "4.183",
+      "c": "1.273",
+      "e": "0.000510998950905377",
+      "mu": "0.10565842526040435",
+      "t": "171.1",
+      "tau": "1.77709"
+    },
+    "prior_lepton_checks": {
+      "Z": "-8.64399371867813e-17",
+      "gamma": "-6.85127341783822e-14"
+    },
+    "protected_subtotal": "0.0011659186179552334"
+  },
+  "local_snapshot_sha256": {
+    "artifacts/muon_calibrated_pauli_20261009/inputs.json": "0b614ab6f26d169ca04a4878f767f78eb3668484840867e46aebbebf186369da",
+    "artifacts/muon_calibrated_weak_decay_20261010/run_1/weak_decay.json": "9c31575ce0889571790f8767cf53ffe043cb9906e0a45a96b194971320a0aad7",
+    "artifacts/muon_observable_combination_20261011/contribution_error_table.json": "19b7ce5b3a863a0b79bd952e20ab7e0a0e553a92a607f0d34db2a9ba864cce36"
+  },
+  "owners": {
+    "AE31_missing_quark_trilinears": true,
+    "AE4_scale_selected": false,
+    "calibrated_quark_Hgamma_HZ_included": false
+  },
+  "scope": "Calibrated loop kinematics only. No pole solve, physical matching or absolute quark Yukawa selected. Reference MSbar bottom and charm copied as separate diagnostic inputs.",
+  "snapshot_note": "Numeric excerpts embedded for offline replay. Research inputs in a separate local snapshot. No commit attribution or dependence on the raw files at replay."
+}

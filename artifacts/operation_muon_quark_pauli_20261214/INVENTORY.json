@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 10425,
+      "path": "README.md",
+      "sha256": "610ba68ccb97b1a77bc5d93dd0275d9792a0ddd8a65731ea0be0b3553ac4df29"
+    },
+    {
+      "bytes": 1057,
+      "path": "REPLAY_RECEIPT.json",
+      "sha256": "97eab1e38442f80c14b7eca170d12c9c5ae2d9d5d30102f50f03a58186a0394e"
+    },
+    {
+      "bytes": 7261,
+      "path": "RESULT.json",
+      "sha256": "3ab6dafbfb820d71dfda4b471e3cfd6c1f9e59fb281880bd938c47d2efea3b92"
+    },
+    {
+      "bytes": 3590,
+      "path": "SOURCE_LEDGER.json",
+      "sha256": "bdd67e90536adbf7e507e472e88b0fc671470c0d1b2ee430c05a71193bde33a0"
+    },
+    {
+      "bytes": 12163,
+      "path": "verify_quark_pauli.py",
+      "sha256": "b4c52659d4da35f06abe17d8ee90eed0a84d5c8f5d4e5a93a62626dbd2be056e"
+    }
+  ],
+  "review": {
+    "excluded": [
+      "other worktrees and local-only code",
+      "private paths and links",
+      "raw archives and binaries",
+      "unrelated research"
+    ],
+    "findings": [],
+    "passed": true,
+    "patterns": [
+      "private_key",
+      "token",
+      "personal_path",
+      "private_link",
+      "email_address",
+      "library_identifier"
+    ],
+    "scope": "Seven reviewed text files only. A pattern scan cannot exclude all sensitive material."
+  },
+  "self_excluded": true
+}
