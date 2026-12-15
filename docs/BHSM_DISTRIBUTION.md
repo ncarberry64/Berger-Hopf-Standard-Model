@@ -6,6 +6,8 @@
 
 **A physical solution still needs a response at the two poles.** The orbit volume shrinks there faster than the radial force transmitted through the material. With the material held in its existing shape, the calculated addition to radial pressure per physical volume is unbounded. This gives a precise test for the missing reaction. The calculation does not select a new physical action.
 
+The [electron study](BHSM_ELECTRON.md) separates the contribution of a single charged occupation and its deficit, then tests the static and periodic electromagnetic response against the missing pole pressure.
+
 ## What changed since `ade9db5b`
 
 The previous test put the entire particle source on the shared boundary. The smooth parent required the two normal contributions to cancel, while the particle required their sum to be nonzero. The [existing intrinsic action](../theory/ae31_c2_intrinsic_m4_lepton_action.md) really does give a surface distribution if its fields see only the value there. Spreading its current by hand leaves the stress inconsistent.

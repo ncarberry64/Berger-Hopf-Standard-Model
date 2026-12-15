@@ -103,6 +103,20 @@ The sections `domain`, `carrier`, `historical_wall`, `inverse`, `normal_balance`
 
 Continue with the [normal material condition](material_reaction.md#necessary-pole-condition). Evaluate the missing normal spinor, background, fiber and metric contributions in the same preparation. Test both bounded pressure at the pole and absence of a concentrated source at the median. The numerical moment is a check on that derivation. It is not a new fitted constant.
 
+## Continue with the electron
+
+The [electron study](BHSM_ELECTRON.md) starts at `10e30231`. It reads four pinned records and tests what the minimum three-dimensional electromagnetic field can support, which current it needs, and what that implies for the family count and pressure. The [record](../artifacts/systems/electron.json) keeps the two spatial comparisons and the parent calculation separate.
+
+```sh
+python scripts/bhsm_electron.py --check
+python scripts/bhsm_electron.py --section hopf
+python scripts/bhsm_electron.py --section electron
+python scripts/bhsm_electron.py --section pressure
+python -m pytest -q tests/test_systems_surface_minimum.py tests/test_systems_hopf_zero.py tests/test_systems_electron_families.py tests/test_systems_electron_equilibrium.py tests/test_systems_electromagnetic_pressure.py tests/test_systems_electron.py
+```
+
+Use `surface` and `families` for the wave and internal mode counts. The option `--write` replaces only the electron record after two identical builds. The [next calculation](BHSM_ELECTRON.md#next-decisive-calculation) is the joint variation of the normal particle state, material and geometry. Preserve the distinction between a charged spinor supplied to an operator and one derived from electromagnetism.
+
 ## Pick up any question
 
 ```sh
