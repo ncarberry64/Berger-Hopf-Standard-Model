@@ -1,10 +1,14 @@
 {
   "slideId": "science-decays",
   "trackTitle": "Race The Sun",
-  "source": "./audio/scott-buckley-race-the-sun.mp3",
-  "audioSha256": "ac30f5bd1b42dba8de518474a8c3e4f9841b77656024c4237b9094032e3930c8",
-  "durationSeconds": 291.656145,
-  "method": "Local MP3 decoded mono at 11025 Hz. Fourth-order Butterworth bandpasses at 35-180, 180-2000 and 2000-5000 Hz are applied forward/backward (zero group delay), followed by centered Gaussian RMS with 8 ms sigma. At 5 ms analysis steps, each band's positive 60 ms RMS rise is divided by that band's whole-recording 98th-percentile rise. The combined attack score weights low percussion 0.5, orchestral range 0.25 and bright range 0.25. Candidate crests require score>=0.2, prominence>=0.15 and separation>=250 ms. Strongest-neighbour exclusion retains actual strong accents with at least six seconds between crests for approach, reveal and inspection. The opening fade uses its strongest peak with score>=0.02 and prominence>=0.015 between 1.4 seconds and six seconds before the first strong accent, with the same peak separation. The impact is the last 10% crossing of the combined local RMS rise before the crest, using a 20th-percentile baseline from 120 to 60 ms before the crest and linear interpolation. The 5% and 20% crossings document timing sensitivity. Presentation timing only.",
+  "source": "./audio/scott-buckley-race-the-sun-collisions.mp3",
+  "openingMonoRmsDbfs": {
+    "firstQuarterSecond": -28.48,
+    "firstSecond": -26.89
+  },
+  "audioSha256": "ad6aa6726eba422b77a88434885cafcfcf255c59b414594bc3b5f975f8146357",
+  "durationSeconds": 284.5561,
+  "method": "Local MP3 decoded mono at 11025 Hz. Fourth-order Butterworth bandpasses at 35-180, 180-2000 and 2000-5000 Hz are applied forward/backward (zero group delay), followed by centered Gaussian RMS with 8 ms sigma. At 5 ms analysis steps, each band's positive 60 ms RMS rise is divided by that band's whole-recording 98th-percentile rise. The combined attack score weights low percussion 0.5, orchestral range 0.25 and bright range 0.25. Candidate crests require score>=0.2, prominence>=0.15 and separation>=250 ms. Strongest-neighbour exclusion retains actual strong accents with at least six seconds between crests for approach, reveal and inspection. Peaks before 1.4 seconds are excluded before ranking to allow a full incoming approach. Opening levels measure the decoded mono RMS in dBFS from the first sample. The impact is the last 10% crossing of the combined local RMS rise before the crest, using a 20th-percentile baseline from 120 to 60 ms before the crest and linear interpolation. The 5% and 20% crossings document timing sensitivity. Presentation timing only.",
   "confidence": {
     "timing": "Measured recorded-attack starts; 5 ms analysis resolution with per-impact threshold sensitivity below",
     "instrument": "Mixed low percussion and orchestral rises; isolated instrument stems are unavailable",
@@ -34,476 +38,463 @@
   ],
   "bandRiseNormalizationPercentile": 98,
   "bandRiseNormalizationRms": [
-    0.069584961,
-    0.04248266,
-    0.0131776
+    0.070036761,
+    0.043286871,
+    0.013930651
   ],
   "impactTimesSeconds": [
-    2.322,
-    8.892,
-    16.784,
-    24.64,
-    32.441,
-    40.21,
-    47.074,
-    54.887,
-    61.226,
-    69.022,
-    78.291,
-    84.642,
-    93.53,
-    100.082,
-    106.575,
-    118.301,
-    126.095,
-    132.977,
-    140.733,
-    148.539,
-    154.878,
-    161.224,
-    169.03,
-    176.847,
-    182.926,
-    193.861,
-    200.234,
-    210.981,
-    217.301,
-    223.664,
-    232.904,
-    239.246,
-    250.0,
-    258.776,
-    264.882
+    1.793,
+    9.684,
+    17.541,
+    25.341,
+    33.111,
+    39.975,
+    47.787,
+    54.126,
+    61.922,
+    71.191,
+    77.543,
+    86.429,
+    92.986,
+    99.475,
+    111.201,
+    118.995,
+    126.105,
+    133.633,
+    141.439,
+    147.778,
+    154.123,
+    161.93,
+    169.748,
+    175.826,
+    186.761,
+    193.132,
+    203.881,
+    210.201,
+    216.564,
+    225.804,
+    232.145,
+    242.898,
+    251.677,
+    257.783
   ],
   "selectedAttackEvidence": [
     {
-      "timeSeconds": 2.322,
-      "fivePercentRiseSeconds": 2.321,
-      "twentyPercentRiseSeconds": 2.324,
-      "riseCrestSeconds": 2.355,
-      "normalizedAttackStrength": 0.039,
+      "timeSeconds": 1.793,
+      "fivePercentRiseSeconds": 1.792,
+      "twentyPercentRiseSeconds": 1.797,
+      "riseCrestSeconds": 1.85,
+      "normalizedAttackStrength": 0.361,
       "normalizedBandRise": [
-        0.017,
-        0.045,
-        0.077
+        0.547,
+        0.173,
+        0.175
       ]
     },
     {
-      "timeSeconds": 8.892,
-      "fivePercentRiseSeconds": 8.89,
-      "twentyPercentRiseSeconds": 8.896,
-      "riseCrestSeconds": 8.95,
-      "normalizedAttackStrength": 0.38,
+      "timeSeconds": 9.684,
+      "fivePercentRiseSeconds": 9.639,
+      "twentyPercentRiseSeconds": 9.688,
+      "riseCrestSeconds": 9.72,
+      "normalizedAttackStrength": 0.645,
       "normalizedBandRise": [
-        0.578,
-        0.177,
-        0.188
-      ]
-    },
-    {
-      "timeSeconds": 16.784,
-      "fivePercentRiseSeconds": 16.739,
-      "twentyPercentRiseSeconds": 16.788,
-      "riseCrestSeconds": 16.82,
-      "normalizedAttackStrength": 0.648,
-      "normalizedBandRise": [
-        1.191,
-        0.213,
+        1.179,
+        0.22,
         0.0
       ]
     },
     {
-      "timeSeconds": 24.64,
-      "fivePercentRiseSeconds": 24.639,
-      "twentyPercentRiseSeconds": 24.642,
-      "riseCrestSeconds": 24.69,
-      "normalizedAttackStrength": 0.444,
+      "timeSeconds": 17.541,
+      "fivePercentRiseSeconds": 17.54,
+      "twentyPercentRiseSeconds": 17.543,
+      "riseCrestSeconds": 17.59,
+      "normalizedAttackStrength": 0.44,
       "normalizedBandRise": [
-        0.646,
-        0.176,
-        0.307
+        0.651,
+        0.166,
+        0.29
       ]
     },
     {
-      "timeSeconds": 32.441,
-      "fivePercentRiseSeconds": 32.437,
-      "twentyPercentRiseSeconds": 32.449,
-      "riseCrestSeconds": 32.495,
-      "normalizedAttackStrength": 0.677,
+      "timeSeconds": 25.341,
+      "fivePercentRiseSeconds": 25.337,
+      "twentyPercentRiseSeconds": 25.348,
+      "riseCrestSeconds": 25.395,
+      "normalizedAttackStrength": 0.666,
       "normalizedBandRise": [
-        1.138,
-        0.221,
-        0.212
+        1.12,
+        0.222,
+        0.2
       ]
     },
     {
-      "timeSeconds": 40.21,
-      "fivePercentRiseSeconds": 40.207,
-      "twentyPercentRiseSeconds": 40.233,
-      "riseCrestSeconds": 40.27,
-      "normalizedAttackStrength": 0.988,
+      "timeSeconds": 33.111,
+      "fivePercentRiseSeconds": 33.107,
+      "twentyPercentRiseSeconds": 33.135,
+      "riseCrestSeconds": 33.17,
+      "normalizedAttackStrength": 0.99,
       "normalizedBandRise": [
-        0.393,
-        1.082,
-        2.084
+        0.436,
+        1.067,
+        2.02
       ]
     },
     {
-      "timeSeconds": 47.074,
-      "fivePercentRiseSeconds": 47.07,
-      "twentyPercentRiseSeconds": 47.079,
-      "riseCrestSeconds": 47.11,
-      "normalizedAttackStrength": 1.217,
+      "timeSeconds": 39.975,
+      "fivePercentRiseSeconds": 39.97,
+      "twentyPercentRiseSeconds": 39.979,
+      "riseCrestSeconds": 40.01,
+      "normalizedAttackStrength": 1.232,
       "normalizedBandRise": [
-        1.503,
-        0.612,
-        1.248
+        1.536,
+        0.619,
+        1.236
       ]
     },
     {
-      "timeSeconds": 54.887,
-      "fivePercentRiseSeconds": 54.884,
-      "twentyPercentRiseSeconds": 54.891,
-      "riseCrestSeconds": 54.915,
-      "normalizedAttackStrength": 1.412,
+      "timeSeconds": 47.787,
+      "fivePercentRiseSeconds": 47.783,
+      "twentyPercentRiseSeconds": 47.791,
+      "riseCrestSeconds": 47.815,
+      "normalizedAttackStrength": 1.393,
       "normalizedBandRise": [
-        1.739,
+        1.74,
+        0.888,
+        1.205
+      ]
+    },
+    {
+      "timeSeconds": 54.126,
+      "fivePercentRiseSeconds": 54.113,
+      "twentyPercentRiseSeconds": 54.131,
+      "riseCrestSeconds": 54.16,
+      "normalizedAttackStrength": 0.943,
+      "normalizedBandRise": [
+        1.057,
+        0.662,
+        0.997
+      ]
+    },
+    {
+      "timeSeconds": 61.922,
+      "fivePercentRiseSeconds": 61.919,
+      "twentyPercentRiseSeconds": 61.926,
+      "riseCrestSeconds": 61.965,
+      "normalizedAttackStrength": 1.098,
+      "normalizedBandRise": [
+        1.6,
+        0.386,
+        0.806
+      ]
+    },
+    {
+      "timeSeconds": 71.191,
+      "fivePercentRiseSeconds": 71.187,
+      "twentyPercentRiseSeconds": 71.194,
+      "riseCrestSeconds": 71.23,
+      "normalizedAttackStrength": 0.938,
+      "normalizedBandRise": [
+        1.213,
+        0.517,
+        0.808
+      ]
+    },
+    {
+      "timeSeconds": 77.543,
+      "fivePercentRiseSeconds": 77.541,
+      "twentyPercentRiseSeconds": 77.546,
+      "riseCrestSeconds": 77.595,
+      "normalizedAttackStrength": 0.8,
+      "normalizedBandRise": [
+        0.843,
         0.916,
-        1.254
+        0.597
       ]
     },
     {
-      "timeSeconds": 61.226,
-      "fivePercentRiseSeconds": 61.22,
-      "twentyPercentRiseSeconds": 61.231,
-      "riseCrestSeconds": 61.26,
-      "normalizedAttackStrength": 0.971,
-      "normalizedBandRise": [
-        1.095,
-        0.703,
-        0.991
-      ]
-    },
-    {
-      "timeSeconds": 69.022,
-      "fivePercentRiseSeconds": 69.02,
-      "twentyPercentRiseSeconds": 69.026,
-      "riseCrestSeconds": 69.065,
-      "normalizedAttackStrength": 1.128,
-      "normalizedBandRise": [
-        1.619,
-        0.401,
-        0.873
-      ]
-    },
-    {
-      "timeSeconds": 78.291,
-      "fivePercentRiseSeconds": 78.289,
-      "twentyPercentRiseSeconds": 78.294,
-      "riseCrestSeconds": 78.33,
-      "normalizedAttackStrength": 0.942,
-      "normalizedBandRise": [
-        1.208,
-        0.448,
-        0.906
-      ]
-    },
-    {
-      "timeSeconds": 84.642,
-      "fivePercentRiseSeconds": 84.641,
-      "twentyPercentRiseSeconds": 84.645,
-      "riseCrestSeconds": 84.695,
-      "normalizedAttackStrength": 0.806,
-      "normalizedBandRise": [
-        0.85,
-        0.935,
-        0.589
-      ]
-    },
-    {
-      "timeSeconds": 93.53,
-      "fivePercentRiseSeconds": 93.528,
-      "twentyPercentRiseSeconds": 93.533,
-      "riseCrestSeconds": 93.575,
-      "normalizedAttackStrength": 1.065,
-      "normalizedBandRise": [
-        1.567,
-        0.826,
-        0.297
-      ]
-    },
-    {
-      "timeSeconds": 100.082,
-      "fivePercentRiseSeconds": 100.078,
-      "twentyPercentRiseSeconds": 100.092,
-      "riseCrestSeconds": 100.11,
-      "normalizedAttackStrength": 0.742,
-      "normalizedBandRise": [
-        1.047,
-        0.874,
-        0.0
-      ]
-    },
-    {
-      "timeSeconds": 106.575,
-      "fivePercentRiseSeconds": 106.572,
-      "twentyPercentRiseSeconds": 106.58,
-      "riseCrestSeconds": 106.605,
-      "normalizedAttackStrength": 1.212,
-      "normalizedBandRise": [
-        1.698,
-        0.549,
-        0.901
-      ]
-    },
-    {
-      "timeSeconds": 118.301,
-      "fivePercentRiseSeconds": 118.298,
-      "twentyPercentRiseSeconds": 118.306,
-      "riseCrestSeconds": 118.35,
-      "normalizedAttackStrength": 1.12,
-      "normalizedBandRise": [
-        0.972,
-        1.614,
-        0.924
-      ]
-    },
-    {
-      "timeSeconds": 126.095,
-      "fivePercentRiseSeconds": 126.091,
-      "twentyPercentRiseSeconds": 126.098,
-      "riseCrestSeconds": 126.145,
-      "normalizedAttackStrength": 1.035,
-      "normalizedBandRise": [
-        1.541,
-        0.534,
-        0.525
-      ]
-    },
-    {
-      "timeSeconds": 132.977,
-      "fivePercentRiseSeconds": 132.976,
-      "twentyPercentRiseSeconds": 132.978,
-      "riseCrestSeconds": 132.99,
-      "normalizedAttackStrength": 0.99,
-      "normalizedBandRise": [
-        1.131,
-        0.429,
-        1.271
-      ]
-    },
-    {
-      "timeSeconds": 140.733,
-      "fivePercentRiseSeconds": 140.73,
-      "twentyPercentRiseSeconds": 140.737,
-      "riseCrestSeconds": 140.77,
-      "normalizedAttackStrength": 1.484,
-      "normalizedBandRise": [
-        1.492,
-        1.524,
-        1.426
-      ]
-    },
-    {
-      "timeSeconds": 148.539,
-      "fivePercentRiseSeconds": 148.536,
-      "twentyPercentRiseSeconds": 148.542,
-      "riseCrestSeconds": 148.565,
-      "normalizedAttackStrength": 1.46,
-      "normalizedBandRise": [
-        1.279,
-        1.635,
-        1.649
-      ]
-    },
-    {
-      "timeSeconds": 154.878,
-      "fivePercentRiseSeconds": 154.877,
-      "twentyPercentRiseSeconds": 154.881,
-      "riseCrestSeconds": 154.92,
-      "normalizedAttackStrength": 0.985,
-      "normalizedBandRise": [
-        1.089,
-        0.606,
-        1.154
-      ]
-    },
-    {
-      "timeSeconds": 161.224,
-      "fivePercentRiseSeconds": 161.222,
-      "twentyPercentRiseSeconds": 161.227,
-      "riseCrestSeconds": 161.27,
-      "normalizedAttackStrength": 1.108,
-      "normalizedBandRise": [
-        1.522,
-        0.304,
-        1.083
-      ]
-    },
-    {
-      "timeSeconds": 169.03,
-      "fivePercentRiseSeconds": 169.025,
-      "twentyPercentRiseSeconds": 169.036,
-      "riseCrestSeconds": 169.085,
-      "normalizedAttackStrength": 1.345,
-      "normalizedBandRise": [
-        2.042,
-        0.8,
-        0.495
-      ]
-    },
-    {
-      "timeSeconds": 176.847,
-      "fivePercentRiseSeconds": 176.846,
-      "twentyPercentRiseSeconds": 176.85,
-      "riseCrestSeconds": 176.87,
-      "normalizedAttackStrength": 0.99,
-      "normalizedBandRise": [
-        0.967,
-        1.016,
-        1.01
-      ]
-    },
-    {
-      "timeSeconds": 182.926,
-      "fivePercentRiseSeconds": 182.924,
-      "twentyPercentRiseSeconds": 182.929,
-      "riseCrestSeconds": 182.975,
-      "normalizedAttackStrength": 0.987,
-      "normalizedBandRise": [
-        1.773,
-        0.401,
-        0.0
-      ]
-    },
-    {
-      "timeSeconds": 193.861,
-      "fivePercentRiseSeconds": 193.858,
-      "twentyPercentRiseSeconds": 193.866,
-      "riseCrestSeconds": 193.925,
-      "normalizedAttackStrength": 1.192,
-      "normalizedBandRise": [
-        1.656,
-        1.012,
-        0.446
-      ]
-    },
-    {
-      "timeSeconds": 200.234,
-      "fivePercentRiseSeconds": 200.225,
-      "twentyPercentRiseSeconds": 200.246,
-      "riseCrestSeconds": 200.28,
-      "normalizedAttackStrength": 1.894,
-      "normalizedBandRise": [
-        2.892,
-        0.528,
-        1.264
-      ]
-    },
-    {
-      "timeSeconds": 210.981,
-      "fivePercentRiseSeconds": 210.978,
-      "twentyPercentRiseSeconds": 210.984,
-      "riseCrestSeconds": 211.01,
-      "normalizedAttackStrength": 2.0,
-      "normalizedBandRise": [
-        2.344,
-        1.423,
-        1.889
-      ]
-    },
-    {
-      "timeSeconds": 217.301,
-      "fivePercentRiseSeconds": 217.295,
-      "twentyPercentRiseSeconds": 217.317,
-      "riseCrestSeconds": 217.345,
-      "normalizedAttackStrength": 2.091,
-      "normalizedBandRise": [
-        2.152,
-        2.367,
-        1.692
-      ]
-    },
-    {
-      "timeSeconds": 223.664,
-      "fivePercentRiseSeconds": 223.663,
-      "twentyPercentRiseSeconds": 223.667,
-      "riseCrestSeconds": 223.71,
-      "normalizedAttackStrength": 1.625,
-      "normalizedBandRise": [
-        2.004,
-        1.86,
-        0.632
-      ]
-    },
-    {
-      "timeSeconds": 232.904,
-      "fivePercentRiseSeconds": 232.901,
-      "twentyPercentRiseSeconds": 232.91,
-      "riseCrestSeconds": 232.95,
-      "normalizedAttackStrength": 2.001,
-      "normalizedBandRise": [
-        1.951,
-        2.497,
-        1.606
-      ]
-    },
-    {
-      "timeSeconds": 239.246,
-      "fivePercentRiseSeconds": 239.243,
-      "twentyPercentRiseSeconds": 239.271,
-      "riseCrestSeconds": 239.29,
-      "normalizedAttackStrength": 1.517,
-      "normalizedBandRise": [
-        2.12,
-        0.708,
-        1.118
-      ]
-    },
-    {
-      "timeSeconds": 250.0,
-      "fivePercentRiseSeconds": 249.996,
-      "twentyPercentRiseSeconds": 250.007,
-      "riseCrestSeconds": 250.04,
-      "normalizedAttackStrength": 1.079,
+      "timeSeconds": 86.429,
+      "fivePercentRiseSeconds": 86.428,
+      "twentyPercentRiseSeconds": 86.432,
+      "riseCrestSeconds": 86.475,
+      "normalizedAttackStrength": 1.028,
       "normalizedBandRise": [
         1.548,
-        0.819,
-        0.402
+        0.791,
+        0.227
       ]
     },
     {
-      "timeSeconds": 258.776,
-      "fivePercentRiseSeconds": 258.747,
-      "twentyPercentRiseSeconds": 258.781,
-      "riseCrestSeconds": 258.805,
-      "normalizedAttackStrength": 2.044,
+      "timeSeconds": 92.986,
+      "fivePercentRiseSeconds": 92.981,
+      "twentyPercentRiseSeconds": 92.992,
+      "riseCrestSeconds": 93.01,
+      "normalizedAttackStrength": 0.756,
       "normalizedBandRise": [
-        1.69,
-        2.934,
-        1.864
+        1.064,
+        0.895,
+        0.0
       ]
     },
     {
-      "timeSeconds": 264.882,
-      "fivePercentRiseSeconds": 264.881,
-      "twentyPercentRiseSeconds": 264.885,
-      "riseCrestSeconds": 264.9,
-      "normalizedAttackStrength": 1.471,
+      "timeSeconds": 99.475,
+      "fivePercentRiseSeconds": 99.472,
+      "twentyPercentRiseSeconds": 99.479,
+      "riseCrestSeconds": 99.505,
+      "normalizedAttackStrength": 1.201,
       "normalizedBandRise": [
-        1.784,
-        0.778,
-        1.54
+        1.72,
+        0.558,
+        0.805
+      ]
+    },
+    {
+      "timeSeconds": 111.201,
+      "fivePercentRiseSeconds": 111.198,
+      "twentyPercentRiseSeconds": 111.206,
+      "riseCrestSeconds": 111.25,
+      "normalizedAttackStrength": 1.09,
+      "normalizedBandRise": [
+        0.98,
+        1.59,
+        0.808
+      ]
+    },
+    {
+      "timeSeconds": 118.995,
+      "fivePercentRiseSeconds": 118.991,
+      "twentyPercentRiseSeconds": 118.998,
+      "riseCrestSeconds": 119.045,
+      "normalizedAttackStrength": 1.012,
+      "normalizedBandRise": [
+        1.517,
+        0.504,
+        0.511
+      ]
+    },
+    {
+      "timeSeconds": 126.105,
+      "fivePercentRiseSeconds": 126.104,
+      "twentyPercentRiseSeconds": 126.106,
+      "riseCrestSeconds": 126.155,
+      "normalizedAttackStrength": 1.031,
+      "normalizedBandRise": [
+        1.879,
+        0.0,
+        0.365
+      ]
+    },
+    {
+      "timeSeconds": 133.633,
+      "fivePercentRiseSeconds": 133.63,
+      "twentyPercentRiseSeconds": 133.637,
+      "riseCrestSeconds": 133.67,
+      "normalizedAttackStrength": 1.467,
+      "normalizedBandRise": [
+        1.482,
+        1.468,
+        1.435
+      ]
+    },
+    {
+      "timeSeconds": 141.439,
+      "fivePercentRiseSeconds": 141.437,
+      "twentyPercentRiseSeconds": 141.443,
+      "riseCrestSeconds": 141.465,
+      "normalizedAttackStrength": 1.442,
+      "normalizedBandRise": [
+        1.306,
+        1.617,
+        1.538
+      ]
+    },
+    {
+      "timeSeconds": 147.778,
+      "fivePercentRiseSeconds": 147.776,
+      "twentyPercentRiseSeconds": 147.781,
+      "riseCrestSeconds": 147.82,
+      "normalizedAttackStrength": 0.943,
+      "normalizedBandRise": [
+        1.086,
+        0.571,
+        1.027
+      ]
+    },
+    {
+      "timeSeconds": 154.123,
+      "fivePercentRiseSeconds": 154.121,
+      "twentyPercentRiseSeconds": 154.127,
+      "riseCrestSeconds": 154.17,
+      "normalizedAttackStrength": 1.082,
+      "normalizedBandRise": [
+        1.486,
+        0.308,
+        1.049
+      ]
+    },
+    {
+      "timeSeconds": 161.93,
+      "fivePercentRiseSeconds": 161.925,
+      "twentyPercentRiseSeconds": 161.936,
+      "riseCrestSeconds": 161.985,
+      "normalizedAttackStrength": 1.333,
+      "normalizedBandRise": [
+        2.001,
+        0.826,
+        0.506
+      ]
+    },
+    {
+      "timeSeconds": 169.748,
+      "fivePercentRiseSeconds": 169.746,
+      "twentyPercentRiseSeconds": 169.751,
+      "riseCrestSeconds": 169.77,
+      "normalizedAttackStrength": 1.003,
+      "normalizedBandRise": [
+        1.009,
+        0.983,
+        1.011
+      ]
+    },
+    {
+      "timeSeconds": 175.826,
+      "fivePercentRiseSeconds": 175.824,
+      "twentyPercentRiseSeconds": 175.83,
+      "riseCrestSeconds": 175.875,
+      "normalizedAttackStrength": 0.998,
+      "normalizedBandRise": [
+        1.769,
+        0.432,
+        0.022
+      ]
+    },
+    {
+      "timeSeconds": 186.761,
+      "fivePercentRiseSeconds": 186.758,
+      "twentyPercentRiseSeconds": 186.766,
+      "riseCrestSeconds": 186.825,
+      "normalizedAttackStrength": 1.156,
+      "normalizedBandRise": [
+        1.655,
+        0.935,
+        0.379
+      ]
+    },
+    {
+      "timeSeconds": 193.132,
+      "fivePercentRiseSeconds": 193.124,
+      "twentyPercentRiseSeconds": 193.146,
+      "riseCrestSeconds": 193.18,
+      "normalizedAttackStrength": 1.83,
+      "normalizedBandRise": [
+        2.83,
+        0.453,
+        1.207
+      ]
+    },
+    {
+      "timeSeconds": 203.881,
+      "fivePercentRiseSeconds": 203.879,
+      "twentyPercentRiseSeconds": 203.884,
+      "riseCrestSeconds": 203.91,
+      "normalizedAttackStrength": 1.975,
+      "normalizedBandRise": [
+        2.347,
+        1.406,
+        1.802
+      ]
+    },
+    {
+      "timeSeconds": 210.201,
+      "fivePercentRiseSeconds": 210.195,
+      "twentyPercentRiseSeconds": 210.217,
+      "riseCrestSeconds": 210.245,
+      "normalizedAttackStrength": 2.017,
+      "normalizedBandRise": [
+        2.09,
+        2.366,
+        1.523
+      ]
+    },
+    {
+      "timeSeconds": 216.564,
+      "fivePercentRiseSeconds": 216.563,
+      "twentyPercentRiseSeconds": 216.566,
+      "riseCrestSeconds": 216.615,
+      "normalizedAttackStrength": 1.54,
+      "normalizedBandRise": [
+        2.172,
+        1.398,
+        0.417
+      ]
+    },
+    {
+      "timeSeconds": 225.804,
+      "fivePercentRiseSeconds": 225.8,
+      "twentyPercentRiseSeconds": 225.809,
+      "riseCrestSeconds": 225.85,
+      "normalizedAttackStrength": 1.955,
+      "normalizedBandRise": [
+        1.964,
+        2.384,
+        1.509
+      ]
+    },
+    {
+      "timeSeconds": 232.145,
+      "fivePercentRiseSeconds": 232.143,
+      "twentyPercentRiseSeconds": 232.171,
+      "riseCrestSeconds": 232.19,
+      "normalizedAttackStrength": 1.432,
+      "normalizedBandRise": [
+        2.087,
+        0.671,
+        0.882
+      ]
+    },
+    {
+      "timeSeconds": 242.898,
+      "fivePercentRiseSeconds": 242.894,
+      "twentyPercentRiseSeconds": 242.904,
+      "riseCrestSeconds": 242.94,
+      "normalizedAttackStrength": 1.085,
+      "normalizedBandRise": [
+        1.59,
+        0.852,
+        0.309
+      ]
+    },
+    {
+      "timeSeconds": 251.677,
+      "fivePercentRiseSeconds": 251.672,
+      "twentyPercentRiseSeconds": 251.681,
+      "riseCrestSeconds": 251.705,
+      "normalizedAttackStrength": 2.058,
+      "normalizedBandRise": [
+        1.694,
+        2.965,
+        1.879
+      ]
+    },
+    {
+      "timeSeconds": 257.783,
+      "fivePercentRiseSeconds": 257.782,
+      "twentyPercentRiseSeconds": 257.785,
+      "riseCrestSeconds": 257.8,
+      "normalizedAttackStrength": 1.375,
+      "normalizedBandRise": [
+        1.761,
+        0.694,
+        1.284
       ]
     }
   ],
   "summary": {
-    "candidateCount": 640,
-    "selectedCount": 35,
-    "medianCueGapSeconds": 7.781,
-    "minimumCueGapSeconds": 6.079,
+    "candidateCount": 627,
+    "selectedCount": 34,
+    "medianCueGapSeconds": 7.794,
+    "minimumCueGapSeconds": 6.078,
     "maximumCueGapSeconds": 11.726,
-    "firstImpactSeconds": 2.322,
-    "holdFinalEventAfterSeconds": 264.882
+    "firstImpactSeconds": 1.793,
+    "holdFinalEventAfterSeconds": 257.783
   }
 }

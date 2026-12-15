@@ -4,6 +4,7 @@ import { useState } from 'react';
 import comparison from './sandbox-comparison.json';
 import references from './reference-data.json';
 import { SCIENCE } from './exhibits';
+import { NeutralPhase } from './research-findings';
 import { ScienceConsole, useSceneClock } from './science-console';
 const galleries = [
   {
@@ -234,6 +235,7 @@ export function ScienceGallery({ motion }: { motion: boolean }) {
           certified prediction uncertainty. The downloads retain source
           precision.
         </p>
+        <NeutralPhase />
         <details className="console-details">
           <summary>Explore the science · all ten comparisons</summary>
           <p>{gallery.lay}</p>

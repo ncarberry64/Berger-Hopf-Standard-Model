@@ -116,14 +116,23 @@
   `public/soundtrack-credits.html` supplies a source link and full attribution
   for each composition. `public/audio/exhibit-soundtracks.json` records the
   original URL, retrieval date, original SHA-256, delivery SHA-256, duration,
-  modification notice, and slide assignment. Only MP3 transcoding to 160 kbps,
-  stereo, 44.1 kHz was performed; compositions were not edited. On October 23,
+  modification notice, and slide assignment. The museum uses 160 kbps
+  stereo MP3 at 44.1 kHz. On October 23,
   exhibit 8 changed from Decoherence to [Solace](https://www.scottbuckley.com.au/library/solace/),
   whose calm strings, synth, piano and glass marimba accompany the lensing tour.
   All active tracks remain within the repository's 10 MiB asset limit. Rebuild with
   `scripts/build-exhibit-soundtracks.py` and Python packages `imageio-ffmpeg`
   and `mutagen`, keeping the original-download cache outside this Site.
   The original PaulYudin assets and credits remain preserved.
+
+- On December 15, 2026, Exhibit 7 received a new cut of Scott Buckley’s
+  [Race The Sun](https://www.scottbuckley.com.au/library/race-the-sun/).
+  The museum removed the first 7.10 seconds of the quiet intro, faded in for
+  25 ms and raised the remaining lead-in by 20 dB. The gain tapers back to
+  unity over 400 ms before the first impact. The source recording retains
+  its original SHA-256. Use the soundtrack builder’s `--collisions-only`
+  option and remeasure both the collision cues and the music envelope
+  after rebuilding the cut.
 
 - The permanent science collection is generated from existing prediction,
   SM-bundle and current-system artifacts by `../tools/materialize_museum_science.py`.

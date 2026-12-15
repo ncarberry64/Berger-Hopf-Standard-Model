@@ -10,6 +10,7 @@ import {
   type Exhibit,
 } from './exhibits';
 import { ScienceGallery } from './science-gallery';
+import { ResearchFindings } from './research-findings';
 import { PrototypeScience, UnificationConsole } from './prototype-science';
 import { CosmicEnclosure } from './cosmic-enclosure';
 import { CMSExplorer } from './cms-explorer';
@@ -123,7 +124,7 @@ export default function Home() {
           <a href="#berger-hopf">Berger &amp; Hopf</a>
           <a href="#exhibits">Science exhibits</a>
           <a href="#comparisons">Comparisons</a>
-          <a href="#details">Details</a>
+          <a href="#latest-findings">Findings</a>
           <a href="#creator">Scientific record</a>
           <a href="#other-work">Cosmology</a>
           <a href="#museum-exit">AI access</a>
@@ -307,6 +308,7 @@ export default function Home() {
             <p className="eyebrow">From explanation to prediction</p>
             <h2 id="details-title">What makes it predictive?</h2>
           </div>
+          <ResearchFindings />
           <ExhibitStatement id="details" />
           <div className="creator-links">
             <a href="#falsifiability">
@@ -322,13 +324,13 @@ export default function Home() {
             observations that did not choose the answer.
           </p>
           <p className="method-intro">
-            Collection reviewed 24 September 2026. Local BHSM certificates have
-            advanced; no new physical particle observable has passed the
-            museum’s reviewed-output requirements. Historical values retain
-            their original classifications and experimental reference editions.{' '}
+            The collection review of 24 September 2026 preserves the original
+            classifications and reference editions. The December findings add
+            consistency checks and a conditional local result. The physical
+            particle predictions remain open.{' '}
             {/* oxlint-disable-next-line next/no-html-link-for-pages -- This opens a static JSON source record, not an application route. */}
             <a href="./research/museum-update-record.json">
-              Update sources and exhibit coverage ↗
+              September sources and exhibit coverage ↗
             </a>
           </p>
           <p className="method-intro">

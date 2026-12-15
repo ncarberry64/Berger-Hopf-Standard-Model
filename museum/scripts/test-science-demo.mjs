@@ -1,6 +1,63 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collisionDemo } from '../lib/collision-demo.ts';
+import {
+  bareRatios,
+  neutralModes,
+  scaleCases,
+} from '../lib/museum-findings.ts';
+import catalog from '../app/science-collection.json' with { type: 'json' };
+
+test('One rule recovers all six bare weights before rounding and before charm dressing', () => {
+  assert.deepEqual(
+    bareRatios.map((row) => row.display),
+    [
+      '0.06007447093',
+      '0.000297291065',
+      '0.00831050055',
+      '0.0000126904630',
+      '0.02193397150',
+      '0.00111652005',
+    ],
+  );
+  for (const { key, ratio, lambda } of bareRatios) {
+    const row = catalog.prediction_ledger.find(
+      (r) => r.id === 'mass_ratio.' + key,
+    );
+    assert.ok(Math.abs(ratio / row.predicted - 1) < 1e-14, key);
+    assert.ok(
+      Math.abs(-Math.log(row.predicted) / lambda - 1 / (4 * Math.PI)) < 1e-14,
+    );
+  }
+});
+
+test('The tree-level translations share one calibration for all three synthetic cases', () => {
+  assert.equal(scaleCases.length, 3);
+  for (const { gf, cF, electroweak, universal } of scaleCases) {
+    assert.ok(Math.abs(electroweak / universal - 1) < 1e-14);
+    assert.ok(Math.abs(cF / (electroweak ** 2 * gf) - 1) < 1e-14);
+  }
+});
+
+test('Neutral labels are reversible and a common rotation leaves both phase gaps fixed', () => {
+  for (let phase = 0; phase <= 360; phase += 5) {
+    const modes = neutralModes(phase);
+    assert.deepEqual(
+      modes.map(({ q, j }) => [q, j]),
+      [
+        [0, 0],
+        [3, 0],
+        [1, 1],
+      ],
+    );
+    for (const { k, q, j } of modes) assert.equal(k, q + 2 * j);
+    assert.equal(modes[0].degrees, phase);
+    assert.deepEqual(
+      modes.slice(1).map((m) => m.degrees - modes[0].degrees),
+      [60, 150],
+    );
+  }
+});
 
 test('collision output conserves four-momentum and each supplied rest mass', () => {
   for (const energy of [6, 10, 20])

@@ -332,7 +332,7 @@
   color: #b5a9c1;
   margin-right: 7px;
 }
-.science-console button:not(.event-stage),
+.science-console button:not(.event-stage, :where(.finding button)),
 .science-console select,
 .science-console .console-selector button {
   background: #17121d;
@@ -343,7 +343,7 @@
   font-size: 12px;
   min-height: 42px;
 }
-.science-console button[aria-pressed='true']:not(.event-stage) {
+.science-console button[aria-pressed='true']:not(.event-stage, :where(.finding button)) {
   background: var(--console-accent);
   border-color: var(--console-accent);
   color: #09070e;
