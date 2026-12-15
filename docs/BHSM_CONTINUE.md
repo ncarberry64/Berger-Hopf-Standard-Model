@@ -44,6 +44,19 @@ The [response record](../artifacts/systems/shared_response.json) includes input 
 python -m pytest -q tests/test_systems_response.py tests/test_systems_boundary_response.py tests/test_systems_lepton_response.py tests/test_systems_neutral_response.py tests/test_systems_metric_response.py
 ```
 
+## Continue from the environmental response
+
+The [four physical questions](BHSM_ENVIRONMENT.md) build on checkpoint `32c760d1`. Use a revision containing `scripts/bhsm_environment.py`. The [new record](../artifacts/systems/environment.json) pins exactly three inputs, the earlier response record and two saved 72-direction calculations. The script checks their hashes after normalizing line endings. It leaves the source records intact.
+
+```sh
+python scripts/bhsm_environment.py --check
+python scripts/bhsm_environment.py --section carrier
+python scripts/bhsm_environment.py --section joint
+python -m pytest -q tests/test_systems_environment.py tests/test_systems_carrier_response.py tests/test_systems_stress_gravity.py tests/test_systems_magnetic_binding.py tests/test_systems_pole_inertia.py tests/test_systems_signed_modes.py
+```
+
+Use `--section signed_modes`, `--section pole_inertia`, `--section magnetic_binding` or `--section stress_gravity` for the separate checks. The option `--json` returns the full comparison and `--write` replaces only the new record. Preserve the distinction between the affine history comparison, the local coefficient calculation and the controls. The next test requires the normalized particle and current response to the same physical perturbation.
+
 ## Pick up any question
 
 ```sh

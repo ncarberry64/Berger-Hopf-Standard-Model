@@ -12,6 +12,8 @@ This milestone joins the definitions, calculations, contrary results and outstan
 
 The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables to the parts of the environment each one can determine. It includes tests for rejecting a proposed transfer between sectors.
 
+[One change in the environment](BHSM_ENVIRONMENT.md) carries this question through mass, magnetism, inertia and gravity. It separates the common history seen in the saved calculations from the physical response still to be derived.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.

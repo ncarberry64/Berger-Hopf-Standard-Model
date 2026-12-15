@@ -6,6 +6,8 @@
 
 This develops Norman’s question about how a persistent pattern changes its environment and receives a response. The [common action](../theory/ae4_stratified_dirac_zeta_induced_owner.md) motivates asking whether several effects can be derived together. The following results identify concrete tests of that idea in the existing descriptions. The clocks, states and response coefficients still have to be matched before making a single physical prediction.
 
+[Continue with mass, magnetism, inertia and gravity](BHSM_ENVIRONMENT.md) for the next comparison using the results below.
+
 ## What we learned
 
 | Question | Answer from existing inputs | What could still distinguish the possibilities? |
