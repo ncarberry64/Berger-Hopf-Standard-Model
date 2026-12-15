@@ -4,11 +4,11 @@ export const atlasFilms = [
     seconds: 10,
     destination: 'Excitations & modes',
     cues: [
-      [0, 'BHSM proposes a common core underlying the fields of spacetime.'],
-      [0.32, 'Wavefronts spread across the field as excitations travel.'],
+      [0, 'The white sphere represents the common core proposed by BHSM.'],
+      [0.32, 'Blue and coral ripples travel across the surface of the sphere.'],
       [
         0.65,
-        'Where the waves overlap, a larger pattern appears. Follow it into the next slice.',
+        'As the view moves closer, overlapping ripples reveal a pattern of field excitations.',
       ],
     ],
   },

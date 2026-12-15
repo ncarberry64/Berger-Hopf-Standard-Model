@@ -37,8 +37,8 @@ function clock(seconds: number) {
 function Sequence({ frame, uid }: { frame: Frame; uid: string }) {
   const { level, t, elapsed } = frame;
   if (level === 8) {
-    // Pre-roll the core's orbit at its opening speed. At the seam, its
-    // position and velocity meet the first frame of the next pass.
+    // Pre-roll the surface waves so their phase and speed carry through
+    // the first frame of the next pass.
     const preRoll = (frame.time - tourEnd) / sliceStarts[1];
     return (
       <CosmicBuild

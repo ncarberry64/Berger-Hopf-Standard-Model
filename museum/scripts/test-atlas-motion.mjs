@@ -10,6 +10,12 @@ import {
 } from '../lib/atlas-tour.ts';
 import { announceExhibit } from '../lib/exhibit-navigation.ts';
 import {
+  coreFrame,
+  coreRadius,
+  fieldSpacing,
+  surfaceRipple,
+} from '../lib/atlas-surface.ts';
+import {
   atlasFilms,
   encounter,
   filmCaption,
@@ -49,6 +55,36 @@ test('A pass covers nine slices and returns from the cosmic frame to the opening
   assert.equal(tourCaption(8, 0.5), filmCaption(8, 0.5));
   assert.match(tourCaption(8, 0.86), /white sphere/);
   assert.match(tourCaption(8, 1), /tour returns to the core/);
+});
+
+test('Opening ripples curve around the white core and stop at its visible edge', () => {
+  const { radius, offset } = coreFrame(0);
+  assert.equal(radius, coreRadius);
+  assert.match(surfaceRipple(radius, offset, 12), /Z$/);
+  for (const distance of [80, 115, 145, 170]) {
+    const arc = surfaceRipple(radius, offset, distance);
+    const [x, y] = arc.slice(1).split(' ').map(Number);
+    assert.ok(Math.abs(Math.hypot(x, y) - radius) < 1e-9);
+    assert.match(arc, / A/);
+  }
+  assert.equal(surfaceRipple(radius, offset, 220), '');
+});
+
+test('The cosmic pre-roll carries the ripples through zero into the field view', () => {
+  const start = coreFrame(0);
+  const before = coreFrame(-0.00001);
+  const after = coreFrame(0.00001);
+  assert.ok(before.phase < start.phase && start.phase < after.phase);
+  assert.ok(Math.abs(after.phase + before.phase - 2 * start.phase) < 1e-8);
+  assert.equal(start.field, 0);
+  const end = coreFrame(1);
+  assert.equal(end.field, 1);
+  assert.equal(end.height, 0.64);
+  assert.equal(end.offset, 43);
+  assert.equal(end.tilt, 0);
+  assert.ok(Math.abs(end.phase * 3 * fieldSpacing - fieldSpacing) < 1e-9);
+  assert.match(filmCaption(0, 0), /white sphere/);
+  assert.match(filmCaption(0, 0.45), /ripples.*surface/);
 });
 
 function openTour(reducedMotion = false) {

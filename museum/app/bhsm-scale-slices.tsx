@@ -25,6 +25,7 @@ import {
 import { VirtualFieldBand, VirtualFieldCloseup } from './atlas-virtual';
 import { PlasmaCloseup } from './atlas-plasma';
 import { AtlasFilm, AtlasNotes } from './atlas-film';
+import { OriginBuild } from './atlas-origins';
 import { atlasFilms } from '../lib/atlas-motion';
 import { ZoomIn, X, Play, Pause, Orbit, Clapperboard } from 'lucide-react';
 import {
@@ -41,11 +42,11 @@ const layers = [
     views: [
       [
         'Core',
-        'BHSM places the common core beneath the field description. The rings are a schematic of that idea.',
+        'The white sphere represents the shared core in BHSM. The colored ripples trace its surface.',
       ],
       [
         'Field',
-        'The highlighted wave represents an excitation on the spacetime side of the proposed connection.',
+        'The surface opens into a field view. Where the two sets of ripples meet, bright points mark overlapping crests.',
       ],
     ],
     category: 'BHSM proposal',
@@ -821,41 +822,12 @@ function ParticleChart() {
 }
 
 function SliceCloseup({ level, step }: { level: number; step: number }) {
+  const uid = useId().replace(/[^a-z0-9_-]/gi, '');
   switch (level) {
     case 0:
       return (
-        <g transform="translate(160 79)">
-          {Array.from({ length: 9 }, (_, i) => (
-            <ellipse
-              key={i}
-              rx={32 + i * 13}
-              ry={17 + i * 6}
-              stroke="currentColor"
-              fill="none"
-              opacity={1 - i * 0.088}
-            />
-          ))}
-          <ellipse
-            rx="41"
-            ry="65"
-            fill="currentColor"
-            fillOpacity=".08"
-            stroke="currentColor"
-          />
-          <path
-            d="M0 -69 V69 M-143 0 H143"
-            stroke="currentColor"
-            opacity=".42"
-          />
-          <circle r="9" fill="currentColor" />
-          {step === 1 && (
-            <path
-              d="M-148 0 q12 -13 24 0 t24 0 q12 -24 24 0 t24 0 q13 -69 26 0 t26 0 q13 -69 26 0 t26 0 q12 -24 24 0 t24 0 q12 -13 24 0 t24 0"
-              stroke="#71e5eb"
-              strokeWidth="2.3"
-              fill="none"
-            />
-          )}
+        <g transform="translate(160 80) scale(.8) translate(-180 -98)">
+          <OriginBuild level={0} t={step} uid={uid} />
         </g>
       );
     case 1:
