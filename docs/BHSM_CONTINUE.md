@@ -27,6 +27,23 @@ python -m pytest -q tests/test_ae4_mixed_event_response.py tests/test_ae4_mixed_
 
 A clean run verifies algebra, selected numerical interfaces, domain guards and the consistency of the record. A discrepancy is a research lead. Save the old values and compare action, order, precision, domain, clock and state before considering a baseline change.
 
+## Continue with the shared-response study
+
+From a revision containing the [follow-up study](BHSM_SHARED_RESPONSE.md), use the commands below. The original milestone tag predates these commands. The calculation reads the saved results and checks both directions of the transfer without rerunning the long propagation or opening an observation.
+
+```sh
+python scripts/bhsm_response.py --check
+python scripts/bhsm_response.py --section boundary
+python scripts/bhsm_response.py --section mass_magnetic
+python scripts/bhsm_response.py --json
+```
+
+The [response record](../artifacts/systems/shared_response.json) includes input hashes, exact rational certificates and the scope of each numerical control. Run `python scripts/bhsm_response.py` to list sections. Use `--write` only after reviewing a change. It replaces only this follow-up record. To run all five response test files from the repository root, use
+
+```sh
+python -m pytest -q tests/test_systems_response.py tests/test_systems_boundary_response.py tests/test_systems_lepton_response.py tests/test_systems_neutral_response.py tests/test_systems_metric_response.py
+```
+
 ## Pick up any question
 
 ```sh

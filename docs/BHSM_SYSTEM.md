@@ -10,6 +10,8 @@ Consider hydrogen. The electric charges assigned to the constituents tell us why
 
 This milestone joins the definitions, calculations, contrary results and outstanding tests. It preserves the difference between Norman’s proposed physical picture and results obtained from its present equations. **The full physical derivation remains open.**
 
+The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables to the parts of the environment each one can determine. It includes tests for rejecting a proposed transfer between sectors.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.

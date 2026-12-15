@@ -16,6 +16,8 @@ Follow the physical picture from the common core to particles, matter and cosmic
 renewal. The [research guide](docs/BHSM_RESEARCH.md) gives each question, assumption,
 result and next test. [Resume here](docs/BHSM_CONTINUE.md) for the verification
 command and a machine-readable record for human and AI collaborators.
+The [shared-response study](docs/BHSM_SHARED_RESPONSE.md) tests what particle
+measurements, energy exchange and gravity can reveal about their surroundings.
 
 This repository is the **academic record and reproducible research surface**.
 Researchers reviewing the new Blackhole Tracker manuscript should start with
