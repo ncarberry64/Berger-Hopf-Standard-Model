@@ -120,6 +120,10 @@ The [conserved stress calculation](stress_gravity.md) checks a different questio
 
 At nonzero spatial frequency the earlier cell’s invisible shear pattern gives a conserved example with zero clock change but opposite null-source changes $\pm48/25$ along two oblique directions. Rays must cross the material to see this particular example. A clock and three independent ray projections recover the four allowed source components in the specified static slice. A fourth ray checks them. The [exterior motion and light result](metric_response.md) keeps its original domain. It receives no assumed interior correction.
 
+## Follow the calculation forward
+
+[What a particle carries through a changing environment](BHSM_STATE.md) uses both saved directions below. It computes a normalized local state, shared scalar feedback and the corresponding matter sources, preserving the remaining physical limits.
+
 ## The next physical calculation
 
 Start with one specified charged state and its matched parent. Use the same environmental variation in both. Preserve the gauge-invisible direction from the [carrier comparison](carrier_response.md) alongside a direction visible to both channels. The two tests would distinguish an apparent common scale from a response of the internal state.

@@ -14,6 +14,8 @@ The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables
 
 [One change in the environment](BHSM_ENVIRONMENT.md) carries this question through mass, magnetism, inertia and gravity. It separates the common history seen in the saved calculations from the physical response still to be derived.
 
+[What a particle carries](BHSM_STATE.md) tests how formation, continuous evolution and the responding background enter the current and stress of the same state. It includes the charge and momentum inventory of a moving enclosure.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.

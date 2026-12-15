@@ -57,6 +57,22 @@ python -m pytest -q tests/test_systems_environment.py tests/test_systems_carrier
 
 Use `--section signed_modes`, `--section pole_inertia`, `--section magnetic_binding` or `--section stress_gravity` for the separate checks. The option `--json` returns the full comparison and `--write` replaces only the new record. Preserve the distinction between the affine history comparison, the local coefficient calculation and the controls. The next test requires the normalized particle and current response to the same physical perturbation.
 
+## Reproduce the particle, current and stress study
+
+The [state study](BHSM_STATE.md) continues from `09d10312`. Read the [new record](../artifacts/systems/state_response.json) with the [projected path](../artifacts/systems/slice_path.json). The first command needs only the compact records and calculation modules. The second checks provenance against the original arrays in a full checkout. It extracts radius derivatives from the archive without continuing the trajectory.
+
+```sh
+python scripts/bhsm_state.py --check
+python scripts/bhsm_slice_path.py --check
+python scripts/bhsm_state.py --section shared_background
+python scripts/bhsm_state.py --section enclosure
+python -m pytest -q tests/test_systems_paired_source.py tests/test_systems_slice_bounds.py tests/test_systems_slice_current.py tests/test_systems_slice_stress.py tests/test_systems_spin_transport.py tests/test_systems_enclosure_balance.py tests/test_systems_radial_bounds.py tests/test_systems_shared_higgs.py
+```
+
+Use `python scripts/bhsm_state.py` for a list of sections. In particular, `bounds` and `linear_background` contain the two sign estimates. The sections `transport` and `shared_background` separate the prescribed mass and the responding scalar tests. The state script's `--write` updates only its result record. The path script's `--write` changes a pinned input, so review the projection and provenance before replacing it.
+
+The preferred research branch starts with local formation and continues evolving the same state. Include the shared background and all contributing regions when testing a localized realization. Use the other preparations as controls and preserve the limits on absolute units, interacting states, photon normalization and metric response.
+
 ## Pick up any question
 
 ```sh

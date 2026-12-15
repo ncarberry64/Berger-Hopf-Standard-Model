@@ -1,0 +1,1163 @@
+{
+  "action": "BHSM-AE-4.0.0",
+  "assumptions": [
+    "positive n=0 Killing spinor, local positive leg and complementary reference",
+    "fixed proper duration, prescribed affine radius response",
+    "fixed mass comparison and distinct shared scalar response",
+    "no physical radiative dressing or interacting metric solve"
+  ],
+  "baseline": "bhsm-systems-2026-12-15",
+  "checkpoint": "09d10312ddd4356a358cc5301a5918037270edb6",
+  "common_physical_state_selected": false,
+  "empirical_reference": null,
+  "formation": "local preparation followed by continuous evolution",
+  "inputs_sha256_lf": {
+    "artifacts/systems/baseline.json": "94e834f4cd266ebeada4572267946599643694c462f35b21cae7cceadd049dbe",
+    "artifacts/systems/environment.json": "43f9b48de31dcc0d7f3808c628c131df624c2af85b58f27d969c5b0a258ed754",
+    "artifacts/systems/slice_path.json": "c0032f52677271fba63bc9b7a210883657849815773babe391c57f365144a3a0"
+  },
+  "open": [
+    "selected interacting covariance and state preparation",
+    "mass and clock calibration, full interacting Higgs and gauge response",
+    "physical photon normalization and renormalized transverse vertex",
+    "remaining conserved stress, metric field equations and boundary data"
+  ],
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "bounds": {
+      "directions": {
+        "hidden": {
+          "K_over_initial_beta": [
+            "-0.000000002742230694350137",
+            "-0.000000002742051202642776"
+          ],
+          "K_sign_for_all_positive_masses": -1,
+          "fresh_delta_z_over_beta_alpha_squared": [
+            "-0.00003692119823298127",
+            "-0.00003691974697301696"
+          ],
+          "fresh_sign": -1,
+          "integral_abs_delta_p": [
+            "0.000000003424740652707711",
+            "0.000000003424740652707712"
+          ],
+          "integral_delta_p": [
+            "-0.000000002742140948496457",
+            "-0.000000002742140948496456"
+          ],
+          "integral_remaining_time_delta_p": [
+            "-0.00000000000006767528659662",
+            "-0.00000000000006767528659661"
+          ],
+          "mass_over_initial_momentum_max": {
+            "100": {
+              "carried_delta_z_over_beta_alpha_squared": [
+                "0.00001225000017653600",
+                "0.00001229500972346400"
+              ],
+              "carried_sign": 1,
+              "delta_energy_over_initial_p_beta": [
+                "-0.000036921197184123",
+                "-0.000036918296761911"
+              ],
+              "delta_pz_over_initial_p_beta": [
+                "-0.000036920714460645",
+                "-0.000024623930857176"
+              ],
+              "delta_z_per_volume_times_final_volume_over_initial_beta": [
+                "-0.000110763594660914",
+                "-0.000098462779935622"
+              ],
+              "fixed_input_delta_z_over_4m_alpha": [
+                "-0.00000000000007124007948020",
+                "-0.00000000000006411049371303"
+              ],
+              "fixed_input_sign": -1,
+              "fractional_drift_upper": "0.0018337555010719",
+              "opposite_to_fresh": true
+            },
+            "1000": {
+              "carried_delta_z_over_beta_alpha_squared": [
+                "0.00000941101480062325",
+                "0.00001513399509937675"
+              ],
+              "carried_sign": 1,
+              "delta_energy_over_initial_p_beta": [
+                "-0.000036921234381903",
+                "-0.000036918259564131"
+              ],
+              "delta_pz_over_initial_p_beta": [
+                "-0.000036920714460645",
+                "-0.000021784982679043"
+              ],
+              "delta_z_per_volume_times_final_volume_over_initial_beta": [
+                "-0.000110763594660914",
+                "-0.000095623794559710"
+              ],
+              "fixed_input_delta_z_over_4m_alpha": [
+                "-0.00000000000010332144258625",
+                "-0.00000000000003202913060698"
+              ],
+              "fixed_input_sign": -1,
+              "fractional_drift_upper": "0.2331626804010171",
+              "opposite_to_fresh": true
+            }
+          }
+        },
+        "visible": {
+          "K_over_initial_beta": [
+            "0.000032355036154686407007",
+            "0.000032356731936486961784"
+          ],
+          "K_sign_for_all_positive_masses": 1,
+          "fresh_delta_z_over_beta_alpha_squared": [
+            "0.14530262936572154355",
+            "0.14530834099448380301"
+          ],
+          "fresh_sign": 1,
+          "integral_abs_delta_p": [
+            "0.000032355884045586684395",
+            "0.000032355884045586684396"
+          ],
+          "integral_delta_p": [
+            "0.000032355884045586684395",
+            "0.000032355884045586684396"
+          ],
+          "integral_remaining_time_delta_p": [
+            "0.00000000238930757007299801",
+            "0.00000000238930757007299802"
+          ],
+          "mass_over_initial_momentum_max": {
+            "100": {
+              "carried_delta_z_over_beta_alpha_squared": [
+                "0.14503454105396955646",
+                "0.14562381463335044354"
+              ],
+              "carried_sign": 1,
+              "delta_energy_over_initial_p_beta": [
+                "0.145300720635315874",
+                "0.145304538096127213"
+              ],
+              "delta_pz_over_initial_p_beta": [
+                "0.145298821688049933",
+                "0.290928343642053324"
+              ],
+              "delta_z_per_volume_times_final_volume_over_initial_beta": [
+                "0.435902176468403024",
+                "0.581548837467127419"
+              ],
+              "fixed_input_delta_z_over_4m_alpha": [
+                "0.00000000233610483319670018",
+                "0.00000000244251030694929586"
+              ],
+              "fixed_input_sign": 1,
+              "fractional_drift_upper": "0.0020273753286309",
+              "opposite_to_fresh": false
+            },
+            "1000": {
+              "carried_delta_z_over_beta_alpha_squared": [
+                "0.11009365193849790354",
+                "0.18056470374882209646"
+              ],
+              "carried_sign": 1,
+              "delta_energy_over_initial_p_beta": [
+                "0.145300262822637988",
+                "0.145304995908805099"
+              ],
+              "delta_pz_over_initial_p_beta": [
+                "0.145298821688049933",
+                "0.325868774944847090"
+              ],
+              "delta_z_per_volume_times_final_volume_over_initial_beta": [
+                "0.435902176468403024",
+                "0.616489726582599072"
+              ],
+              "fixed_input_delta_z_over_4m_alpha": [
+                "0.00000000185730666014590258",
+                "0.00000000292130848000009346"
+              ],
+              "fixed_input_sign": 1,
+              "fractional_drift_upper": "0.2424532115847187",
+              "opposite_to_fresh": false
+            }
+          }
+        }
+      },
+      "empirical_reference": null,
+      "interior_nodes_inclusive": [
+        1,
+        369
+      ],
+      "interpolation_test": {
+        "assumptions": "both log radius and tangent monotone between each pair of printed knots",
+        "directions": {
+          "hidden": {
+            "K_over_initial_beta": [
+              "-0.000000002760091349562483",
+              "-0.000000002724190547852341"
+            ],
+            "K_sign_for_all_positive_masses": -1,
+            "fresh_delta_z_over_beta_alpha_squared": [
+              "-0.00003692119823298127",
+              "-0.00003691974697301696"
+            ],
+            "fresh_sign": -1,
+            "integral_abs_delta_p": [
+              "0.000000000000000000000000",
+              "0.000000003442600840092583"
+            ],
+            "integral_delta_p": [
+              "-0.000000002760001135679855",
+              "-0.000000002724280761734968"
+            ],
+            "integral_remaining_time_delta_p": [
+              "-0.00000000000006910333432495",
+              "-0.00000000000006624723888682"
+            ],
+            "mass_over_initial_momentum_max": {
+              "1000": {
+                "carried_delta_z_over_beta_alpha_squared": [
+                  "0.00000939886090510842",
+                  "0.00001514614899489158"
+                ],
+                "carried_sign": 1,
+                "delta_energy_over_initial_p_beta": [
+                  "-0.000036921234541149",
+                  "-0.000036918259404885"
+                ],
+                "delta_pz_over_initial_p_beta": [
+                  "-0.000036920714460645",
+                  "-0.000021772828942775"
+                ],
+                "delta_z_per_volume_times_final_volume_over_initial_beta": [
+                  "-0.000110763594660914",
+                  "-0.000095611640664195"
+                ],
+                "fixed_input_delta_z_over_4m_alpha": [
+                  "-0.00000000000010506745804457",
+                  "-0.00000000000003028311516719"
+                ],
+                "fixed_input_sign": -1,
+                "fractional_drift_upper": "0.2341530157534442",
+                "opposite_to_fresh": true
+              }
+            }
+          },
+          "visible": {
+            "K_over_initial_beta": [
+              "0.000032355026513635029936",
+              "0.000032356741577538768526"
+            ],
+            "K_sign_for_all_positive_masses": 1,
+            "fresh_delta_z_over_beta_alpha_squared": [
+              "0.14530262936572154355",
+              "0.14530834099448380301"
+            ],
+            "fresh_sign": 1,
+            "integral_abs_delta_p": [
+              "0.000000000000000000000000",
+              "0.000032355893686385852518"
+            ],
+            "integral_delta_p": [
+              "0.000032355874404787945944",
+              "0.000032355893686385852518"
+            ],
+            "integral_remaining_time_delta_p": [
+              "0.00000000238930679951176487",
+              "0.00000000238930834063426711"
+            ],
+            "mass_over_initial_momentum_max": {
+              "1000": {
+                "carried_delta_z_over_beta_alpha_squared": [
+                  "0.11009364537965349590",
+                  "0.18056471030766650410"
+                ],
+                "carried_sign": 1,
+                "delta_energy_over_initial_p_beta": [
+                  "0.145300262822552051",
+                  "0.145304995908891036"
+                ],
+                "delta_pz_over_initial_p_beta": [
+                  "0.145298821688049933",
+                  "0.325868781503605561"
+                ],
+                "delta_z_per_volume_times_final_volume_over_initial_beta": [
+                  "0.435902176468403024",
+                  "0.616489733141443480"
+                ],
+                "fixed_input_delta_z_over_4m_alpha": [
+                  "0.00000000185730571801224341",
+                  "0.00000000292130942213378857"
+                ],
+                "fixed_input_sign": 1,
+                "fractional_drift_upper": "0.2424532567156724",
+                "opposite_to_fresh": false
+              }
+            }
+          }
+        }
+      },
+      "mode": "n=0, positive signed momentum, initially positive energy",
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "conditional frozen mass, fixed duration, radius terms only on printed midpoints"
+    },
+    "current": {
+      "finite_Breit_minimal": {
+        "F1": "1",
+        "F2": "0",
+        "d_F1": "0",
+        "d_F2": "0"
+      },
+      "finite_Breit_transverse_control": {
+        "F1": "1",
+        "F2": "0",
+        "d_F1": "0",
+        "d_F2": "1/3"
+      },
+      "lowest_mode": {
+        "charge": "-1",
+        "curl": "4",
+        "current_slope": "0",
+        "d_charge": "0",
+        "d_curl": "-8/3",
+        "d_current_slope": "0",
+        "d_longitudinal": "44/125",
+        "d_positive_curl_projection": "44/125",
+        "d_source_per_curl_amplitude": "-3/250",
+        "d_t3_charge": "-11/125",
+        "d_t3_current": "11/125",
+        "d_y_charge": "11/125",
+        "d_y_current": "33/125",
+        "longitudinal": "-3/5",
+        "positive_curl_projection": "-3/5",
+        "source_per_curl_amplitude": "-3/20",
+        "t3_charge": "-1/10",
+        "t3_current": "1/10",
+        "y_charge": "-9/10",
+        "y_current": "-7/10"
+      },
+      "phase_pair_current_and_two_time_derivatives": [
+        [
+          "0",
+          "-32/5",
+          "-152/5"
+        ],
+        [
+          "0",
+          "32/5",
+          "-136/5"
+        ]
+      ],
+      "physical_F2_zero_transfer": null,
+      "physical_photon_residue": null,
+      "physical_prediction": false,
+      "scope": "intrinsic unit-charge free polarized mode and separate tangent controls"
+    },
+    "enclosure": {
+      "common_positive_harmonic": {
+        "carrier": [
+          "-1",
+          "1",
+          "5"
+        ],
+        "electromagnetic": [
+          "0",
+          "-1/2",
+          "1"
+        ],
+        "reference_hole": [
+          "1",
+          "-1/2",
+          "5"
+        ],
+        "required_reservoir_change_at_zero_work": [
+          "0",
+          "0",
+          "-11"
+        ]
+      },
+      "empirical_reference": null,
+      "event_traction": null,
+      "failed_controls": {
+        "duplicate_hole": [
+          "1",
+          "-1/2",
+          "5"
+        ],
+        "equal_transfers": [
+          "1/4",
+          "-1/4",
+          "1"
+        ]
+      },
+      "moving_wall": {
+        "from_wall": [
+          "3/4",
+          "-3/4",
+          "-6"
+        ],
+        "inside_change": [
+          "-1",
+          "1",
+          "5"
+        ],
+        "outside_change": [
+          "3/4",
+          "-3/4",
+          "-6"
+        ],
+        "support_change": [
+          "1/4",
+          "-1/4",
+          "1"
+        ],
+        "to_wall": [
+          "1",
+          "-1",
+          "-5"
+        ]
+      },
+      "order": [
+        "charge",
+        "Killing_momentum",
+        "energy"
+      ],
+      "physical_partition": null,
+      "physical_prediction": false,
+      "relative_error": null,
+      "residuals": {
+        "closed": [
+          "0",
+          "0",
+          "0"
+        ],
+        "inside": [
+          "0",
+          "0",
+          "0"
+        ],
+        "outside": [
+          "0",
+          "0",
+          "0"
+        ],
+        "support": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "status": "conditional matched budget, dimensionless controls"
+    },
+    "inverse": {
+      "dilution_control": {
+        "apparent_mass_squared_if_pure": "75/7",
+        "bloch_norm_squared": "1/4",
+        "current_curvature": "248",
+        "mass_squared": "100",
+        "momentum": "3"
+      },
+      "identical_instantaneous": {
+        "charge": "0",
+        "current": "-8/5",
+        "energy": "54/5",
+        "flux": "0",
+        "trace": "24/5"
+      },
+      "inferred_mass_squared": [
+        "25",
+        "625/16"
+      ],
+      "interacting_state_selected": false,
+      "physical_prediction": false,
+      "proper_current_slopes": [
+        "0",
+        "-9"
+      ],
+      "scope": "neutral occupation contrasts, dimensionless controls in structural charge units"
+    },
+    "linear_background": {
+      "assumptions": [
+        "positive n=0 momentum, g>0, m=g v0>0, fixed m and scalar curvature, M_H L <= 1",
+        "fixed proper clock, increasing radius, log radius and its tangent between adjacent knot values",
+        "initial scalar response and speed zero, one specified complementary pair"
+      ],
+      "directions": {
+        "hidden": {
+          "direct_error_upper": "0.000012283744549358",
+          "elapsed_time_weighted_radius": [
+            "0.000020441423835151",
+            "0.000020588566248398"
+          ],
+          "h_over_D_L_squared": [
+            "-1.000000005834810946",
+            "-0.916627352615960828"
+          ],
+          "h_rate_over_2_D_L": [
+            "-1.000000005834810946",
+            "-0.833294018796393250"
+          ],
+          "mixed_over_D_L_squared": [
+            "0.000024438864153453",
+            "0.000098651106097193"
+          ],
+          "mixed_sign": 1,
+          "occupation_axis_variation_over_alpha_upper": "0.000012279390151721",
+          "phase_cap": "1",
+          "radial_insertion_only_on_test_leg": {
+            "delta_z_over_m_beta_g_test_D_L_fourth_divided_by_three": [
+              "0.7124633239741302",
+              "1.2227303793728503"
+            ],
+            "max_test_mass_over_initial_p": 1000,
+            "positive_z_change_and_negative_energy_change": true
+          },
+          "restoring_force_error_upper": "0.000024601662802644"
+        },
+        "visible": {
+          "direct_error_upper": "0.145411029855518629",
+          "elapsed_time_weighted_radius": [
+            "-0.145312796011370424",
+            "-0.145312722242634371"
+          ],
+          "h_over_D_L_squared": [
+            "-1.000000005834810946",
+            "-0.916627352615960828"
+          ],
+          "h_rate_over_2_D_L": [
+            "-1.000000005834810946",
+            "-0.833294018796393250"
+          ],
+          "mixed_over_D_L_squared": [
+            "-0.634208996033867771",
+            "-0.237667558728146614"
+          ],
+          "mixed_sign": -1,
+          "occupation_axis_variation_over_alpha_upper": "0.145393889631410353",
+          "phase_cap": "1",
+          "radial_insertion_only_on_test_leg": {
+            "delta_z_over_m_beta_g_test_D_L_fourth_divided_by_three": [
+              "0.7124633239741302",
+              "1.2227303793728503"
+            ],
+            "max_test_mass_over_initial_p": 1000,
+            "positive_z_change_and_negative_energy_change": true
+          },
+          "restoring_force_error_upper": "0.052859578144237871"
+        }
+      },
+      "empirical_reference": null,
+      "interior_nodes_inclusive": [
+        1,
+        369
+      ],
+      "normalization": "D = g (m/E_i) / V_i, V = 2 pi^2 R^3, L = elapsed proper time",
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "linear radial response to the infinitesimal occupation contrast and its radius derivative"
+    },
+    "shared_background": {
+      "assumptions": [
+        "prescribed geometry, fixed proper duration, no applied gauge field",
+        "m_tau/p_i=1 at reference, quartic=1/8, initial scalar angular compensation",
+        "zero initial radial velocity, common scalar and local positive preparation"
+      ],
+      "branches": {
+        "hidden": {
+          "current_0": [
+            "-1.414213562373",
+            "-8.677969174203e-6"
+          ],
+          "current_1": [
+            "-1.996400797004",
+            "-8.810413264508e-8"
+          ],
+          "current_2": [
+            "-1.999999911618",
+            "-2.169335927335e-12"
+          ],
+          "dirac_energy": [
+            "10.30030236652",
+            "-0.0003011688635135"
+          ],
+          "electric_current": [
+            "-5.410614270995",
+            "-8.766075476184e-6"
+          ],
+          "electric_current_minus_frozen": [
+            "-1.460956112e-13",
+            "2.468295176e-18"
+          ],
+          "energy": [
+            "10.30030659432",
+            "-0.0003011693180884"
+          ],
+          "fractional_mass_shift": [
+            "-2.700066236601e-14",
+            "1.828268393282e-18"
+          ],
+          "geometry_work": [
+            "-0.0001068822635898",
+            "-0.000401281068546"
+          ],
+          "integrated_spatial_trace": [
+            "8.157293514915",
+            "-0.0002879539318595"
+          ],
+          "length_times_radial_frequency": [
+            "0.01558103378278",
+            "0.0"
+          ],
+          "mass_shift_0": [
+            "-4.070792342829e-14",
+            "2.756414222407e-18"
+          ],
+          "mass_shift_1": [
+            "-2.445506962725e-15",
+            "1.655901260826e-19"
+          ],
+          "mass_shift_2": [
+            "-1.210210189223e-17",
+            "8.194573185616e-22"
+          ],
+          "same_current_response_sign_as_frozen": [
+            true,
+            true,
+            true
+          ],
+          "scalar_angular_momentum": [
+            "-2.705307135497",
+            "-4.383037738092e-6"
+          ],
+          "scalar_energy": [
+            "4.227803051785e-6",
+            "-4.545749355395e-10"
+          ]
+        },
+        "visible": {
+          "current_0": [
+            "-1.414213562373",
+            "-0.1027632471564"
+          ],
+          "current_1": [
+            "-1.996400797004",
+            "-0.001043316170214"
+          ],
+          "current_2": [
+            "-1.999999911618",
+            "-2.568895672183e-8"
+          ],
+          "dirac_energy": [
+            "10.30030236652",
+            "1.185287832931"
+          ],
+          "electric_current": [
+            "-5.410614270995",
+            "-0.1038065890155"
+          ],
+          "electric_current_minus_frozen": [
+            "-1.460956112e-13",
+            "-5.582581969e-14"
+          ],
+          "energy": [
+            "10.30030659432",
+            "1.185289838115"
+          ],
+          "fractional_mass_shift": [
+            "-2.700066236601e-14",
+            "-9.798698218059e-15"
+          ],
+          "geometry_work": [
+            "-0.0001068822635898",
+            "-0.000218617230312"
+          ],
+          "integrated_spatial_trace": [
+            "8.157293514915",
+            "1.341799293413"
+          ],
+          "length_times_radial_frequency": [
+            "0.01558103378278",
+            "0.0"
+          ],
+          "mass_shift_0": [
+            "-4.070792342829e-14",
+            "-1.477314338999e-14"
+          ],
+          "mass_shift_1": [
+            "-2.445506962725e-15",
+            "-8.874887731671e-16"
+          ],
+          "mass_shift_2": [
+            "-1.210210189223e-17",
+            "-4.391923525382e-18"
+          ],
+          "same_current_response_sign_as_frozen": [
+            true,
+            true,
+            true
+          ],
+          "scalar_angular_momentum": [
+            "-2.705307135497",
+            "-0.05190329450777"
+          ],
+          "scalar_energy": [
+            "4.227803051785e-6",
+            "2.005183818936e-6"
+          ]
+        }
+      },
+      "checked_absolute_work_charge_and_purity_defects_below": "1e-22",
+      "checked_max_absolute_change_under_step_doubling_below": "1e-20",
+      "empirical_reference": null,
+      "entries": [
+        "value",
+        "radius_directional_derivative"
+      ],
+      "method": "RK4 on each printed step, analytic complex step 1e-18, 50 decimal digits",
+      "order": [
+        "tau",
+        "mu",
+        "e"
+      ],
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "finite homogeneous two-component scalar test with one relative pair per family"
+    },
+    "stress": {
+      "assumptions": [
+        "canonical intrinsic tree block and matched finite occupations",
+        "homogeneous mass and radius, local flux only for lowest Killing modes"
+      ],
+      "empirical_reference": null,
+      "metric_solution": null,
+      "phase_control": {
+        "energy": "12/5",
+        "flux_along_K_times_volume": "2",
+        "spatial_trace": "0",
+        "trace_rates": [
+          "96/5",
+          "-96/5"
+        ]
+      },
+      "physical_prediction": false,
+      "physical_total_stress": null,
+      "relative_error": null,
+      "saved_contrast": {
+        "delta_Killing_flux": "0",
+        "delta_energy_over_2sqrt2_d_v": [
+          "-101048254961/10000000000000",
+          "-303521022773/500000000000000",
+          "-150203716449/50000000000000000"
+        ],
+        "delta_spatial_trace_over_2sqrt2_d_v": [
+          "0",
+          "0",
+          "0"
+        ],
+        "delta_trace_second_over_8sqrt2_d_v_p_squared": [
+          "-101048254961/10000000000000",
+          "-303521022773/500000000000000",
+          "-150203716449/50000000000000000"
+        ],
+        "order": [
+          "tau",
+          "mu",
+          "e"
+        ],
+        "scope": "Dirac contribution only, at common initial data with signed multiplicity 2d"
+      },
+      "scalar_control": {
+        "equation_residual": "0",
+        "lepton_work": "2",
+        "scalar_work": "-2",
+        "total_balance_residual": "0"
+      },
+      "status": "conditional finite source on round C2 slice"
+    },
+    "transport": {
+      "branches": {
+        "hidden": {
+          "e": {
+            "K_over_initial_beta": "-2.74214094849646e-9",
+            "U_coefficients": [
+              "0.999999975211827",
+              "6.61945047967562e-8",
+              "-3.2185713987806e-17",
+              "0.000222657452321862"
+            ],
+            "bloch": [
+              "0.00029729105142763",
+              "-8.67525234122344e-13",
+              "0.999999955809014"
+            ],
+            "dU_coefficients": [
+              "6.10558117499675e-13",
+              "1.34706309179842e-20",
+              "-1.20848505856154e-16",
+              "-2.7421408805238e-9"
+            ],
+            "d_bloch": [
+              "-3.64850509468588e-9",
+              "-3.25516194819028e-12",
+              "1.08466796366795e-12"
+            ],
+            "d_bloch_fixed_input": [
+              "1.21327552501328e-16",
+              "-1.63042793140844e-12",
+              "-3.60710116816474e-20"
+            ],
+            "d_bloch_from_preparation": [
+              "-3.64850521601344e-9",
+              "-1.62473401678184e-12",
+              "1.08466799973897e-12"
+            ],
+            "exact_chart_inverse_checked": true,
+            "fresh_dz": "-3.26316806301402e-12",
+            "mass_over_initial_momentum": "150203716449/505241274805000",
+            "pair": {
+              "V_d_current_density": "0.000221521372361416",
+              "V_d_energy_density": "-0.000445300562069379",
+              "V_d_trace_density": "-0.000445300529280957",
+              "charge": "0.0",
+              "current": "-1.99999991161802878821080743",
+              "d_charge": "0.0",
+              "d_current": "-2.16933592733590984099724425e-12",
+              "d_energy": "-0.000111325133137929",
+              "d_field_source": "-3.67330355033701e-5",
+              "d_flux": "0.0",
+              "d_mass_source": "-7.29701018937177e-9",
+              "d_slope": "5.83604965518188e-15",
+              "d_trace": "-0.000111325129867299",
+              "energy": "3.01528838813145",
+              "field_source": "-0.994929709480475",
+              "flux": "0.0",
+              "mass_source": "0.000594582102855261",
+              "slope": "1.55535129251435e-15",
+              "trace": "3.01528812163083"
+            },
+            "recovered_d_log_mass": "0",
+            "recovered_d_log_radius": "3.692023072e-5"
+          },
+          "mu": {
+            "K_over_initial_beta": "-2.74214094849645e-9",
+            "U_coefficients": [
+              "0.999999975122369",
+              "1.33761162987511e-5",
+              "-6.50386092903389e-15",
+              "0.000222657452315222"
+            ],
+            "bloch": [
+              "0.0599663608248928",
+              "-1.74987881273785e-10",
+              "0.998200398501933"
+            ],
+            "dU_coefficients": [
+              "6.10558117481468e-13",
+              "2.7220496071675e-18",
+              "-2.44202094092969e-14",
+              "-2.74214088044201e-9"
+            ],
+            "d_bloch": [
+              "-7.33290957684105e-7",
+              "-6.5659634649409e-10",
+              "4.40520663225483e-8"
+            ],
+            "d_bloch_fixed_input": [
+              "2.4472891991249e-14",
+              "-3.28872427085503e-10",
+              "-1.47025369100997e-15"
+            ],
+            "d_bloch_from_preparation": [
+              "-7.33290982156997e-7",
+              "-3.27723919408587e-10",
+              "4.4052067792802e-8"
+            ],
+            "exact_chart_inverse_checked": true,
+            "fresh_dz": "-1.32528368587088e-7",
+            "mass_over_initial_momentum": "303521022773/5052412748050",
+            "pair": {
+              "V_d_current_density": "0.000221034629972279",
+              "V_d_energy_density": "-0.0004457023350561",
+              "V_d_trace_density": "-0.000444366359010745",
+              "charge": "0.0",
+              "current": "-1.99640079700386691282516311",
+              "d_charge": "0.0",
+              "d_current": "-0.0000000881041326450966996223859495",
+              "d_energy": "-0.000111124798912655",
+              "d_field_source": "-3.67107599322564e-5",
+              "d_flux": "0.0",
+              "d_mass_source": "-1.46658191536821e-6",
+              "d_slope": "2.37877266162591e-10",
+              "d_trace": "-0.000110991967494047",
+              "energy": "3.0207244972804",
+              "field_source": "-0.993139276372627",
+              "flux": "0.0",
+              "mass_source": "0.119932721649786",
+              "slope": "6.33960865473179e-11",
+              "trace": "3.00986193761881"
+            },
+            "recovered_d_log_mass": "0",
+            "recovered_d_log_radius": "3.692023072e-5"
+          },
+          "tau": {
+            "K_over_initial_beta": "-2.7421409484958e-9",
+            "U_coefficients": [
+              "0.999999950423334",
+              "0.000222658909532446",
+              "-1.0826330712403e-13",
+              "0.000222657450482081"
+            ],
+            "bloch": [
+              "0.707106781186854",
+              "-2.06340878009409e-9",
+              "0.707106781186241"
+            ],
+            "dU_coefficients": [
+              "6.10558112454745e-13",
+              "4.53112537065509e-17",
+              "-4.06498948879698e-13",
+              "-2.74214085786204e-9"
+            ],
+            "d_bloch": [
+              "-4.33898458712163e-6",
+              "-7.74241539571549e-9",
+              "4.3389845871028e-6"
+            ],
+            "d_bloch_fixed_input": [
+              "2.88577592725354e-13",
+              "-3.87797291895138e-9",
+              "-2.88588909041021e-13"
+            ],
+            "d_bloch_from_preparation": [
+              "-4.33898487569922e-6",
+              "-3.86444247676411e-9",
+              "4.33898487569171e-6"
+            ],
+            "exact_chart_inverse_checked": true,
+            "fresh_dz": "-1.30533582668946e-5",
+            "mass_over_initial_momentum": "1",
+            "pair": {
+              "V_d_current_density": "0.00014796130385623",
+              "V_d_energy_density": "-0.000551034585960651",
+              "V_d_trace_density": "-0.000301791750884085",
+              "charge": "0.0",
+              "current": "-1.41421356237248239094800874",
+              "d_charge": "0.0",
+              "d_current": "-0.00000867796917420559330182397975",
+              "d_energy": "-7.87189314628998e-5",
+              "d_field_source": "-3.02911637481835e-5",
+              "d_flux": "0.0",
+              "d_mass_source": "-8.67796917424326e-6",
+              "d_slope": "4.66918401936028e-8",
+              "d_trace": "-6.5635470773326e-5",
+              "energy": "4.26428948110459",
+              "field_source": "-0.703521575466613",
+              "flux": "0.0",
+              "mass_source": "1.41421356237371",
+              "slope": "1.24437075628292e-8",
+              "trace": "2.13213077225645"
+            },
+            "recovered_d_log_mass": "0",
+            "recovered_d_log_radius": "3.692023072e-5"
+          }
+        },
+        "visible": {
+          "e": {
+            "K_over_initial_beta": "3.23558840455867e-5",
+            "U_coefficients": [
+              "0.999999975211827",
+              "6.61945047967562e-8",
+              "-3.2185713987806e-17",
+              "0.000222657452321862"
+            ],
+            "bloch": [
+              "0.00029729105142763",
+              "-8.67525234122344e-13",
+              "0.999999955809014"
+            ],
+            "dU_coefficients": [
+              "-7.20427870921191e-9",
+              "-1.58961224177032e-16",
+              "-6.5247427405648e-17",
+              "3.23558832435435e-5"
+            ],
+            "d_bloch": [
+              "-4.3205060265427e-5",
+              "-1.62957619371306e-12",
+              "1.28444783609131e-8"
+            ],
+            "d_bloch_fixed_input": [
+              "-4.28363757438347e-12",
+              "1.9238228939694e-8",
+              "1.27350386434982e-15"
+            ],
+            "d_bloch_from_preparation": [
+              "-4.32050559817894e-5",
+              "-1.92398585158877e-8",
+              "1.28444770874092e-8"
+            ],
+            "exact_chart_inverse_checked": true,
+            "fresh_dz": "1.28426367592584e-8",
+            "mass_over_initial_momentum": "150203716449/505241274805000",
+            "pair": {
+              "V_d_current_density": "-0.871827186464234",
+              "V_d_energy_density": "1.75254024828443",
+              "V_d_trace_density": "1.7525401708435",
+              "charge": "0.0",
+              "current": "-1.99999991161802878821080743",
+              "d_charge": "0.0",
+              "d_current": "-0.0000000256889567218261688063042531",
+              "d_energy": "0.438135033027916",
+              "d_field_source": "0.144567784240462",
+              "d_flux": "0.0",
+              "d_mass_source": "-8.6410120530854e-5",
+              "d_slope": "2.92160197703804e-15",
+              "d_trace": "0.438135071758228",
+              "energy": "3.01528838813145",
+              "field_source": "-0.994929709480475",
+              "flux": "0.0",
+              "mass_source": "0.000594582102855261",
+              "slope": "1.55535129251435e-15",
+              "trace": "3.01528812163083"
+            },
+            "recovered_d_log_mass": "0",
+            "recovered_d_log_radius": "-0.14530453321703"
+          },
+          "mu": {
+            "K_over_initial_beta": "3.23558840455867e-5",
+            "U_coefficients": [
+              "0.999999975122369",
+              "1.33761162987511e-5",
+              "-6.50386092903389e-15",
+              "0.000222657452315222"
+            ],
+            "bloch": [
+              "0.0599663608248928",
+              "-1.74987881273785e-10",
+              "0.998200398501933"
+            ],
+            "dU_coefficients": [
+              "-7.20427870899708e-9",
+              "-3.21217573594325e-14",
+              "-1.31847376132263e-14",
+              "3.23558832425786e-5"
+            ],
+            "d_bloch": [
+              "-0.00868352358343086",
+              "-3.28792069843744e-10",
+              "0.000521658085106918"
+            ],
+            "d_bloch_fixed_input": [
+              "-8.64049406060776e-10",
+              "3.88052910624796e-6",
+              "5.19079911986641e-11"
+            ],
+            "d_bloch_from_preparation": [
+              "-0.00868352271938145",
+              "-3.8808578983178e-6",
+              "0.000521658033198927"
+            ],
+            "exact_chart_inverse_checked": true,
+            "fresh_dz": "0.000521583217656591",
+            "mass_over_initial_momentum": "303521022773/5052412748050",
+            "pair": {
+              "V_d_current_density": "-0.871301573938474",
+              "V_d_energy_density": "1.75412145244731",
+              "V_d_trace_density": "1.75095928507071",
+              "charge": "0.0",
+              "current": "-1.99640079700386691282516311",
+              "d_charge": "0.0",
+              "d_current": "-0.00104331617021383618357358906",
+              "d_energy": "0.437346563283581",
+              "d_field_source": "0.143788625822824",
+              "d_flux": "0.0",
+              "d_mass_source": "-0.0173670471668617",
+              "d_slope": "1.19117566108896e-10",
+              "d_trace": "0.438919533390492",
+              "energy": "3.0207244972804",
+              "field_source": "-0.993139276372627",
+              "flux": "0.0",
+              "mass_source": "0.119932721649786",
+              "slope": "6.33960865473179e-11",
+              "trace": "3.00986193761881"
+            },
+            "recovered_d_log_mass": "0",
+            "recovered_d_log_radius": "-0.14530453321703"
+          },
+          "tau": {
+            "K_over_initial_beta": "3.23558840455832e-5",
+            "U_coefficients": [
+              "0.999999950423334",
+              "0.000222658909532446",
+              "-1.0826330712403e-13",
+              "0.000222657450482081"
+            ],
+            "bloch": [
+              "0.707106781186854",
+              "-2.06340878009409e-9",
+              "0.707106781186241"
+            ],
+            "dU_coefficients": [
+              "-7.20427864968417e-9",
+              "-5.34698961172944e-13",
+              "-2.19473219545388e-13",
+              "3.23558829761923e-5"
+            ],
+            "d_bloch": [
+              "-0.0513816235781172",
+              "-4.02588372129594e-9",
+              "0.0513816235781617"
+            ],
+            "d_bloch_fixed_input": [
+              "-1.01886320237037e-8",
+              "4.57581270150026e-5",
+              "1.01887655505341e-8"
+            ],
+            "d_bloch_from_preparation": [
+              "-0.0513816133894852",
+              "-4.57621528987239e-5",
+              "0.0513816133893962"
+            ],
+            "exact_chart_inverse_checked": true,
+            "fresh_dz": "0.0513732469406892",
+            "mass_over_initial_momentum": "1",
+            "pair": {
+              "V_d_current_density": "-0.719238171805504",
+              "V_d_energy_density": "2.16866801428229",
+              "V_d_trace_density": "1.39416347257342",
+              "charge": "0.0",
+              "current": "-1.41421356237248239094800874",
+              "d_charge": "0.0",
+              "d_current": "-0.102763247156323457417754314",
+              "d_energy": "0.309806236619706",
+              "d_field_source": "0.0511037680529381",
+              "d_flux": "0.0",
+              "d_mass_source": "-0.102763247156234",
+              "d_slope": "2.42787179123455e-8",
+              "d_trace": "0.464738672712254",
+              "energy": "4.26428948110459",
+              "field_source": "-0.703521575466613",
+              "flux": "0.0",
+              "mass_source": "1.41421356237371",
+              "slope": "1.24437075628292e-8",
+              "trace": "2.13213077225645"
+            },
+            "recovered_d_log_mass": "0",
+            "recovered_d_log_radius": "-0.14530453321703"
+          }
+        }
+      },
+      "empirical_reference": null,
+      "family_ratios": "saved Y_i / Y_tau, constant in this test",
+      "method": "ordered segment exponentials and their analytic derivatives",
+      "output": "15 significant digits, 27 for integrated currents, fixed duration and printed midpoints",
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "fixed m, n=0, positive input mode on interior nodes 1 through 369",
+      "test_scale": "m_tau / p_initial = 1 at the reference only, no physical calibration"
+    }
+  },
+  "scope": "conditional Lorentzian propagation of a finite Dirac occupation change"
+}
