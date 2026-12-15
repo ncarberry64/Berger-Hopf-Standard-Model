@@ -1,0 +1,43 @@
+{
+  "base": "80da25900fcaa44905a767867b2817c875e7bbe8",
+  "branch_comparison": {
+    "fields": [
+      "mass_ratio.charged_leptons.middle.reference",
+      "mass_ratio.charged_leptons.light.reference"
+    ],
+    "git_blob": "a156eb19c3b2c93b166f5e98ed7ba8fdcf397638",
+    "path": "theory/bhsm_prediction_ledger.json",
+    "reference_only": true
+  },
+  "branch_derivations": [
+    "theory/ae31_charged_lepton_pole_dressing_invariant.md",
+    "theory/ae31_charged_lepton_scale_free_sum_rule.md"
+  ],
+  "input_scope": [
+    "Inherited charged modes, frozen shape with historical low-charge anchor, semigroup and Yukawa prefactor",
+    "Local Dirac charge, auxiliary scalar identity and unresolved neutral residue",
+    "Rb2020 inverse charge for numerical conversions at frozen shape",
+    "Only motion controls of preceding calculation",
+    "No empirical anomaly or empirical mass input to the projection. Historical ratios confined to separate diagnostic."
+  ],
+  "literature": {
+    "https://arxiv.org/html/2006.04822v2#S6": "On-shell QED coefficients and Eqs. 6.10, 6.15 and 6.16 at general lepton mass ratios",
+    "https://www.southampton.ac.uk/~doug/qft/aqft3.pdf#page=2": "Self-energy in dimensional regularization. Common-scale subtraction is an explicit conditional test."
+  },
+  "prior_discussion_only_sha256": {
+    "src/bhsm/interface/muon_calibrated_higher_qed.py": "da58048f891504419159d558b44d4a0c6cb4cbf703aca7884dd515d88f99ae3a",
+    "src/bhsm/interface/muon_calibrated_local_pauli.py": "f8adec351b3a1fcc606f8b27deb8f32d6a308e5b718173f2974ce856760c9d27"
+  },
+  "scope": "Conditional projected lepton response, order-three asymptotic mass series, and affine mass test. No global residue or physical state claim.",
+  "source_sha256_lf": {
+    "artifacts/operation_muon_inclusive_motion_20261214/RESULT.json": "8d14ec77cfae78e740e660ce8dc1a0f61592f11b2b105cee2a64b354526996fc",
+    "artifacts/operation_muon_weak_field_20261214/SOURCE_LEDGER.json": "44eaee685833b076a6a9b1be6148057afc797449c232d28dcb16814431ee43ba",
+    "src/bhsm/interface/ae31_c2_intrinsic_m4_lepton_action.py": "74279094adab554f53aa288cdd344cc36a187630e721fc39b113e4e68b916d07",
+    "src/bhsm/interface/ae31_c2_lepton_composite_mixing_structure.py": "52480771d2d7676af2b064f4c68bcfba2416246e35db9592c897948974aedb24",
+    "src/bhsm/interface/ae31_c2_local_em_ward_identity.py": "16a1c17a91c4f2252a06b4f0f3fc4dfe8352f50b9db538401e3424faa044a42a",
+    "src/bhsm/interface/ae31_c2_neutral_connection_hessian.py": "43ee189d7265c598a023d3c69028062b43b11983b55551549b43adb25078d662",
+    "src/bhsm/interface/ae3_c2_hopf_semigroup_transport.py": "472fdd5da9491238cf75f699ddc340e78c4552cb7f98097b910af3015d62db02",
+    "src/bhsm/interface/ae3_family_harmonic_energy_pullback.py": "3b447b36c3b7852013242a8eb2d6fc6f5e3b6a6ab3f06dd6dede72c331c55c8c",
+    "src/bhsm/interface/master_action/topographic_profile_component_selection.py": "9f52cf77dd7d511fa1cc4714990eb789e63fdae908ecf38b16905fc89bad0357"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 8,
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 12399,
+      "path": "README.md",
+      "sha256": "74a4e4c374f8d8112096d8680cf07ac706d039ceba9160330e0afdb602928bef"
+    },
+    {
+      "bytes": 1338,
+      "path": "REPLAY_RECEIPT.json",
+      "sha256": "05a2ef6f7714bb1603b52c05373b12db99a3a3637e118a1a4305200f2129a91b"
+    },
+    {
+      "bytes": 6187,
+      "path": "RESULT.json",
+      "sha256": "27be8933c02a605c0ddc92d5a362f3af00f6da96e057c79fc69a05e78e31b99d"
+    },
+    {
+      "bytes": 2979,
+      "path": "SOURCE_LEDGER.json",
+      "sha256": "2448e054f9d22b94d17d65bf97422a07cff62371f8fe4dc7cc917481ce8e3b70"
+    },
+    {
+      "bytes": 15723,
+      "path": "verify_family.py",
+      "sha256": "b0dae7bb7abe7b1b793f20701673701c89bffd28f3ab094379bad8e7d3e400a1"
+    }
+  ],
+  "review": {
+    "excluded": [
+      "measured magnetic targets",
+      "other worktrees and local-only code",
+      "private paths and links",
+      "raw archives and binaries",
+      "unrelated research"
+    ],
+    "findings": [],
+    "passed": true,
+    "patterns": [
+      "private_key",
+      "token",
+      "personal_path",
+      "private_link",
+      "email_address",
+      "library_identifier",
+      "measured_anomaly"
+    ],
+    "scope": "Seven reviewed text files only. A pattern scan cannot exclude all sensitive material."
+  },
+  "self_excluded": true
+}
