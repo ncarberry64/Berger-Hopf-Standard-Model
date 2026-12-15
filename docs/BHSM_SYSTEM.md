@@ -22,6 +22,8 @@ The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables
 
 [Can one electromagnetic excitation explain the electron?](BHSM_ELECTRON.md) tests the minimum spatial state, the three charged family labels and the pressure from the same current. It distinguishes a field that admits a particle at rest from one the particle can sustain.
 
+[The electron bubble and displacement work](BHSM_SURFACE_AND_BUBBLE.md) records Norman’s clarification about the hypercore surface. It explains why the local particle boundary and the gravitational work of making room for it belong in the same comparison.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.

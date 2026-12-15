@@ -10,6 +10,8 @@ Norman P. Carberry proposes that electrons share their identity because each is 
 
 **The reverse test exposes the missing physics.** At the required strength, the massive state in the saved model draws zero net spatial current. The field needs a current to sustain it. When we instead let the particle source the field, the available field falls short and its static stress increases the pressure at the parent poles. Three spatial directions also fail to distinguish the three lepton masses.
 
+> **Scope clarified after this study.** Norman's [surface and bubble account](BHSM_SURFACE_AND_BUBBLE.md) asks for the smallest bubble the responding surface can sustain. The magnetic minimum calculated here assumes a charged spinor on a given geometry. It leaves the formation and gravitational displacement of that bubble open.
+
 ## What would have to be true
 
 | Proposed explanation | Forward calculation | Check against the same construction |

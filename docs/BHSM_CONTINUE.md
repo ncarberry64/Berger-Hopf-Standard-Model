@@ -105,6 +105,8 @@ Continue with the [normal material condition](material_reaction.md#necessary-pol
 
 ## Continue with the electron
 
+Start with the [author clarification on the electric surface and gravitational displacement](BHSM_SURFACE_AND_BUBBLE.md). Compare a local bubble with a smaller candidate in the same environment, allowing the surface to respond. Use the fixed-geometry calculation below as a control. It does not vary the bubble itself.
+
 The [electron study](BHSM_ELECTRON.md) starts at `10e30231`. It reads four pinned records and tests what the minimum three-dimensional electromagnetic field can support, which current it needs, and what that implies for the family count and pressure. The [record](../artifacts/systems/electron.json) keeps the two spatial comparisons and the parent calculation separate.
 
 ```sh
