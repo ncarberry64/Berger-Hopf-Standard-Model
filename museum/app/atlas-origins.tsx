@@ -1,3 +1,4 @@
+import { coreFrame, fieldSpacing, surfaceRipple } from '../lib/atlas-surface';
 import { VirtualField } from './atlas-virtual';
 
 // The first two slices share a wave field. Their boundary frames coincide.
@@ -31,77 +32,115 @@ function Light({
 }
 
 function Core({ t, uid }: Scene) {
-  const opening = ease(0.19, 0.54, t);
-  if (opening === 1) return null;
-  const spin = 8 * Math.sin(7 * t);
+  const { radius, offset, tilt, phase, height, field } = coreFrame(t);
+  const white = (1 - ease(0.83, 0.963, t)) ** 3;
+  const waves = Array.from({ length: 8 }, (_, i) => {
+    const distance = (i + phase) * 3 * fieldSpacing;
+    return {
+      crest: surfaceRipple(radius, offset, distance),
+      glint: surfaceRipple(radius, offset, distance + 1.7),
+      opacity: ease(0, 9, distance) * (1 - ease(72, 134, distance)),
+    };
+  });
   return (
-    <g
-      transform={`translate(180 98) scale(${1 - opening * 0.7})`}
-      opacity={1 - opening}
-    >
-      <Light uid={uid} color={amber} radius={92 + 3 * Math.sin(t * 29)} />
-      {[-26, 10, 42].map((tilt) => (
-        <ellipse
-          key={tilt}
-          rx="104"
-          ry="25"
-          transform={`rotate(${tilt + spin})`}
-          fill="none"
-          stroke={amber}
-          strokeOpacity=".42"
-        />
-      ))}
-      <circle
-        r="42"
-        fill={`url(#${uid}-gold)`}
-        stroke={amber}
-        strokeWidth="1.4"
-      />
-      <circle r="45" fill="none" stroke="#ffe7c1" strokeOpacity=".4" />
-      {[-26, 10, 42].map((tilt, i) => {
-        const phase = t * 12 + i * 2;
-        return (
-          <g key={tilt} transform={`rotate(${tilt + spin})`}>
-            <path
-              d="M-104 0 A104 25 0 0 0 104 0"
-              stroke="#fff0be"
-              fill="none"
-              strokeOpacity=".78"
-            />
-            <g
-              transform={`translate(${104 * Math.cos(phase)} ${25 * Math.sin(phase)})`}
-              opacity={ease(-0.1, 0.15, Math.sin(phase))}
-            >
-              <Light uid={uid} color={amber} radius={10} />
-              <circle r="2.5" fill="#fff5db" />
+    <>
+      {field < 1 && (
+        <g transform="translate(180 98)">
+          <defs>
+            <radialGradient id={`${uid}-pearl`} cx=".38" cy=".31" r=".72">
+              <stop stopColor="#fff" />
+              <stop offset=".49" stopColor="#fdfefe" />
+              <stop offset=".78" stopColor="#eaf4ff" />
+              <stop offset=".93" stopColor="#bad3ed" />
+              <stop offset="1" stopColor="#edfaff" />
+            </radialGradient>
+            <radialGradient id={`${uid}-rim`}>
+              <stop offset=".78" stopColor="#fff" stopOpacity="0" />
+              <stop offset=".96" stopColor="#edf7ff" stopOpacity=".31" />
+              <stop offset="1" stopColor="#fff" stopOpacity=".93" />
+            </radialGradient>
+            <radialGradient id={`${uid}-aura`}>
+              <stop offset=".57" stopColor="#d9f3ff" stopOpacity=".43" />
+              <stop offset=".72" stopColor="#93c4ff" stopOpacity=".14" />
+              <stop offset="1" stopColor="#7daaff" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id={`${uid}-depth`}>
+              <stop stopColor="#16517a" />
+              <stop offset=".65" stopColor="#0f284c" />
+              <stop offset="1" stopColor="#061122" stopOpacity="0" />
+            </radialGradient>
+            <clipPath id={`${uid}-surface`}>
+              <circle r={radius} />
+            </clipPath>
+          </defs>
+          <circle
+            r="195"
+            fill={`url(#${uid}-depth)`}
+            opacity={(1 - white) * (1 - field)}
+          />
+          <g opacity={white}>
+            <circle r={radius * 1.62} fill={`url(#${uid}-aura)`} />
+            <circle r={radius} fill={`url(#${uid}-pearl)`} />
+          </g>
+          <g clipPath={`url(#${uid}-surface)`} opacity={1 - field}>
+            <g transform={`scale(1 ${height}) rotate(${tilt})`} fill="none">
+              {[-1, 1].map((side) => (
+                <g
+                  key={side}
+                  transform={`scale(${side} 1)`}
+                  stroke={side < 0 ? '#008dbd' : '#ef5364'}
+                >
+                  {waves.map(({ crest, glint, opacity }, i) => (
+                    <g key={i} opacity={opacity}>
+                      <path d={crest} strokeWidth="6" strokeOpacity=".13" />
+                      <path d={crest} strokeWidth="2.8" strokeOpacity=".31" />
+                      <path d={crest} strokeWidth="1.32" strokeOpacity=".93" />
+                      <path
+                        d={glint}
+                        stroke="#fff"
+                        strokeWidth=".98"
+                        strokeOpacity=".95"
+                      />
+                    </g>
+                  ))}
+                  <circle cx={offset} r="4" strokeWidth="2.7" opacity=".24" />
+                  <circle cx={offset} r="1.8" strokeWidth="1.6" fill="#fff" />
+                </g>
+              ))}
             </g>
           </g>
-        );
-      })}
-    </g>
+          <circle
+            r={radius}
+            fill={`url(#${uid}-rim)`}
+            stroke="white"
+            opacity={white}
+          />
+        </g>
+      )}
+      {field > 0 && (
+        <g opacity={field}>
+          <WaveField t={t} uid={uid} />
+        </g>
+      )}
+    </>
   );
 }
 
 function WaveField({ t, uid }: Scene) {
-  if (t <= 0.06) return null;
-  const split = ease(0.4, 0.9, t);
-  const offset = 43 * split - 21 * ease(1, 1.34, t);
-  const reach = 140 * ease(0.06, 0.61, t);
-  const spread = 6.1;
+  const offset = 43 - 21 * ease(1, 1.34, t);
   const phase = (t * 10) % 1;
   // Concentric wavefronts are foreshortened by the same projection.
   // Their common crests lie on the perpendicular bisector.
-  const radii = Array.from({ length: 22 }, (_, i) => (i + phase) * spread);
+  const radii = Array.from(
+    { length: 22 },
+    (_, i) => (i + phase) * fieldSpacing,
+  );
   return (
-    <g transform="translate(180 98)" opacity={ease(0.06, 0.26, t)}>
+    <g transform="translate(180 98)">
       {[-1, 1].map((side) => {
         const color = side < 0 ? cyan : coral;
         return (
-          <g
-            key={side}
-            transform={`translate(${side * offset} 0)`}
-            opacity={side < 0 ? 1 : split}
-          >
+          <g key={side} transform={`translate(${side * offset} 0)`}>
             <Light uid={uid} color={color} radius={36} />
             {radii.map((r, i) => (
               <ellipse
@@ -114,7 +153,7 @@ function WaveField({ t, uid }: Scene) {
                 opacity={
                   ease(0, 10, r) *
                   (1 - ease(94, 133, r)) *
-                  (1 - ease(reach - 13, reach, r)) *
+                  (1 - ease(127, 140, r)) *
                   (0.65 + 0.23 * Math.cos(r * 0.19 - t * 11))
                 }
               />
@@ -123,7 +162,7 @@ function WaveField({ t, uid }: Scene) {
           </g>
         );
       })}
-      <g opacity={split * 0.92}>
+      <g opacity=".92">
         {radii.map((r, i) => {
           if (r <= offset) return null;
           const h = 0.64 * Math.sqrt(r * r - offset * offset);
@@ -426,10 +465,7 @@ export function OriginBuild({ level, t, uid }: Scene & { level: number }) {
         </radialGradient>
       </defs>
       {level === 0 ? (
-        <>
-          <Core t={t} uid={uid} />
-          <WaveField t={t} uid={uid} />
-        </>
+        <Core t={t} uid={uid} />
       ) : level === 1 ? (
         <Generations t={t} uid={uid} />
       ) : (

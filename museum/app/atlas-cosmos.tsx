@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { coreRadius } from '../lib/atlas-surface';
 import {
   filamentPoint,
   webEdges,
@@ -224,7 +225,9 @@ const knots = webParticles.filter((_, i) => i % 5 === 0);
 const localGroup = webNodes.reduce((best, p) => (best[2] > p[2] ? best : p));
 function camera(s: number) {
   const radius =
-    196 + 540 * (1 - ease(-0.37, -0.015, s)) - 112 * ease(0.04, 0.34, s);
+    196 +
+    540 * (1 - ease(-0.37, -0.015, s)) -
+    (196 - coreRadius) * ease(0.04, 0.34, s);
   const turnAngle = 0.48 * s;
   const c = cos(turnAngle),
     d = sin(turnAngle);
@@ -453,10 +456,7 @@ function CosmicCycle({
   // of individual white-hole flashes or a front sweeping over the surface.
   const release = t >= 0.85;
   return (
-    <g
-      opacity={1 - ease(0.35, 1, returnProgress)}
-      transform={`scale(${1 - 0.5 * returnProgress})`}
-    >
+    <g opacity={1 - ease(0.35, 1, returnProgress)}>
       <circle
         r={view.radius}
         stroke="#acdcff"
@@ -491,9 +491,8 @@ export function CosmicBuild({
   uid,
   core,
 }: Scene & { level: number; core?: ReactNode }) {
-  // The white sphere appears everywhere at once. Hold it, then match its
-  // 84-unit radius to the 42-unit opening core. The camera transition
-  // belongs to the tour, not to the proposed white-hole event.
+  // Hold the white sphere at the opening radius while the ripples emerge.
+  // Only the continuous tour dissolves into the opening illustration.
   const returnProgress = core ? ease(0.901, 1, t) : 0;
   if (returnProgress === 1) return core;
   return (
