@@ -73,6 +73,21 @@ Use `python scripts/bhsm_state.py` for a list of sections. In particular, `bound
 
 The preferred research branch starts with local formation and continues evolving the same state. Include the shared background and all contributing regions when testing a localized realization. Use the other preparations as controls and preserve the limits on absolute units, interacting states, photon normalization and metric response.
 
+## Continue with the coupled spatial fields
+
+The [coupled study](BHSM_COUPLED.md) starts from `aad0a86e`. It reuses four [pinned inputs](../scripts/bhsm_coupled.py) and writes a [separate result](../artifacts/systems/coupled.json). Its main calculation evolves the parent field from the current, the shared mass background and the two lengths that respond to their total stress. The local Maxwell and spatial radiation comparisons have distinct preparations.
+
+```sh
+python scripts/bhsm_coupled.py --check
+python scripts/bhsm_coupled.py --section comparison
+python scripts/bhsm_coupled.py --section parent
+python -m pytest -q tests/test_systems_axis_gravity.py tests/test_systems_round_stress.py tests/test_systems_parent_enclosure.py tests/test_systems_hopf_radiation.py tests/test_systems_parent_launch.py tests/test_systems_coupled.py tests/test_systems_cone_series.py tests/test_systems_retarded_caps.py tests/test_systems_coupled_variation.py tests/test_systems_cap_dynamics.py
+```
+
+Use `--section local` for the aligned Maxwell mode and `--section radiation` for the spatial flux test. The sections `enclosures`, `junction`, `gravity` and `stress` give the associated checks. Run `--write` only when replacing the coupled record after reviewing the assumptions. The calculation reads the saved path and state and never restarts the archived trajectory.
+
+Continue by deriving the joint gauge and metric source law across the parent. Check the [two normal forces](retarded_caps.md#working-backward), pressure and energy against the same preparation. Keep track of whether the particle is distributed in the parent or concentrated on a shared trace. The current test uses the second case. The intrinsic tube is a diagnostic surface. A material envelope still needs its own spatial state and motion law.
+
 ## Pick up any question
 
 ```sh

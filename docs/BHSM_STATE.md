@@ -104,6 +104,8 @@ There is a concrete limit. In a control with fractional occupations, assuming pu
 
 ## What BHSM must supply next
 
+The [coupled follow-up](BHSM_COUPLED.md) tests items 2 and 3 together under explicit field and gravity assumptions. The physical source and boundary laws below remain open.
+
 1. Derive which occupied state and reference the formation and enclosure dynamics prepare, and how their spin and phase change with the environment. The [available class of states](../theory/ae31_c2_fermion_hadamard_state_class.md) allows more than one choice. The sign test gives a way to distinguish them.
 2. Use the responding background and the simultaneous inventories to calculate the spatial gauge and Higgs response with the actual enclosure motion. Retain both the supporting field and the deficit in the reference. Check the local balances, normalized charge and transverse vertex.
 3. Supply the remaining stress and field equations and check their combined conservation before inferring a gravitational field. A localized enclosure requires its own surface terms. A mode covering the closed round slice cannot silently become a confined object.
