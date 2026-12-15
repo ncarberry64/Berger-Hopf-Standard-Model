@@ -13,6 +13,7 @@ export const slides = [
   ['science-test', 'Comparisons'],
   ['research-exhibit', 'CMS & research'],
   ['details', 'Evidence & predictive tests'],
+  ['falsifiability', 'What would prove BHSM wrong?'],
   ['creator', 'Scientific record'],
   ['big-questions', 'Big Questions'],
   ['museum-exit', 'Sources & links'],

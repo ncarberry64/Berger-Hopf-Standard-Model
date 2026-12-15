@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = "https://www.scottbuckley.com.au/library/"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 BITRATES_KBPS = {}
-RETRIEVAL_DATES = {"solace": "2026-10-23", "catalyst": "2026-11-28"}
+RETRIEVAL_DATES = {"solace": "2026-10-23", "catalyst": "2026-11-28", "felicity": "2026-11-28"}
 TRACKS = [
     ("potential", "Catalyst", "catalyst", "2020/06/sb_catalyst.mp3"),
     ("bhsm-lifecycle", "Helios", "helios", "2020/05/sb_helios.mp3"),
@@ -37,6 +37,7 @@ TRACKS = [
     ("science-test", "Horizons", "horizons", "2020/02/sb_horizons.mp3"),
     ("research-exhibit", "Into The Unknown", "into-the-unknown", "2022/06/IntoTheUnknown.mp3"),
     ("details", "Beyond These Walls", "beyond-these-walls", "2021/05/sb_beyondthesewalls.mp3"),
+    ("falsifiability", "Felicity", "felicity", "2021/03/sb_felicity.mp3"),
     ("creator", "Ascension", "ascension", "2019/02/sb_ascension.mp3"),
     ("big-questions", "Age of Wonder", "age-of-wonder", "2022/03/AgeOfWonder.mp3"),
     ("museum-exit", "Aphelion", "aphelion", "2026/04/Aphelion.mp3"),

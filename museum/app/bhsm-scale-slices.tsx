@@ -10,17 +10,23 @@ import {
   type CSSProperties,
 } from 'react';
 import { AtlasTour } from './atlas-tour';
+import { AtlasHypersphere } from './atlas-hypersphere';
+import { slides } from '../lib/museum-slides.mjs';
+import { deeper, pathNotes } from '../lib/atlas-links';
+import { cinemaEvent } from '../lib/cinema';
 import { startAtlasTour, type AtlasTourSession } from '../lib/atlas-tour';
 import {
   ChargeConnections,
   CoreConnection,
+  EnergyConnections,
+  Pulse,
   SharedCoreCloseup,
 } from './atlas-connections';
 import { VirtualFieldBand, VirtualFieldCloseup } from './atlas-virtual';
 import { PlasmaCloseup } from './atlas-plasma';
 import { AtlasFilm, AtlasNotes } from './atlas-film';
 import { atlasFilms } from '../lib/atlas-motion';
-import { ZoomIn, X, Play } from 'lucide-react';
+import { ZoomIn, X, Play, Pause, Orbit, Clapperboard } from 'lucide-react';
 import {
   ClusterCollision,
   MolecularProcesses,
@@ -430,7 +436,13 @@ function MolecularMirrorPair({ sideShown = 0 }: { sideShown?: number }) {
   );
 }
 
-function FamilyConnections({ showLines }: { showLines: boolean }) {
+function FamilyConnections({
+  showLines,
+  animate,
+}: {
+  showLines: boolean;
+  animate: boolean;
+}) {
   return (
     <g className="scale-family-connections">
       <g opacity={showLines ? 1 : 0}>
@@ -446,6 +458,7 @@ function FamilyConnections({ showLines }: { showLines: boolean }) {
                 strokeWidth="2.5"
                 strokeDasharray="5 4"
               />
+              {animate && <Pulse path={path} color={family.color} to={0.45} />}
               <circle
                 cx={family.x}
                 cy="519"
@@ -511,6 +524,24 @@ function FamilyConnections({ showLines }: { showLines: boolean }) {
           stroke="#71e5eb"
         />
         <circle cx="240" cy="349" r="3" fill="#71e5eb" />
+        {animate && (
+          <>
+            <Pulse
+              path="M150 405 C150 376 240 385 240 349"
+              color="#71e5eb"
+              from={0.5}
+              to={0.77}
+            />
+            {[165, 315].map((x) => (
+              <Pulse
+                key={x}
+                path={`M240 335 C240 310 ${x} 315 ${x} 286`}
+                color="#fff"
+                from={0.78}
+              />
+            ))}
+          </>
+        )}
         <text x="178" y="373" className="scale-ordinary-constituents">
           u, d, e
         </text>
@@ -588,6 +619,7 @@ const pathFilters = [
   ['families', 'Family paths'],
   ['charge', 'Electric charge'],
   ['holes', 'Black holes'],
+  ['energy', 'Energy'],
 ] as const;
 
 type PathFilter = (typeof pathFilters)[number][0];
@@ -595,17 +627,29 @@ type PathFilter = (typeof pathFilters)[number][0];
 function ScaleSculpture({
   selected,
   threads,
+  paused,
 }: {
   selected: number;
   threads: PathFilter;
+  paused: boolean;
 }) {
   const uid = useId().replace(/:/g, '');
+  const art = useRef<SVGSVGElement>(null);
+  useLayoutEffect(() => {
+    const svg = art.current;
+    if (!svg || threads === 'all') return;
+    if (paused) svg.pauseAnimations();
+    else svg.unpauseAnimations();
+  }, [paused, threads]);
+  const showEnergy = threads === 'all' || threads === 'energy';
   const showCharge = threads === 'all' || threads === 'charge';
   const showHoles = threads === 'all' || threads === 'holes';
   const showFamilies = threads === 'all' || threads === 'families';
   const description = [
     'Nine slices from the proposed hypersphere core to the cosmos.',
     'Gold flecks on the modes slice illustrate the BHSM virtual particle field.',
+    showEnergy &&
+      'White diamonds mark examples of energy transfer across the scales.',
     showFamilies &&
       'Three family paths reach the Standard Model. Only the first continues into ordinary atoms.',
     showCharge &&
@@ -619,6 +663,7 @@ function ScaleSculpture({
   return (
     <svg
       className="scale-sculpture"
+      ref={art}
       viewBox={`20 ${topY - pitch / 2} 440 ${pitch * layers.length}`}
       aria-labelledby={`${uid}-title`}
       aria-describedby={`${uid}-description`}
@@ -680,9 +725,13 @@ function ScaleSculpture({
           </g>
         );
       })}
-      <FamilyConnections showLines={showFamilies} />
-      {showCharge && <ChargeConnections />}
-      {showHoles && <CoreConnection />}
+      <FamilyConnections
+        showLines={showFamilies}
+        animate={threads === 'families'}
+      />
+      {showCharge && <ChargeConnections animate={threads === 'charge'} />}
+      {showHoles && <CoreConnection animate={threads === 'holes'} />}
+      {showEnergy && <EnergyConnections animate={threads === 'energy'} />}
     </svg>
   );
 }
@@ -1018,6 +1067,25 @@ function ExploreSlice({ level, open }: { level: number; open: boolean }) {
           </button>
         ))}
       </div>
+      <nav className="atlas-deeper" aria-label="Explore deeper">
+        <strong>Explore deeper</strong>
+        {deeper[level].map((id) => {
+          const index = slides.findIndex(([key]) => key === id);
+          return (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey)
+                  e.currentTarget.closest('dialog')?.close();
+              }}
+            >
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              {slides[index][1]} →
+            </a>
+          );
+        })}
+      </nav>
       <div className="scale-layer-detail">
         <p className="scale-layer-status">{layer.category}</p>
         <p>{layer.description}</p>
@@ -1059,6 +1127,9 @@ export function BHSMScaleSlices() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(2);
   const [threads, setThreads] = useState<PathFilter>('all');
+  const [paused, setPaused] = useState(true);
+  const [rotating, setRotating] = useState(false);
+  const projection = useRef<HTMLDialogElement>(null);
   const [shareStatus, setShareStatus] = useState('');
   const [fallbackLink, setFallbackLink] = useState('');
   const layer = layers[selected];
@@ -1068,6 +1139,12 @@ export function BHSMScaleSlices() {
   const [tour, setTour] = useState<AtlasTourSession | null>(null);
   const [tourError, setTourError] = useState(false);
   useEffect(() => () => tour?.close(), [tour]);
+  function zoom(index: number) {
+    projection.current?.close();
+    setSelected(index);
+    setOpen(true);
+    dialog.current?.showModal();
+  }
   function playAll() {
     const session = startAtlasTour(window, () => theater.current?.close());
     setTourError(!session);
@@ -1101,7 +1178,7 @@ export function BHSMScaleSlices() {
       <div className="scale-section-heading">
         <div>
           <h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>
-          <p>Watch all nine slices with music or tap one to explore.</p>
+          <p>Follow nine slices from the core to the cosmos and back.</p>
         </div>
         <div className="atlas-actions">
           <button
@@ -1115,11 +1192,56 @@ export function BHSMScaleSlices() {
             <Play aria-hidden="true" size={16} fill="currentColor" />
             Play All
           </button>
+          <button
+            type="button"
+            className="atlas-mode"
+            aria-haspopup="dialog"
+            aria-controls="atlas-projection"
+            onClick={() => {
+              setRotating(true);
+              projection.current?.showModal();
+            }}
+          >
+            <Orbit size={17} aria-hidden="true" />
+            3D view
+          </button>
+          <button
+            type="button"
+            className="atlas-mode"
+            aria-haspopup="dialog"
+            aria-controls="museum-cinema"
+            onClick={() => window.dispatchEvent(new Event(cinemaEvent))}
+          >
+            <Clapperboard size={17} aria-hidden="true" />
+            Cinema
+          </button>
           <a className="scale-exhibits" href="#bhsm-lifecycle">
             Exhibits →
           </a>
         </div>
       </div>
+      <dialog
+        ref={projection}
+        id="atlas-projection"
+        className="atlas-dialog atlas-projection"
+        aria-labelledby="projection-title"
+        onClose={() => setRotating(false)}
+        onKeyDown={(event) => event.stopPropagation()}
+      >
+        <div className="atlas-dialog-layout">
+          <header>
+            <h2 id="projection-title">Explore the hypersphere</h2>
+            <button
+              type="button"
+              aria-label="Close 3D view"
+              onClick={() => projection.current?.close()}
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+          </header>
+          {rotating && <AtlasHypersphere layers={layers} onSlice={zoom} />}
+        </div>
+      </dialog>
       {tourError && (
         <output>
           The soundtrack is loading. Press Play All again in a moment.
@@ -1159,14 +1281,38 @@ export function BHSMScaleSlices() {
               type="button"
               data-path={value}
               aria-pressed={threads === value}
-              onClick={() => setThreads(value)}
+              onClick={() => {
+                setThreads(value);
+                setPaused(
+                  window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                );
+              }}
             >
               {label}
             </button>
           ))}
         </div>
+        <div className="atlas-path-note">
+          <span aria-live="polite">{pathNotes[threads]}</span>
+          {threads !== 'all' && (
+            <button
+              type="button"
+              onClick={() => setPaused(!paused)}
+              aria-label={
+                paused ? 'Play path animation' : 'Pause path animation'
+              }
+            >
+              {paused ? <Play size={18} /> : <Pause size={18} />}
+            </button>
+          )}
+        </div>
         <div className="scale-atlas-layout">
-          <ScaleSculpture selected={selected} threads={threads} />
+          <ScaleSculpture
+            key={threads}
+            selected={selected}
+            threads={threads}
+            paused={paused || open || rotating || !!tour}
+          />
           <ol className="scale-layer-list" reversed>
             {[...layers].reverse().map((item, i) => {
               const index = layers.length - 1 - i;
@@ -1182,11 +1328,7 @@ export function BHSMScaleSlices() {
                     aria-controls="scale-layer-detail"
                     data-slice={index + 1}
                     data-selected={selected === index}
-                    onClick={() => {
-                      setSelected(index);
-                      setOpen(true);
-                      dialog.current?.showModal();
-                    }}
+                    onClick={() => zoom(index)}
                   >
                     <span className="scale-layer-number">
                       {String(index + 1).padStart(2, '0')}
@@ -1207,7 +1349,8 @@ export function BHSMScaleSlices() {
           all black holes connect to one hypersphere core.{' '}
           <strong className="charge-key">Dotted line (±)</strong> · Both signs
           of electric charge share one path. The family paths trace three
-          particle generations. Only the first continues into ordinary atoms.
+          particle generations. Only the first continues into ordinary atoms.{' '}
+          <strong>White diamonds</strong> mark examples of energy transfer.
         </figcaption>
       </figure>
       <dialog

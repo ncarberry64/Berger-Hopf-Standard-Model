@@ -21,6 +21,9 @@ import './bhsm-scale-slices.css';
 import './atlas-tour.css';
 import './museum-visitor-guide.css';
 import './museum-evidence-guide.css';
+import './atlas-hypersphere.css';
+import './bhsm-falsifiability.css';
+import './museum-cinema.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

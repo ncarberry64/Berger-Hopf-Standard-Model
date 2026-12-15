@@ -54,6 +54,36 @@
   height: 100%;
   display: block;
 }
+.atlas-cinema {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: radial-gradient(ellipse at center, #12263b, #030b16 75%);
+}
+.atlas-cinema > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.atlas-cinema > p {
+  align-self: center;
+  place-content: center;
+  margin: 0 auto;
+  padding: 0.4rem 0;
+  width: min(94%, 78ch);
+  min-height: 3.8em;
+  color: #e7f1fb;
+  font-size: clamp(0.88rem, 1.6vw, 1.14rem);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+.atlas-cinema > p strong {
+  color: #8fe5ec;
+}
 .tour-caption {
   margin: 0 auto;
   display: grid;
@@ -73,6 +103,17 @@
   padding: 0;
   flex: none;
   background: transparent;
+}
+.tour-screen header .tour-loop {
+  gap: 0.44rem;
+  padding: 0 0.85rem;
+  border-radius: 99px;
+  font-size: 0.82rem;
+}
+.tour-loop[aria-pressed='true'] {
+  background: #12363f;
+  border-color: #5496a0;
+  color: #9df1f5;
 }
 .tour-transport .tour-play {
   border-color: var(--slice-color);
@@ -145,8 +186,15 @@
     font-size: 0.69rem;
   }
   .tour-credit,
+  .tour-loop span,
   .tour-next {
     display: none;
+  }
+  .tour-screen header .tour-loop {
+    padding: 0;
+  }
+  .atlas-cinema > p {
+    min-height: 6.2em;
   }
   .tour-caption {
     width: calc(100% - 1.6rem);

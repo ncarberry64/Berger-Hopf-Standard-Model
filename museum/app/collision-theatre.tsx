@@ -23,7 +23,13 @@ type CMSVector = FourVector & {
   phi: number;
 };
 
-export function CollisionTheatre({ motion }: { motion: boolean }) {
+export function CollisionTheatre({
+  motion,
+  cinema = false,
+}: {
+  motion: boolean;
+  cinema?: boolean;
+}) {
   const [cms, setCms] = useState<CMSVector[]>([]),
     [failed, setFailed] = useState(false);
   const [baseIndex, setIndex] = useState(0),
@@ -298,9 +304,11 @@ export function CollisionTheatre({ motion }: { motion: boolean }) {
                 textAnchor="middle"
                 fontSize="18"
               >
-                {playing && motion
-                  ? 'Click to pause and inspect this collision'
-                  : 'Paused · click to continue'}
+                {cinema
+                  ? 'Collision theatre'
+                  : playing && motion
+                    ? 'Click to pause and inspect this collision'
+                    : 'Paused · click to continue'}
               </text>
             </svg>
           </button>

@@ -68,6 +68,13 @@ export function startAtlasTour(target: EventTarget, dismiss: () => void) {
   if (!request.detail.source) return null;
   const { audio, player } = request.detail.source;
   const initialVolume = audio.volume;
+  // Play All is an explicit gesture, even with reduced motion. In that
+  // setting, require a separate opt-in before starting another pass.
+  let looping = !(
+    'matchMedia' in target &&
+    typeof target.matchMedia === 'function' &&
+    target.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   let closed = false;
   let revision = 0;
   let failed = false;
@@ -119,14 +126,17 @@ export function startAtlasTour(target: EventTarget, dismiss: () => void) {
   function seek(to: number) {
     if (!ownsAudio()) return;
     time = Math.min(tourEnd, Math.max(0, to));
-    if (time === tourEnd) pause();
+    if (time === tourEnd) {
+      if (looping && !audio.paused && !failed && !audio.error) time = 0;
+      else pause();
+    }
     // Mobile media can report HAVE_NOTHING until the first play request.
     pendingSeek = time;
     if (audio.readyState > 0) {
       audio.currentTime = time;
       pendingSeek = undefined;
     }
-    if (time === tourEnd) resetVolume();
+    if (time === 0 || time === tourEnd) resetVolume();
   }
   function sample() {
     if (ownsAudio()) {
@@ -139,8 +149,9 @@ export function startAtlasTour(target: EventTarget, dismiss: () => void) {
       ) {
         time = Math.max(0, Math.min(tourEnd, audio.currentTime));
         if (time === tourEnd) {
-          pause();
-          resetVolume();
+          // Seek on the already-playing element. Calling play() again at
+          // the seam can open a gesture prompt on mobile.
+          seek(tourEnd);
         } else if (time > tourEnd - 3.5) {
           fading = true;
           audio.volume =
@@ -153,6 +164,7 @@ export function startAtlasTour(target: EventTarget, dismiss: () => void) {
     const waiting = playing && (audio.seeking || audio.readyState < 3);
     return {
       ...tourFrame(time),
+      looping,
       ended,
       playing,
       waiting,
@@ -179,6 +191,9 @@ export function startAtlasTour(target: EventTarget, dismiss: () => void) {
     pause,
     play: () => run(time >= tourEnd || failed || Boolean(audio.error)),
     replay: () => run(true),
+    toggleLoop: () => {
+      if (ownsAudio()) looping = !looping;
+    },
     toggleMute: () => {
       if (ownsAudio()) audio.muted = !audio.muted;
     },

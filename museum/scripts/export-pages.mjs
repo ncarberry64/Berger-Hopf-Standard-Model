@@ -67,6 +67,8 @@ function atlasPaths(markup) {
     throw new Error(
       'The modes slice is missing the BHSM virtual particle field.',
     );
+  if (!markup.includes('data-atlas-path="energy"'))
+    throw new Error('The atlas must show the energy transfer examples.');
   return { charge, core };
 }
 
@@ -177,6 +179,9 @@ try {
     'id="bhsm-scale-map"',
     'aria-label="Play All"',
     'id="scale-atlas-tour"',
+    'id="atlas-projection"',
+    'aria-controls="museum-cinema"',
+    'aria-label="Explore deeper"',
     'hydrogen plasma',
     '<h1 id="bhsm-scale-title">BHSM Scale Atlas</h1>',
     'class="scale-sculpture"',
@@ -252,6 +257,15 @@ try {
     }
   }
   const narration = resolve(pagesRoot, 'learn/narration');
+  const cinema = resolve(pagesRoot, 'learn/cinema');
+  const { clips } = JSON.parse(
+    await readFile(resolve(cinema, 'credits.json'), 'utf8'),
+  );
+  for (const clip of clips) {
+    const bytes = await readFile(resolve(cinema, clip.file));
+    if (createHash('sha256').update(bytes).digest('hex') !== clip.sha256)
+      throw new Error('Cinema voice recording mismatch: ' + clip.file);
+  }
   const { tracks } = JSON.parse(
     await readFile(resolve(narration, 'credits.json'), 'utf8'),
   );

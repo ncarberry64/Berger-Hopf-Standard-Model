@@ -90,6 +90,13 @@ export const reviewEntries = {
       'BHSM seeks testable predictions from independently specified dynamics, physical normalization and observable calculations.',
     question: null,
   },
+  falsifiability: {
+    classification: 'Conditional claim · proposed rejection tests',
+    statement:
+      'A mode below the proposed spectral bound would contradict that bound. Two independent survey tests could rule out a shared state or a single response channel in the specified cosmological model. Calibration remains open.',
+    question:
+      'Which assumption would fail in each case, and what would you have to measure before reaching that conclusion?',
+  },
   creator: {
     classification: 'Open scientific record',
     statement:

@@ -1,5 +1,27 @@
 # Museum content update log
 
+## Atlas paths, a rotating hypersphere and Museum Cinema — 14 December 2026
+
+Play All returns from the cosmic web through the proposed common core. The
+white sphere resolves into the opening frame. One pass takes 2 minutes 19
+seconds. Looping starts enabled unless the visitor prefers reduced motion.
+Each slice links to two exhibits. The family, charge, black hole and energy
+paths animate individually. White diamonds mark separate examples of energy
+transfer. They do not imply a globally conserved energy for the universe.
+
+The 3D view uses a projection of linked Hopf fibers with a separate control
+for the nine illustrative layers. Exhibit 14, “What would prove BHSM wrong?”,
+lets visitors change hypothetical outcomes for three limited claims.
+Scott Buckley’s “Felicity” accompanies the exhibit. The scientific record,
+Big Questions and Sources & links move to exhibits 15, 16 and 17.
+
+Cinema plays one narrated pass through the atlas and highlights from every
+other exhibit in about 9 minutes 52 seconds. Each chapter uses an excerpt
+of its exhibit music from the beginning, with fades and reduced volume
+during speech. The 48 synthetic Andrew narration clips are bundled in
+public/learn/cinema. Their captions and cue times are in lib/cinema-script.json.
+The music and narration controls work independently.
+
 ## Shared core, charge and virtual particles — 14 December 2026
 
 In the atlas and poster, three black holes illustrate the BHSM proposal

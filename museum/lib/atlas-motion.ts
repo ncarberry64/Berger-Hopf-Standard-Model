@@ -175,6 +175,14 @@ export function filmCaption(level: number, fraction: number) {
   return cues.findLast(([at]) => at <= fraction)![1];
 }
 
+// Only the complete atlas pans back to the opening illustration. The
+// standalone cosmic film holds the white sphere for inspection.
+export function tourCaption(level: number, fraction: number) {
+  return level === 8 && fraction >= 0.845
+    ? 'The white sphere marks balance in BHSM. The tour returns to the core.'
+    : filmCaption(level, fraction);
+}
+
 export function ramp(t: number, from: number, to: number) {
   return Math.max(0, Math.min(1, (t - from) / (to - from)));
 }
