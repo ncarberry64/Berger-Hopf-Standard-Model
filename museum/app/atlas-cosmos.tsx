@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   filamentPoint,
   webEdges,
@@ -360,6 +361,10 @@ function SharedCore({ t, uid, view }: Scene & { view: View }) {
   const concentration = ease(0.28, 0.49, t);
   const evaporation = ease(0.66, 0.85, t);
   const link = ease(0.39, 0.625, t);
+  // A reading cue on the gold line, not a particle entering the core.
+  // Use the same path for both strokes so the glint follows the rotation.
+  const highlight = t < 0.625 ? link : ease(0.625, 0.8, t);
+  const strength = sin(Math.PI * highlight);
   const r = 10 * concentration * (1 - evaporation);
   return (
     <g opacity={concentration}>
@@ -368,13 +373,13 @@ function SharedCore({ t, uid, view }: Scene & { view: View }) {
         const curve = `M${x} ${y} Q${x * 0.6 - y * 0.44} ${y * 0.6 + x * 0.44} 0 0`;
         return (
           <g key={index}>
-            <g opacity={1 - evaporation} fill="none">
+            <g opacity={1 - ease(0.75, 0.85, t)} fill="none">
               <path
                 d={curve}
                 pathLength={1}
-                stroke="#d0b7ff"
+                stroke="#ff9944"
                 strokeOpacity=".28"
-                strokeWidth="3"
+                strokeWidth="4"
                 strokeDasharray={`${link} 1`}
               />
               <path
@@ -384,6 +389,17 @@ function SharedCore({ t, uid, view }: Scene & { view: View }) {
                 strokeWidth="1.2"
                 strokeDasharray={`${link} 1`}
               />
+              {strength > 0.001 && (
+                <path
+                  d={curve}
+                  pathLength={1}
+                  stroke="#fffce8"
+                  strokeWidth={1.3 + 1.6 * strength}
+                  strokeOpacity={strength}
+                  strokeDasharray=".07 1"
+                  strokeDashoffset={0.07 - highlight}
+                />
+              )}
             </g>
             <g transform={`translate(${x} ${y}) rotate(${i * 28 - 30})`}>
               <circle
@@ -427,13 +443,20 @@ function SharedCore({ t, uid, view }: Scene & { view: View }) {
     </g>
   );
 }
-function CosmicCycle({ t, uid }: Scene) {
+function CosmicCycle({
+  t,
+  uid,
+  returnProgress,
+}: Scene & { returnProgress: number }) {
   const view = camera(t);
   // The proposed endpoint is one instantaneous global change, never a set
   // of individual white-hole flashes or a front sweeping over the surface.
   const release = t >= 0.85;
   return (
-    <g>
+    <g
+      opacity={1 - ease(0.35, 1, returnProgress)}
+      transform={`scale(${1 - 0.5 * returnProgress})`}
+    >
       <circle
         r={view.radius}
         stroke="#acdcff"
@@ -462,37 +485,52 @@ function CosmicCycle({ t, uid }: Scene) {
   );
 }
 
-export function CosmicBuild({ level, t, uid }: Scene & { level: number }) {
+export function CosmicBuild({
+  level,
+  t,
+  uid,
+  core,
+}: Scene & { level: number; core?: ReactNode }) {
+  // The white sphere appears everywhere at once. Hold it, then match its
+  // 84-unit radius to the 42-unit opening core. The camera transition
+  // belongs to the tour, not to the proposed white-hole event.
+  const returnProgress = core ? ease(0.901, 1, t) : 0;
+  if (returnProgress === 1) return core;
   return (
-    <g transform="translate(180 98)" strokeLinecap="round">
-      <defs>
-        <Light id={`${uid}-warm`} color="#ffa253" />
-        <Light id={`${uid}-cool`} color="#829cff" />
-        <Light id={`${uid}-white`} color="#ffffff" />
-        <radialGradient id={`${uid}-shell`}>
-          <stop stopColor="#080c1d" />
-          <stop offset=".8" stopColor="#17223c" />
-          <stop offset="1" stopColor="#476890" />
-        </radialGradient>
-        <radialGradient id={`${uid}-sphere`} cx=".39" cy=".32" r=".71">
-          <stop stopColor="#ffffff" />
-          <stop offset=".66" stopColor="#ffffff" />
-          <stop offset=".95" stopColor="#d1e6ff" />
-          <stop offset="1" stopColor="#f3fcff" />
-        </radialGradient>
-      </defs>
-      <path
-        d={sky}
-        fill="none"
-        stroke="#c5d5fe"
-        strokeWidth=".84"
-        opacity=".53"
-      />
-      {level === 7 ? (
-        <Worlds t={t} uid={uid} />
-      ) : (
-        <CosmicCycle t={t} uid={uid} />
+    <>
+      {returnProgress > 0 && (
+        <g opacity={ease(0, 0.49, returnProgress)}>{core}</g>
       )}
-    </g>
+      <g transform="translate(180 98)" strokeLinecap="round">
+        <defs>
+          <Light id={`${uid}-warm`} color="#ffa253" />
+          <Light id={`${uid}-cool`} color="#829cff" />
+          <Light id={`${uid}-white`} color="#ffffff" />
+          <radialGradient id={`${uid}-shell`}>
+            <stop stopColor="#080c1d" />
+            <stop offset=".8" stopColor="#17223c" />
+            <stop offset="1" stopColor="#476890" />
+          </radialGradient>
+          <radialGradient id={`${uid}-sphere`} cx=".39" cy=".32" r=".71">
+            <stop stopColor="#ffffff" />
+            <stop offset=".66" stopColor="#ffffff" />
+            <stop offset=".95" stopColor="#d1e6ff" />
+            <stop offset="1" stopColor="#f3fcff" />
+          </radialGradient>
+        </defs>
+        <path
+          d={sky}
+          fill="none"
+          stroke="#c5d5fe"
+          strokeWidth=".84"
+          opacity={0.53 * (1 - returnProgress)}
+        />
+        {level === 7 ? (
+          <Worlds t={t} uid={uid} />
+        ) : (
+          <CosmicCycle t={t} uid={uid} returnProgress={returnProgress} />
+        )}
+      </g>
+    </>
   );
 }

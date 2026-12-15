@@ -2,6 +2,7 @@
 
 import { Music2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import type { CinemaDock } from '../lib/cinema';
 import { exhibitSoundtracks } from '../lib/exhibit-soundtracks.mjs';
 import { followExhibit } from '../lib/exhibit-navigation';
 import { createExhibitSoundtrack } from '../lib/exhibit-soundtrack';
@@ -9,7 +10,11 @@ import { manageSoundtrackSession } from '../lib/soundtrack-session';
 import { offerAtlasSoundtrack } from '../lib/atlas-tour';
 import { coordinateMuseumAudio } from '../lib/museum-audio-coordination';
 
-export function MuseumSoundtrack() {
+export function MuseumSoundtrack({
+  onDock,
+}: {
+  onDock: (source: CinemaDock | null) => void;
+}) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const controller = useRef<ReturnType<typeof createExhibitSoundtrack> | null>(
     null,
@@ -38,6 +43,7 @@ export function MuseumSoundtrack() {
       onNeedGesture: () => {},
     });
     controller.current = player;
+    onDock({ audio, player });
     player.select(exhibitSoundtracks[0].source);
     const stopAudioCoordination = coordinateMuseumAudio({
       target: window,
@@ -84,8 +90,9 @@ export function MuseumSoundtrack() {
       player.dispose();
       stopSession();
       controller.current = null;
+      onDock(null);
     };
-  }, []);
+  }, [onDock]);
 
   function togglePlayback() {
     const player = controller.current;

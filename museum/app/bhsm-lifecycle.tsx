@@ -93,7 +93,7 @@ function Organization({ scale, x, y, size = 1, phase }: { scale: number; x: numb
   );
 }
 
-function LifecycleScene({ stage, scale, time, progress }: { stage: number; scale: number; time: number; progress: number }) {
+export function LifecycleScene({ stage, scale, time, progress }: { stage: number; scale: number; time: number; progress: number }) {
   const pulse = Math.sin(time * 1.5);
   const wave = Array.from({ length: 100 }, (_, i) => `${i ? 'L' : 'M'}${35 + i * 2.2},${155 + Math.sin(i * .2 - time * 2) * Math.exp(-(((i - 50) / 31) ** 2)) * 22}`).join(' ');
   const decay = stage === 3;

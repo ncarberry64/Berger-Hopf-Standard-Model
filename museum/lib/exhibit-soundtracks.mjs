@@ -209,6 +209,22 @@ export const exhibitSoundtracks = [
     "originalSha256": "a862ae87b926cbf0ef40f8535acad3174f5eec10658893312452c815dcf61866"
   },
   {
+    "slideId": "falsifiability",
+    "title": "Felicity",
+    "artist": "Scott Buckley",
+    "source": "./audio/scott-buckley-felicity.mp3",
+    "creditUrl": "https://www.scottbuckley.com.au/library/felicity/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "license": "CC BY 4.0",
+    "originalUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2021/03/sb_felicity.mp3",
+    "retrievedOn": "2026-11-28",
+    "changes": "Transcoded to 160 kbps stereo MP3 at 44.1 kHz; composition unedited.",
+    "durationSeconds": 210.625,
+    "bytes": 4213204,
+    "sha256": "c8171723dfd67069578fb1ac07013fdc742ab8ee6bb3e6f0f6ec9c25f5b43a1c",
+    "originalSha256": "054dcaafd60653b9b562941c478f762ace27d7620e11f1b83f95271756aedb4a"
+  },
+  {
     "slideId": "creator",
     "title": "Ascension",
     "artist": "Scott Buckley",

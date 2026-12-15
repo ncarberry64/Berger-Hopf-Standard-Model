@@ -159,7 +159,7 @@ test('manual pause and mute survive navigation and session suspension', async ()
   s.player.dispose();
 });
 
-test('all sixteen exhibit selections retain playback and use their own recording', async () => {
+test('all exhibit selections retain playback and use their own recording', async () => {
   const s = setup();
   const target = new EventTarget();
   // A direct link can arrive before the soundtrack mounts.

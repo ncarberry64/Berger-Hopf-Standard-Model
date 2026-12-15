@@ -27,6 +27,7 @@ import { EXHIBIT_START_EVENT } from '../lib/exhibit-navigation';
 import { BergerHopf } from './berger-hopf';
 import { AIAccess } from './ai-access';
 import { BigQuestions } from './big-questions';
+import { BhsmFalsifiability } from './bhsm-falsifiability';
 import { BlackholeTracker } from './blackhole-tracker';
 import { BHSMLifecycle } from './bhsm-lifecycle';
 import { freshShareURL } from '../lib/social-preview.mjs';
@@ -307,6 +308,11 @@ export default function Home() {
             <h2 id="details-title">What makes it predictive?</h2>
           </div>
           <ExhibitStatement id="details" />
+          <div className="creator-links">
+            <a href="#falsifiability">
+              Try three ways a BHSM claim could fail →
+            </a>
+          </div>
           <p className="method-intro">
             A shared geometric description could connect questions about
             particles and the cosmos. Predictive power comes when independently
@@ -388,6 +394,9 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <ExhibitRestartBoundary slideId="falsifiability">
+          <BhsmFalsifiability />
+        </ExhibitRestartBoundary>
         <section
           id="creator"
           className="creator-alcove"

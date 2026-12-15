@@ -14,7 +14,95 @@ const chargeLine =
     )
     .join('');
 
-export function ChargeConnections() {
+// Time is a fraction of a single guided reading of the diagram.
+export function Pulse({
+  path,
+  color,
+  from = 0,
+  to = 1,
+  reverse = false,
+}: {
+  path: string;
+  color: string;
+  from?: number;
+  to?: number;
+  reverse?: boolean;
+}) {
+  const keys = [0, from, to, 1].filter(
+    (n, i, times) => i === 0 || n !== times[i - 1],
+  );
+  return (
+    <g className="atlas-pulse" aria-hidden="true" opacity="0">
+      <animateMotion
+        path={path}
+        dur="6s"
+        repeatCount="indefinite"
+        calcMode="linear"
+        keyTimes={keys.join(';')}
+        keyPoints={keys
+          .map((k) => Number(reverse ? k <= from : k >= to))
+          .join(';')}
+      />
+      <animate
+        attributeName="opacity"
+        dur="6s"
+        repeatCount="indefinite"
+        keyTimes={[...new Set([0, from, from + 0.018, to - 0.018, to, 1])].join(
+          ';',
+        )}
+        values={[
+          ...(from > 0 ? [0] : []),
+          0,
+          1,
+          1,
+          0,
+          ...(to < 1 ? [0] : []),
+        ].join(';')}
+      />
+      <circle r="13" fill={color} opacity=".15" />
+      <circle r="8" fill={color} opacity=".5" />
+      <circle r="4.5" stroke={color} strokeWidth="1.8" fill="white" />
+    </g>
+  );
+}
+
+// A reading guide to examples of energy transfer, not a physical trajectory.
+const energyLine = 'M112 519 Q52 519 52 466 V-8 Q52 -53 115 -53';
+export function EnergyConnections({ animate }: { animate: boolean }) {
+  return (
+    <g data-atlas-path="energy">
+      <path d={energyLine} fill="none" stroke="#07121e" strokeWidth="4" />
+      <path
+        d={energyLine}
+        fill="none"
+        stroke="#f5faff"
+        strokeWidth="1.7"
+        strokeDasharray="9 3 2 3"
+      />
+      {[
+        [112, 519],
+        [52, 434],
+        [52, 349],
+        [52, 264],
+        [52, 179],
+        [52, 94],
+        [52, 9],
+        [115, -53],
+      ].map(([x, y]) => (
+        <path
+          key={y}
+          d="M0 -6 L5 0 0 6 -5 0Z"
+          transform={`translate(${x} ${y})`}
+          fill="#e9f6ff"
+          stroke="#0d2338"
+        />
+      ))}
+      {animate && <Pulse path={energyLine} color="#e7f6ff" />}
+    </g>
+  );
+}
+
+export function ChargeConnections({ animate }: { animate: boolean }) {
   return (
     <g data-atlas-path="charge">
       <path
@@ -47,6 +135,7 @@ export function ChargeConnections() {
           <circle cx={x - 17} cy="448" r="7" stroke="#79bfff" />
         </g>
       ))}
+      {animate && <Pulse path={chargeLine} color={charge} reverse />}
     </g>
   );
 }
@@ -107,13 +196,18 @@ function BlackHole({
 const coreLine =
   'M404 -52 C415 -34 415 -16 415 12 V514 C415 586 349 604 240 604';
 
-export function CoreConnection() {
+const inlets = [
+  'M194 -92 C236 -129 375 -110 404 -52',
+  'M239 -66 C282 -39 370 -67 404 -52',
+  'M309 -82 Q375 -90 404 -52',
+];
+export function CoreConnection({ animate }: { animate: boolean }) {
   return (
     <g data-atlas-path="shared-core">
       <g fill="none" stroke={gold} strokeWidth="1.7" strokeLinecap="round">
-        <path d="M194 -92 C236 -129 375 -110 404 -52" />
-        <path d="M239 -66 C282 -39 370 -67 404 -52" />
-        <path d="M309 -82 Q375 -90 404 -52" />
+        {inlets.map((d) => (
+          <path key={d} d={d} />
+        ))}
         <path d={coreLine} stroke="#09111b" strokeWidth="5.5" />
         <path data-to-core="" d={coreLine} strokeWidth="2.5" />
       </g>
@@ -125,6 +219,14 @@ export function CoreConnection() {
         <path d="M271 598 l-14 6 14 6 -3 -6 Z" />
         <circle cx="240" cy="604" r="6" stroke="#fff5d6" strokeWidth="1.6" />
       </g>
+      {animate && (
+        <>
+          {inlets.map((d) => (
+            <Pulse key={d} path={d} color={gold} to={0.24} />
+          ))}
+          <Pulse path={coreLine} color={gold} from={0.24} />
+        </>
+      )}
       <BlackHole x={194} y={-92} tilt={-18} scale={0.78} />
       <BlackHole x={239} y={-66} tilt={15} scale={0.89} />
       <BlackHole x={309} y={-82} tilt={-12} scale={1.15} />

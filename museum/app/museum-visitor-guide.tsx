@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { tourEvent } from '../lib/atlas-tour';
+import { cinemaEvent } from '../lib/cinema';
 import { followExhibit } from '../lib/exhibit-navigation';
 import {
   maleEnglishNarrationVoices,
@@ -243,12 +244,14 @@ export function MuseumVisitorGuide() {
         stopNarration('Narration stopped for the animated atlas tour.');
     };
     window.addEventListener(tourEvent, stopForAtlas);
+    window.addEventListener(cinemaEvent, stopForAtlas);
     window.addEventListener('blur', stopWhenBlurred);
     document.addEventListener('visibilitychange', stopWhenHidden);
     return () => {
       // React may clear the ref before passive unmount cleanup runs.
       audio?.pause();
       window.removeEventListener(tourEvent, stopForAtlas);
+      window.removeEventListener(cinemaEvent, stopForAtlas);
       window.removeEventListener('blur', stopWhenBlurred);
       document.removeEventListener('visibilitychange', stopWhenHidden);
       if (voiceAvailable)

@@ -58,7 +58,8 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
     const scene = ref.current;
     if (!running || !scene) return;
     let visible = false;
-    const slideId = scene.closest(slideSelector)?.id;
+    const film = scene.closest<HTMLElement>('[data-film-id]');
+    const slideId = film?.dataset.filmId ?? scene.closest(slideSelector)?.id;
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible =
@@ -78,8 +79,9 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
     const animate = (now: number) => {
       request = window.requestAnimationFrame(animate);
       const active =
+        !!film ||
         scene.closest('.museum-deck')?.getAttribute('data-active-slide') ===
-        slideId;
+          slideId;
       if (!visible || document.hidden || !active) {
         clock.suspend();
         sequence?.suspend();
@@ -102,10 +104,10 @@ export function useSceneClock<T extends HTMLElement = HTMLDivElement>(
           requested: audio?.dataset.playbackRequested === 'true',
           ready: Boolean(
             audio &&
-              audio.dataset.exhibitMusic === slideId &&
-              !audio.paused &&
-              audio.readyState >= 3 &&
-              !audio.seeking,
+            audio.dataset.exhibitMusic === slideId &&
+            !audio.paused &&
+            audio.readyState >= 3 &&
+            !audio.seeking,
           ),
         })
       ) {

@@ -16,6 +16,8 @@ import {
   restartExhibit,
 } from '../lib/exhibit-navigation';
 import { MuseumSoundtrack } from './museum-soundtrack';
+import { MuseumCinema } from './museum-cinema';
+import type { CinemaDock } from '../lib/cinema';
 import { ExhibitRestarts } from './exhibit-restart';
 const aliases: Record<string, string> = {
   top: 'potential',
@@ -41,6 +43,12 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
     null,
   );
   const [active, setActive] = useState(0);
+  const dock = useRef<CinemaDock | null>(null);
+  const onDock = useCallback((source: CinemaDock | null) => {
+    dock.current = source;
+  }, []);
+  const [cinema, setCinema] = useState(false);
+  const restoreFocus = useRef(false);
   const [restarts, setRestarts] = useState<Record<string, number>>({});
   const sizeTrack = useCallback(() => {
     const element = track.current;
@@ -92,6 +100,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    if (cinema) return;
     const element = track.current;
     if (!element) return;
     let focusFrame = 0;
@@ -249,10 +258,18 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
       element.removeEventListener('scrollend', settled);
     };
     // A restarted exhibit has new DOM nodes: attach the size observer again.
-  }, [go, sizeTrack, revealInDocument, restarts]);
+  }, [go, sizeTrack, revealInDocument, restarts, cinema]);
 
   useLayoutEffect(() => {
+    if (cinema) return;
     sizeTrack();
+    if (restoreFocus.current) {
+      restoreFocus.current = false;
+      go(activeIndex.current, false);
+      document
+        .querySelector<HTMLButtonElement>('[aria-controls="museum-cinema"]')
+        ?.focus({ preventScroll: true });
+    }
     const bar = numberLinks.current;
     const selected = bar?.querySelector<HTMLElement>('a[aria-current]');
     if (bar && selected) {
@@ -291,7 +308,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
         target.focus({ preventScroll: true });
       }
     }
-  }, [active, restarts, sizeTrack, revealInDocument]);
+  }, [active, restarts, sizeTrack, revealInDocument, cinema, go]);
 
   function visit(index: number) {
     if (index < 0 || index >= slides.length) return;
@@ -357,7 +374,7 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
             </a>
           ))}
         </nav>
-        <MuseumSoundtrack />
+        <MuseumSoundtrack onDock={onDock} />
         <div className="deck-progress" aria-hidden="true">
           <i style={{ width: `${((active + 1) / slides.length) * 100}%` }} />
         </div>
@@ -384,10 +401,27 @@ export function MuseumDeck({ children }: { children: ReactNode }) {
         }}
       >
         <ExhibitRestarts.Provider value={restarts}>
-          {children}
+          {!cinema && children}
         </ExhibitRestarts.Provider>
       </section>
       {/* oxlint-enable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
+      <MuseumCinema
+        dock={dock}
+        onActive={setCinema}
+        onExit={(exhibit) => {
+          restoreFocus.current = !exhibit;
+          setCinema(false);
+          if (exhibit) {
+            const next = slides.findIndex(([id]) => id === exhibit);
+            activeIndex.current = next;
+            setActive(next);
+            fragmentAfterRestart.current = { id: exhibit, slideId: exhibit };
+            history.replaceState(null, '', '#' + exhibit);
+            restartExhibit(window, exhibit);
+            requestAnimationFrame(() => go(next, false));
+          }
+        }}
+      />
       <span className="sr-only" aria-live="polite">
         {slides[active][1]}, exhibit {active + 1} of {slides.length}
       </span>

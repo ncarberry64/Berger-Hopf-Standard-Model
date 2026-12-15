@@ -65,7 +65,7 @@ const topics = {
     keywords:
       'welcome BHSM scale atlas nine slices Play All Catalyst plasma ionization free electrons zoom animation pause replay timeline thermodynamics water evaporation condensation inertia impulse momentum clusters molecules hypersphere core excitations fields moiré modes standard model three generations electric charge dotted line black holes shared core gold line virtual particles periodic table atoms molecules handedness planets stars cosmic structure narrated tour poster classroom guide evidence',
     summary:
-      'Read the BHSM Scale Atlas from the bottom up. The proposed core and excitation modes sit below the Standard Model. Above the particle slice, explore atoms and molecules, two views of molecular behavior, planets and stars, and cosmic structure. Play All starts at the core and runs through all nine slices in about 2 minutes 19 seconds, synchronized to Catalyst. Pause, replay, jump to a slice or drag the timeline to move the music and pictures together. Tap a single slice to explore it independently. With reduced motion, press Play animation. Slice 02 illustrates the virtual particle field in the BHSM proposal. The marks are conceptual. In slice 05, compare neutral water vapor with a separate sample of hydrogen plasma containing positive ions and free electrons. In slice 06, follow nine water molecules as vapor cools and condenses. Compare liquid water, evaporation and vapor using the buttons. In slice 07, the same approach plays twice. Compare a rebound with a collision in which five water molecules stay together. The last slice returns to the proposed BHSM core. Previous and Next within the close-up change slices without leaving the exhibit. Family paths separate three fermion generations at the particle slice. The first generation supplies ordinary atomic matter. The split at molecules shows mirror-image arrangements. Choose Electric charge to follow both signs along the single dotted line marked ±. It skips neutral particles. Choose Black holes to trace the gold line from the cosmic slice to the one hypersphere core that BHSM proposes for all black holes. All paths restores the full diagram. A three-stop narrated tour, printable atlas, classroom guide and evidence desk accompany the chart.',
+      'Read the BHSM Scale Atlas from the bottom up. The proposed core and excitation modes sit below the Standard Model. Above the particle slice, explore atoms and molecules, two views of molecular behavior, planets and stars, and cosmic structure. Play All starts at the core and runs through all nine slices in about 2 minutes 19 seconds, synchronized to Catalyst. The final white sphere returns to the opening core. Toggle Loop for a single pass. The 3D view rotates the projected Hopf fibers and separates the nine slices. Each close-up offers two Explore deeper links. Select Energy to trace examples of local energy transfer. Cinema plays all 17 chapters with music, captions and optional recorded narration. Tap a single slice to explore it independently. With reduced motion, press Play animation. Slice 02 illustrates the virtual particle field in the BHSM proposal. The marks are conceptual. In slice 05, compare neutral water vapor with a separate sample of hydrogen plasma containing positive ions and free electrons. In slice 06, follow nine water molecules as vapor cools and condenses. Compare liquid water, evaporation and vapor using the buttons. In slice 07, the same approach plays twice. Compare a rebound with a collision in which five water molecules stay together. The last slice returns to the proposed BHSM core. Previous and Next within the close-up change slices without leaving the exhibit. Family paths separate three fermion generations at the particle slice. The first generation supplies ordinary atomic matter. The split at molecules shows mirror-image arrangements. Choose Electric charge to follow both signs along the single dotted line marked ±. It skips neutral particles. Choose Black holes to trace the gold line from the cosmic slice to the one hypersphere core that BHSM proposes for all black holes. All paths restores the full diagram. A three-stop narrated tour, printable atlas, classroom guide and evidence desk accompany the chart.',
     scope:
       'BHSM proposes both the shared core of black holes and the link from the core to particle modes. The gold line gives no route through spacetime. The virtual particle illustration supplies no direct detections or measured trajectories. The atlas places the established Standard Model in that context without deriving it. Slice spacing represents neither distance nor elapsed time. Thermodynamics and inertia apply across scales. Inertia governs the response to an impulse. Intermolecular attraction and energy transfer can allow clustering. The simplified collision illustrates momentum conservation.',
     sources: [
@@ -314,6 +314,26 @@ const topics = {
         'Institutional reproduction guide',
         'docs/INSTITUTIONAL_START.md',
       ),
+    ],
+  },
+  falsifiability: {
+    keywords:
+      'falsifiability rejection refutation failure bound spectral gap signal sightline calibration held out null',
+    summary:
+      'Move a hypothetical result across a boundary to explore the spectral bound, the common cosmological state and the one-channel hypothesis.',
+    scope:
+      'The dial shows hypothetical results. A failure tests the named claim under its stated assumptions. The cosmology thresholds still need calibration.',
+    sources: [
+      source(
+        'Two tests for the cosmic response',
+        'research/cosmology-two-gate-protocol.json',
+      ),
+      source(
+        'Calibration and survey prerequisites',
+        'research/cosmology-test-prerequisites.md',
+      ),
+      source('Sightline results', 'research/sn-sightline-report.md'),
+      repoSource('BHSM gate ledger', 'theory/gate_ledger.md'),
     ],
   },
   creator: {

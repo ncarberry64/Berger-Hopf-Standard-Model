@@ -51,7 +51,7 @@ const scenes = [
 ];
 const views: View[] = ['Tour', 'Edge-on', 'Overhead'];
 
-function Galaxy({ seconds, view }: { seconds: number; view: View }) {
+export function Galaxy({ seconds, view }: { seconds: number; view: View }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const draw = useRef<() => void>(() => {});
   const frame = useRef({ seconds, view });

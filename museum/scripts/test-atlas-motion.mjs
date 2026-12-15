@@ -9,7 +9,12 @@ import {
   tourEnd,
 } from '../lib/atlas-tour.ts';
 import { announceExhibit } from '../lib/exhibit-navigation.ts';
-import { atlasFilms, encounter, filmCaption } from '../lib/atlas-motion.ts';
+import {
+  atlasFilms,
+  encounter,
+  filmCaption,
+  tourCaption,
+} from '../lib/atlas-motion.ts';
 import {
   cluster,
   coolingSample,
@@ -17,7 +22,7 @@ import {
   neighbors,
 } from '../lib/atlas-water.ts';
 
-test('Play All covers all nine slices exactly once and ends on the cosmic frame', () => {
+test('A pass covers nine slices and returns from the cosmic frame to the opening core', () => {
   assert.equal(sliceStarts.length, atlasFilms.length);
   for (const [level, start] of sliceStarts.entries()) {
     const next = sliceStarts[level + 1] ?? tourEnd;
@@ -41,10 +46,16 @@ test('Play All covers all nine slices exactly once and ends on the cosmic frame'
     filmCaption(8, 0.5),
     /every black hole connects to the same hypersphere core/,
   );
+  assert.equal(tourCaption(8, 0.5), filmCaption(8, 0.5));
+  assert.match(tourCaption(8, 0.86), /white sphere/);
+  assert.match(tourCaption(8, 1), /tour returns to the core/);
 });
 
-function openTour() {
+function openTour(reducedMotion = false) {
   const target = new EventTarget();
+  target.matchMedia = (query) => ({
+    matches: reducedMotion && query === '(prefers-reduced-motion: reduce)',
+  });
   const audio = {
     dataset: { exhibitMusic: 'potential' },
     paused: true,
@@ -109,8 +120,53 @@ test('Catalyst drives the whole tour through audio stalls, seeks, mute, pause an
   assert.equal(audio.paused, true);
 });
 
-test('early seeks wait for metadata and the tour fades and stops once at the last frame', () => {
+test('the tour wraps at the music cue without pausing the mobile audio element or starting a second player', () => {
   const { audio, calls, tour } = openTour();
+  assert.equal(tour.sample().looping, true);
+  for (let pass = 0; pass < 3; pass++) {
+    audio.currentTime = tourEnd - 1;
+    assert.equal(tour.sample().level, 8);
+    assert.ok(audio.volume < 0.7 && audio.volume > 0);
+    audio.currentTime = tourEnd + 0.015;
+    const start = tour.sample();
+    assert.equal(start.level, 0);
+    assert.equal(start.t, 0);
+    assert.equal(start.playing, true);
+    assert.equal(start.ended, false);
+    assert.equal(audio.currentTime, 0);
+    assert.equal(audio.volume, 0.7);
+    assert.equal(audio.muted, true);
+  }
+  assert.deepEqual(calls, ['restart']);
+  tour.toggleLoop();
+  assert.equal(tour.sample().looping, false);
+  audio.currentTime = tourEnd + 0.01;
+  assert.equal(tour.sample().ended, true);
+  assert.deepEqual(calls, ['restart', 'pause']);
+  tour.close();
+});
+
+test('a paused end-frame inspection does not auto-play, and visitors can replay or jump back', () => {
+  const { audio, tour } = openTour();
+  tour.pause();
+  tour.seek(tourEnd);
+  assert.equal(tour.sample().ended, true);
+  assert.equal(tour.sample().playing, false);
+  tour.play();
+  assert.equal(tour.sample().level, 0);
+  tour.seek(tourEnd - 1);
+  tour.jump(-1);
+  assert.equal(tour.sample().level, 7);
+  assert.equal(audio.volume, 0.7);
+  tour.jump(1);
+  tour.jump(1);
+  assert.equal(tour.sample().level, 0);
+  tour.close();
+});
+
+test('reduced motion defaults to one pass, with early seeks, fade and replay available', () => {
+  const { audio, calls, tour } = openTour(true);
+  assert.equal(tour.sample().looping, false);
   audio.readyState = 0;
   tour.seek(68);
   assert.equal(audio.currentTime, 0);
@@ -128,6 +184,9 @@ test('early seeks wait for metadata and the tour fades and stops once at the las
   tour.play();
   assert.equal(tour.sample().time, 0);
   assert.equal(audio.paused, false);
+  tour.toggleLoop();
+  audio.currentTime = tourEnd;
+  assert.equal(tour.sample().level, 0);
   tour.close();
 });
 
