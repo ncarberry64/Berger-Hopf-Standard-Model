@@ -34,8 +34,8 @@ Generated from the [research record](../data/bhsm_system.json) by `python script
 
 Receives from [Common origin and renewal](#cycle).
 
-- [Aether, surface and topography](#surface) ← mode correspondence
-- [Common origin and renewal](#cycle) ← shared endpoint hypothesis
+- To [Aether, surface and topography](#surface) · mode correspondence
+- To [Common origin and renewal](#cycle) · shared endpoint hypothesis
 
 <a id="surface"></a>
 
@@ -53,9 +53,9 @@ Receives from [Common origin and renewal](#cycle).
 
 Receives from [Common core](#core), [Formation, response and return](#event), [Matter and geometry](#stress), [Closed surface, structure and expansion](#cosmos), [Common origin and renewal](#cycle).
 
-- [Berger and Hopf geometry](#geometry) ← metric and support
-- [Envelopment and encapsulation](#envelope) ← ambient field
-- [Closed surface, structure and expansion](#cosmos) ← volume and clock
+- To [Berger and Hopf geometry](#geometry) · metric and support
+- To [Envelopment and encapsulation](#envelope) · ambient field
+- To [Closed surface, structure and expansion](#cosmos) · volume and clock
 
 <a id="geometry"></a>
 
@@ -73,9 +73,9 @@ Receives from [Common core](#core), [Formation, response and return](#event), [M
 
 Receives from [Aether, surface and topography](#surface).
 
-- [Shared action and constraints](#action) ← spectral domain
-- [Generations, flavor and thresholds](#families) ← mode costs
-- [Excitations and signals](#waves) ← admissible harmonics
+- To [Shared action and constraints](#action) · spectral domain
+- To [Generations, flavor and thresholds](#families) · mode costs
+- To [Excitations and signals](#waves) · admissible harmonics
 
 <a id="action"></a>
 
@@ -93,10 +93,10 @@ Receives from [Aether, surface and topography](#surface).
 
 Receives from [Berger and Hopf geometry](#geometry), [Prediction and verification](#research).
 
-- [Formation, response and return](#event) ← coupled variational blocks
-- [Gauge fields, chirality and charge](#fields) ← field content
-- [Matter and geometry](#stress) ← metric derivative
-- [Units, Higgs and normalization](#scale) ← scale convention
+- To [Formation, response and return](#event) · coupled variational blocks
+- To [Gauge fields, chirality and charge](#fields) · field content
+- To [Matter and geometry](#stress) · metric derivative
+- To [Units, Higgs and normalization](#scale) · scale convention
 
 <a id="waves"></a>
 
@@ -114,9 +114,9 @@ Receives from [Berger and Hopf geometry](#geometry), [Prediction and verificatio
 
 Receives from [Berger and Hopf geometry](#geometry).
 
-- [Envelopment and encapsulation](#envelope) ← incident modes and flux
-- [Observation, coherence and inference](#measurement) ← phase and coherence
-- [Light, galaxies and apparent missing mass](#optics) ← propagating probe
+- To [Envelopment and encapsulation](#envelope) · incident modes and flux
+- To [Observation, coherence and inference](#measurement) · phase and coherence
+- To [Light, galaxies and apparent missing mass](#optics) · propagating probe
 
 <a id="envelope"></a>
 
@@ -134,10 +134,10 @@ Receives from [Berger and Hopf geometry](#geometry).
 
 Receives from [Aether, surface and topography](#surface), [Excitations and signals](#waves).
 
-- [Formation, response and return](#event) ← interface and moving trace
-- [Generations, flavor and thresholds](#families) ← preserved labels
-- [Persistence, loss and new states](#stability) ← allowed escape channels
-- [Motion of the whole configuration](#inertia) ← displaced environment
+- To [Formation, response and return](#event) · interface and moving trace
+- To [Generations, flavor and thresholds](#families) · preserved labels
+- To [Persistence, loss and new states](#stability) · allowed escape channels
+- To [Motion of the whole configuration](#inertia) · displaced environment
 
 <a id="event"></a>
 
@@ -155,10 +155,10 @@ Receives from [Aether, surface and topography](#surface), [Excitations and signa
 
 Receives from [Shared action and constraints](#action), [Envelopment and encapsulation](#envelope), [Persistence, loss and new states](#stability), [Forces, collisions and external states](#scattering).
 
-- [Aether, surface and topography](#surface) ← returned stress and boundary data
-- [Quantum state and readout](#state) ← causal domain
-- [Persistence, loss and new states](#stability) ← successor states
-- [Common origin and renewal](#cycle) ← accounted exchange
+- To [Aether, surface and topography](#surface) · returned stress and boundary data
+- To [Quantum state and readout](#state) · causal domain
+- To [Persistence, loss and new states](#stability) · successor states
+- To [Common origin and renewal](#cycle) · accounted exchange
 
 <a id="state"></a>
 
@@ -176,10 +176,10 @@ Receives from [Shared action and constraints](#action), [Envelopment and encapsu
 
 Receives from [Formation, response and return](#event).
 
-- [Charged lepton masses](#charged) ← fermion covariance
-- [Neutrino propagation](#neutral) ← propagating state
-- [Observation, coherence and inference](#measurement) ← state preparation
-- [Forces, collisions and external states](#scattering) ← external legs
+- To [Charged lepton masses](#charged) · fermion covariance
+- To [Neutrino propagation](#neutral) · propagating state
+- To [Observation, coherence and inference](#measurement) · state preparation
+- To [Forces, collisions and external states](#scattering) · external legs
 
 <a id="fields"></a>
 
@@ -197,11 +197,11 @@ Receives from [Formation, response and return](#event).
 
 Receives from [Shared action and constraints](#action).
 
-- [Generations, flavor and thresholds](#families) ← representation projectors
-- [Quarks, color and bound states](#strong) ← color generator
-- [Electron capture](#capture) ← charged current
-- [Magnetic moments](#magnetic) ← electromagnetic current
-- [Elements and ions](#atoms) ← additive charge
+- To [Generations, flavor and thresholds](#families) · representation projectors
+- To [Quarks, color and bound states](#strong) · color generator
+- To [Electron capture](#capture) · charged current
+- To [Magnetic moments](#magnetic) · electromagnetic current
+- To [Elements and ions](#atoms) · additive charge
 
 <a id="families"></a>
 
@@ -219,10 +219,10 @@ Receives from [Shared action and constraints](#action).
 
 Receives from [Berger and Hopf geometry](#geometry), [Envelopment and encapsulation](#envelope), [Gauge fields, chirality and charge](#fields).
 
-- [Charged lepton masses](#charged) ← intrinsic lepton couplings
-- [Quarks, color and bound states](#strong) ← up and down projectors
-- [Neutrino propagation](#neutral) ← neutral mode conversion
-- [Persistence, loss and new states](#stability) ← spectral complement
+- To [Charged lepton masses](#charged) · intrinsic lepton couplings
+- To [Quarks, color and bound states](#strong) · up and down projectors
+- To [Neutrino propagation](#neutral) · neutral mode conversion
+- To [Persistence, loss and new states](#stability) · spectral complement
 
 <a id="scale"></a>
 
@@ -240,10 +240,10 @@ Receives from [Berger and Hopf geometry](#geometry), [Envelopment and encapsulat
 
 Receives from [Shared action and constraints](#action).
 
-- [Charged lepton masses](#charged) ← residues and mass units
-- [Magnetic moments](#magnetic) ← normalized photon
-- [Forces, collisions and external states](#scattering) ← interaction strengths
-- [Motion of the whole configuration](#inertia) ← energy units
+- To [Charged lepton masses](#charged) · residues and mass units
+- To [Magnetic moments](#magnetic) · normalized photon
+- To [Forces, collisions and external states](#scattering) · interaction strengths
+- To [Motion of the whole configuration](#inertia) · energy units
 
 <a id="charged"></a>
 
@@ -261,10 +261,10 @@ Receives from [Shared action and constraints](#action).
 
 Receives from [Quantum state and readout](#state), [Generations, flavor and thresholds](#families), [Units, Higgs and normalization](#scale).
 
-- [Magnetic moments](#magnetic) ← two independent log ratios
-- [Electron capture](#capture) ← electron state
-- [Elements and ions](#atoms) ← lepton mass and current
-- [Forces, collisions and external states](#scattering) ← charged external legs
+- To [Magnetic moments](#magnetic) · two independent log ratios
+- To [Electron capture](#capture) · electron state
+- To [Elements and ions](#atoms) · lepton mass and current
+- To [Forces, collisions and external states](#scattering) · charged external legs
 
 <a id="magnetic"></a>
 
@@ -282,8 +282,8 @@ Receives from [Quantum state and readout](#state), [Generations, flavor and thre
 
 Receives from [Gauge fields, chirality and charge](#fields), [Units, Higgs and normalization](#scale), [Charged lepton masses](#charged).
 
-- [Observation, coherence and inference](#measurement) ← spin response
-- [Forces, collisions and external states](#scattering) ← vertex consistency
+- To [Observation, coherence and inference](#measurement) · spin response
+- To [Forces, collisions and external states](#scattering) · vertex consistency
 
 <a id="strong"></a>
 
@@ -301,10 +301,10 @@ Receives from [Gauge fields, chirality and charge](#fields), [Units, Higgs and n
 
 Receives from [Gauge fields, chirality and charge](#fields), [Generations, flavor and thresholds](#families).
 
-- [Elements and ions](#atoms) ← nuclear constituents
-- [Electron capture](#capture) ← hadronic current
-- [Forces, collisions and external states](#scattering) ← hadron amplitudes
-- [Matter and geometry](#stress) ← bound-state stress
+- To [Elements and ions](#atoms) · nuclear constituents
+- To [Electron capture](#capture) · hadronic current
+- To [Forces, collisions and external states](#scattering) · hadron amplitudes
+- To [Matter and geometry](#stress) · bound-state stress
 
 <a id="capture"></a>
 
@@ -322,9 +322,9 @@ Receives from [Gauge fields, chirality and charge](#fields), [Generations, flavo
 
 Receives from [Gauge fields, chirality and charge](#fields), [Charged lepton masses](#charged), [Quarks, color and bound states](#strong), [Elements and ions](#atoms).
 
-- [Neutrino propagation](#neutral) ← prepared flavor
-- [Persistence, loss and new states](#stability) ← daughter inventory
-- [Thermodynamics and phase change](#thermal) ← escaping energy
+- To [Neutrino propagation](#neutral) · prepared flavor
+- To [Persistence, loss and new states](#stability) · daughter inventory
+- To [Thermodynamics and phase change](#thermal) · escaping energy
 
 <a id="neutral"></a>
 
@@ -342,8 +342,8 @@ Receives from [Gauge fields, chirality and charge](#fields), [Charged lepton mas
 
 Receives from [Quantum state and readout](#state), [Generations, flavor and thresholds](#families), [Electron capture](#capture).
 
-- [Observation, coherence and inference](#measurement) ← flavor probabilities
-- [Planets, stars and compact objects](#stars) ← neutrino losses
+- To [Observation, coherence and inference](#measurement) · flavor probabilities
+- To [Planets, stars and compact objects](#stars) · neutrino losses
 
 <a id="stability"></a>
 
@@ -361,9 +361,9 @@ Receives from [Quantum state and readout](#state), [Generations, flavor and thre
 
 Receives from [Envelopment and encapsulation](#envelope), [Formation, response and return](#event), [Generations, flavor and thresholds](#families), [Electron capture](#capture).
 
-- [Formation, response and return](#event) ← subsequent event data
-- [Forces, collisions and external states](#scattering) ← widths and daughters
-- [Thermodynamics and phase change](#thermal) ← released energy
+- To [Formation, response and return](#event) · subsequent event data
+- To [Forces, collisions and external states](#scattering) · widths and daughters
+- To [Thermodynamics and phase change](#thermal) · released energy
 
 <a id="scattering"></a>
 
@@ -381,8 +381,8 @@ Receives from [Envelopment and encapsulation](#envelope), [Formation, response a
 
 Receives from [Quantum state and readout](#state), [Units, Higgs and normalization](#scale), [Charged lepton masses](#charged), [Magnetic moments](#magnetic), [Quarks, color and bound states](#strong), [Persistence, loss and new states](#stability).
 
-- [Observation, coherence and inference](#measurement) ← event distributions
-- [Formation, response and return](#event) ← collision and outgoing channels
+- To [Observation, coherence and inference](#measurement) · event distributions
+- To [Formation, response and return](#event) · collision and outgoing channels
 
 <a id="atoms"></a>
 
@@ -400,9 +400,9 @@ Receives from [Quantum state and readout](#state), [Units, Higgs and normalizati
 
 Receives from [Gauge fields, chirality and charge](#fields), [Charged lepton masses](#charged), [Quarks, color and bound states](#strong).
 
-- [Molecules, shape and handedness](#molecules) ← composition and spectra
-- [Motion of the whole configuration](#inertia) ← binding energy
-- [Electron capture](#capture) ← atomic preparation
+- To [Molecules, shape and handedness](#molecules) · composition and spectra
+- To [Motion of the whole configuration](#inertia) · binding energy
+- To [Electron capture](#capture) · atomic preparation
 
 <a id="molecules"></a>
 
@@ -420,8 +420,8 @@ Receives from [Gauge fields, chirality and charge](#fields), [Charged lepton mas
 
 Receives from [Elements and ions](#atoms).
 
-- [Thermodynamics and phase change](#thermal) ← internal energy and transitions
-- [Matter and geometry](#stress) ← material response
+- To [Thermodynamics and phase change](#thermal) · internal energy and transitions
+- To [Matter and geometry](#stress) · material response
 
 <a id="thermal"></a>
 
@@ -439,9 +439,9 @@ Receives from [Elements and ions](#atoms).
 
 Receives from [Electron capture](#capture), [Persistence, loss and new states](#stability), [Molecules, shape and handedness](#molecules), [Planets, stars and compact objects](#stars).
 
-- [Matter and geometry](#stress) ← pressure and energy
-- [Planets, stars and compact objects](#stars) ← equation of state
-- [Closed surface, structure and expansion](#cosmos) ← mean density evolution
+- To [Matter and geometry](#stress) · pressure and energy
+- To [Planets, stars and compact objects](#stars) · equation of state
+- To [Closed surface, structure and expansion](#cosmos) · mean density evolution
 
 <a id="inertia"></a>
 
@@ -459,8 +459,8 @@ Receives from [Electron capture](#capture), [Persistence, loss and new states](#
 
 Receives from [Envelopment and encapsulation](#envelope), [Units, Higgs and normalization](#scale), [Elements and ions](#atoms).
 
-- [Matter and geometry](#stress) ← momentum response
-- [Planets, stars and compact objects](#stars) ← Motion of material tracers
+- To [Matter and geometry](#stress) · momentum response
+- To [Planets, stars and compact objects](#stars) · Motion of material tracers
 
 <a id="stress"></a>
 
@@ -478,10 +478,10 @@ Receives from [Envelopment and encapsulation](#envelope), [Units, Higgs and norm
 
 Receives from [Shared action and constraints](#action), [Quarks, color and bound states](#strong), [Molecules, shape and handedness](#molecules), [Thermodynamics and phase change](#thermal), [Motion of the whole configuration](#inertia), [Light, galaxies and apparent missing mass](#optics).
 
-- [Aether, surface and topography](#surface) ← geometric backreaction
-- [Light, galaxies and apparent missing mass](#optics) ← lensing potential
-- [Planets, stars and compact objects](#stars) ← source profile
-- [Closed surface, structure and expansion](#cosmos) ← averaged source
+- To [Aether, surface and topography](#surface) · geometric backreaction
+- To [Light, galaxies and apparent missing mass](#optics) · lensing potential
+- To [Planets, stars and compact objects](#stars) · source profile
+- To [Closed surface, structure and expansion](#cosmos) · averaged source
 
 <a id="stars"></a>
 
@@ -499,9 +499,9 @@ Receives from [Shared action and constraints](#action), [Quarks, color and bound
 
 Receives from [Neutrino propagation](#neutral), [Thermodynamics and phase change](#thermal), [Motion of the whole configuration](#inertia), [Matter and geometry](#stress).
 
-- [Black holes and local return](#holes) ← collapse channels
-- [Light, galaxies and apparent missing mass](#optics) ← ordinary foreground
-- [Thermodynamics and phase change](#thermal) ← returned heat and radiation
+- To [Black holes and local return](#holes) · collapse channels
+- To [Light, galaxies and apparent missing mass](#optics) · ordinary foreground
+- To [Thermodynamics and phase change](#thermal) · returned heat and radiation
 
 <a id="holes"></a>
 
@@ -519,9 +519,9 @@ Receives from [Neutrino propagation](#neutral), [Thermodynamics and phase change
 
 Receives from [Planets, stars and compact objects](#stars).
 
-- [Common origin and renewal](#cycle) ← local return hypothesis
-- [Closed surface, structure and expansion](#cosmos) ← population and release rate
-- [Light, galaxies and apparent missing mass](#optics) ← compact lens population
+- To [Common origin and renewal](#cycle) · local return hypothesis
+- To [Closed surface, structure and expansion](#cosmos) · population and release rate
+- To [Light, galaxies and apparent missing mass](#optics) · compact lens population
 
 <a id="optics"></a>
 
@@ -539,9 +539,9 @@ Receives from [Planets, stars and compact objects](#stars).
 
 Receives from [Excitations and signals](#waves), [Matter and geometry](#stress), [Planets, stars and compact objects](#stars), [Black holes and local return](#holes).
 
-- [Observation, coherence and inference](#measurement) ← image and timing data
-- [Closed surface, structure and expansion](#cosmos) ← distances and structure
-- [Matter and geometry](#stress) ← source consistency test
+- To [Observation, coherence and inference](#measurement) · image and timing data
+- To [Closed surface, structure and expansion](#cosmos) · distances and structure
+- To [Matter and geometry](#stress) · source consistency test
 
 <a id="cosmos"></a>
 
@@ -559,9 +559,9 @@ Receives from [Excitations and signals](#waves), [Matter and geometry](#stress),
 
 Receives from [Aether, surface and topography](#surface), [Thermodynamics and phase change](#thermal), [Matter and geometry](#stress), [Black holes and local return](#holes), [Light, galaxies and apparent missing mass](#optics).
 
-- [Aether, surface and topography](#surface) ← time-dependent geometry
-- [Common origin and renewal](#cycle) ← whole-surface differential
-- [Observation, coherence and inference](#measurement) ← distance and growth comparisons
+- To [Aether, surface and topography](#surface) · time-dependent geometry
+- To [Common origin and renewal](#cycle) · whole-surface differential
+- To [Observation, coherence and inference](#measurement) · distance and growth comparisons
 
 <a id="cycle"></a>
 
@@ -579,8 +579,8 @@ Receives from [Aether, surface and topography](#surface), [Thermodynamics and ph
 
 Receives from [Common core](#core), [Formation, response and return](#event), [Black holes and local return](#holes), [Closed surface, structure and expansion](#cosmos).
 
-- [Common core](#core) ← returned organization
-- [Aether, surface and topography](#surface) ← proposed successor condition
+- To [Common core](#core) · returned organization
+- To [Aether, surface and topography](#surface) · proposed successor condition
 
 <a id="measurement"></a>
 
@@ -598,7 +598,7 @@ Receives from [Common core](#core), [Formation, response and return](#event), [B
 
 Receives from [Excitations and signals](#waves), [Quantum state and readout](#state), [Magnetic moments](#magnetic), [Neutrino propagation](#neutral), [Forces, collisions and external states](#scattering), [Light, galaxies and apparent missing mass](#optics), [Closed surface, structure and expansion](#cosmos).
 
-- [Prediction and verification](#research) ← reported outcomes and errors
+- To [Prediction and verification](#research) · reported outcomes and errors
 
 <a id="research"></a>
 
@@ -616,7 +616,7 @@ Receives from [Excitations and signals](#waves), [Quantum state and readout](#st
 
 Receives from [Observation, coherence and inference](#measurement).
 
-- [Shared action and constraints](#action) ← constraints on revised models
+- To [Shared action and constraints](#action) · constraints on revised models
 
 ## Formal release requirements
 

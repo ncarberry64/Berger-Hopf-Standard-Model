@@ -101,7 +101,7 @@ def document(book, index, obligations):
                       "**Next calculation.** " + t["next"], "", "**Check.** " + t["test"], "",
                       "Receives from " + ", ".join(link(n) for n in t["receives"]) + ".", ""])
         for target, what in t["outputs"].items():
-            lines.append("- " + link(target) + " ← " + what)
+            lines.append("- To " + link(target) + " · " + what)
         lines.append("")
     lines.extend(["## Formal release requirements", "",
                   "These are cross-references to the [existing physical matrix]"

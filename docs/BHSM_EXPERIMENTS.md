@@ -6,7 +6,7 @@ This is a reading of results recorded through 15 December 2026. Dates and italic
 
 ## Can one optical law predict both position and brightness?
 
-**Scored.** Two image regions in the Jackpot lens were tested in the F438W band. Lower \(Q\) means a smaller residual with the shared detector covariance, a fitted nonnegative brightness scale and a background plane. Compare models within a row.
+**Scored.** Two image regions in the Jackpot lens were tested in the F438W band. Lower $Q$ means a smaller residual with the shared detector covariance, a fitted nonnegative brightness scale and a background plane. Compare models within a row.
 
 | Target and primary mask | BHSM | Single NFW | NFW mixture | Plummer |
 |---|---:|---:|---:|---:|

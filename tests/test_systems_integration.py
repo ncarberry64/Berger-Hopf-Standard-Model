@@ -1,7 +1,10 @@
 """The physical map, its limits, negative controls and generated outputs move together."""
 from fractions import Fraction as F
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -28,6 +31,17 @@ def test_map_and_replay_are_in_sync():
     assert result["matter"]["material"]["capture_residual"] == "0"
     assert result["cycle"]["global_release_epoch"] is None
     assert result["gravity"]["physical_prediction"] is False
+
+
+def test_export_for_research_tools_is_utf8_from_outside_checkout(tmp_path):
+    output = subprocess.check_output(
+        [sys.executable, str(ROOT / "scripts" / "bhsm_system.py"), "--json"],
+        cwd=tmp_path,
+        env=dict(os.environ, PYTHONIOENCODING="cp1252"),
+    )
+    book, index, *_ = load(ROOT)
+    expected = dict(book, topics=[detail(book, index, key) for key in index])
+    assert json.loads(output.decode("utf-8")) == expected
 
 
 def test_feedback_and_link_navigation():

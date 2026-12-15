@@ -66,4 +66,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # A Windows pipe may default to a code page that loses mathematical symbols.
+    sys.stdout.reconfigure(encoding="utf-8")
     main()

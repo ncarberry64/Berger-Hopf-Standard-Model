@@ -6,7 +6,15 @@ This is a research baseline for a person or an AI resuming without the original 
 
 ## Reproduce the starting point
 
-From a clean checkout of the milestone, use Python 3.12 and the dependencies in [pyproject.toml](../pyproject.toml). The first command installs the project. All subsequent checks use local files only.
+To replay exactly what was known at this milestone, start in a fresh directory. The tag fixes the revision even after the main branch moves on.
+
+```sh
+git clone --depth 1 --branch bhsm-systems-2026-12-15 https://github.com/ncarberry64/Berger-Hopf-Standard-Model.git bhsm-replay
+cd bhsm-replay
+git rev-parse HEAD
+```
+
+Record the printed commit with the research question. Use Python 3.12 and the dependencies in [pyproject.toml](../pyproject.toml). The first command below installs the project. All subsequent checks use local files only.
 
 ```sh
 python -m pip install -e .
