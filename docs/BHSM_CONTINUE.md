@@ -158,6 +158,17 @@ python -m pytest -q tests/test_systems_knot_overlap.py tests/test_systems_knot_s
 
 The option `--write` replaces only the [spacing record](../artifacts/systems/knot_spacing.json) after two identical builds. For a material test, compare two equal-length bonds in different directions. Use one prescription for the host and the constrained electronic state in both orientations. Derive magnetic response and strain from the same energy and evaluate its stability after allowing the state to relax. Keep the profile width independent of the measured bond length.
 
+## Continue with the magnetic materials and stacked sheets
+
+Use the [materials study](BHSM_MATERIALS.md) after `f29a0352`. The [measurement notes](graphene_registry.md) identify the original workbooks for an optional replay from atom coordinates. By default the replay checks the stored aggregates, the prior study and the numeric comparisons offline.
+
+```sh
+python -B scripts/bhsm_materials.py --check
+python -B -m pytest -q tests/test_systems_graphene_registry.py tests/test_systems_site_exchange.py tests/test_systems_material_strain.py tests/test_systems_dtn_response.py tests/test_systems_titanium_spectrum.py tests/test_systems_spin_spacing.py tests/test_systems_materials.py
+```
+
+Start from the measured map of **both** interfaces. Keep carrier filling and magnetic history fixed across offsets. Reserve one displacement for testing the result. No formal claim changes on the strength of a fitted material coefficient.
+
 ## Pick up any question
 
 ```sh

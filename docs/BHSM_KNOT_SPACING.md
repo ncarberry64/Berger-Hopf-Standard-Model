@@ -8,6 +8,8 @@
 
 This clarifies the [earlier corpus review](BHSM_NORMAN_SCHOOL_FULL_CORPUS_RECONSTRUCTION.md#electron-muon-and-tau). In Project NightCrawler's *A Treatise of Hypothesis*, printed pp. 10–12, the proposal connects an electron's own electromagnetic excitation to the space maintained between resonating charges. Pages 13–14 discuss the surroundings of valence electrons and the gap between magnets. The knot wording above is Norman’s current clarification. The source's proposed resonance mechanism remains a hypothesis.
 
+[Continue with measured materials and stacked carbon sheets](BHSM_MATERIALS.md) for the tests of this profile, site-dependent magnetic coupling and the two-interface displacement calculation.
+
 ## Which spacing?
 
 Three independent lengths can enter one sample.
