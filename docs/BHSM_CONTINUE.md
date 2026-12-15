@@ -119,6 +119,20 @@ python -m pytest -q tests/test_systems_surface_minimum.py tests/test_systems_hop
 
 Use `surface` and `families` for the wave and internal mode counts. The option `--write` replaces only the electron record after two identical builds. The [next calculation](BHSM_ELECTRON.md#next-decisive-calculation) is the joint variation of the normal particle state, material and geometry. Preserve the distinction between a charged spinor supplied to an operator and one derived from electromagnetism.
 
+## Continue with the flow around and through a bubble
+
+The [surface-flow study](BHSM_SURFACE_FLOW.md) starts at `579747cb`. The [record](../artifacts/systems/surface_flow.json) reuses five pinned results. Check the spatially varying packet against the coincident profile before attributing a magnetic response to the metric.
+
+```sh
+python scripts/bhsm_surface_flow.py --check
+python scripts/bhsm_surface_flow.py --section saved_and_localized
+python scripts/bhsm_surface_flow.py --section twist
+python scripts/bhsm_surface_flow.py --section cassimere
+python -m pytest -q tests/test_systems_cassimere_flow.py tests/test_systems_compact_twist.py tests/test_systems_geometry_sources.py tests/test_systems_hopf_bending.py tests/test_systems_obstacle_flow.py tests/test_systems_spin_magnetism.py tests/test_systems_surface_casimir.py tests/test_systems_axial_metric.py tests/test_systems_surface_flow.py
+```
+
+Other sections are `obstacle`, `spin`, `local` and `casimir`. The option `--write` replaces only the flow record after two identical builds. The next question is whether the charged state, material profile and metric select a persistent oriented flow together. Require the same orientation and charge in the direct and metric terms. Verify the full stress, including parent pressure, before assigning a physical moment.
+
 ## Pick up any question
 
 ```sh

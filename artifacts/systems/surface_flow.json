@@ -1,0 +1,380 @@
+{
+  "assumptions": [
+    "local Einstein and Maxwell comparison on the regular spacetime side",
+    "normal-observer magnetic field, separate direct current and electric flux times twist",
+    "the compact polar, Hopf and flat profiles are distinct controls",
+    "the compact scalar pair and planar force have different reference subtractions"
+  ],
+  "baseline": "bhsm-systems-2026-12-15",
+  "cassimere_density_derived": false,
+  "checkpoint": "579747cb3a8d14ff4efb693f2ed62057834f25ca",
+  "empirical_reference": null,
+  "full_parent_solution": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/baseline.json": "94e834f4cd266ebeada4572267946599643694c462f35b21cae7cceadd049dbe",
+    "artifacts/systems/coupled.json": "19a4be8ef2fd3072176ad180d400503dcb8fdf15ae67e6dab4b606e9727eb119",
+    "artifacts/systems/distribution.json": "4a36d39ef7ab6e2177409740843d06d40151fbba8c59186d806b3c9a871e1373",
+    "artifacts/systems/electron.json": "20b50bc11ae3750cfb5b2ba1f1ed14790baf7e8cf293af5902b70ff74132a660",
+    "artifacts/systems/slice_path.json": "c0032f52677271fba63bc9b7a210883657849815773babe391c57f365144a3a0"
+  },
+  "open": [
+    "common action selecting local transmission, signed circulation and compensating state",
+    "response of the normal profile, supporting stress and geometry of the same bubble",
+    "physical charge, pole and magnetic vertex normalization with radiation and stability",
+    "matched vacuum subtraction, counterterms and full stress variation"
+  ],
+  "physical_moment_derived": false,
+  "physical_prediction": false,
+  "physical_spin_derived": false,
+  "pole_balance_established": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "relative_error": null,
+  "results": {
+    "casimir": {
+      "additional_force_claimed": false,
+      "assumptions": [
+        "zero temperature, hbar=c=1, parallel infinite planes",
+        "one scalar channel with prescribed nonnegative delta loads",
+        "separate two-route interval control at zero holonomy"
+      ],
+      "bhsm_obstacle_law_derived": false,
+      "classical_flow_sufficient": false,
+      "empirical_reference": null,
+      "ideal_two_polarization": {
+        "energy_per_area": "-pi^2/(720 a^3)",
+        "pressure": "-pi^2/(240 a^4)"
+      },
+      "physical_prediction": false,
+      "relative_error": null,
+      "status": "conditional external obstacle benchmark",
+      "transparent_interaction_pressure": "0",
+      "two_routes_k1_unit_loads_total_length4": [
+        {
+          "gap": 1,
+          "minus_log_derivative": "-0.030485678571126566",
+          "ratio": "0.98037832984405175"
+        },
+        {
+          "gap": 2,
+          "minus_log_derivative": "0.0",
+          "ratio": "0.99175940199488805"
+        },
+        {
+          "gap": 3,
+          "minus_log_derivative": "0.030485678571126566",
+          "ratio": "0.98037832984405175"
+        }
+      ],
+      "unit_gap_unit_loads": {
+        "energy_per_area": "-0.0007014483623612988",
+        "pressure": "-0.0012679744902811179",
+        "pressure_fraction_of_one_ideal_channel": "0.061666884568114935"
+      }
+    },
+    "cassimere": {
+      "compact_minus_flat_evaluated": false,
+      "cosine_twist_shell_weight": "n(n+1)(n+2)(n+3)/72",
+      "ell": 1,
+      "levels": [
+        1,
+        2
+      ],
+      "mixing_from_einstein_constraint": "0.39532101769680134",
+      "mixing_from_magnetic_projection": "0.39532101769680134",
+      "physical_pressure_computed": false,
+      "real_azimuthal_pair": [
+        "cos",
+        "sin"
+      ],
+      "rigid_rotation_vacuum_coefficient": "0",
+      "scope": "fixed slice scalar pair only, k=0, dispersion=0, normal kinetic control",
+      "second_order_energy_coefficient": "-0.0041827302207843316",
+      "sign_under_charge_reversal": "even",
+      "sign_under_spin_reversal": "even",
+      "unsubtracted_energy_per_high_shell_for_unit_cosine": {
+        "dispersion_positive": "-R^2/(144 sqrt(B))",
+        "dispersion_zero": "-R n / 576"
+      }
+    },
+    "local": {
+      "aligned_packet": {
+        "L_times_integral_F_squared_over_r_squared": "1/pi",
+        "inherited_m_times_R": "0.00044593659684763015",
+        "mu_bend_over_q_spin_over_m_coordinate_fixed": "(4/3) G m integral F^2/r^2 dr",
+        "mu_bend_over_q_spin_over_m_normal": "(5/3) G m integral F^2/r^2 dr",
+        "nonrelativistic_local_window_in_saved_slice": false,
+        "upper_bound_normal_for_common_density": "(5/3) |Newtonian potential at center|"
+      },
+      "physical_g_factor_derived": false,
+      "pi_times_mu_times_L_over_Gq_by_prescribed_source": {
+        "aligned_J_coordinate_fixed": "2/3",
+        "aligned_J_normal": "5/6",
+        "hopf_canonical_J_normal": "13/12",
+        "hopf_mechanical_J_normal": "-1/4"
+      },
+      "scope": "local flat pullback, weak axial response, prescribed signed unit orientation",
+      "seed": {
+        "asymptotic_magnetic_dipole": "0",
+        "coordinate_fixed_zero_current_reproduces_seed": false,
+        "electromagnetic_angular_with_radial_E": "1/2",
+        "electrostatic_Dirac_state_resolved": false,
+        "integral_q_L_times_required_axial_source": "3 pi",
+        "limit_r4_omega_prime_from_total_J": "-3 G",
+        "limit_r4_omega_prime_required_normal": "96 pi Z L^2/q^2",
+        "limit_r_omega_prime_required_normal": "-360 pi^2 Z/(q^2 L)",
+        "mechanical_angular": "0",
+        "regular_normal_zero_current_reproduces_seed": false
+      },
+      "tangent_flow": {
+        "charge_swirl": "24 q S/(pi^2 m b^5)",
+        "integrated_angular": "S",
+        "integrated_direct_moment": "q S/m",
+        "isolated_bending_ratio_normal": "25 G m/(6 pi b)",
+        "momentum_swirl": "12 S/(pi^2 b^5)",
+        "profile": "4/[pi^2 b^3 (1+r^2/b^2)^3]",
+        "spin_orientation_supplied": true
+      }
+    },
+    "obstacle": {
+      "angular_momentum_inferred_from_charge_current": false,
+      "inclusion_by_inner_coefficient": {
+        "0": {
+          "dipole": "1/2",
+          "diverted": "1",
+          "equatorial_outer": "3/2",
+          "inner_gradient": "3/2",
+          "through": "0"
+        },
+        "1": {
+          "dipole": "0",
+          "diverted": "0",
+          "equatorial_outer": "1",
+          "inner_gradient": "1",
+          "through": "1"
+        },
+        "1/2": {
+          "dipole": "1/5",
+          "diverted": "2/5",
+          "equatorial_outer": "6/5",
+          "inner_gradient": "6/5",
+          "through": "3/5"
+        },
+        "1/4": {
+          "dipole": "1/3",
+          "diverted": "2/3",
+          "equatorial_outer": "4/3",
+          "inner_gradient": "4/3",
+          "through": "1/3"
+        }
+      },
+      "input_assumption": "h multiplies a separate azimuthal profile in each test",
+      "intrinsic_spin_derived": false,
+      "literal_fluid_law_selected": false,
+      "normal_throughput_determines_handedness": false,
+      "physical_prediction": false,
+      "scalar_sphere_generates_azimuthal_current": false,
+      "scope": "conserved test currents, local spherical inclusion and closed polar controls",
+      "unit_controls_at_k_quarter": [
+        {
+          "compact_charge_current_potential_coefficient": "-1/9",
+          "compact_momentum_north_over_pi": "-8/15",
+          "flat_charge_current_moment_over_pi_squared": "-1/24",
+          "flat_circulation_at_b_equator_over_pi": "-1/8",
+          "flux_per_pi": {
+            "bypass": "2/3",
+            "north": "1/3",
+            "reference": "1",
+            "south": "-1/3"
+          },
+          "h": -1
+        },
+        {
+          "compact_charge_current_potential_coefficient": "0",
+          "compact_momentum_north_over_pi": "0",
+          "flat_charge_current_moment_over_pi_squared": "0",
+          "flat_circulation_at_b_equator_over_pi": "0",
+          "flux_per_pi": {
+            "bypass": "2/3",
+            "north": "1/3",
+            "reference": "1",
+            "south": "-1/3"
+          },
+          "h": 0
+        },
+        {
+          "compact_charge_current_potential_coefficient": "1/9",
+          "compact_momentum_north_over_pi": "8/15",
+          "flat_charge_current_moment_over_pi_squared": "1/24",
+          "flat_circulation_at_b_equator_over_pi": "1/8",
+          "flux_per_pi": {
+            "bypass": "2/3",
+            "north": "1/3",
+            "reference": "1",
+            "south": "-1/3"
+          },
+          "h": 1
+        }
+      ]
+    },
+    "saved_and_localized": {
+      "assumptions": [
+        "stationary metric test at first order in shift, fixed spatial metric and unit lapse",
+        "smooth positive and reference densities add to two in normalized volume",
+        "local U(1) Cauchy spinors, direct field along the positive curl axis",
+        "normal-observer current held fixed only for the stationary magnetic comparison",
+        "no full metric, spinor or material equilibrium"
+      ],
+      "conditional_compact_shift": {
+        "coincident_profiles_projection": "0",
+        "coordinate": "D=cos(2r_angle)",
+        "other_metric_terms_included": false,
+        "selected_by_saved_data": false,
+        "separate_launch_scale_comparison": {
+          "absolute_ratio_upper_bound_in_this_class": "0.2043942704764701",
+          "dimensionless_kappa": "8",
+          "h": "0.001583143424450856",
+          "local_field_scale": 16,
+          "positive_leg_z": "0.999999955809014394143692",
+          "radius": "0.994916717389468739166577",
+          "stationary_shift_to_direct_ratio": "0.01703285587303918"
+        },
+        "test_profile_difference": "D",
+        "zero_current_initial_data": {
+          "B_acceleration_projection_in_units_kappa_over_ZV_squared": "-1/6",
+          "initial_B": "0",
+          "initial_B_rate": "0",
+          "spin_orientation": 1,
+          "stationary_shift_B_projection_in_units_kappa_R_squared_over_ZV_squared": "-1/24",
+          "structural_charge": "-1",
+          "z": "0"
+        }
+      },
+      "electron_relative_equilibrium": {
+        "combined_axial_momentum": "0.0",
+        "current_from_common_connection": "-1.999999911197358",
+        "dirac_axial_momentum": "-5.773452236577102e-7",
+        "integrated_matter_Pl": "0.9979582798123625",
+        "integrated_matter_Pt": "1.005109643212471",
+        "local_parent_shift_source_reconstructed": false,
+        "matter_Pl_minus_Pt": "-0.007151363400108296",
+        "scalar_axial_momentum": "5.773452236577102e-7"
+      },
+      "empirical_reference": null,
+      "intrinsic_moment_derived": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "round_electron_at_launch": {
+        "positive_leg": {
+          "current": "-0.9999999558090144",
+          "hopf_rotation": "1",
+          "spin_term_of_hopf_rotation": "1/2",
+          "structural_charge": "-1"
+        },
+        "reference_deficit": {
+          "current": "-0.9999999558090144",
+          "hopf_rotation": "-1",
+          "spin_term_of_hopf_rotation": "-1/2",
+          "structural_charge": "1"
+        },
+        "relative_charge_density": "0",
+        "relative_current": "-1.999999911618029",
+        "relative_momentum_density": "0"
+      },
+      "scope": "saved projected sources and separate round S3 packet tests",
+      "three_family_endpoint": {
+        "current": "-5.410614270990737",
+        "electric_energy": "2.777691773973221e-9",
+        "pressure_difference": "-8.587577908649904e-9",
+        "projected_matter_momentum_defect": "-4.067082035900943e-37",
+        "twice_weak_charge_defect": "3.16831611019402e-27"
+      }
+    },
+    "spin": {
+      "assumptions": [
+        "one localized intrinsic charged Dirac leg, leading nonrelativistic order",
+        "uniform spin per occupation, zero convection, weak fields, stationary source approximation",
+        "common density for charge and rest energy, decaying flat spatial Green function",
+        "independent linearized Einstein comparison, no electromagnetic stress feedback"
+      ],
+      "direct_moment_needs_metric_perturbation": false,
+      "empirical_reference": null,
+      "local_tree_g": 2,
+      "metric_only_origin_demonstrated": false,
+      "mixed_zero_total_spin_B_r_times_4pi": "-589/415233000",
+      "physical_electron_profile_selected": false,
+      "physical_moment": null,
+      "physical_prediction": false,
+      "recovered_axis_moment": "-1/16",
+      "relative_error": null,
+      "spatial_controls_times_4pi": [
+        {
+          "A_phi": "-3/61516",
+          "B_r": "-1/123032",
+          "B_theta": "-47/20792408",
+          "E_r": "-12/15379",
+          "E_r_prime": "263/2599051",
+          "T0phi_upper": "1125/62748517",
+          "j_phi": "-1125/250994068",
+          "omega": "1/140608",
+          "tidal_radial": "-263/2970344",
+          "tidal_tangential": "1/17576",
+          "width": 5
+        },
+        {
+          "A_phi": "-1/31500",
+          "B_r": "-1/189000",
+          "B_theta": "1/4725000",
+          "E_r": "-4/7875",
+          "E_r_prime": "23/590625",
+          "T0phi_upper": "1/46875",
+          "j_phi": "-1/187500",
+          "omega": "1/216000",
+          "tidal_radial": "-23/675000",
+          "tidal_tangential": "1/27000",
+          "width": 9
+        }
+      ],
+      "status": "conditional",
+      "synthetic_inputs": {
+        "Z": "7",
+        "kappa": "1/32",
+        "mass": "8",
+        "q": "-1",
+        "radius": "12",
+        "spin": "1/2"
+      }
+    },
+    "twist": {
+      "charge_and_total_angular_at_second_pole": [
+        "0",
+        "0"
+      ],
+      "charge_or_spin_reversal_flips_field": true,
+      "controls": {
+        "R": "0.99491671738946874",
+        "Z": "16.0",
+        "kappa": "8.0",
+        "q": "-1.0",
+        "spin": "0.5"
+      },
+      "particle_profile_selected": false,
+      "profiles": "Q=q sin^3 chi, Jc=spin sin^5 chi",
+      "response": {
+        "E_dot_B_at_equator_theta_pi_over_3": "5.320452209042056e-6",
+        "equatorial_a": "-0.0010481545075460319",
+        "equatorial_a_without_feedback": "-0.0010495814353906874",
+        "equatorial_angular": "0.49930123032830265",
+        "equatorial_twist_derivative": "-0.9682863932529529",
+        "hemisphere_flux": "-0.0065857490014672825",
+        "lambda": "0.0063974487490479991",
+        "max_sample_residual": "1.2191991864767486e-27",
+        "series_error_bound_exact_arithmetic": "2.1638055462101112e-29",
+        "source": "-0.0047980865617859993"
+      },
+      "scope": "prescribed canonical profiles, first order in orientation, normal-frame current zero",
+      "series_terms": 9,
+      "stiffness_and_gravity_are_controls": true
+    }
+  },
+  "scope": "conditional surface flows, metric response and magnetic induction"
+}

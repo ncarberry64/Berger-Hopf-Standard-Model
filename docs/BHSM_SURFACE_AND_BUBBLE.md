@@ -4,6 +4,8 @@
 
 [Whole system](BHSM_SYSTEM.md) · [Earlier magnetic test](BHSM_ELECTRON.md) · [Continuation](BHSM_CONTINUE.md#continue-with-the-electron)
 
+**Follow-up clarification.** Norman identifies the electron's geometry as a cause of spacetime bending and magnetism as the manifestation of that bend through the electric field. He relates gravity, magnetism, spin and Cassimere to flow around and through obstacles on a surface. The [surface-flow calculation](BHSM_SURFACE_FLOW.md) tests this direction of causation and records the remaining assumptions.
+
 ## Start with the surface
 
 In Norman's description the electric field is how the surface of the hypercore shows through into spacetime. He draws an analogy with the gravitational field of the hypercore surface. Electromagnetism and the electroweak processes have a different topology from gravity. Forming the gravitational configuration requires energy to push its surface aside. The electron is analogous to the smallest bubble that can exist on the electromagnetic surface.
