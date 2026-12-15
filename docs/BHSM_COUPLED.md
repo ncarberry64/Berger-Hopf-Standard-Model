@@ -75,6 +75,8 @@ This tube is a measuring surface. The homogeneous preparation cannot locate a pa
 
 ## What remains to establish a physical BHSM solution
 
+The [distribution follow-up](BHSM_DISTRIBUTION.md) evaluates the volume-source possibility and finds a separate condition at the poles. The concentrated-source calculation here is retained as a comparison.
+
 The [smooth parent law](../theory/ae3_reciprocal_join_localization_enclosure.md) cancels opposing normal gauge and metric variations. In the tested shared-trace model the extra intrinsic variation is nonzero already at formation. A smooth unsourced join and an uncompensated concentrated source cannot both apply there. The [saved transverse calculation](../theory/ae3_c2_photon_symbol_audit.md) also gives a positive value on the reference Maxwell shell. Attaching an independent surface Maxwell term would [change the retained action](../theory/ae3_c2_gauge_mismatch_resolution.md).
 
 The highest priority is to **derive the spatial distribution or boundary variation of the same particle's current and stress together**. Test the resulting normal fluxes against this calculation. A smooth distributed source would require its own profile and would change the wave calculation. A concentrated source requires gauge and metric transmission conditions from the same variation. Initial cap data must also come from formation. Either route has to explain the electromagnetic normalization and the relation between geometric folds and field strength.

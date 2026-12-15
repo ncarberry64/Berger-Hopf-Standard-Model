@@ -88,6 +88,21 @@ Use `--section local` for the aligned Maxwell mode and `--section radiation` for
 
 Continue by deriving the joint gauge and metric source law across the parent. Check the [two normal forces](retarded_caps.md#working-backward), pressure and energy against the same preparation. Keep track of whether the particle is distributed in the parent or concentrated on a shared trace. The current test uses the second case. The intrinsic tube is a diagnostic surface. A material envelope still needs its own spatial state and motion law.
 
+## Continue with the distributed particle source
+
+The [distribution study](BHSM_DISTRIBUTION.md) starts at `ade9db5b` and checks the normal distribution of current, stress and material reaction. It uses the saved coupled calculation, family inputs and interior interval. The [new record](../artifacts/systems/distribution.json) distinguishes the bare wall, the transported wall and the oriented material comparison.
+
+```sh
+python scripts/bhsm_distribution.py --check
+python scripts/bhsm_distribution.py --section material
+python scripts/bhsm_distribution.py --section reciprocal
+python -m pytest -q tests/test_systems_carried_wall.py tests/test_systems_distributed_variation.py tests/test_systems_material_reaction.py tests/test_systems_normal_balance.py tests/test_systems_normal_domain.py tests/test_systems_source_inverse.py tests/test_systems_volume_variation.py tests/test_systems_wall_measure.py tests/test_systems_distribution.py
+```
+
+The sections `domain`, `carrier`, `historical_wall`, `inverse`, `normal_balance` and `static_support` give independent controls. Use `bare` and `transported` for the two historical-mode comparisons. The option `--write` only replaces the distribution record after two identical builds. No old trajectory is recomputed.
+
+Continue with the [normal material condition](material_reaction.md#necessary-pole-condition). Evaluate the missing normal spinor, background, fiber and metric contributions in the same preparation. Test both bounded pressure at the pole and absence of a concentrated source at the median. The numerical moment is a check on that derivation. It is not a new fitted constant.
+
 ## Pick up any question
 
 ```sh

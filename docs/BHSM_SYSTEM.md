@@ -18,6 +18,8 @@ The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables
 
 [How the particle and its environment change each other](BHSM_COUPLED.md) follows waves into the parent, checks the local envelope separately and recovers the source from the resulting fields and geometry. It identifies the missing physical condition at their shared boundary.
 
+[Where the particle acts on the parent](BHSM_DISTRIBUTION.md) derives conditional volume distributions for the same current and stress. It separates transmission through the middle from the pressure needed near the two poles.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.
