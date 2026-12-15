@@ -28,6 +28,8 @@ The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables
 
 [Can circulation hold the electron bubble together?](BHSM_BUBBLE.md) reconstructs charge, angular momentum and transfer from one spatial pair. It tests spin, the first change of shape and the distinction between internal oscillation and a stable boundary.
 
+[The electron as a knotted excitation](BHSM_KNOT_SPACING.md) records Norman’s clarification that “bubble” is an analogy. It tests how orientation and separation affect two linked field profiles and asks what the surrounding material must supply.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.

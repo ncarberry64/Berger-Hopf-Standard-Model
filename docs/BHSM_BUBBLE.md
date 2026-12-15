@@ -8,6 +8,8 @@
 
 Norman describes an electron as the minimum three-dimensional bubble on the electromagnetic surface. The geometry bends spacetime, and the electric field makes the bend visible as magnetism. His proposed connection with gravity is the response to flow around and through an obstacle. The calculations below test that connection on the reconstructed spacetime side. They keep electric response and gravitational displacement distinct.
 
+**Interpretation after this study.** Norman describes the electron as a knotted excitation. “Bubble” is an analogy. This chapter's spherical cuts measure enclosed quantities. Its retention limits apply to the chosen profiles. The [next study](BHSM_KNOT_SPACING.md) tests linked fields, spacing and magnetic materials.
+
 ## Foresight · What a persistent bubble would have to do
 
 Imagine drawing a boundary around the electron. Count the charge inside it, measure the current crossing it and follow a loop around it. Then let the boundary move. A stable object can exchange charge with its environment, provided the exchange preserves or restores the localized pattern. A current that keeps circling does not by itself meet this test.

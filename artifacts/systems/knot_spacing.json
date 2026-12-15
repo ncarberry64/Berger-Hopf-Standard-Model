@@ -1,0 +1,83 @@
+{
+  "assumptions": [
+    "equal fixed length on flat space with unit charge magnitude",
+    "no spin-axis locking unless explicitly imposed",
+    "same-hand rotations and opposite-hand reflections tested separately",
+    "linear strain test requires a reversible stable material branch"
+  ],
+  "baseline": "bhsm-systems-2026-12-15",
+  "checkpoint": "0dcb706031012083af0dd700b400562e6826df0b",
+  "electron_knot_selected": false,
+  "fitted_material_data": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/bubble.json": "88364bc78596e188cc50860987edd3888680a881ad9e6165d1362e6afa81a58c",
+    "artifacts/systems/electron.json": "20b50bc11ae3750cfb5b2ba1f1ed14790baf7e8cf293af5902b70ff74132a660",
+    "artifacts/systems/environment.json": "43f9b48de31dcc0d7f3808c628c131df624c2af85b58f27d969c5b0a258ed754",
+    "artifacts/systems/surface_flow.json": "d34e12e0e7667645f3507f30517bbf2e186814bb0a4edfa903c69020807e5c59"
+  },
+  "material_exchange_derived": false,
+  "open": [
+    "physical field carrying the knot and its stability",
+    "antisymmetric electronic state, support currents and host response",
+    "matched exchange, force, spacing and magnetic slope in one material"
+  ],
+  "physical_prediction": false,
+  "physical_spin_derived": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "results": {
+    "clamped_equal_transverse_magnetic_minimum_d_over_L": "2",
+    "electric_unit": "1 / (4 pi^2 Z L)",
+    "examples": [
+      {
+        "axial": "1",
+        "distance_over_L": 0,
+        "electric_like_charges": "1",
+        "magnetic_free_axes": "-1",
+        "midpoint_transverse_spin_weight": "0",
+        "trace_over_three": "1",
+        "transverse": "1",
+        "xy": "0"
+      },
+      {
+        "axial": "0.512",
+        "distance_over_L": 1,
+        "electric_like_charges": "0.9272952180016",
+        "magnetic_free_axes": "-0.5277575200791",
+        "midpoint_transverse_spin_weight": "0.64",
+        "trace_over_three": "0.3072",
+        "transverse": "0.2048",
+        "xy": "0.4864"
+      },
+      {
+        "axial": "0.125",
+        "distance_over_L": 2,
+        "electric_like_charges": "0.7853981633974",
+        "magnetic_free_axes": "-0.1397542485937",
+        "midpoint_transverse_spin_weight": "1",
+        "trace_over_three": "0",
+        "transverse": "-0.0625",
+        "xy": "0.125"
+      },
+      {
+        "axial": "0.008",
+        "distance_over_L": 4,
+        "electric_like_charges": "0.553574358897",
+        "magnetic_free_axes": "-0.01131370849898",
+        "midpoint_transverse_spin_weight": "0.64",
+        "trace_over_three": "-0.0048",
+        "transverse": "-0.0112",
+        "xy": "0.0016"
+      }
+    ],
+    "free_minus_clamped_susceptibility": "moment_strain_slope^2 / stiffness",
+    "magnetic_unit": "18 pi^2 Z / L",
+    "opposite_spatial_hands_magnetic_overlap": "0",
+    "positive_distance_minimum_with_free_axes_in_held_field_energy": false,
+    "relaxed_energy_derivative_ratio_at_coincidence": "69/8",
+    "same_branch_zero_load_strain_slope": "moment_strain_slope / stiffness",
+    "stationary_under_independent_rotation_at_that_minimum": false,
+    "trace_depends_on_bond_direction_at_fixed_distance": false
+  },
+  "scope": "two held linked fields, separate local spin and material strain tests",
+  "stable_spacing_derived": false
+}

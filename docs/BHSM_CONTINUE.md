@@ -146,6 +146,18 @@ python -m pytest -q tests/test_systems_bubble_transport.py tests/test_systems_bu
 
 Other sections are `geometry`, `transport`, `rotation`, `internal` and `cap`. Use `--write` only to replace this study's record after two identical builds. Continue with the two displaced spinor profiles in [the first stationary correction](bubble_correction.md). Carry their revised charge, current and stress into the same metric and boundary equations. Test equality of the current crossing each cut with the change in enclosed charge. Require the physical rotation law and the stress on the boundary before interpreting a steady circulation as a stable electron.
 
+## Continue with the knot and spacing test
+
+[The knotted excitation study](BHSM_KNOT_SPACING.md) starts at `0dcb7060`. It uses four pinned records. The [calculation](knot_spacing.md) gives the cross energy of two held fields and the local spin weight at their midpoint. No exchange data were fitted.
+
+```sh
+python scripts/bhsm_knot_spacing.py --check
+python scripts/bhsm_knot_spacing.py --json
+python -m pytest -q tests/test_systems_knot_overlap.py tests/test_systems_knot_spacing.py
+```
+
+The option `--write` replaces only the [spacing record](../artifacts/systems/knot_spacing.json) after two identical builds. For a material test, compare two equal-length bonds in different directions. Use one prescription for the host and the constrained electronic state in both orientations. Derive magnetic response and strain from the same energy and evaluate its stability after allowing the state to relax. Keep the profile width independent of the measured bond length.
+
 ## Pick up any question
 
 ```sh
