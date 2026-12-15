@@ -1,0 +1,588 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "connections": 90,
+  "milestone": "bhsm-systems-2026-12-15",
+  "release_classifications": {
+    "ACTION_OWNED_YUKAWA_MASS_AND_MIXING": "OPEN_INTERNAL_BLOCKER",
+    "BENCHMARK_OBSERVABLE_SUITE": "OPEN_INTERNAL_BLOCKER",
+    "COLLISION_AND_SCATTERING_PREDICTION": "OPEN_INTERNAL_BLOCKER",
+    "FROZEN_FORWARD_PREDICTIONS": "OPEN_INTERNAL_BLOCKER",
+    "GATE7_PHYSICAL_BACKGROUND": "OPEN_INTERNAL_BLOCKER",
+    "KNOWN_PARTICLE_COVERAGE": "OPEN_INTERNAL_BLOCKER",
+    "LEPTON_MAGNETIC_MOMENTS": "OPEN_INTERNAL_BLOCKER",
+    "LSZ_EXTERNAL_STATE_NORMALIZATION": "OPEN_INTERNAL_BLOCKER",
+    "NEW_PARTICLE_SPECTRAL_ENCLOSURES": "OPEN_INTERNAL_BLOCKER",
+    "PARTICLE_STABILITY_AND_DECAYS": "OPEN_INTERNAL_BLOCKER",
+    "PHYSICAL_RELEASE_RECONCILIATION": "OPEN_INTERNAL_BLOCKER",
+    "RENORMALIZATION_AND_LOOP_COMPLETION": "OPEN_INTERNAL_BLOCKER",
+    "RETAINED_SM_COMPONENT_ATTACHMENT": "OPEN_INTERNAL_BLOCKER",
+    "STANDARD_MODEL_GAUGE_VERTEX_TENSORS": "OPEN_INTERNAL_BLOCKER",
+    "UNIVERSAL_ACTION_EXPANSION": "OPEN_INTERNAL_BLOCKER",
+    "UNIVERSAL_CUBIC_AND_QUARTIC_VERTEX_GENERATOR": "OPEN_INTERNAL_BLOCKER",
+    "UNIVERSAL_GF_SCALE_MAP": "OPEN_INTERNAL_BLOCKER",
+    "UNIVERSAL_QUADRATIC_SPECTRUM_AND_PROPAGATORS": "OPEN_INTERNAL_BLOCKER"
+  },
+  "results": {
+    "action": "BHSM-AE-4.0.0",
+    "capture": {
+      "capture_rate": null,
+      "central_phase_changes_flavor": false,
+      "created": "nu_e",
+      "current_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "historical_modes": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "physical_flavor_transport": null,
+      "quadrupole_mixing_allowed": true,
+      "status": "conditional"
+    },
+    "charged_comparison": {
+      "assumptions": "common complex affine mass, canonical kinetic terms, fixed shape",
+      "metrics": {
+        "closest_mu_tau_at_fixed_e_tau": [
+          "0.059524567153927401411252",
+          "0.059524567153927401411253"
+        ],
+        "frozen_e_tau": [
+          "0.000287585375325011500000",
+          "0.000287585375325011500000"
+        ],
+        "frozen_mu_tau": [
+          "0.059463534268316030000000",
+          "0.059463534268316030000000"
+        ],
+        "gap": [
+          "0.000061032885611371411252",
+          "0.000061032885611371411253"
+        ],
+        "kinetic_condition_product_floor": [
+          "1.002044535570154143792594",
+          "1.002044535570154143792595"
+        ],
+        "kinetic_sqrt_condition_product_floor": [
+          "1.001021745802834267175710",
+          "1.001021745802834267175711"
+        ],
+        "minimax_relative_singular_change": [
+          "0.000510612043560941078082",
+          "0.000510612043560941078083"
+        ],
+        "mixing_floor_at_K_1_0005": [
+          "0.005259000879464563673827",
+          "0.005259000879464563673828"
+        ],
+        "mixing_floor_at_both": [
+          "0.003147856521678007181998",
+          "0.003147856521678007181999"
+        ],
+        "mixing_floor_at_diagonal_1e_5": [
+          "0.006034398483548043272808",
+          "0.006034398483548043272809"
+        ],
+        "normalized_operator_distance": [
+          "0.000030516442805685705626",
+          "0.000030516442805685705627"
+        ],
+        "off_diagonal_only_distance": [
+          "0.007359453243387426728305",
+          "0.007359453243387426728306"
+        ],
+        "off_diagonal_slot_shift": [
+          "0.000057589333903016631592",
+          "0.000057589333903016631593"
+        ],
+        "quadratic_coefficient_in_spacing_basis": [
+          "0.001085617345754811445181",
+          "0.001085617345754811445182"
+        ],
+        "reference_max_k": [
+          "0.059733941035788622122909",
+          "0.059733941035788622122910"
+        ],
+        "relative_gap": [
+          "0.001026391827569044767073",
+          "0.001026391827569044767074"
+        ],
+        "required_phase_cosine": [
+          "-1.224586432283689447479642",
+          "-1.224586432283689447479641"
+        ],
+        "target_min_separation": [
+          "0.059175948892991018500000",
+          "0.059175948892991018500000"
+        ]
+      },
+      "reference_mu_tau_e_tau": [
+        "0.05946353426831603",
+        "0.0002875853753250115"
+      ],
+      "status": "comparison only",
+      "violated_triangles": {
+        "e mu tau": [
+          "0.880724313202431557088747",
+          "0.880724313202431557088748"
+        ],
+        "e tau mu": [
+          "0.944074889014147048367510",
+          "0.944074889014147048367511"
+        ],
+        "mu e tau": [
+          "0.936361838812959497221237",
+          "0.936361838812959497221238"
+        ],
+        "mu tau e": [
+          "0.996173991342211910132489",
+          "0.996173991342211910132490"
+        ],
+        "tau e mu": [
+          "0.003599456168074449778762",
+          "0.003599456168074449778763"
+        ],
+        "tau mu e": [
+          "0.000061032885611371411252",
+          "0.000061032885611371411253"
+        ]
+      }
+    },
+    "cycle": {
+      "contrast": {
+        "constant_forcing": "0",
+        "constant_response": null,
+        "nonconstant_response": [
+          [
+            1,
+            "16/15"
+          ],
+          [
+            2,
+            "3/10"
+          ]
+        ],
+        "static_equation_compatible": true
+      },
+      "expanding_cell": {
+        "candidate_density_release": "0",
+        "candidate_store_release": "3",
+        "change_of_cell_energy": "3",
+        "net_release_required": "3",
+        "total_balance_residual": "0"
+      },
+      "global_release_epoch": null,
+      "status": "conditional",
+      "uniform_offset": {
+        "constant_forcing": "1",
+        "constant_response": null,
+        "nonconstant_response": [
+          [
+            1,
+            "16/15"
+          ],
+          [
+            2,
+            "3/10"
+          ]
+        ],
+        "static_equation_compatible": false
+      }
+    },
+    "domain": "SELECTED__GLOBAL_OPERATOR_DOMAIN_STILL_REQUIRED",
+    "event": {
+      "fixed_load_reference_second_derivatives": {
+        "chirality_minus/broad_AE2_child_load_upper_reference": "2.8048362235524648112429452566690462863791314530605588496167e-46",
+        "chirality_minus/zero_reference_load": "2.6368896639755766513010883184589984181423440270237713293851e-81",
+        "chirality_plus/broad_AE2_child_load_upper_reference": "2.80483622355246481078003630871546495478079105880915013073196e-46",
+        "chirality_plus/zero_reference_load": "2.63688966397557665105312478004638681781374700407714229123207e-81"
+      },
+      "four_balances_below_1e_minus_11": true,
+      "orders": [
+        "0",
+        "u",
+        "v",
+        "uv"
+      ],
+      "physical_event_blocks": null,
+      "physical_terminal_load": null,
+      "sector_order": [
+        "geometry_eta_sigma",
+        "gauge_transverse",
+        "gauge_constraint",
+        "BRST_ghost",
+        "fermion_family",
+        "HS_scalar"
+      ],
+      "status": "software control"
+    },
+    "family": {
+      "historical_charge_anchor": true,
+      "kernel": {
+        "accepted": [
+          "separated retarded exchange contrast with both neutral components",
+          "two independent relative rows of the leading proper-delay coefficient"
+        ],
+        "assumptions": [
+          "round C2 slice and homogeneous real v>0, canonical intrinsic doublet",
+          "two Yukawa vertices with free lines, zero gauge vertices or mixing",
+          "common scalar and neutrino data, independent family CAR rotations",
+          "same slice energy and negative charge for both state comparisons"
+        ],
+        "blocked": [
+          "same history, interacting state, constraints and temporal readout",
+          "full gauge, scalar, self-energy and contact terms with renormalization",
+          "physical pole and photon residues and independent transverse vertex",
+          "uniform remainder, uncertainty and correspondence to observations"
+        ],
+        "empirical_reference": null,
+        "inputs": {
+          "Y": [
+            "101048254961/10000000000000",
+            "303521022773/500000000000000",
+            "150203716449/50000000000000000"
+          ],
+          "clock": "positive proper delay in [L/2,L] in a regular C2 interior",
+          "external_modes": [
+            0,
+            1
+          ],
+          "order": [
+            "tau",
+            "mu",
+            "e"
+          ],
+          "state_change": "+X minus -X on both signs of one complete Weyl multiplet"
+        },
+        "missing": [
+          "same history, interacting state, constraints and temporal readout",
+          "full gauge, scalar, self-energy and contact terms with renormalization",
+          "physical pole and photon residues and independent transverse vertex",
+          "uniform remainder, uncertainty and correspondence to observations"
+        ],
+        "outputs": {
+          "K": "15*rho*L^4/(64*sqrt(2)*v)",
+          "coefficient_basis": [
+            "lambda_H*v^2/3",
+            "v^2",
+            "1/R^2"
+          ],
+          "coefficients_per_K_by_family_then_mode": [
+            [
+              [
+                "101048254961/10000000000000",
+                "-1031778452231848784532690262505681/1000000000000000000000000000000000000000",
+                "-909434294649/20000000000000"
+              ],
+              [
+                "101048254961/10000000000000",
+                "-1031778452231848784532690262505681/1000000000000000000000000000000000000000",
+                "-101048254961/800000000000"
+              ]
+            ],
+            [
+              [
+                "303521022773/500000000000000",
+                "-27961877642177933398339365121803917/125000000000000000000000000000000000000000000",
+                "-2731689204957/1000000000000000"
+              ],
+              [
+                "303521022773/500000000000000",
+                "-27961877642177933398339365121803917/125000000000000000000000000000000000000000000",
+                "-303521022773/40000000000000"
+              ]
+            ],
+            [
+              [
+                "150203716449/50000000000000000",
+                "-3388769543938029333790413770466849/125000000000000000000000000000000000000000000000000",
+                "-1351833448041/100000000000000000"
+              ],
+              [
+                "150203716449/50000000000000000",
+                "-3388769543938029333790413770466849/125000000000000000000000000000000000000000000000000",
+                "-150203716449/4000000000000000"
+              ]
+            ]
+          ],
+          "kernel": {
+            "imaginary_identity_per_mass_delay_squared": 2,
+            "mass_splitting_per_delay_cubed": "1/6",
+            "opposite_neutral_linear_terms": [
+              -1,
+              1
+            ],
+            "phase_per_energy_squared": -2,
+            "window_third_moment": "15/64"
+          },
+          "relative_rank": 2,
+          "remainder": "O(L^5) for smooth fixed input, no numerical bound",
+          "scalar_filter_rows": {
+            "R": [
+              "101048254961/1250000000000",
+              "-2731689204957/500000000000000",
+              "150203716449/50000000000000000"
+            ],
+            "family_diagonal": [
+              "101048254961/10000000000000",
+              "303521022773/500000000000000",
+              "150203716449/50000000000000000"
+            ],
+            "mu_e_minor": "45589985640906163693077/25000000000000000000000000000000",
+            "t": [
+              "0",
+              "303521022773/500000000000000",
+              "-150203716449/50000000000000000"
+            ],
+            "u": [
+              "-101048254961/10000000000000",
+              "303521022773/500000000000000",
+              "0"
+            ]
+          },
+          "scalar_filter_scale": "K*lambda_H*v^2/3",
+          "two_mode_rows": {
+            "R": [
+              "-101048254961/1250000000000",
+              "2731689204957/500000000000000",
+              "-150203716449/50000000000000000"
+            ],
+            "family_diagonal": [
+              "-101048254961/10000000000000",
+              "-303521022773/500000000000000",
+              "-150203716449/50000000000000000"
+            ],
+            "mu_e_minor": "45589985640906163693077/25000000000000000000000000000000",
+            "t": [
+              "0",
+              "-303521022773/500000000000000",
+              "150203716449/50000000000000000"
+            ],
+            "u": [
+              "101048254961/10000000000000",
+              "-303521022773/500000000000000",
+              "0"
+            ]
+          },
+          "two_mode_scale": "8*K/R^2"
+        },
+        "physical_F2": null,
+        "physical_anomaly": null,
+        "physical_poles": null,
+        "physical_prediction": false,
+        "relative_error": null,
+        "schema_version": 1,
+        "sources": [
+          "theory/ae31_c2_intrinsic_m4_lepton_action.md",
+          "theory/ae31_c2_chiral_green_domain.md",
+          "theory/ae31_c2_lr_susceptibility_factorization.md",
+          "theory/ae31_c2_fixed_history_state_nonuniqueness.md",
+          "theory/ae31_c2_state_observable_audit.md",
+          "theory/ae31_c2_local_em_ward_identity.md"
+        ],
+        "status": "conditional"
+      },
+      "kernel_Y_12_significant_digits": [
+        "0.0101048254961",
+        "0.000607042045546",
+        "3.00407432898e-06"
+      ],
+      "modes": {
+        "charged_lepton": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        "down": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        "up": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            10,
+            1
+          ]
+        ]
+      },
+      "shape": "1.157054135733433",
+      "status": "conditional",
+      "tree_ratios": {
+        "e_tau": [
+          "0.0002972910645649243410892",
+          "0.0002972910645649243410893"
+        ],
+        "k": [
+          "0.0597949563742809726289196",
+          "0.0597949563742809726289197"
+        ],
+        "mu_tau": [
+          "0.0600744709326097737710909",
+          "0.0600744709326097737710910"
+        ]
+      }
+    },
+    "gravity": {
+      "assumptions": [
+        "R1 isolated spherical positive mass, weak metric, leading quasi-static cubic response with positive enhancement and no extra scalar source",
+        "same motion and light potential, ideal full straight-ray projection",
+        "screened alternative with a single finite positive length, compact source, constant metric slip and no independent force term",
+        "same projected exterior density up to constant gain and sheet"
+      ],
+      "blocked": [
+        "microscopic state, reduced action, stress, clock and optical normalization",
+        "material and environmental evolution, outer matching and projection errors",
+        "independent tracer and projected density with joint error bounds"
+      ],
+      "bounds": {
+        "inner_inverse_length_squared_min": "225/32",
+        "max_absolute_normalized_residual_min": "901/1349",
+        "outer_inverse_length_squared_max": "7/5",
+        "separated": true
+      },
+      "control": {
+        "inner": [
+          "3/2",
+          "8/5"
+        ],
+        "length_unit": "R1 screening radius",
+        "outer": [
+          "5",
+          "11/2"
+        ],
+        "support_max": "1"
+      },
+      "empirical_reference": null,
+      "physical_prediction": false,
+      "relative_error": null,
+      "sign_certificate": {
+        "lower": [
+          "1625693/941192",
+          "1089705/16807",
+          "1547169/4802",
+          "233027/343",
+          "71331/98",
+          "2748/7",
+          "85"
+        ],
+        "upper": [
+          "65150919/941192",
+          "6292341/16807",
+          "3890655/4802",
+          "300807/343",
+          "23265/49",
+          "720/7",
+          "0"
+        ]
+      },
+      "sources": [
+        "Project NightCrawler, A Unified Geometric Field Equation for Laboratory Gravity and Cosmological Structure, equations 3 and 17",
+        "Cubic-Galileon Scalar-Metric Bridge, conditional R1 action",
+        "R1 local coupling derivation, regular spherical branch"
+      ],
+      "status": "conditional_exterior_incompatibility"
+    },
+    "matter": {
+      "anomaly_residuals": {
+        "SU2_SU2_U1": "0",
+        "SU3_SU3_U1": "0",
+        "U1_U1_U1": "0",
+        "gravity_gravity_U1": "0"
+      },
+      "baryon_transition_control": {
+        "one_constituent": "4/3",
+        "uniform": "0"
+      },
+      "hypercharge": {
+        "H": "1/2",
+        "L": "-1/2",
+        "Q": "1/6",
+        "d_c": "1/3",
+        "e_c": "1",
+        "u_c": "-2/3"
+      },
+      "material": {
+        "assumptions": [
+          "Common electric generator on the admitted matter representations",
+          "uud and udd net valence counts with charge-neutral additional pairs",
+          "Additive generator on the constituent product"
+        ],
+        "atom_coefficients": {
+          "electrons": "-1",
+          "neutrons": "0",
+          "protons": "1"
+        },
+        "capture_residual": "0",
+        "charges": {
+          "down": "-1/3",
+          "electron": "-1",
+          "neutrino": "0",
+          "neutron": "0",
+          "proton": "1",
+          "up": "2/3"
+        },
+        "empirical_reference": null,
+        "hydrogen": "0",
+        "hydrogen_molecule": "0",
+        "open": [
+          "Hadron states and normalized current matrix elements",
+          "Atomic and molecular binding, reaction rates and material stress",
+          "Physical inertia, stellar support and surface-to-core matching"
+        ],
+        "physical_prediction": false,
+        "relative_error": null,
+        "singly_ionized_helium_4": "1",
+        "status": "conditional"
+      },
+      "status": "conditional"
+    }
+  },
+  "scope": "Structural and conditional checks with a separate historical comparison",
+  "topics": 30
+}

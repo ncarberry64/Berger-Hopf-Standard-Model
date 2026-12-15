@@ -3,6 +3,14 @@
 ## Project
 Berger-Hopf Standard Model Completion Program
 
+## Resuming the systems milestone
+
+For whole-system research, start with `docs/BHSM_SYSTEM.md` and
+`docs/BHSM_CONTINUE.md`. Run `python scripts/bhsm_system.py --check` before
+editing. Use `--topic ID` to see assumptions, open tests and affected outputs.
+The map includes alternative hypotheses. A connection in it is not a license
+to transfer a coefficient, select a branch or change a physical claim.
+
 ## Mission
 Build a reproducible research repository that formalizes, audits, and
 numerically tests a conditional Berger-Hopf topographic framework for

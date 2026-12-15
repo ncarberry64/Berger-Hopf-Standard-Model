@@ -1,0 +1,75 @@
+# Continuing BHSM after the systems milestone
+
+**Milestone identifier** · `bhsm-systems-2026-12-15`
+
+This is a research baseline for a person or an AI resuming without the original conversation, computer or notebooks. Start with [BHSM from the common core to the cosmos](BHSM_SYSTEM.md). The [30 research questions](BHSM_RESEARCH.md) cover the theory, including alternatives that cannot all be true together.
+
+## Reproduce the starting point
+
+From a clean checkout of the milestone, use Python 3.12 and the dependencies in [pyproject.toml](../pyproject.toml). The first command installs the project. All subsequent checks use local files only.
+
+```sh
+python -m pip install -e .
+python scripts/bhsm_system.py --check
+python -m pytest -q tests/test_systems_integration.py tests/test_systems_charged.py tests/test_systems_matter.py tests/test_systems_gravity.py
+python -m pytest -q tests/test_ae4_mixed_event_response.py tests/test_ae4_mixed_terminal_hs.py tests/test_charged_lepton_pole_observable.py
+```
+
+`--check` creates both products twice in memory. It compares the results with each other and with the tracked [research guide](BHSM_RESEARCH.md) and [calculation baseline](../artifacts/systems/baseline.json). It reads the existing reference coefficients and the physical completeness matrix. It does not run a continuation campaign, reprocess any observations, change the frozen predictions or choose a physical state.
+
+A clean run verifies algebra, selected numerical interfaces, domain guards and the consistency of the record. A discrepancy is a research lead. Save the old values and compare action, order, precision, domain, clock and state before considering a baseline change.
+
+## Pick up any question
+
+```sh
+python scripts/bhsm_system.py
+python scripts/bhsm_system.py --topic charged
+python scripts/bhsm_system.py --route fields molecules
+python scripts/bhsm_system.py --route atoms cosmos
+python scripts/bhsm_system.py --json
+```
+
+The first command lists keys. A topic gives its assumptions, scoped result, next calculation, rejection test, incoming quantities, affected outputs and related formal requirements. A route finds a shortest path in a directed graph that includes feedback. It is a reading order. It does not show that a physical conversion has been established. The JSON command emits all topic records with incoming links. The repository [JSON](../data/bhsm_system.json) stores the forward links once. Keys in `baseline_fields` point into `results` in the baseline. An empty list means there is no corresponding calculation in this replay. A null physical field is unknown, never a measured or proved zero.
+
+| Starting question | Topic keys | What to carry forward |
+|---|---|---|
+| Can a common origin constrain regular geometry? | `core`, `surface`, `geometry`, `cycle` | Preserve the absence of a core clock. State the matching variable and conservation test. |
+| Does an event change the state that supports it? | `envelope`, `event`, `state` | Keep six sector blocks, source, constraint and both derivatives. Separate software examples from physical blocks. |
+| Can the same operator account for mass and a magnetic measurement? | `families`, `scale`, `charged`, `magnetic` | Keep the three-family order, full covariance and kinetic response. The [mass tests](systems_mass.md) and [separated kernel](systems_charged.md) have different domains. |
+| How do particles become matter with inertia? | `fields`, `strong`, `capture`, `neutral`, `atoms`, `molecules`, `thermal`, `inertia` | Use one current, conserve charge through capture, include recoil, and close [the stress balance](systems_matter.md). |
+| Is a collective gravity mechanism distinct from ordinary structure? | `stress`, `stars`, `optics`, `holes`, `cosmos` | Compare two potentials on one source. Inspect the [exterior incompatibility](systems_gravity.md) and [NightCrawler alternatives](BHSM_NIGHTCRAWLER.md) before transferring parameters. |
+| Which observation can still settle a question? | `measurement`, `research` | Check [scored, reserved and ambiguous cases](BHSM_EXPERIMENTS.md). A revised interpretation of a scored target is a development result. |
+
+## Reading the claims
+
+- **Definition** records the author’s meaning, a declared convention or the required construction.
+- **Proposal** identifies a mechanism that needs a physical map or a discriminating test.
+- **Conditional** identifies a result under specified assumptions. The assumptions and any exclusions travel with it.
+- **Comparison** identifies a confrontation between alternatives, an empirical check or a historical screen. A match alone cannot select an upstream coefficient.
+
+These four descriptions help navigation. The authoritative release categories and required physical evidence remain in the [definition of done](BHSM_1_0_DEFINITION_OF_DONE.md) and [physical completeness matrix](../artifacts/BHSM_PHYSICAL_COMPLETENESS_MATRIX.json). The latter has 18 rows at this milestone. All are recorded as open physical requirements, including rows with implemented conditional machinery. The number of topics, links or passing tests is not a fraction of physical completion.
+
+### Avoid these collisions of meaning
+
+| Symbol or phrase | Keep distinct |
+|---|---|
+| Core, parent and child | The abstract common core has no ordinary spacetime variables. Parent and child in the retarded solve are regular states. |
+| S8, S5\|4 and S4 | Provisional geometry, relative cap description and intrinsic localized theory. Each restriction needs its own domain and normalization. |
+| $z$, $E$ and a measured frequency | A resolvent parameter, the energy of a justified readout and a frequency in a named clock require an explicit conversion. |
+| $Y$, $m$, $M$ and $Z$ | Family coupling, local tree mass, normalized physical pole and kinetic residue. Preserve heavy, middle, light order for the charged inputs. |
+| $D$ | The pole consumer uses the exponential of a logarithmic residual. The independent spacing test uses $(M_\mu-M_e)/(M_\tau-M_\mu)$. Spell out which one is intended. |
+| $\ell$, $\ell_K$ and a spectral length | A projected screening range, a curvature-to-mass conversion and an action scale cannot be exchanged by dimensional resemblance. |
+| $\sigma=0$, loss of support and global renewal | A local material interface, a change of the permitted state class and a whole-surface hypothesis need separate conditions. |
+
+## A useful first continuation
+
+Pick a quantity that already has two independent ways to check it. For a charged state, compute the three signed, normalized two-point responses to one admissible state change. Test both independent log ratios before adding the transverse vertex. For gravity, fix a source and ask whether the same metric predicts a motion and a lensing observation. For the cycle, close the cell and store budgets before inferring any change of the cosmic mean. In each case the first unresolved conversion is the research question. Do not reconstruct already accepted input algebra to fill it.
+
+## Recording a revision
+
+1. Identify the question by its stable key. Record the baseline revision, intended observable, action, domain, state, units, error model and which evidence could reverse the conclusion. Specify independently fixed inputs and calibration.
+2. Add a test that fails under the incorrect transfer. Include a control, a bound or an explicit counterexample. Recheck downstream consumers using `--topic`. A changed basis or orientation requires its own conversion test.
+3. Revise the calculation and the relevant topic in `data/bhsm_system.json`. Run `python scripts/bhsm_system.py --write` to regenerate **only** the two products above, inspect the diff and rerun the checks. Preserve the tagged baseline and all earlier adverse outcomes.
+4. For a physical promotion, provide the evidence required by the corresponding matrix rows and run the repository’s scientific and public-claim audits. Keep a new prediction separate from inputs and previous scores.
+
+A concise handoff should include the topic key and revision, what changed, how to reproduce it, which result would have contradicted it, remaining uncertainty and the first unresolved dependency. This keeps the next researcher independent of chat history.
