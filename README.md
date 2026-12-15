@@ -10,6 +10,13 @@ scientific ambition is to explain patterns that are otherwise entered as
 separate quantities. Establishing that connection would be significant;
 the complete physical derivation and experimental validation remain open.
 
+**[BHSM systems milestone · 15 December 2026](docs/BHSM_SYSTEM.md)**
+
+Follow the physical picture from the common core to particles, matter and cosmic
+renewal. The [research guide](docs/BHSM_RESEARCH.md) gives each question, assumption,
+result and next test. [Resume here](docs/BHSM_CONTINUE.md) for the verification
+command and a machine-readable record for human and AI collaborators.
+
 This repository is the **academic record and reproducible research surface**.
 Researchers reviewing the new Blackhole Tracker manuscript should start with
 the [Blackhole Tracker research guide](docs/BLACKHOLE_TRACKER_RESEARCH_START.md):

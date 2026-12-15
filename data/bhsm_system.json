@@ -1,0 +1,530 @@
+{
+  "schema": 1,
+  "milestone": "bhsm-systems-2026-12-15",
+  "topics": [
+    {
+      "id": "core",
+      "title": "Common core",
+      "status": "proposal",
+      "question": "Can one origin preserve organization without a spacetime interior?",
+      "requires": "Abstract harmonic labels, symmetries, relative weights and phases. No primitive core clock or distance.",
+      "result": "A relation can preserve phase order without assigning a travel time. The inherited organization still needs a conserved quantity or transformation rule.",
+      "next": "Specify which core data give which surface traces and which returned traces count as the same data.",
+      "test": "Reject a proposed correspondence if it depends on an arbitrary relabeling of the same core state.",
+      "outputs": {
+        "surface": "mode correspondence",
+        "cycle": "shared endpoint hypothesis"
+      }
+    },
+    {
+      "id": "surface",
+      "title": "Aether, surface and topography",
+      "status": "definition",
+      "question": "What can be measured after spacetime has emerged?",
+      "requires": "A regular spatial slice, metric, support convention and a physical clock.",
+      "result": "The author uses stretched Aether for spacetime support and condensed Aether for energy. On a positive regular branch additive depth with continuous multiplicative support gives d = −λ log υ. Zero support is infinitely far in this coordinate.",
+      "next": "Specify the transition out of the regular chart, including the flux and the clock on the surface side.",
+      "test": "A fixed regular layer cannot implement zero support by a change of label.",
+      "outputs": {
+        "geometry": "metric and support",
+        "envelope": "ambient field",
+        "cosmos": "volume and clock"
+      }
+    },
+    {
+      "id": "geometry",
+      "title": "Berger and Hopf geometry",
+      "status": "conditional",
+      "question": "Which modes and symmetries can a chosen geometry carry?",
+      "requires": "A Berger three-sphere, Hopf fiber and base, declared measure and squashing a.",
+      "result": "The proxy costs are k(k+2)+(a²−1)(k−2j)². The base, fold and support depth play different roles. Counting geometric roles does not count fermion families.",
+      "next": "Match metric, volume, orientation and domains between the provisional S8, relative two-cap S5|4 and intrinsic S4 descriptions.",
+      "test": "Reject an identification if pullback changes a normalized current or counts one mode twice.",
+      "outputs": {
+        "action": "spectral domain",
+        "families": "mode costs",
+        "waves": "admissible harmonics"
+      }
+    },
+    {
+      "id": "action",
+      "title": "Shared action and constraints",
+      "status": "definition",
+      "question": "Can the same variation generate response in both directions?",
+      "requires": "The selected stratified operator, gauge quotient, zero modes, scale and boundary prescription.",
+      "result": "AE4 selects a graded spectral functional on the parent, two caps and localized sector. AE2 supplies event matching, AE3 the local carrier and AE3.1 an intrinsic charged vertex. The versions have distinct domains.",
+      "next": "Evaluate the coupled variations through fourth order on the same admissible state. Keep induced boundary and constraint terms.",
+      "test": "Compare mixed derivatives computed in opposite orders on a common smooth domain. An unexplained difference invalidates that composition.",
+      "outputs": {
+        "event": "coupled variational blocks",
+        "fields": "field content",
+        "stress": "metric derivative",
+        "scale": "scale convention"
+      }
+    },
+    {
+      "id": "waves",
+      "title": "Excitations and signals",
+      "status": "proposal",
+      "question": "How does a traveling disturbance acquire a measurable frequency?",
+      "requires": "A regular evolution, characteristic surfaces and a specified observer.",
+      "result": "A propagating excitation is the lowest level of envelope organization in the author’s terminology. A mode number labels a pattern. Its phase derivative in the observer clock gives a frequency.",
+      "next": "Compute transmission, dispersion and energy flux for a declared channel and a common source profile.",
+      "test": "Compare transport of the same pulse in two equivalent frames, including the observer clock.",
+      "outputs": {
+        "envelope": "incident modes and flux",
+        "measurement": "phase and coherence",
+        "optics": "propagating probe"
+      }
+    },
+    {
+      "id": "envelope",
+      "title": "Envelopment and encapsulation",
+      "status": "conditional",
+      "question": "When does the boundary become the main support of a persistent pattern?",
+      "requires": "A surface state, environment, length scale and resolved local interface.",
+      "result": "The regular material region σ < 0 has interface σ = 0. The localization weight 1−4σ² acts on the carrier. The existing transport preserves nine charged family labels on separate tensor factors.",
+      "next": "Derive the support crossover and channel transmission from the moving interface. Test perturbations of the whole boundary.",
+      "test": "A demonstrated outward channel defeats a proposed hard boundary for that channel. Persistence on a finite interval alone gives no lifetime.",
+      "outputs": {
+        "event": "interface and moving trace",
+        "families": "preserved labels",
+        "stability": "allowed escape channels",
+        "inertia": "displaced environment"
+      }
+    },
+    {
+      "id": "event",
+      "title": "Formation, response and return",
+      "status": "conditional",
+      "question": "What does a local event send back to its surroundings?",
+      "requires": "The parent trace, causal child block, constraint, source and terminal load in one domain.",
+      "result": "Eliminating a regular child gives P−B L⁻¹ B†. The two-source calculation checks parent, child, constraint and flux identities. A local child is a regular spacetime system.",
+      "next": "Supply each physical sector block and both load derivatives. Include interface motion and the differentiated response constraint.",
+      "test": "Substitute the child and its variations back into every original equation. Require balance through mixed order.",
+      "outputs": {
+        "surface": "returned stress and boundary data",
+        "state": "causal domain",
+        "stability": "successor states",
+        "cycle": "accounted exchange"
+      }
+    },
+    {
+      "id": "state",
+      "title": "Quantum state and readout",
+      "status": "conditional",
+      "question": "What is fixed by a causal evolution alone?",
+      "requires": "A compatible chiral domain, time orientation, history and state class.",
+      "result": "A causal Green operator can be unique on a regular member while smooth finite changes of covariance remain possible. A retarded response, a time-ordered kernel and a pole extraction use different information.",
+      "next": "Specify a state or bound the observable over admissible changes. Define proper time, experimental time and the spectral variable separately.",
+      "test": "Two admissible states giving distinct normalized outputs outside error rule out a unique readout on that class.",
+      "outputs": {
+        "charged": "fermion covariance",
+        "neutral": "propagating state",
+        "measurement": "state preparation",
+        "scattering": "external legs"
+      }
+    },
+    {
+      "id": "fields",
+      "title": "Gauge fields, chirality and charge",
+      "status": "conditional",
+      "question": "Which identities survive changing scale?",
+      "requires": "Admitted left-handed Weyl representations, Yukawa invariance and one generator Q = T₃ + Y.",
+      "result": "The hypercharge relations cancel the four retained local anomaly sums. Conjugation gives matching left and right electric charges. A local Ward identity leaves a transverse vertex free.",
+      "next": "Reconstruct the physical chiral index, gauge and ghost domain, residues, couplings and anomaly checks on the selected spectrum.",
+      "test": "A nonzero anomaly or mismatch of the same current at adjacent interfaces rejects the assignment.",
+      "outputs": {
+        "families": "representation projectors",
+        "strong": "color generator",
+        "capture": "charged current",
+        "magnetic": "electromagnetic current",
+        "atoms": "additive charge"
+      }
+    },
+    {
+      "id": "families",
+      "title": "Generations, flavor and thresholds",
+      "status": "conditional",
+      "question": "Why these families and why these ratios?",
+      "requires": "The inherited heavy, middle and light modes per sector and the historical shape anchor.",
+      "result": "The heat weights carry three unequal overlaps per charged sector. The family registry, an index-three construction and the older order-three phase picture have different hypotheses.",
+      "next": "Show selection of the retained modes and exclusion of extra light modes on the physical complement. Derive both left-handed quark bases before CKM and CP tests.",
+      "test": "A measured mixing angle used to select an eigenbasis forfeits that comparison. A scalar proxy gap cannot exclude a full extra state.",
+      "outputs": {
+        "charged": "intrinsic lepton couplings",
+        "strong": "up and down projectors",
+        "neutral": "neutral mode conversion",
+        "stability": "spectral complement"
+      }
+    },
+    {
+      "id": "scale",
+      "title": "Units, Higgs and normalization",
+      "status": "conditional",
+      "question": "What converts ratios into masses or clock rates?",
+      "requires": "A common scale path, canonical kinetic terms and identified scalar and photon states.",
+      "result": "The intrinsic Higgs and auxiliary composite scalar share a lepton bilinear. The mixed Hessian is a scalar response. The 1 to 2 to 7 coupling pattern and electroweak scale remain screens.",
+      "next": "Derive the normalized pole directions and the running charge convention. If one calibration sets units, test a second dimensional output independently.",
+      "test": "Reject double counting of the same scalar contribution or reuse of the calibration as an independent prediction.",
+      "outputs": {
+        "charged": "residues and mass units",
+        "magnetic": "normalized photon",
+        "scattering": "interaction strengths",
+        "inertia": "energy units"
+      }
+    },
+    {
+      "id": "charged",
+      "title": "Charged lepton masses",
+      "status": "conditional",
+      "question": "Can one local law reproduce both independent mass ratios?",
+      "requires": "AE3.1 action eigenvalues, the paired scalar channels and common family order.",
+      "result": "The common affine mass αY+βI fails the two frozen ratios even with complex phases. A separated Yukawa exchange has two relative response directions in the restricted free-line calculation.",
+      "next": "Carry all three self-energies and kinetic derivatives through the same readout, including gauge and composite terms. Compare both scale-free statistics with joint errors.",
+      "test": "Use the triangle bound to reject an insufficient canonical affine correction. A surviving kernel term alone cannot establish a pole shift.",
+      "outputs": {
+        "magnetic": "two independent log ratios",
+        "capture": "electron state",
+        "atoms": "lepton mass and current",
+        "scattering": "charged external legs"
+      }
+    },
+    {
+      "id": "magnetic",
+      "title": "Magnetic moments",
+      "status": "conditional",
+      "question": "What determines the muon response beyond its charge?",
+      "requires": "The physical photon, an external lepton and the transverse part of a common renormalized vertex.",
+      "result": "Charge conservation constrains the longitudinal identity. The antisymmetric Pauli term is transverse. A local two-loop coefficient with fixed ratios tests only part of the full response.",
+      "next": "Take the zero-transfer limit with normalized residues and matched scheme. Count mass conversion, direct graphs and contacts once.",
+      "test": "Vary the regulator and gauge with fixed physical inputs. A change beyond the stated bound invalidates the readout.",
+      "outputs": {
+        "measurement": "spin response",
+        "scattering": "vertex consistency"
+      }
+    },
+    {
+      "id": "strong",
+      "title": "Quarks, color and bound states",
+      "status": "conditional",
+      "question": "How can a color singlet respond to a nonuniform environment?",
+      "requires": "The admitted color representation and singlet projectors.",
+      "result": "A uniform probe annihilates the singlet. Relative constituent weights give a nonzero transition numerator. Its value alone gives neither a bound-state mass nor a confinement theorem.",
+      "next": "Derive quark chirality breaking, the physical intermediate spectrum and the return of the colored perturbation to a singlet.",
+      "test": "Require color neutrality at zero transfer and consistency of the residual response under a common basis change.",
+      "outputs": {
+        "atoms": "nuclear constituents",
+        "capture": "hadronic current",
+        "scattering": "hadron amplitudes",
+        "stress": "bound-state stress"
+      }
+    },
+    {
+      "id": "capture",
+      "title": "Electron capture",
+      "status": "conditional",
+      "question": "What is selected when a proton and electron convert?",
+      "requires": "An allowed nuclear transition, charged current, wavefunctions and electron preparation.",
+      "result": "The schematic channel p + e⁻ → n + νₑ balances charge and produces a weak electron-flavor source. The isotropic diagonal rank-two integral vanishes while a mixed harmonic is allowed.",
+      "next": "Supply nuclear energy balance, normalized matrix elements, recoil and a daughter inventory for an allowed system.",
+      "test": "Reject a rate derived only from charge balance or an allowed angular channel. Free particles require their own kinematic test.",
+      "outputs": {
+        "neutral": "prepared flavor",
+        "stability": "daughter inventory",
+        "thermal": "escaping energy"
+      }
+    },
+    {
+      "id": "neutral",
+      "title": "Neutrino propagation",
+      "status": "conditional",
+      "question": "When can a produced flavor convert?",
+      "requires": "The prepared weak state, neutral generator, path clock and a map to propagation eigenstates.",
+      "result": "The mode labels translate by q = k−2j. A common phase cannot change flavor probabilities. Aligned commuting projectors alone give no nontrivial mixing.",
+      "next": "Derive the weak-to-propagation map and two physical differential phases independently of oscillation targets.",
+      "test": "Verify common phase invariance, probability conservation and a nonzero transition for the produced state when claimed.",
+      "outputs": {
+        "measurement": "flavor probabilities",
+        "stars": "neutrino losses"
+      }
+    },
+    {
+      "id": "stability",
+      "title": "Persistence, loss and new states",
+      "status": "conditional",
+      "question": "What remains after an excitation loses its support?",
+      "requires": "An admissible domain, a perturbation spectrum, outgoing channels and a time coordinate.",
+      "result": "A first exit from a declared class, a decay lifetime and a numerical endpoint answer different questions. Hardness must specify which external channels are blocked.",
+      "next": "Compute widths and resolved daughters, including radiation and distributed remnants. Bound any unobserved spectrum.",
+      "test": "An allowed light eigenmode below a claimed exclusion or a missing energy channel defeats that claim.",
+      "outputs": {
+        "event": "subsequent event data",
+        "scattering": "widths and daughters",
+        "thermal": "released energy"
+      }
+    },
+    {
+      "id": "scattering",
+      "title": "Forces, collisions and external states",
+      "status": "definition",
+      "question": "How does a field variation become a measured collision?",
+      "requires": "Normalized states, action vertices, gauge constraints and a measurement definition.",
+      "result": "Spectral poles and cubic and quartic variations are separate ingredients. Event kinematics and a detector acceptance can be tested before deriving a cross section.",
+      "next": "Compute representative electromagnetic, weak, strong, scalar, flavor and neutrino amplitudes with consistent external legs, subtractions and contact terms.",
+      "test": "Check unitarity, optical balance, charge, crossing where applicable and regulator stability before comparing rates.",
+      "outputs": {
+        "measurement": "event distributions",
+        "event": "collision and outgoing channels"
+      }
+    },
+    {
+      "id": "atoms",
+      "title": "Elements and ions",
+      "status": "conditional",
+      "question": "What can be carried from elementary charge to a bound system?",
+      "requires": "A single electric generator, proton and neutron valence counts and electron occupancy.",
+      "result": "The same charge rule gives +1 for the proton, zero for the neutron and zero for hydrogen. For a nucleus of charge Z the ion has charge Z−Nₑ in the chosen unit.",
+      "next": "Compute the bound-state energies, isotope dependence and excitation spectrum using the same masses and interactions.",
+      "test": "A neutral composite can have a current. Test both the integrated charge and its spatial response.",
+      "outputs": {
+        "molecules": "composition and spectra",
+        "inertia": "binding energy",
+        "capture": "atomic preparation"
+      }
+    },
+    {
+      "id": "molecules",
+      "title": "Molecules, shape and handedness",
+      "status": "conditional",
+      "question": "What makes a larger configuration persist?",
+      "requires": "The constituent quantum states, statistics, couplings and available environment.",
+      "result": "Combining two neutral hydrogen inventories preserves zero net charge. Bonding, handedness and the production probability of a shape require additional dynamics.",
+      "next": "Compare the energy and stability of competing configurations and their transitions, with symmetry and exchange constraints.",
+      "test": "A symmetry-allowed configuration without a stable bound solution cannot be counted as a predicted molecule.",
+      "outputs": {
+        "thermal": "internal energy and transitions",
+        "stress": "material response"
+      }
+    },
+    {
+      "id": "thermal",
+      "title": "Thermodynamics and phase change",
+      "status": "conditional",
+      "question": "Where does the energy go when organization changes?",
+      "requires": "A declared subsystem, physical volume, pressure, clock and all energy transfers.",
+      "result": "For a homogeneous moving cell, dE = −p dV + net transfer. Radiation leaving the system and energy retained as heat change the state in different ways.",
+      "next": "Close a transition budget with binding, work, recoil, correlations and radiated energy on common surfaces.",
+      "test": "Count each path once. A nonzero residual after all channels and errors rules out the proposed closed balance.",
+      "outputs": {
+        "stress": "pressure and energy",
+        "stars": "equation of state",
+        "cosmos": "mean density evolution"
+      }
+    },
+    {
+      "id": "inertia",
+      "title": "Motion of the whole configuration",
+      "status": "conditional",
+      "question": "How much momentum changes when an envelope moves?",
+      "requires": "Matched parent subtraction, boundary stresses, field momentum and a shared clock.",
+      "result": "In the stationary flat limit integrated spatial stress contributes to a boost response. For a complete localized conserved system the integrated stress cancels. A subsystem need not satisfy that cancellation.",
+      "next": "Compare the translation response with rest energy and pole mass where all three exist in the same units.",
+      "test": "Vary the material while holding the external geometry fixed. Account for any environment-dependent momentum before claiming universal motion.",
+      "outputs": {
+        "stress": "momentum response",
+        "stars": "Motion of material tracers"
+      }
+    },
+    {
+      "id": "stress",
+      "title": "Matter and geometry",
+      "status": "conditional",
+      "question": "How does the local organization change its surroundings?",
+      "requires": "Metric variation of the common action with boundary, gauge and reference terms.",
+      "result": "An integrated mass or force leaves finite-wavelength stress undetermined. A conserved transverse stress can integrate to zero while affecting spatial probes.",
+      "next": "Compute the conserved stress and the two metric potentials Φ and Ψ for the same sources. Specify any extra direct force.",
+      "test": "Test motion and light on two independent stress patterns. Using a dynamically inferred mass twice spoils this comparison.",
+      "outputs": {
+        "surface": "geometric backreaction",
+        "optics": "lensing potential",
+        "stars": "source profile",
+        "cosmos": "averaged source"
+      }
+    },
+    {
+      "id": "stars",
+      "title": "Planets, stars and compact objects",
+      "status": "proposal",
+      "question": "How do circulation, cooling and gravity shape persistent bodies?",
+      "requires": "A material law, energy transport, gravity, initial conditions and boundary fluxes.",
+      "result": "Pressure-supported bodies and orbiting matter probe different responses. A proposed quiet stellar endpoint needs accounting for any daughters and diffuse radiation.",
+      "next": "Derive hydrostatic balance and perturbative stability, then compute cooling, rotation and any endpoint on the same solution.",
+      "test": "An undetected transient alone does not establish disappearance. Require flux limits and a remnant budget.",
+      "outputs": {
+        "holes": "collapse channels",
+        "optics": "ordinary foreground",
+        "thermal": "returned heat and radiation"
+      }
+    },
+    {
+      "id": "holes",
+      "title": "Black holes and local return",
+      "status": "proposal",
+      "question": "Can ongoing concentration feed back into the whole surface?",
+      "requires": "A specified horizon or conversion region, inflows, outflows, stored compression and time variable.",
+      "result": "The common-core conjecture relates multiple entrances to one origin. Growth of a population density and depletion of an internal store are different source laws.",
+      "next": "Match surface fluxes to a proposed return law and compare regions with equal present density but different growth histories.",
+      "test": "Equal net density change permits unequal throughputs. Test histories at fixed density before attributing expansion to conversion.",
+      "outputs": {
+        "cycle": "local return hypothesis",
+        "cosmos": "population and release rate",
+        "optics": "compact lens population"
+      }
+    },
+    {
+      "id": "optics",
+      "title": "Light, galaxies and apparent missing mass",
+      "status": "comparison",
+      "question": "Can one state predict both deflection and motion?",
+      "requires": "Ordinary matter counted once, a source profile, an independent tracer, metric coupling and projected boundary conditions.",
+      "result": "The Project NightCrawler constant-length screened equation and nonlinear spherical R1 model have incompatible exterior responses under the stated conditions. A local optical fit cannot identify a universal source.",
+      "next": "Choose an admissible branch. Predict motion and light on independent spatial scales with the same normalization and compare flexible alternatives.",
+      "test": "A universal length fails if admissible systems require disjoint intervals. Recover both image morphology and dynamics with controlled errors.",
+      "outputs": {
+        "measurement": "image and timing data",
+        "cosmos": "distances and structure",
+        "stress": "source consistency test"
+      }
+    },
+    {
+      "id": "cosmos",
+      "title": "Closed surface, structure and expansion",
+      "status": "conditional",
+      "question": "What does a local contrast tell us about the mean?",
+      "requires": "Physical radius, mode measure, expansion clock, homogeneous energy balance and source law.",
+      "result": "The closed-surface static operator λ(1+Bλ) has a constant null mode. It can determine contrasts for B ≥ 0 but cannot evolve the mean. A projected dipole also depends on sky coverage.",
+      "next": "Derive the mean equation and volume work independently. Match density growth, expansion and light propagation in one clock convention.",
+      "test": "Test distance triangles, time dilation and growth transfer on disjoint systems. A fitted mean cannot validate its own source.",
+      "outputs": {
+        "surface": "time-dependent geometry",
+        "cycle": "whole-surface differential",
+        "measurement": "distance and growth comparisons"
+      }
+    },
+    {
+      "id": "cycle",
+      "title": "Common origin and renewal",
+      "status": "proposal",
+      "question": "What makes a global event distinct from local conversion?",
+      "requires": "A definition of the core–surface differential, a global condition and a correspondence preserving the required data.",
+      "result": "Norman’s proposal assigns continual local return and one whole-surface event after heat death different roles. Spatial smoothness alone does not specify equality with core data.",
+      "next": "Define the global criterion and the conserved information through renewal. Derive a successor state and an observable distinguishing it from other histories.",
+      "test": "A local threshold crossing cannot establish a simultaneous global condition. Test dependence on slicing, boundary inventory and missing channels.",
+      "outputs": {
+        "core": "returned organization",
+        "surface": "proposed successor condition"
+      }
+    },
+    {
+      "id": "measurement",
+      "title": "Observation, coherence and inference",
+      "status": "comparison",
+      "question": "How would a second observer recognize the same effect?",
+      "requires": "A preparation, evolution, detector, reference process, uncertainty and rule fixed before comparison.",
+      "result": "Unitary propagation and tracing out an environment can change interference. A single selected outcome requires its own rule. Scored lens and survey comparisons retain their original status.",
+      "next": "Separate propagation, interactions, selection and instrument response. Freeze a discriminating effect, controls and exclusions before opening unused data.",
+      "test": "Check probability conservation and no signalling. Reject interpretations indistinguishable from calibration, source structure or ordinary environmental response.",
+      "outputs": {
+        "research": "reported outcomes and errors"
+      }
+    },
+    {
+      "id": "research",
+      "title": "Prediction and verification",
+      "status": "definition",
+      "question": "What would justify changing a BHSM conclusion?",
+      "requires": "One version of the action and state, a declared scope, independent inputs and an auditable observable.",
+      "result": "Structural deductions, conditional calculations, screening comparisons and physical predictions require different evidence. The formal release requirements remain separate from the wider philosophy.",
+      "next": "Regenerate the result independently. Track changes in downstream claims and preserve adverse tests. Declare the first changed assumption.",
+      "test": "Retuning a sector after inspection consumes that comparison. A software replay alone cannot promote a physical claim.",
+      "outputs": {
+        "action": "constraints on revised models"
+      }
+    }
+  ],
+  "requirements": {
+    "GATE7_PHYSICAL_BACKGROUND": [
+      "surface",
+      "action",
+      "event",
+      "state"
+    ],
+    "UNIVERSAL_ACTION_EXPANSION": [
+      "action",
+      "event"
+    ],
+    "RETAINED_SM_COMPONENT_ATTACHMENT": [
+      "fields",
+      "families"
+    ],
+    "UNIVERSAL_QUADRATIC_SPECTRUM_AND_PROPAGATORS": [
+      "state",
+      "stability"
+    ],
+    "UNIVERSAL_CUBIC_AND_QUARTIC_VERTEX_GENERATOR": [
+      "action",
+      "scattering"
+    ],
+    "STANDARD_MODEL_GAUGE_VERTEX_TENSORS": [
+      "fields"
+    ],
+    "ACTION_OWNED_YUKAWA_MASS_AND_MIXING": [
+      "families",
+      "charged",
+      "strong",
+      "neutral"
+    ],
+    "LSZ_EXTERNAL_STATE_NORMALIZATION": [
+      "state",
+      "scattering"
+    ],
+    "RENORMALIZATION_AND_LOOP_COMPLETION": [
+      "state",
+      "charged",
+      "scattering"
+    ],
+    "UNIVERSAL_GF_SCALE_MAP": [
+      "scale"
+    ],
+    "KNOWN_PARTICLE_COVERAGE": [
+      "fields",
+      "strong",
+      "atoms"
+    ],
+    "PARTICLE_STABILITY_AND_DECAYS": [
+      "stability",
+      "capture"
+    ],
+    "COLLISION_AND_SCATTERING_PREDICTION": [
+      "scattering"
+    ],
+    "LEPTON_MAGNETIC_MOMENTS": [
+      "magnetic"
+    ],
+    "NEW_PARTICLE_SPECTRAL_ENCLOSURES": [
+      "families",
+      "stability"
+    ],
+    "BENCHMARK_OBSERVABLE_SUITE": [
+      "measurement",
+      "research"
+    ],
+    "FROZEN_FORWARD_PREDICTIONS": [
+      "research"
+    ],
+    "PHYSICAL_RELEASE_RECONCILIATION": [
+      "research"
+    ]
+  }
+}
