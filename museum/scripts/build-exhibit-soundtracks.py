@@ -2,7 +2,8 @@
 
 Requires Python, imageio-ffmpeg and mutagen. Run from this Site checkout:
   python scripts/build-exhibit-soundtracks.py --cache <outside-site-cache>
-Original compositions are unchanged apart from MP3 delivery transcoding.
+Add --collisions-only to remaster just Exhibit 7 from its original recording.
+Recompute collision and music cues after changing the delivery files.
 """
 
 import argparse
@@ -22,7 +23,23 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = "https://www.scottbuckley.com.au/library/"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 BITRATES_KBPS = {}
-RETRIEVAL_DATES = {"solace": "2026-10-23", "catalyst": "2026-11-28", "felicity": "2026-11-28"}
+RETRIEVAL_DATES = {
+    "solace": "2026-10-23", "catalyst": "2026-11-28", "felicity": "2026-11-28",
+    "race-the-sun": "2026-12-15",
+}
+COLLISION_TRIM = 7.10
+COLLISION_CHANGES = (
+    f"For Exhibit 7 we shortened the quiet intro to Race The Sun by {COLLISION_TRIM:.2f} "
+    "seconds and lifted the remaining lead-in by 20 dB. "
+    "A 25 ms fade smooths the start. The gain returns to normal over "
+    "400 ms before the first collision."
+)
+# Leave the attack itself at the recorded level. Apply the taper per sample
+# to avoid audible gain steps, and keep the new cut on a distinct cache URL.
+COLLISION_FILTER = (
+    f"atrim=start={COLLISION_TRIM:.2f},asetpts=PTS-STARTPTS,afade=t=in:d=0.025,"
+    "aeval='val(ch)*pow(10,clip((1.765-t)/0.40,0,1))':c=same"
+)
 TRACKS = [
     ("potential", "Catalyst", "catalyst", "2020/06/sb_catalyst.mp3"),
     ("bhsm-lifecycle", "Helios", "helios", "2020/05/sb_helios.mp3"),
@@ -60,17 +77,21 @@ def materialize(row, cache):
                 raise ValueError(f"Unexpected audio type: {source_url}")
             original.write_bytes(response.read())
     original_info = MP3(original).info
-    output = ROOT / "public" / "audio" / f"scott-buckley-{slug}.mp3"
+    collision = slide == "science-decays"
+    suffix = "-collisions" if collision else ""
+    output = ROOT / "public" / "audio" / f"scott-buckley-{slug}{suffix}.mp3"
     subprocess.run([
         imageio_ffmpeg.get_ffmpeg_exe(), "-nostdin", "-hide_banner", "-loglevel", "error",
         "-y", "-i", str(original), "-map", "0:a:0", "-map_metadata", "-1",
+        *(["-af", COLLISION_FILTER] if collision else []),
         "-codec:a", "libmp3lame", "-b:a", f"{bitrate}k", "-ar", "44100", "-ac", "2",
         "-metadata", f"title={title}", "-metadata", "artist=Scott Buckley",
         "-metadata", f"copyright=Scott Buckley; CC BY 4.0; {LIBRARY}{slug}/",
         str(output),
     ], check=True)
     info = MP3(output).info
-    if abs(original_info.length - info.length) > 0.2:
+    trim = COLLISION_TRIM if collision else 0
+    if abs(original_info.length - trim - info.length) > 0.2:
         raise ValueError(f"Transcoded duration mismatch: {title}")
     if output.stat().st_size > 10 * 1024 * 1024:
         raise ValueError(f"Repository asset size exceeded: {title}")
@@ -79,7 +100,8 @@ def materialize(row, cache):
         "source": f"./audio/{output.name}", "creditUrl": LIBRARY + slug + "/",
         "licenseUrl": LICENSE, "license": "CC BY 4.0",
         "originalUrl": source_url, "retrievedOn": RETRIEVAL_DATES.get(slug, "2026-10-22"),
-        "changes": f"Transcoded to {bitrate} kbps stereo MP3 at 44.1 kHz; composition unedited.",
+        "changes": (f"Transcoded to {bitrate} kbps stereo MP3 at 44.1 kHz. " + COLLISION_CHANGES
+                    if collision else f"Transcoded to {bitrate} kbps stereo MP3 at 44.1 kHz; composition unedited."),
         "durationSeconds": round(info.length, 3), "bytes": output.stat().st_size,
         "sha256": digest(output), "originalSha256": digest(original),
     }
@@ -90,16 +112,25 @@ def materialize(row, cache):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--collisions-only", action="store_true",
+                        help="Rebuild the collision cut without re-encoding other exhibits")
     args = parser.parse_args()
     cache = args.cache.resolve()
     if cache.is_relative_to(ROOT):
         raise ValueError("Keep downloaded originals outside the Site archive.")
     cache.mkdir(parents=True, exist_ok=True)
     (ROOT / "public" / "audio").mkdir(parents=True, exist_ok=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        tracks = list(pool.map(lambda row: materialize(row, cache), TRACKS))
+    manifest = ROOT / "public" / "audio" / "exhibit-soundtracks.json"
+    if args.collisions_only:
+        tracks = json.loads(manifest.read_text(encoding="utf-8"))
+        row = next(item for item in TRACKS if item[0] == "science-decays")
+        index = next(i for i, track in enumerate(tracks) if track["slideId"] == row[0])
+        tracks[index] = materialize(row, cache)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            tracks = list(pool.map(lambda row: materialize(row, cache), TRACKS))
     payload = json.dumps(tracks, ensure_ascii=False, indent=2) + "\n"
-    (ROOT / "public" / "audio" / "exhibit-soundtracks.json").write_text(payload, encoding="utf-8")
+    manifest.write_text(payload, encoding="utf-8", newline="\n")
     (ROOT / "lib" / "exhibit-soundtracks.mjs").write_text(
         "// Official library tracks; regenerated by scripts/build-exhibit-soundtracks.py.\n"
         + "export const exhibitSoundtracks = " + payload.rstrip() + ";\n", encoding="utf-8")
@@ -128,8 +159,9 @@ th,td{padding:14px 12px;border-bottom:1px solid #28404b}th{color:#f6d29a}small{c
 <p>Each museum exhibit has its own instrumental theme. These original compositions are by
 <a href="https://www.scottbuckley.com.au/">Scott Buckley</a> and are used under
 <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a>.
-The tracks were transcoded to 160 kbps stereo MP3 at 44.1 kHz for background playback;
-the compositions have not been edited. No endorsement by the composer is implied.</p>
+The tracks were transcoded to 160 kbps stereo MP3 at 44.1 kHz for background playback.
+No endorsement by the composer is implied.</p>
+<p>''' + html.escape(COLLISION_CHANGES) + '''</p>
 <div class="table"><table><thead><tr><th scope="col">Exhibit</th><th scope="col">Composition / source</th><th scope="col">Composer</th><th scope="col">License</th></tr></thead><tbody>
 ''' + rows + '''
 </tbody></table></div>

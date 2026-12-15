@@ -227,20 +227,27 @@ test('recorded collision accents identify the exact delivered soundtrack and ret
   });
 });
 
+test('the delivered collision cut opens audibly before the first impact', () => {
+  const { firstQuarterSecond, firstSecond } = collision.openingMonoRmsDbfs;
+  assert.ok(firstQuarterSecond >= -35, 'check the first 250 ms of the actual MP3');
+  assert.ok(firstSecond >= -32 && firstSecond <= -20, 'keep the opening lead-in audible without a volume spike');
+  assert.ok(collision.impactTimesSeconds[0] >= 1.4 && collision.impactTimesSeconds[0] <= 2.4);
+});
+
 test('the delivered tour starts moving immediately on entry and revisit, then collides within 2.5 seconds', () => {
   const sequence = createImpactSequence(collision.impactTimesSeconds);
   for (let visit = 0; visit < 2; visit++) {
     const player = playback(sequence, 0, visit * 30, { source: collision.source });
     assert.equal(player.to(0), 0);
     assert.ok(player.to(0.05) > 0, 'incoming beams move within the first 50 ms of playback');
-    near(player.to(2.322), 1.4, 'the first measured opening accent drives the collision');
+    near(player.to(collision.impactTimesSeconds[0]), 1.4, 'the first measured opening accent drives the collision');
     assert.ok(player.to(2.5) > 1.4, 'outgoing tracks are already visible');
     sequence.restart();
   }
 });
 
 test('all delivered collision impacts meet on their recorded accents with a full approach and outgoing reveal', () => {
-  assert.deepEqual(collision.impactTimesSeconds.slice(0, 6), [2.322, 8.892, 16.784, 24.64, 32.441, 40.21]);
+  assert.deepEqual(collision.impactTimesSeconds.slice(0, 6), [1.793, 9.684, 17.541, 25.341, 33.111, 39.975]);
   const player = playback(createImpactSequence(collision.impactTimesSeconds), 0, 0, { source: collision.source });
   collision.impactTimesSeconds.forEach((seconds, i) => {
     near(player.to(i === 0 ? 0 : seconds - 1.4, [0.05]), i * 8, `recorded event ${i} starts the full incoming approach`);

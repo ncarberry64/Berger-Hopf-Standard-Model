@@ -1,6 +1,7 @@
 export const REPOSITORY =
   'https://github.com/ncarberry64/Berger-Hopf-Standard-Model';
 export const SCIENCE = `${REPOSITORY}/blob/main`;
+export const OPERATION_MUON = `${REPOSITORY}/blob/f3a9238d7b2ce99bfad2449118f21d69da0f1dfd/artifacts/operation_muon_family_pauli_20261215/README.md`;
 export const CURRENT_SCIENCE = `${REPOSITORY}/blob/d75e77bbdcfba79a83b9c9f9c8c398ae8e7a79d4`;
 
 export type Exhibit = {
@@ -136,17 +137,21 @@ export const exhibits: Exhibit[] = [
     animated: 'bhsm_muon_g2_pipeline_animated.gif',
     still: 'bhsm_muon_g2_pipeline.png',
     alt: 'Normalized F1 and F2 curves are sampled by a cursor approaching zero momentum, where the F2 at zero readout remains gated.',
-    lay: 'The software separates one electromagnetic calculation into two curves; the second curve at zero momentum is needed for a magnetic-moment calculation, but no BHSM number is claimed yet.',
+    lay: 'One curve tracks electric charge. The other gives the extra magnetic response when the momentum transfer reaches zero.',
     seen: 'Normalized F₁(q²) and F₂(q²) curves are sampled as a cursor approaches zero momentum, with the F₂(0) endpoint visibly guarded.',
     matters:
-      'In everyday terms, the machinery knows where a magnetic-moment correction would be read. Scientifically, the projection is basis-independent, but no BHSM muon g−2 number is promoted until enclosure, external-state, Ward-identity, and renormalization requirements all pass.',
-    dataLabel: 'Explanatory simulation · analytic projection · result gated',
+      'The projection gives the same result in any basis. With fixed BHSM lepton ratios, Operation Muon finds a local two-loop coefficient of about 0.758461579404. A full g−2 calculation still needs a normalized photon and a physical, finite-lived muon in the same renormalized interaction.',
+    dataLabel: 'Explanatory simulation · conditional local calculation',
     status: 'gated',
-    statusLabel: 'Implemented · numerical output gated',
+    statusLabel: 'Physical muon g−2 still open',
     links: [
       {
         label: 'Form-factor source',
         href: `${SCIENCE}/src/bhsm/interface/universal_precision_form_factor.py`,
+      },
+      {
+        label: 'Operation Muon · local two-loop calculation',
+        href: OPERATION_MUON,
       },
       {
         label: 'Focused tests',

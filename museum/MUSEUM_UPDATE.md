@@ -1,5 +1,18 @@
 # Museum content update log
 
+## Four research findings and an audible collision opening — 15 December 2026
+
+The findings index in Exhibit 13 links to the six archived bare ratios in
+Matter, the tree-level scale translation in Forces, the neutral coordinate
+and phase demonstration in Comparisons, and the conditional two-loop
+coefficient from Operation Muon in Magnetism. Three illustrative input pairs
+exercise both scale formulas. The phase angles are examples. The original
+numerical screens and reference data remain unchanged.
+
+Exhibit 7 starts with an audible edit of Scott Buckley’s “Race The Sun”.
+The collision cues were measured again on this recording. The incoming
+particles move from the start and meet on the first strong accent at 1.793 s.
+
 ## Atlas paths, a rotating hypersphere and Museum Cinema — 14 December 2026
 
 Play All returns from the cosmic web through the proposed common core. The
@@ -65,9 +78,8 @@ welcome water animation and its recording have been retired. The music
 control still plays “Catalyst”. Exhibit text now states proposals directly
 and retains source credits and scientific limits.
 
-Exhibit 7 starts its approach with “Race The Sun” and reaches the first
-impact at 2.322 seconds. The remaining 34 cues and collision calculations
-are unchanged.
+This edition started the approach during the quiet introduction to “Race
+The Sun”. The 15 December edit supersedes its opening and cue timings.
 
 ## A halo of quiet black holes — 12 December 2026
 

@@ -24,6 +24,7 @@ import './museum-evidence-guide.css';
 import './atlas-hypersphere.css';
 import './bhsm-falsifiability.css';
 import './museum-cinema.css';
+import './research-findings.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

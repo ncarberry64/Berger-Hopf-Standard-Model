@@ -22,25 +22,25 @@ export const reviewEntries = {
       'Can you reproduce the fiber construction and metric-dependent spectrum, and identify which additional assumptions enter the physical interpretation?',
   },
   'science-unification': {
-    classification: 'BHSM interpretation',
+    classification: 'BHSM interpretation · tree-level scale check',
     statement:
-      'BHSM proposes that the four interaction regimes share one hyperspherical geometric origin.',
+      'BHSM proposes a shared geometric origin for the four interactions. Under the same tree-level convention, the older electroweak formula and the universal scale equation give the same scale for all three synthetic examples.',
     question:
-      'Which quantitative force relation follows from the stated action and normalization, and which part of the displayed hierarchy remains a geometric interpretation?',
+      'Can the current action determine the dimensionless coefficient and connect it to a physical weak interaction?',
   },
   'science-predictions': {
-    classification: 'BHSM proposal · conditional structure',
+    classification: 'BHSM proposal · internal consistency check',
     statement:
-      'BHSM proposes that the repeating particle families can be understood through different modes of a shared internal geometry.',
+      'With the archived mode assignments, one geometric rule reproduces all six bare charged-lepton and quark ratios. That gives five independent consistency relations. The historical factor of one half for charm over top needs a separate physical explanation.',
     question:
       'Can the family or mode-selection rule be obtained independently of the measured masses it is meant to explain?',
   },
   'science-magnetic': {
-    classification: 'BHSM local tree result · quantum correction open',
+    classification: 'Conditional local result · physical g−2 open',
     statement:
-      'BHSM derives the local charged-lepton electromagnetic vertex and its Ward identity. The minimal tree Pauli term is zero; the physical quantum magnetic correction remains to be evaluated.',
+      'The local charge identity holds and the minimal tree Pauli term vanishes. With fixed BHSM lepton ratios, Operation Muon calculates a two-loop coefficient of about 0.758461579404 and compares the spin and orbital response at the same speed.',
     question:
-      'Can you reproduce the local Ward identity and the Pauli readout, then identify the same-action quantum contribution that determines the physical correction?',
+      'How would you match that local calculation to a physical muon and photon to obtain the full magnetic anomaly?',
   },
   'science-decays': {
     classification: 'BHSM transition proposal · computed kinematics',
@@ -73,9 +73,9 @@ export const reviewEntries = {
   'science-test': {
     classification: 'BHSM numerical results · historical screens',
     statement:
-      'BHSM reports numerical screens for mass ratios, couplings, mixing and the electroweak scale. Explore all ten comparisons, including the close matches and larger discrepancies.',
+      'Explore ten historical comparisons of mass ratios, couplings, mixing and the electroweak scale. In the neutrino example, the old and new labels describe the same three modes. A phase shared by all three leaves flavor probabilities unchanged.',
     question:
-      'Can you reproduce the displayed value and its relative difference while preserving the original inputs, reference edition and parameter-selection rules?',
+      'Which phase differences and which connection to the flavor produced at the source would allow a neutrino to change flavor?',
   },
   'research-exhibit': {
     classification: 'BHSM computation · data and scoped certificates',
@@ -87,7 +87,7 @@ export const reviewEntries = {
   details: {
     classification: 'BHSM predictive programme',
     statement:
-      'BHSM seeks testable predictions from independently specified dynamics, physical normalization and observable calculations.',
+      'Follow the checks on family ratios, electroweak calibration, neutrino phases and the muon’s magnetic response. Each identifies a result within BHSM and the steps needed to test it against experiment.',
     question: null,
   },
   falsifiability: {

@@ -1,79 +1,82 @@
-import { SCIENCE } from './exhibits';
+import { OPERATION_MUON, SCIENCE } from './exhibits';
 
 export function MuonResult() {
   return (
     <section
-      className="muon-result evidence-feature"
+      id="muon-response"
+      className="finding"
       aria-labelledby="muon-result-title"
     >
-      <p className="eyebrow">
-        BHSM deliverable · local electromagnetic vertex and charge identity
-      </p>
-      <h4 id="muon-result-title">
-        From BHSM’s lepton action to the muon’s magnetic response.
-      </h4>
+      <p className="eyebrow">Operation Muon · conditional local result</p>
+      <h4 id="muon-result-title">The muon beyond the tree approximation</h4>
       <p>
-        A muon behaves like a tiny magnet. BHSM first builds the charged-lepton
-        interaction from its action, then checks that the interaction conserves
-        electric charge. Its current calculation establishes this local charge
-        identity for all three lepton families without inserting measured lepton
-        masses.
+        In a weak transverse magnetic field, a moving muon’s spin turns as its
+        path curves. Operation Muon compares the spin and orbital frequencies at
+        the same speed. Their difference isolates the extra magnetic response in
+        the local model.
       </p>
-      <ol>
-        <li>
-          <strong>Build the vertex:</strong> the retained local interaction is
-          Γμ = Qℓγμ, with Qℓ = −1 for each charged lepton.
-        </li>
-        <li>
-          <strong>Separate the response:</strong> F₁ describes the charge term;
-          F₂ describes the additional magnetic response. The minimal tree vertex
-          has no Pauli term, so F₂ = 0 at this order.
-        </li>
-        <li>
-          <strong>Read the magnetic anomaly:</strong> after charge
-          normalization, aμ = (gμ − 2)/2 = F₂(0). The tree result corresponds to
-          g = 2 in the positive-magnitude convention.
-        </li>
-      </ol>
-      <div className="muon-readouts">
-        <p>
-          <small>Derived local tree result</small>
-          <strong>F₂ = 0</strong>
-          <span>Before quantum corrections</span>
-        </p>
-        <p>
-          <small>Physical quantum anomaly</small>
-          <strong>Not yet evaluated</strong>
-          <span>An open calculation, not a failed prediction</span>
-        </p>
+      <div className="finding-split muon-calc">
+        <div className="finding-calc">
+          <small>Local tree result</small>
+          <strong>F₂(0) = 0</strong>
+          <span>Before loop corrections</span>
+        </div>
+        <div className="finding-calc">
+          <small>Local two-loop coefficient</small>
+          <strong>C₂μ ≈ 0.758461579404</strong>
+          <span>With the frozen family ratios</span>
+        </div>
       </div>
       <p>
-        The next number must come from the same-action, renormalized quantum
-        vertex with the normalized photon and physical muon state. Charge
-        conservation alone cannot determine it: qμσμνqν = 0, so any transverse
-        Pauli coefficient leaves that charge identity unchanged. This is why
-        completing the identity is an achievement, but is not yet a numerical
-        prediction of the observed anomaly.
+        The coefficient multiplies the <em>square</em> of a small factor x. The
+        full magnetic anomaly a<sub>μ</sub> includes other contributions.
       </p>
+      <div className="finding-formula">
+        a<sub>μ</sub> (local) = x / 2 + C₂μ x² + …{' '}
+        <span>where x = α(0) / π</span>
+      </div>
       <p>
-        The readout can be reduced to one scalar: project out the charge term,
-        then measure the Pauli component’s change as momentum transfer tends to
-        zero. The linked derivation makes this the precise numerical target; it
-        does not require storing the entire vertex merely to extract the
-        magnetic correction.
+        This calculation assumes an isolated lepton mode, a normalized photon
+        and the usual perturbative lepton loops. It uses the{' '}
+        <a href="#bare-ratios">charged-lepton ratios</a> at the historical BHSM
+        shape.
       </p>
-      <p className="console-caption">
-        The muon card below shows the edition-labeled CODATA measurement, not a
-        BHSM output. The 2025 Fermilab anomaly measurement is a separate
-        experimental result and does not replace that magnetic-moment reference
-        silently.
+      <details>
+        <summary>How charge, spin and orbit enter the calculation</summary>
+        <p>
+          The local charged-lepton vertex Γμ = Qℓγμ has Qℓ = −1 in all three
+          families. Charge conservation constrains the charge term F₁. The
+          transverse Pauli term F₂ can change without violating that identity.
+          After charge normalization, a<sub>μ</sub> = (g<sub>μ</sub> − 2) / 2 =
+          F₂(0).
+        </p>
+        <p>
+          Compare how the spin frequency f<sub>s</sub> and the orbital frequency
+          f<sub>c</sub> change with magnetic field B at fixed speed. In the
+          positive-frequency convention, γ is the relativistic factor at that
+          speed.
+        </p>
+        <div className="finding-formula">
+          a = ∂<sub>B</sub>(f<sub>s</sub> − f<sub>c</sub>) / (γ ∂<sub>B</sub> f
+          <sub>c</sub>)
+        </div>
+        <p>
+          The precession display above uses measured CODATA magnetic moments.
+          The Fermilab anomaly measurement is a separate experimental reference.
+        </p>
+      </details>
+      <p className="finding-open">
+        <b>Open question</b> Does this local calculation match the physical,
+        finite-lived muon and photon? A complete BHSM prediction for the
+        measured anomaly remains open.
       </p>
-      <div className="record-links">
+      <div className="finding-links">
+        <a href={OPERATION_MUON}>Operation Muon · calculation and checks ↗</a>
         <a href={`${SCIENCE}/theory/ae31_c2_local_em_ward_identity.md`}>
           BHSM derivation and scope ↗
         </a>
         <a href={`${SCIENCE}/theory/muon_minimum_pauli_readout_20260930.md`}>
-          Minimum Pauli projection: derivation and tests ↗
+          Minimum Pauli projection and tests ↗
         </a>
         <a
           href={`${SCIENCE}/src/bhsm/interface/universal_precision_form_factor.py`}
@@ -83,6 +86,7 @@ export function MuonResult() {
         <a href="https://news.fnal.gov/2025/06/muon-g-2-most-precise-measurement-of-muon-magnetic-anomaly/">
           Fermilab’s 2025 measurement ↗
         </a>
+        <a href="#latest-findings">All four findings →</a>
       </div>
     </section>
   );
