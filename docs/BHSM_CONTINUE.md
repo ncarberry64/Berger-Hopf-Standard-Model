@@ -133,6 +133,19 @@ python -m pytest -q tests/test_systems_cassimere_flow.py tests/test_systems_comp
 
 Other sections are `obstacle`, `spin`, `local` and `casimir`. The option `--write` replaces only the flow record after two identical builds. The next question is whether the charged state, material profile and metric select a persistent oriented flow together. Require the same orientation and charge in the direct and metric terms. Verify the full stress, including parent pressure, before assigning a physical moment.
 
+## Continue with the responding bubble
+
+Start at [the bubble study](BHSM_BUBBLE.md) after `4f774d3b`. The [record](../artifacts/systems/bubble.json) reads six pinned inputs, including the previous flow record and the archived cap calculations. The field and metric tests have different assumptions. Keep the intrinsic electron length separate from the parent cap radius.
+
+```sh
+python scripts/bhsm_bubble.py --check
+python scripts/bhsm_bubble.py --section joint
+python scripts/bhsm_bubble.py --section correction
+python -m pytest -q tests/test_systems_bubble_transport.py tests/test_systems_bubble_geometry.py tests/test_systems_bubble_joint.py tests/test_systems_rotor_selection.py tests/test_systems_skin_stability.py tests/test_systems_electron_stability.py tests/test_systems_bubble.py tests/test_systems_bubble_correction.py
+```
+
+Other sections are `geometry`, `transport`, `rotation`, `internal` and `cap`. Use `--write` only to replace this study's record after two identical builds. Continue with the two displaced spinor profiles in [the first stationary correction](bubble_correction.md). Carry their revised charge, current and stress into the same metric and boundary equations. Test equality of the current crossing each cut with the change in enclosed charge. Require the physical rotation law and the stress on the boundary before interpreting a steady circulation as a stable electron.
+
 ## Pick up any question
 
 ```sh

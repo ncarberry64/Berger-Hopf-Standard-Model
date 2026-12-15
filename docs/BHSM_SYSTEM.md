@@ -26,6 +26,8 @@ The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables
 
 [How surface flow affects magnetism](BHSM_SURFACE_FLOW.md) follows the circulation around and through an obstacle into geometry, the electric field and a compact vacuum-mode comparison. It distinguishes a signal generated through geometry from one carried directly by a charge current.
 
+[Can circulation hold the electron bubble together?](BHSM_BUBBLE.md) reconstructs charge, angular momentum and transfer from one spatial pair. It tests spin, the first change of shape and the distinction between internal oscillation and a stable boundary.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.

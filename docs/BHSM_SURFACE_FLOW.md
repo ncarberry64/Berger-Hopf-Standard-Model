@@ -65,6 +65,10 @@ Norman's *Cassimere* in *The Codex* compares the vacuum spectrum on a compact cu
 
 The [ordinary Casimir comparison](surface_casimir.md) uses the existing boundary operator to measure how partial transmission and alternate return routes change a separation-dependent force. At equal route lengths the opposing contributions cancel. Neither an inverse-square dilution argument nor the mean classical flow alone supplies that quantum force.
 
+## From prescribed flow to a responding state
+
+The [joint bubble calculation](BHSM_BUBBLE.md) works backward from the compact profiles to a pair of normalized spinors. It tests which source strengths they can supply, how much charge stays inside, and which changes of spatial shape the magnetic field forces.
+
 ## What a physical solution must do next
 
 Derive the normal transmission and the oriented circulation from a single charged bubble and its compensating environment. The spinor test supplies the orientation, while the obstacle calculation shows why throughput alone cannot determine it. The [odd rotor example](BHSM_AETHER_FR_ZERO_CURRENT_CHILD_V15_37.md) already shows that a spin label can coexist with zero mean circulation.
