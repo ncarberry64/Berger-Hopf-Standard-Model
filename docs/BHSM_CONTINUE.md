@@ -169,6 +169,17 @@ python -B -m pytest -q tests/test_systems_graphene_registry.py tests/test_system
 
 Start from the measured map of **both** interfaces. Keep carrier filling and magnetic history fixed across offsets. Reserve one displacement for testing the result. No formal claim changes on the strength of a fitted material coefficient.
 
+## Continue with gap flow, current and pressure
+
+Start from [the gap study](BHSM_GAP_FLOW.md) after `e65d04a1`. The [record](../artifacts/systems/gap_flow.json) reads the saved materials and surface-flow results. It does not repeat the atom reconstruction or fit the action.
+
+```sh
+python -B scripts/bhsm_gap_flow.py --check
+python -B -m pytest -q tests/test_systems_gap_metric.py tests/test_systems_gap_stack.py tests/test_systems_gap_orbit.py tests/test_systems_gap_counterflow.py tests/test_systems_gap_reciprocity.py tests/test_systems_gap_observations.py tests/test_systems_gap_flow.py
+```
+
+Treat the fixed charge waves, the voltage-driven stack and the guided charge as separate controls. To replace them with one carbon calculation, determine which charge and momentum can move, include the material supports and direct electronic current, and test both interface forces on a reversible branch. The ordinary metric contribution has a stringent [scale bound](gap_metric.md#ordinary-gravity-gives-a-stringent-scale-test).
+
 ## Pick up any question
 
 ```sh

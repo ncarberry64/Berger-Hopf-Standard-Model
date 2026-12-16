@@ -6,6 +6,8 @@
 
 Norman suggests offsetting and twisting carbon sheets to change the gaps through which spacetime might be compressed. This gives us three separate controls. **Slide** a layer to change which atoms line up. **Twist** a layer to change the distance over which the alignment repeats. **Load** the stack to change the cost of opening and closing it. The sheets can bend, stretch and rearrange their electrons in response. A proposed underlying flow has to account for all these responses in the same specimen.
 
+[Continue with gap flow, current and pressure](BHSM_GAP_FLOW.md) to test the saved shapes against the vector constraint, electric boundary conditions and a charged path.
+
 ## Start with the gaps
 
 In [Li et al.’s reconstructed graphene sheets](https://www.nature.com/articles/s41563-026-02817-x) the local vertical spacing is larger where the two honeycombs line up (AA) than where one sublattice lies above holes in the other sheet (AB). We checked all 20,541 atom rows and recovered the authors’ selected class statistics. A picometre is a trillionth of a metre.

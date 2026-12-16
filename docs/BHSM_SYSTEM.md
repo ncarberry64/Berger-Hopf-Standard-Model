@@ -32,6 +32,8 @@ The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables
 
 The [materials study](BHSM_MATERIALS.md) follows Norman’s suggestion to twist and offset carbon sheets. It separates the gap at each surface from the alignment of paths through a stack, checks which magnetic measurements already constrain the electron proposal and identifies a sliding test.
 
+The [gap flow study](BHSM_GAP_FLOW.md) asks how the same two interfaces can change charging, circulation and mechanical pressure. It derives a conditional relation between magnetic response and torque and checks the scale of the ordinary gravitational contribution.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.
