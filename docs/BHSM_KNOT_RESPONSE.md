@@ -6,6 +6,8 @@
 
 **The most useful result is a restoring force from geometry.** Moving the contact toward either side of the round parent raises its energy. The fields readjust and the restoring sign survives. The three charged families also have bounded small oscillations together on this fixed geometry. There is still a force tending to change the width of the pattern. We have yet to establish a persistent localized electron with a moving parent.
 
+[The next calculation](BHSM_FLOW_SUPPORT.md) releases both charge widths and the internal shape, checks angular recoil and tests the pressure supply. It corrects the enclosed charge at the [formation event](knot_formation.md) for both time directions.
+
 ## What BHSM means by persistence
 
 In the reviewed Project NightCrawler edition of *A Treatise of Hypothesis*, printed p. 10 (PDF p. 26), Norman places continual motion at the transition between differentials. Pages 11, 17 and 27 distinguish the surrounding waveform of an apparently resting particle, equalization of a local differential and continuing underlying activity. *A Treatise of Theories*, printed pp. 86–87, connects gradients, curvature thresholds, resonance and allowed modes. The [earlier surface review](BHSM_SURFACE_AND_BUBBLE.md) and [systems vocabulary](BHSM_SYSTEM.md#1-what-the-words-mean) preserve the context. Three consequences guide this calculation.

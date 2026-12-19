@@ -29,7 +29,7 @@ def jet(A, b, k=Q(3, 2)):
         "upper_jacobian_at_event": str(det), "crossing_is_transverse": bool(det),
         "relative_winding_before": 0 if det < 0 else -1,
         "relative_winding_at_event": None, "relative_winding_after": -1 if det < 0 else 0,
-        "northern_charge_over_q": fmt(-8*float(A*A)/(3*pi)),
+        "northern_charge_over_q": fmt(-4*float(A*A)/(3*pi)),
     }
 
 

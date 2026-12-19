@@ -202,6 +202,17 @@ python -B -m pytest -q tests/test_systems_knot_binding.py tests/test_systems_kno
 
 Next use the normal state and parent response to determine the relation between lateral contact width and normal spread. Compare the work along that variation, retaining angular current, normal stress and both moving faces. No external spring, background rotation rate or mass adjustment is selected.
 
+## Continue with the moving parent
+
+Start with [what holds the knot together](BHSM_FLOW_SUPPORT.md) following `77bd7987`. The [saved study](../artifacts/systems/flow_support.json) retains separate tests for local size, torque, normal spread, pressure and the evolving link. The new record checks both corrected cap charges against the earlier digest. Reuse the archived fields and family results.
+
+```sh
+python -B scripts/bhsm_flow_support.py --check
+python -B -m pytest -q tests/test_systems_flow_scale.py tests/test_systems_flow_pressure.py tests/test_systems_flow_torque.py tests/test_systems_flow_winding.py tests/test_systems_flow_normal.py tests/test_systems_flow_support.py
+```
+
+Next retain the normal state and local current on a finite moving surface. Derive the parent reaction to a change of shape and include angular recoil. Track the charge and the winding separately. An arbitrary signed return is insufficient without a current source and its work.
+
 ## Pick up any question
 
 ```sh

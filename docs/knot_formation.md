@@ -45,8 +45,10 @@ Subtract a spatially uniform, orthogonal reference leg $(U_+\xi_\perp,0)/\sqrt V
 
 $$
  \rho=-2qA^2 c/V,\qquad j_{\hat r}=2qAb s/V,\qquad
- Q(\chi)=-8q A^2\sin^3\chi/(3\pi).
+ Q(\chi)=-4q A^2\sin^3\chi/(3\pi).
 $$
+
+**Correction after `77bd7987`.** The earlier checkpoint counted twice this cap charge. The [current record](../artifacts/systems/knot_response.json) corrects both time directions. The shell volume is $4\pi R^3\sin^2\chi\,d\chi$. The corrected northern charge at the event is $Q_N/q=-16/(27\pi)$. Use the [new continuity check](flow_winding.md) for this quantity. The local density, radial current and crossing determinant are unchanged.
 
 Thus the electric field $E=Q/(4\pi Z R^2\sin^2\chi)$ remains coupled and is regular at the poles. The density rate on the fixed round chart is $V\partial_\tau\rho/q=-4kAb c$, which cancels the spatial divergence $6Ab c$. The total signed charge is zero. No charged particle is created from an uncharged spin direction. The contact has transported charge and acquired a different relative pattern.
 

@@ -76,6 +76,8 @@ The diagram is a compression. The [research record](BHSM_RESEARCH.md) names the 
 
 [Parent flow and electric contact](BHSM_KNOT_RESPONSE.md) follows the changing surface through a possible knot formation event and tests how one environment responds to three charged families. The study separates restoring forces and continuing motion from full particle stability.
 
+[What holds the electron knot together](BHSM_FLOW_SUPPORT.md) tests how a continuing differential can act on width and orientation. It follows the winding separately from the charge and bounds the pressure that the saved currents can supply.
+
 ## 1. What the words mean
 
 *A Treatise of Hypothesis* (pp. 9, 13, 15, 19, 34) follows the organization of matter into successively larger systems and distinguishes ongoing local release from a later collective event. *A Treatise of Theories* (pp. 7–12, 49, 73, 121) asks how thresholds, ratios and the medium could generate familiar regularities. *The Codex* (pp. 10–25, 73, 97, 121, 193, 217) brings the mathematical proposals into contact with measurements and experiment design. Page references use the reviewed NightCrawler editions. These works supply the organizing questions. Later clarifications govern the meanings below.
