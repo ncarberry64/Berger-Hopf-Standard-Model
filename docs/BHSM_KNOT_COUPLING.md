@@ -40,6 +40,8 @@ The [support calculation](detached_surface.md) gives a quantitative requirement 
 
 ## Next calculation
 
+The [next study](BHSM_KNOT_RESPONSE.md) implements the clarification that relative motion retains electric contact and that continuing spacetime flow is present before formation. It tests parent support and all three families together.
+
 Start with the existing family projectors and one environmental law. Allow the spin to change outside the core. Solve both components of the normalized charged state, the scalar background, electric potential, magnetic current and support reaction together. Account for formation, outgoing flux and total linking. Check the lower bound on the support before attempting a stability calculation. Compare the same state after translation and a change of material, allowing for external binding. Then compare the three family poles and the transverse muon response with the same clock, photon normalization and boundary conditions.
 
 The decisive result would be a stable intrinsic electron branch with reproducible charge, mass and moment, accompanied by distinct allowed heavier branches. The present calculation supplies necessary conditions and rejects several trial mechanisms. It does not establish uniqueness, explain why exactly three branches survive or calculate the physical muon anomaly.

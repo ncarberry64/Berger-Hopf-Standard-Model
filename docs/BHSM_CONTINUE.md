@@ -191,6 +191,17 @@ python -B -m pytest -q tests/test_systems_knot_lift.py tests/test_systems_knot_i
 
 Work backward from a common intrinsic state to the [required environmental response](knot_environment.md). Preserve the distinction between the origin of charge, the measured electromagnetic field and the host. The [exterior and support tests](detached_surface.md) delimit which shape and branch can be used. Use [the saved family and Operation Muon comparison](knot_families.md) to distinguish common scaling, internal changes and transverse magnetic response. Retain the [current calculation](knot_current.md) as a conditional solution of part of the equations. Do not impose the illustrative compact cutoff on a new physical state.
 
+## Continue with parent flow and electric contact
+
+Read [the shared response law](BHSM_KNOT_RESPONSE.md) after `1bc00188`. Keep the knot in electrical contact. The [parent geometry](parent_support.md) carries differential flow before the knot forms. The [formation event](knot_formation.md) gives a local crossing condition. Distinguish bounded [internal motion](joint_caps.md) from free variation of the contact and pressure. The [replay](../scripts/bhsm_knot_response.py) uses the earlier electron, family, field and Operation Muon calculations in place.
+
+```sh
+python -B scripts/bhsm_knot_response.py --check
+python -B -m pytest -q tests/test_systems_knot_binding.py tests/test_systems_knot_stability.py tests/test_systems_family_concavity.py tests/test_systems_family_caps.py tests/test_systems_family_magnetic.py tests/test_systems_knot_response.py tests/test_systems_joint_caps.py tests/test_systems_electric_contact.py tests/test_systems_parent_support.py tests/test_systems_knot_formation.py
+```
+
+Next use the normal state and parent response to determine the relation between lateral contact width and normal spread. Compare the work along that variation, retaining angular current, normal stress and both moving faces. No external spring, background rotation rate or mass adjustment is selected.
+
 ## Pick up any question
 
 ```sh
