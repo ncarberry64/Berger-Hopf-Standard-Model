@@ -1,0 +1,789 @@
+{
+  "baseline": "bhsm-systems-2026-12-15",
+  "charged_poles_derived": false,
+  "checkpoint": "1bc00188e7ca9a1ea0add6b3e0fcf7ece54480ca",
+  "fixed_cap_linear_response": true,
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/bubble.json": "88364bc78596e188cc50860987edd3888680a881ad9e6165d1362e6afa81a58c",
+    "artifacts/systems/coupled.json": "19a4be8ef2fd3072176ad180d400503dcb8fdf15ae67e6dab4b606e9727eb119",
+    "artifacts/systems/electron.json": "20b50bc11ae3750cfb5b2ba1f1ed14790baf7e8cf293af5902b70ff74132a660",
+    "artifacts/systems/knot_coupling.json": "8124e6b2642abb29d17aa9cbc034c7cac0443b5a6e8b5f745bc59a2db93125dd",
+    "artifacts/systems/operation_muon_family_pauli_20261215.json": "27be8933c02a605c0ddc92d5a362f3af00f6da96e057c79fc69a05e78e31b99d",
+    "artifacts/systems/shared_response.json": "3fc16fa9ce4ce7828f38d5bf73ca4c2806dfa602ab9d6e1304936e343677640f",
+    "artifacts/systems/state_response.json": "39ef60cd030a01fd0b13f1763b8a6b3ba16f39a1343e15354125da03a56b4759",
+    "artifacts/systems/surface_flow.json": "d34e12e0e7667645f3507f30517bbf2e186814bb0a4edfa903c69020807e5c59"
+  },
+  "intrinsic_transverse_vertex_derived": false,
+  "open": [
+    "responsive material distribution, smooth tips and pressure balance",
+    "local spatial binding and orientation stiffness in the same normalized state",
+    "dressed family poles and soft current from that state with the same photon"
+  ],
+  "persistent_electric_contact": true,
+  "physical_prediction": false,
+  "pressure_closed": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "reference_action_fitted": false,
+  "results": {
+    "electric_contact": {
+      "assumptions": [
+        "one common electric potential for the occupied leg and reference deficit",
+        "zero normal gap, free common translation, relative tangential slip",
+        "3D charge profiles on the spatial chart, one slow Pauli trial per run",
+        "support held at L times tree tau mass equal to one as a unit control",
+        "profile ratio c=1, no intrinsic magnetic or scalar energy added in this test"
+      ],
+      "common_electric_field_retained": true,
+      "cost": "2",
+      "electrical_decoupling_assumed": false,
+      "external_frozen_log_target": "0.05880357568",
+      "fixed_L_trials": {
+        "e": {
+          "R": "2832937.6",
+          "R_over_L": "2832937.6",
+          "binding_over_mass": "1.409816793e-06",
+          "joint_log_dilation_derivative_times_L": "-0.0007915717472",
+          "mass_times_R": "842.207035",
+          "normal_gap": "0",
+          "orientation_gain": "7.420978145e-05",
+          "required_inward_force_times_L_squared": "0.0007915717472",
+          "slip": "0",
+          "slip_stiffness_over_mass_cubed": "3.533474512e-12",
+          "width_stiffness_over_mass_cubed": "3.975163036e-12"
+        },
+        "mu": {
+          "R": "14022.03649",
+          "R_over_L": "14022.03649",
+          "binding_over_mass": "1.409550024e-06",
+          "joint_log_dilation_derivative_times_L": "-0.0007915717311",
+          "mass_times_R": "842.3664237",
+          "normal_gap": "0",
+          "orientation_gain": "7.419573981e-05",
+          "required_inward_force_times_L_squared": "0.0007915717311",
+          "slip": "0",
+          "slip_stiffness_over_mass_cubed": "3.530717421e-12",
+          "width_stiffness_over_mass_cubed": "3.972906896e-12"
+        },
+        "tau": {
+          "R": "844.8681819",
+          "R_over_L": "844.8681819",
+          "binding_over_mass": "1.405373564e-06",
+          "joint_log_dilation_derivative_times_L": "-0.0007915673219",
+          "mass_times_R": "844.8681819",
+          "normal_gap": "0",
+          "orientation_gain": "7.397603714e-05",
+          "required_inward_force_times_L_squared": "0.0007915673219",
+          "slip": "0",
+          "slip_stiffness_over_mass_cubed": "3.487794999e-12",
+          "width_stiffness_over_mass_cubed": "3.93769659e-12"
+        }
+      },
+      "fixed_support_binding_fraction_upper": "1.236830855e-05",
+      "joint_dilation_stabilized_by_electrostatics": false,
+      "log_invariant_change_upper_if_used_as_mass_shift": "0.0001113154653",
+      "occupation_and_deficit_form_net_unit_charge": false,
+      "physical_prediction": false,
+      "positive_relative_slip_and_trial_width_curvatures": true,
+      "q_squared_over_Z": "0.0625",
+      "relative_shortfall_at_least": "0.998106995",
+      "shape_or_spin_minimum_established": false,
+      "status": "conditional direct electric contact, fixed background width in the radial test",
+      "surface_sheet_unit_width_slip_stiffness": "0.0006216989965"
+    },
+    "formation": {
+      "assumptions": [
+        "two opposite lowest spatial modes in the same round frame",
+        "one normalized charge and a uniform orthogonal reference deficit",
+        "smooth local Dirac evolution and nonzero lower component",
+        "real radial mass, regular electromagnetic potential vanishing spatially at the node",
+        "normal rest frame, no additional derivative at the node in the real crossing direction"
+      ],
+      "empirical_reference": null,
+      "formation": {
+        "center_density_times_volume": "1/9",
+        "charge_cosine_over_q_per_volume": "-8/9",
+        "charge_rate_cosine_over_q_per_volume": "4/3",
+        "crossing_is_transverse": true,
+        "lower_imaginary_amplitude": "-1/3",
+        "northern_charge_over_q": "-0.1886280807",
+        "radial_current_sine_over_q_per_volume": "-4/9",
+        "relative_winding_after": -1,
+        "relative_winding_at_event": null,
+        "relative_winding_before": 0,
+        "upper_amplitude": "2/3",
+        "upper_jacobian_at_event": "-4/27"
+      },
+      "obstacle_fluxes_used_as_amplitudes": false,
+      "persistent_link_proved": false,
+      "physical_prediction": false,
+      "preparation_derived": false,
+      "relative_error": null,
+      "reverse": {
+        "center_density_times_volume": "1/9",
+        "charge_cosine_over_q_per_volume": "-8/9",
+        "charge_rate_cosine_over_q_per_volume": "-4/3",
+        "crossing_is_transverse": true,
+        "lower_imaginary_amplitude": "1/3",
+        "northern_charge_over_q": "-0.1886280807",
+        "radial_current_sine_over_q_per_volume": "4/9",
+        "relative_winding_after": 0,
+        "relative_winding_at_event": null,
+        "relative_winding_before": -1,
+        "upper_amplitude": "2/3",
+        "upper_jacobian_at_event": "4/27"
+      },
+      "same_first_jet_for_mass_slots": [
+        "tau",
+        "mu",
+        "e"
+      ],
+      "status": "conditional local passage in a relative spin direction",
+      "upper_degree_is_full_dirac_charge": false
+    },
+    "joint_caps": {
+      "bounded_constrained_linear_evolution": true,
+      "collective_modes": [
+        {
+          "diagonal": "10.0067595049217",
+          "matter_weights_e_mu_tau": [
+            "0.999999999869",
+            "1.30223759031e-10",
+            "3.31837533997e-13"
+          ],
+          "shift": "-2.06767067677e-9",
+          "squared_frequency": "10.0067595028541"
+        },
+        {
+          "diagonal": "10.0433398800275",
+          "matter_weights_e_mu_tau": [
+            "1.2831192689e-10",
+            "0.99999998651",
+            "1.33621120209e-8"
+          ],
+          "shift": "-8.3464451736e-5",
+          "squared_frequency": "10.0432564155758"
+        },
+        {
+          "diagonal": "20.1430451951031",
+          "matter_weights_e_mu_tau": [
+            "1.02162365321e-14",
+            "4.19426596438e-10",
+            "0.999999999581"
+          ],
+          "shift": "-0.00289241493473",
+          "squared_frequency": "20.1401527801683"
+        }
+      ],
+      "continuum_bounds": {
+        "collective_diagonal_ceiling": "20.19",
+        "collective_diagonal_floor": "9.96",
+        "graph_correction_squared_below": "0.06",
+        "shift_magnitude_below": "0.028"
+      },
+      "empirical_reference": null,
+      "mode_order": [
+        "e",
+        "mu",
+        "tau"
+      ],
+      "negative_energy_modes": 3,
+      "nonlinear_stability": null,
+      "nonzero_energy_with_smooth_tips_and_zero_missing_moment_on_stationary_branch": false,
+      "physical_poles": null,
+      "physical_prediction": false,
+      "radial_dimension_per_field": 16,
+      "relative_error": null,
+      "shape_stability": null,
+      "static": {
+        "common_momentum_coefficient": "2.99599992117192",
+        "current_minus_sum_of_separate_runs": "0.00339753894392461",
+        "electric_current": "-5.40601349122867",
+        "pressure_trace": "8.09821116293193",
+        "projected_hypercharge": "-0.00961712645798582",
+        "projected_weak": "-0.00961402118725719",
+        "required_other_moment": "-1.55779844423027",
+        "scalar_angular_momentum": "-2.70300674561434",
+        "scalar_shift": "-2.23167739419712e-10",
+        "total_energy": "10.2742653379374"
+      },
+      "status": "conditional fixed material and geometry, three compensated pairs",
+      "x_tau_mu_e": [
+        "0.7093766301863",
+        "0.0603518121838195",
+        "0.000299208939916104"
+      ],
+      "z_tau_mu_e": [
+        "0.704829622352473",
+        "0.99817716802486",
+        "0.999999955237004"
+      ]
+    },
+    "localized_binding": {
+      "assumptions": [
+        "one normalized H1 spinor with 0 <= E <= asymptotic mass",
+        "scalar tends to its positive vacuum, only this leg drives the radial equation",
+        "electric potential energy and charge-weighted vector potential bounded by a G*n",
+        "no support work, gauge and boundary fixed at infinity"
+      ],
+      "controls": {
+        "ordinary_low_energy_scale": {
+          "families": {
+            "e": {
+              "excludes_nonnegative_electric_energy_at_control": true,
+              "g_squared": "4.512231287e-12",
+              "maximum_electric_energy_over_tree_mass": "0.01481086534",
+              "maximum_gradient_over_tree_mass": "2.029621731",
+              "maximum_relative_radial_departure": "7.287802465e-13",
+              "minimum_attraction_in_gradient_energy_units": "0.9566418954",
+              "residual_Coulomb_fraction_must_be_below": "4.920578438e-11",
+              "sufficient_quartic_strictly_above": "2.753065543e-36",
+              "yukawa_over_sqrt_two": "2.124201329e-06"
+            },
+            "mu": {
+              "excludes_nonnegative_electric_energy_at_control": true,
+              "g_squared": "1.842500225e-07",
+              "maximum_electric_energy_over_tree_mass": "0.01481086556",
+              "maximum_gradient_over_tree_mass": "2.029621761",
+              "maximum_relative_radial_departure": "2.975862058e-08",
+              "minimum_attraction_in_gradient_energy_units": "0.9566418667",
+              "residual_Coulomb_fraction_must_be_below": "2.009242502e-06",
+              "sufficient_quartic_strictly_above": "1.874412568e-22",
+              "yukawa_over_sqrt_two": "0.0004292435469"
+            },
+            "tau": {
+              "excludes_nonnegative_electric_energy_at_control": true,
+              "g_squared": "5.105374915e-05",
+              "maximum_electric_energy_over_tree_mass": "0.01481092641",
+              "maximum_gradient_over_tree_mass": "2.029630099",
+              "maximum_relative_radial_departure": "8.245835581e-06",
+              "minimum_attraction_in_gradient_energy_units": "0.956633777",
+              "residual_Coulomb_fraction_must_be_below": "0.0005567400279",
+              "sufficient_quartic_strictly_above": "3.987842538e-15",
+              "yukawa_over_sqrt_two": "0.007145190631"
+            }
+          },
+          "q_squared_over_Z": "0.09170123683"
+        },
+        "structural_unit_charge_Z16": {
+          "families": {
+            "e": {
+              "excludes_nonnegative_electric_energy_at_control": true,
+              "g_squared": "4.512231287e-12",
+              "maximum_electric_energy_over_tree_mass": "0.01004712454",
+              "maximum_gradient_over_tree_mass": "2.020094249",
+              "maximum_relative_radial_departure": "7.25359195e-13",
+              "minimum_attraction_in_gradient_energy_units": "0.9703563411",
+              "residual_Coulomb_fraction_must_be_below": "7.219570059e-11",
+              "sufficient_quartic_strictly_above": "2.67579506e-36",
+              "yukawa_over_sqrt_two": "2.124201329e-06"
+            },
+            "mu": {
+              "excludes_nonnegative_electric_energy_at_control": true,
+              "g_squared": "1.842500225e-07",
+              "maximum_electric_energy_over_tree_mass": "0.01004712469",
+              "maximum_gradient_over_tree_mass": "2.020094279",
+              "maximum_relative_radial_departure": "2.96189272e-08",
+              "minimum_attraction_in_gradient_energy_units": "0.9703563122",
+              "residual_Coulomb_fraction_must_be_below": "2.94800036e-06",
+              "sufficient_quartic_strictly_above": "1.821803298e-22",
+              "yukawa_over_sqrt_two": "0.0004292435469"
+            },
+            "tau": {
+              "excludes_nonnegative_electric_energy_at_control": true,
+              "g_squared": "5.105374915e-05",
+              "maximum_electric_energy_over_tree_mass": "0.01004716577",
+              "maximum_gradient_over_tree_mass": "2.020102539",
+              "maximum_relative_radial_departure": "8.207127693e-06",
+              "minimum_attraction_in_gradient_energy_units": "0.970348166",
+              "residual_Coulomb_fraction_must_be_below": "0.0008168599865",
+              "sufficient_quartic_strictly_above": "3.8759148e-15",
+              "yukawa_over_sqrt_two": "0.007145190631"
+            }
+          },
+          "q_squared_over_Z": "0.0625"
+        }
+      },
+      "empirical_reference": null,
+      "physical_prediction": false,
+      "physical_stability": null,
+      "quartic_control": "1/8",
+      "relative_error": null,
+      "scope": "static direct fields on one flat chart, real nonnegative neutral amplitude",
+      "shape_or_sign_of_D_assumed": false
+    },
+    "magnetic": {
+      "C2": [
+        "2.04395357283881648115289",
+        "0.7584615794039833612829338366",
+        "-0.3284784194443807354021276399"
+      ],
+      "a_through_two_loops": [
+        "0.00117243786344799156",
+        "0.00116550200391687051",
+        "0.00115963742973883514"
+      ],
+      "absolute_mass_visible": false,
+      "alpha_over_pi": "0.002322819463703766351313217036",
+      "assumptions": [
+        "one canonical photon and local charged-lepton loops only",
+        "saved tree ratios as mass arguments",
+        "through (alpha/pi)^2"
+      ],
+      "calibration": "Rb2020",
+      "conditional_rank": 3,
+      "d_C2_d_X_Y": [
+        [
+          "41.2055699567475073",
+          "3.22994787603371899"
+        ],
+        [
+          "20.5974813226131785",
+          "2.57522011819604726"
+        ],
+        [
+          "-0.000070037500396697089",
+          "-8.74143026483538828e-6"
+        ]
+      ],
+      "d_C2_d_t_u": [
+        [
+          "0.33260465603904008",
+          "-0.569110627721398347"
+        ],
+        [
+          "0.321922327843742943",
+          "0.000158504553896280813"
+        ],
+        [
+          "-1.0921877725580625e-6",
+          "3.92808437088825092e-9"
+        ]
+      ],
+      "d_a_d_log_alpha_X_Y": [
+        [
+          "0.00118346599504409994",
+          "0.000222324251398980522",
+          "0.0000174271523085517684"
+        ],
+        [
+          "0.00116959427598185784",
+          "0.000111133509876486588",
+          "0.0000138945750675577441"
+        ],
+        [
+          "0.0011578651276257871",
+          "-3.77886651292435011e-10",
+          "-4.71643018607895334e-11"
+        ]
+      ],
+      "d_ratio_d_X_Y": [
+        "-3.45192010471609978",
+        "-2.19967959192897898"
+      ],
+      "det_tau_e_mu_e_per_X_Y": "39.5847559734062643",
+      "det_tau_e_mu_e_per_t_u": "0.183262759136140113",
+      "empirical_reference": null,
+      "log_alpha_gain": "0.00115786516752496987",
+      "log_ratios_t_u": [
+        "5.308628579513261915866594954",
+        "-2.812170304179744772363255175"
+      ],
+      "mass_blind_weights": [
+        "7.84477330298879898e-9",
+        "3.38458927827396082e-6",
+        "0.999996607565948423"
+      ],
+      "order": [
+        "tau",
+        "mu",
+        "e"
+      ],
+      "physical_F2": null,
+      "physical_poles": null,
+      "physical_prediction": false,
+      "ratio_tau_minus_e_over_mu_minus_e": "2.18267061180639139",
+      "relative_error": null,
+      "status": "conditional",
+      "tau_loops": {
+        "e": {
+          "D": "0.3326046560390400803345371",
+          "I": "2.013219446980487958086373"
+        },
+        "mu": {
+          "D": "0.2365059716823582662287931",
+          "I": "0.3592130914375223076486898"
+        }
+      },
+      "tau_quadrature": {
+        "C2_tau_truncation": "1.02673537817592287e-20",
+        "collar_power": 36,
+        "decimal_precision": 64,
+        "includes_roundoff_or_physical_errors": false,
+        "max_gap_to_closed_value_or_slope": "1.41271866196485986e-21",
+        "order": 28,
+        "truncation_per_integral": "5.13367689087961437e-21"
+      },
+      "unrestricted_transverse_terms_preserve_identification": false
+    },
+    "mass": {
+      "assumptions": [
+        "one positive normalization, y = Y/Y_tau, F = energy/M_tau",
+        "common domain with energy affine in y before minimization",
+        "global minimum or one stable smooth minimizing branch spanning all slots",
+        "only the zero-e-mu test assumes nonnegative continuation to zero",
+        "optional frozen photon term uses first-order ratio shifts once"
+      ],
+      "new_family_law_selected": false,
+      "photon_at_tree": {
+        "conversion_coefficient": "0.003484229195556",
+        "extra_electron_deficit_per_unit_amplitude_at_zero": "5.498837838996e-06",
+        "extra_muon_deficit_per_unit_amplitude": "0.0005807156496713",
+        "positive_amplitude_repairs_concavity": false,
+        "shifts_e_mu_tau_per_unit_amplitude": [
+          "8.411768786549e-06",
+          "0.0005886244371102",
+          "0"
+        ],
+        "unit_amplitude_control": {
+          "e_mu_tau": {
+            "chord_minus_middle": "0.00118252697599",
+            "left_secant": "0.9802358751954",
+            "minimum_total_middle_with_other_values_held": "0.06064606124431",
+            "reference_middle_over_tau": "0.05946353426832",
+            "relative_error_lower_bound_at_fixed_endpoints": "0.01988659084161",
+            "required_second_derivative_somewhere": "0.04209322342801",
+            "right_secant": "1.00127622994",
+            "right_weight": "0.05979495637428",
+            "status": "excluded in the stated concave class at the supplied endpoints"
+          },
+          "zero_e_mu_if_nonnegative_extension": {
+            "chord_minus_middle": "1.218117941575e-05",
+            "left_secant": "0.9390581817419",
+            "minimum_total_middle_with_other_values_held": "0.0002997665547408",
+            "reference_middle_over_tau": "0.000287585375325",
+            "relative_error_lower_bound_at_fixed_endpoints": "0.04235674154843",
+            "required_second_derivative_somewhere": "1.370888259663",
+            "right_secant": "0.9802358751954",
+            "right_weight": "0.004948708826723",
+            "status": "excluded in the stated concave class at the supplied endpoints"
+          },
+          "zero_intercept_ceiling_from_e_mu_alone": "-1.224176032312e-05",
+          "zero_intercept_ceiling_from_mu_tau_alone": "-0.001276229939827"
+        }
+      },
+      "physical_poles_computed": false,
+      "physical_prediction": false,
+      "reference_e_mu_tau": [
+        "0.000287585375325",
+        "0.05946353426832",
+        "1"
+      ],
+      "status": "conditional finite-difference exclusion on archived ratios",
+      "tree_coordinates_e_mu_tau": [
+        "0.0002972910645649",
+        "0.06007447093261",
+        "1"
+      ],
+      "without_explicit_photon": {
+        "e_mu_tau": {
+          "chord_minus_middle": "0.0006018113263185",
+          "left_secant": "0.9899421321584",
+          "minimum_total_middle_with_other_values_held": "0.06006534559463",
+          "reference_middle_over_tau": "0.05946353426832",
+          "relative_error_lower_bound_at_fixed_endpoints": "0.01012067872728",
+          "required_second_derivative_somewhere": "0.02142207250623",
+          "right_secant": "1.000649984116",
+          "right_weight": "0.05979495637428",
+          "status": "excluded in the stated concave class at the supplied endpoints"
+        },
+        "zero_e_mu_if_nonnegative_extension": {
+          "chord_minus_middle": "6.682341576754e-06",
+          "left_secant": "0.9673529063037",
+          "minimum_total_middle_with_other_values_held": "0.0002942677169018",
+          "reference_middle_over_tau": "0.000287585375325",
+          "relative_error_lower_bound_at_fixed_endpoints": "0.02323602710743",
+          "required_second_derivative_somewhere": "0.7520407755249",
+          "right_secant": "0.9899421321584",
+          "right_weight": "0.004948708826723",
+          "status": "excluded in the stated concave class at the supplied endpoints"
+        },
+        "zero_intercept_ceiling_from_e_mu_alone": "-6.715575002043e-06",
+        "zero_intercept_ceiling_from_mu_tau_alone": "-0.0006499841161884"
+      },
+      "zero_continuation_derived": false
+    },
+    "orientation": {
+      "assumptions": [
+        "one normalized occupied leg, no external vector potential",
+        "environmental terms fixed by density or held independent of orientation",
+        "free compactly supported spinor variations at fixed normalization and degree",
+        "static Maxwell response in Coulomb gauge, no imposed angular constraint"
+      ],
+      "controls": {
+        "ordinary_low_energy_scale": {
+          "formal_mR_one": {
+            "additional_trace_required_in_m_R2_units_at_least": "0.5685292447",
+            "gain": "0.09170123683",
+            "gain_exclusion_strictly_below": "2.258267385",
+            "maximum_fraction_of_required_curvature": "0.04060689954",
+            "strict_descent_at_any_critical_point": true
+          },
+          "q_squared_over_Z": "0.09170123683",
+          "slow_mR_ten": {
+            "additional_trace_required_in_m_R2_units_at_least": "0.5901862578",
+            "gain": "0.009170123683",
+            "gain_exclusion_strictly_below": "2.258267385",
+            "maximum_fraction_of_required_curvature": "0.004060689954",
+            "strict_descent_at_any_critical_point": true
+          }
+        },
+        "structural_unit_charge_Z16": {
+          "formal_mR_one": {
+            "additional_trace_required_in_m_R2_units_at_least": "0.5761919497",
+            "gain": "0.0625",
+            "gain_exclusion_strictly_below": "2.258267385",
+            "maximum_fraction_of_required_curvature": "0.02767608496",
+            "strict_descent_at_any_critical_point": true
+          },
+          "q_squared_over_Z": "0.0625",
+          "slow_mR_ten": {
+            "additional_trace_required_in_m_R2_units_at_least": "0.5909525283",
+            "gain": "0.00625",
+            "gain_exclusion_strictly_below": "2.258267385",
+            "maximum_fraction_of_required_curvature": "0.002767608496",
+            "strict_descent_at_any_critical_point": true
+          }
+        }
+      },
+      "core_interval": [
+        "1/4",
+        "2"
+      ],
+      "density_only_can_stabilize_nonconstant_spinor_without_magnetism": false,
+      "dynamical_instability_inferred": false,
+      "empirical_reference": null,
+      "momentum_or_J_fixed": false,
+      "physical_prediction": false,
+      "profiles": [
+        {
+          "any_phase_cost_floor": "1.024",
+          "core_over_R": "0.25",
+          "gain_exclusion_strictly_below": "2.648521375",
+          "representative_cost": "1.536"
+        },
+        {
+          "any_phase_cost_floor": "1.185185185",
+          "core_over_R": "0.5",
+          "gain_exclusion_strictly_below": "2.750131474",
+          "representative_cost": "1.777777778"
+        },
+        {
+          "any_phase_cost_floor": "1",
+          "core_over_R": "1",
+          "gain_exclusion_strictly_below": "2.631894507",
+          "representative_cost": "1.5"
+        },
+        {
+          "any_phase_cost_floor": "0.5925925926",
+          "core_over_R": "2",
+          "gain_exclusion_strictly_below": "2.258267385",
+          "representative_cost": "0.8888888889"
+        }
+      ],
+      "relative_error": null,
+      "relativistic_stability": null,
+      "status": "constrained second variation in the leading Pauli functional"
+    },
+    "parent_support": {
+      "assumptions": [
+        "the axial and normal controls are distinct projections",
+        "fixed material and cap geometry, mobile projected probability",
+        "no new contact interaction, full field readjustment in the normal variation"
+      ],
+      "continuous_energy_injection_inferred": false,
+      "direct_map_to_particle_width": null,
+      "empirical_reference": null,
+      "flow": {
+        "direct_normal_frame_current_in_saved_solution": "0",
+        "equatorial_hemisphere_flux": "-0.0065857490014672825",
+        "equatorial_ratio": "0.9986024607",
+        "global_ratio_floor": "0.9984031917",
+        "normal_frame_current_for_zero_shear": "-48.98852057",
+        "physical_flow_profile_selected": false,
+        "power_supply_derived": false,
+        "returned_equatorial_angular_derivative": "-0.9682863932529529",
+        "scope": "stationary axial comparison, fixed canonical source with and without charge",
+        "simultaneous_zero_field_and_zero_shear_possible_at_nonzero_load": false,
+        "source_scale_is_control": true,
+        "unloaded_equatorial_angular_derivative": "-0.9696415054"
+      },
+      "normal": {
+        "basis_per_parity": 16,
+        "bounds": {
+          "curvature_over_S_above": "2.81",
+          "gamma_over_S_squared_upper": "0.0206",
+          "odd_release_upper": "2.9"
+        },
+        "gauss_points": 128,
+        "rows": {
+          "e": {
+            "curvature_with_fields_adjusted": "2.997925458",
+            "curvature_with_fields_held": "3.018003019",
+            "field_source_norm": "0.01919234501",
+            "geometry_pressure": "3.008177566",
+            "outward_broadening_energy_derivative": "0.3212345506"
+          },
+          "joint": {
+            "curvature_with_fields_adjusted": "8.02330674",
+            "curvature_with_fields_held": "8.169998341",
+            "field_source_norm": "0.1402239962",
+            "geometry_pressure": "8.098211163",
+            "outward_broadening_energy_derivative": "0.8696070392"
+          },
+          "mu": {
+            "curvature_with_fields_adjusted": "2.992536365",
+            "curvature_with_fields_held": "3.012541388",
+            "field_source_norm": "0.01912300501",
+            "geometry_pressure": "3.002751433",
+            "outward_broadening_energy_derivative": "0.3206532188"
+          },
+          "tau": {
+            "curvature_with_fields_adjusted": "2.121683841",
+            "curvature_with_fields_held": "2.131705789",
+            "field_source_norm": "0.009580082323",
+            "geometry_pressure": "2.1268013",
+            "outward_broadening_energy_derivative": "0.2268977054"
+          }
+        },
+        "shape": {
+          "geometry": "-0.5119464582",
+          "odd_limit": "2.649965826",
+          "odd_release": "1.046123379",
+          "spread_field": "-0.05445733674",
+          "spread_metric": "0.1064396564",
+          "static_gain": "0.3726154045"
+        }
+      },
+      "normal_state_equation_closed": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "persistent electric contact with a parent that has its own geometry"
+    },
+    "separate_caps": {
+      "bounded_reduced_linear_evolution": true,
+      "constrained_energy_minimum": false,
+      "continuum_bounds": {
+        "free_second_floor": "20.878",
+        "mu_squared_frequency_window": [
+          "9.8",
+          "10.3"
+        ],
+        "negative_energy_oscillators_per_separate_run": 1,
+        "projection_sine_squared_ceiling": "0.035",
+        "root_slope_ceiling": "0.06",
+        "tau_squared_frequency_window": [
+          "20.18",
+          "20.26"
+        ],
+        "zero_projection_floor": "20.26"
+      },
+      "empirical_reference": null,
+      "nonlinear_stability_established": false,
+      "physical_prediction": false,
+      "pole_obstruction_removed": false,
+      "radial_dimension_per_field": 16,
+      "relative_error": null,
+      "scope": "fixed round caps and material, one charged occupation and its deficit per run",
+      "separate_families": {
+        "e": {
+          "bare_squared_conformal_frequency": "10.0882704531537",
+          "instantaneous_gauge": {
+            "proper_frequency": "3.00817740024279",
+            "radial_gain": "0.372615404510206",
+            "shift": "2.12983329688344e-9",
+            "squared_conformal_frequency": "10.0882704552835"
+          },
+          "propagating_gauge": {
+            "proper_frequency": "3.00817739962445",
+            "radial_gain": "-0.352998815683194",
+            "shift": "-2.01753872354861e-9",
+            "squared_conformal_frequency": "10.0882704511361"
+          },
+          "source": "archived",
+          "stationary": {
+            "electric_current": "-1.9999999111973581",
+            "pressure_trace": "3.008177566237304",
+            "projected_hypercharge": "-0.0035579363782854381",
+            "projected_weak": "-0.0035567875574049849",
+            "required_other_moment": "-0.56767187538153162",
+            "rotation_rate": "-1.1553900773804365e-6",
+            "scalar_shift": "6.2256306393541979e-17",
+            "x": "0.00029799771807067914",
+            "z": "0.99999995559867903"
+          }
+        },
+        "mu": {
+          "bare_squared_conformal_frequency": "10.1249375302048",
+          "instantaneous_gauge": {
+            "proper_frequency": "3.01365215883351",
+            "radial_gain": "0.372615404510206",
+            "shift": "8.68108465340067e-5",
+            "squared_conformal_frequency": "10.1250243410514"
+          },
+          "propagating_gauge": {
+            "proper_frequency": "3.01362708993004",
+            "radial_gain": "-0.350438861059796",
+            "shift": "-8.16373942128002e-5",
+            "squared_conformal_frequency": "10.1248558928106"
+          },
+          "source": "new",
+          "stationary": {
+            "electric_current": "-1.99638374334959",
+            "pressure_trace": "3.00275143303798",
+            "projected_hypercharge": "-0.00355150333043203",
+            "projected_weak": "-0.00355035658671623",
+            "required_other_moment": "-0.566636311224334",
+            "rotation_rate": "-1.15330103506556e-6",
+            "scalar_shift": "-1.13013537419423e-12",
+            "x": "0.0601081302517896",
+            "z": "0.998191871674797"
+          }
+        },
+        "tau": {
+          "bare_squared_conformal_frequency": "20.2386339159472",
+          "instantaneous_gauge": {
+            "proper_frequency": "4.26253691086883",
+            "radial_gain": "0.372615404510206",
+            "shift": "0.0170137337160813",
+            "squared_conformal_frequency": "20.2556476496633"
+          },
+          "propagating_gauge": {
+            "proper_frequency": "4.26047465012829",
+            "radial_gain": "-0.0565505990109386",
+            "shift": "-0.00258132097694455",
+            "squared_conformal_frequency": "20.2360525949703"
+          },
+          "source": "new",
+          "stationary": {
+            "electric_current": "-1.41302737562565",
+            "pressure_trace": "2.12680130005114",
+            "projected_hypercharge": "-0.00251373086323895",
+            "projected_weak": "-0.00251291920552567",
+            "required_other_moment": "-0.400014933988967",
+            "rotation_rate": "-8.16298941038781e-7",
+            "scalar_shift": "-2.21508540123667e-10",
+            "x": "0.707699377513592",
+            "z": "0.706513687812823"
+          }
+        }
+      },
+      "shape_dynamics_included": false,
+      "shared_static_gain": "0.37261540451020589",
+      "simultaneous_occupations_included": false,
+      "smooth_cartesian_tip": false
+    }
+  },
+  "scope": "common charged state and responding environment, distinct controlled reductions",
+  "stable_detached_knot_derived": false
+}

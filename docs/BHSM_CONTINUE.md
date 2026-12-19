@@ -27,6 +27,196 @@ python -m pytest -q tests/test_ae4_mixed_event_response.py tests/test_ae4_mixed_
 
 A clean run verifies algebra, selected numerical interfaces, domain guards and the consistency of the record. A discrepancy is a research lead. Save the old values and compare action, order, precision, domain, clock and state before considering a baseline change.
 
+## Continue with the shared-response study
+
+From a revision containing the [follow-up study](BHSM_SHARED_RESPONSE.md), use the commands below. The original milestone tag predates these commands. The calculation reads the saved results and checks both directions of the transfer without rerunning the long propagation or opening an observation.
+
+```sh
+python scripts/bhsm_response.py --check
+python scripts/bhsm_response.py --section boundary
+python scripts/bhsm_response.py --section mass_magnetic
+python scripts/bhsm_response.py --json
+```
+
+The [response record](../artifacts/systems/shared_response.json) includes input hashes, exact rational certificates and the scope of each numerical control. Run `python scripts/bhsm_response.py` to list sections. Use `--write` only after reviewing a change. It replaces only this follow-up record. To run all five response test files from the repository root, use
+
+```sh
+python -m pytest -q tests/test_systems_response.py tests/test_systems_boundary_response.py tests/test_systems_lepton_response.py tests/test_systems_neutral_response.py tests/test_systems_metric_response.py
+```
+
+## Continue from the environmental response
+
+The [four physical questions](BHSM_ENVIRONMENT.md) build on checkpoint `32c760d1`. Use a revision containing `scripts/bhsm_environment.py`. The [new record](../artifacts/systems/environment.json) pins exactly three inputs, the earlier response record and two saved 72-direction calculations. The script checks their hashes after normalizing line endings. It leaves the source records intact.
+
+```sh
+python scripts/bhsm_environment.py --check
+python scripts/bhsm_environment.py --section carrier
+python scripts/bhsm_environment.py --section joint
+python -m pytest -q tests/test_systems_environment.py tests/test_systems_carrier_response.py tests/test_systems_stress_gravity.py tests/test_systems_magnetic_binding.py tests/test_systems_pole_inertia.py tests/test_systems_signed_modes.py
+```
+
+Use `--section signed_modes`, `--section pole_inertia`, `--section magnetic_binding` or `--section stress_gravity` for the separate checks. The option `--json` returns the full comparison and `--write` replaces only the new record. Preserve the distinction between the affine history comparison, the local coefficient calculation and the controls. The next test requires the normalized particle and current response to the same physical perturbation.
+
+## Reproduce the particle, current and stress study
+
+The [state study](BHSM_STATE.md) continues from `09d10312`. Read the [new record](../artifacts/systems/state_response.json) with the [projected path](../artifacts/systems/slice_path.json). The first command needs only the compact records and calculation modules. The second checks provenance against the original arrays in a full checkout. It extracts radius derivatives from the archive without continuing the trajectory.
+
+```sh
+python scripts/bhsm_state.py --check
+python scripts/bhsm_slice_path.py --check
+python scripts/bhsm_state.py --section shared_background
+python scripts/bhsm_state.py --section enclosure
+python -m pytest -q tests/test_systems_paired_source.py tests/test_systems_slice_bounds.py tests/test_systems_slice_current.py tests/test_systems_slice_stress.py tests/test_systems_spin_transport.py tests/test_systems_enclosure_balance.py tests/test_systems_radial_bounds.py tests/test_systems_shared_higgs.py
+```
+
+Use `python scripts/bhsm_state.py` for a list of sections. In particular, `bounds` and `linear_background` contain the two sign estimates. The sections `transport` and `shared_background` separate the prescribed mass and the responding scalar tests. The state script's `--write` updates only its result record. The path script's `--write` changes a pinned input, so review the projection and provenance before replacing it.
+
+The preferred research branch starts with local formation and continues evolving the same state. Include the shared background and all contributing regions when testing a localized realization. Use the other preparations as controls and preserve the limits on absolute units, interacting states, photon normalization and metric response.
+
+## Continue with the coupled spatial fields
+
+The [coupled study](BHSM_COUPLED.md) starts from `aad0a86e`. It reuses four [pinned inputs](../scripts/bhsm_coupled.py) and writes a [separate result](../artifacts/systems/coupled.json). Its main calculation evolves the parent field from the current, the shared mass background and the two lengths that respond to their total stress. The local Maxwell and spatial radiation comparisons have distinct preparations.
+
+```sh
+python scripts/bhsm_coupled.py --check
+python scripts/bhsm_coupled.py --section comparison
+python scripts/bhsm_coupled.py --section parent
+python -m pytest -q tests/test_systems_axis_gravity.py tests/test_systems_round_stress.py tests/test_systems_parent_enclosure.py tests/test_systems_hopf_radiation.py tests/test_systems_parent_launch.py tests/test_systems_coupled.py tests/test_systems_cone_series.py tests/test_systems_retarded_caps.py tests/test_systems_coupled_variation.py tests/test_systems_cap_dynamics.py
+```
+
+Use `--section local` for the aligned Maxwell mode and `--section radiation` for the spatial flux test. The sections `enclosures`, `junction`, `gravity` and `stress` give the associated checks. Run `--write` only when replacing the coupled record after reviewing the assumptions. The calculation reads the saved path and state and never restarts the archived trajectory.
+
+Continue by deriving the joint gauge and metric source law across the parent. Check the [two normal forces](retarded_caps.md#working-backward), pressure and energy against the same preparation. Keep track of whether the particle is distributed in the parent or concentrated on a shared trace. The current test uses the second case. The intrinsic tube is a diagnostic surface. A material envelope still needs its own spatial state and motion law.
+
+## Continue with the distributed particle source
+
+The [distribution study](BHSM_DISTRIBUTION.md) starts at `ade9db5b` and checks the normal distribution of current, stress and material reaction. It uses the saved coupled calculation, family inputs and interior interval. The [new record](../artifacts/systems/distribution.json) distinguishes the bare wall, the transported wall and the oriented material comparison.
+
+```sh
+python scripts/bhsm_distribution.py --check
+python scripts/bhsm_distribution.py --section material
+python scripts/bhsm_distribution.py --section reciprocal
+python -m pytest -q tests/test_systems_carried_wall.py tests/test_systems_distributed_variation.py tests/test_systems_material_reaction.py tests/test_systems_normal_balance.py tests/test_systems_normal_domain.py tests/test_systems_source_inverse.py tests/test_systems_volume_variation.py tests/test_systems_wall_measure.py tests/test_systems_distribution.py
+```
+
+The sections `domain`, `carrier`, `historical_wall`, `inverse`, `normal_balance` and `static_support` give independent controls. Use `bare` and `transported` for the two historical-mode comparisons. The option `--write` only replaces the distribution record after two identical builds. No old trajectory is recomputed.
+
+Continue with the [normal material condition](material_reaction.md#necessary-pole-condition). Evaluate the missing normal spinor, background, fiber and metric contributions in the same preparation. Test both bounded pressure at the pole and absence of a concentrated source at the median. The numerical moment is a check on that derivation. It is not a new fitted constant.
+
+## Continue with the electron
+
+Start with the [author clarification on the electric surface and gravitational displacement](BHSM_SURFACE_AND_BUBBLE.md). Compare a local bubble with a smaller candidate in the same environment, allowing the surface to respond. Use the fixed-geometry calculation below as a control. It does not vary the bubble itself.
+
+The [electron study](BHSM_ELECTRON.md) starts at `10e30231`. It reads four pinned records and tests what the minimum three-dimensional electromagnetic field can support, which current it needs, and what that implies for the family count and pressure. The [record](../artifacts/systems/electron.json) keeps the two spatial comparisons and the parent calculation separate.
+
+```sh
+python scripts/bhsm_electron.py --check
+python scripts/bhsm_electron.py --section hopf
+python scripts/bhsm_electron.py --section electron
+python scripts/bhsm_electron.py --section pressure
+python -m pytest -q tests/test_systems_surface_minimum.py tests/test_systems_hopf_zero.py tests/test_systems_electron_families.py tests/test_systems_electron_equilibrium.py tests/test_systems_electromagnetic_pressure.py tests/test_systems_electron.py
+```
+
+Use `surface` and `families` for the wave and internal mode counts. The option `--write` replaces only the electron record after two identical builds. The [next calculation](BHSM_ELECTRON.md#next-decisive-calculation) is the joint variation of the normal particle state, material and geometry. Preserve the distinction between a charged spinor supplied to an operator and one derived from electromagnetism.
+
+## Continue with the flow around and through a bubble
+
+The [surface-flow study](BHSM_SURFACE_FLOW.md) starts at `579747cb`. The [record](../artifacts/systems/surface_flow.json) reuses five pinned results. Check the spatially varying packet against the coincident profile before attributing a magnetic response to the metric.
+
+```sh
+python scripts/bhsm_surface_flow.py --check
+python scripts/bhsm_surface_flow.py --section saved_and_localized
+python scripts/bhsm_surface_flow.py --section twist
+python scripts/bhsm_surface_flow.py --section cassimere
+python -m pytest -q tests/test_systems_cassimere_flow.py tests/test_systems_compact_twist.py tests/test_systems_geometry_sources.py tests/test_systems_hopf_bending.py tests/test_systems_obstacle_flow.py tests/test_systems_spin_magnetism.py tests/test_systems_surface_casimir.py tests/test_systems_axial_metric.py tests/test_systems_surface_flow.py
+```
+
+Other sections are `obstacle`, `spin`, `local` and `casimir`. The option `--write` replaces only the flow record after two identical builds. The next question is whether the charged state, material profile and metric select a persistent oriented flow together. Require the same orientation and charge in the direct and metric terms. Verify the full stress, including parent pressure, before assigning a physical moment.
+
+## Continue with the responding bubble
+
+Start at [the bubble study](BHSM_BUBBLE.md) after `4f774d3b`. The [record](../artifacts/systems/bubble.json) reads six pinned inputs, including the previous flow record and the archived cap calculations. The field and metric tests have different assumptions. Keep the intrinsic electron length separate from the parent cap radius.
+
+```sh
+python scripts/bhsm_bubble.py --check
+python scripts/bhsm_bubble.py --section joint
+python scripts/bhsm_bubble.py --section correction
+python -m pytest -q tests/test_systems_bubble_transport.py tests/test_systems_bubble_geometry.py tests/test_systems_bubble_joint.py tests/test_systems_rotor_selection.py tests/test_systems_skin_stability.py tests/test_systems_electron_stability.py tests/test_systems_bubble.py tests/test_systems_bubble_correction.py
+```
+
+Other sections are `geometry`, `transport`, `rotation`, `internal` and `cap`. Use `--write` only to replace this study's record after two identical builds. Continue with the two displaced spinor profiles in [the first stationary correction](bubble_correction.md). Carry their revised charge, current and stress into the same metric and boundary equations. Test equality of the current crossing each cut with the change in enclosed charge. Require the physical rotation law and the stress on the boundary before interpreting a steady circulation as a stable electron.
+
+## Continue with the knot and spacing test
+
+[The knotted excitation study](BHSM_KNOT_SPACING.md) starts at `0dcb7060`. It uses four pinned records. The [calculation](knot_spacing.md) gives the cross energy of two held fields and the local spin weight at their midpoint. No exchange data were fitted.
+
+```sh
+python scripts/bhsm_knot_spacing.py --check
+python scripts/bhsm_knot_spacing.py --json
+python -m pytest -q tests/test_systems_knot_overlap.py tests/test_systems_knot_spacing.py
+```
+
+The option `--write` replaces only the [spacing record](../artifacts/systems/knot_spacing.json) after two identical builds. For a material test, compare two equal-length bonds in different directions. Use one prescription for the host and the constrained electronic state in both orientations. Derive magnetic response and strain from the same energy and evaluate its stability after allowing the state to relax. Keep the profile width independent of the measured bond length.
+
+## Continue with the magnetic materials and stacked sheets
+
+Use the [materials study](BHSM_MATERIALS.md) after `f29a0352`. The [measurement notes](graphene_registry.md) identify the original workbooks for an optional replay from atom coordinates. By default the replay checks the stored aggregates, the prior study and the numeric comparisons offline.
+
+```sh
+python -B scripts/bhsm_materials.py --check
+python -B -m pytest -q tests/test_systems_graphene_registry.py tests/test_systems_site_exchange.py tests/test_systems_material_strain.py tests/test_systems_dtn_response.py tests/test_systems_titanium_spectrum.py tests/test_systems_spin_spacing.py tests/test_systems_materials.py
+```
+
+Start from the measured map of **both** interfaces. Keep carrier filling and magnetic history fixed across offsets. Reserve one displacement for testing the result. No formal claim changes on the strength of a fitted material coefficient.
+
+## Continue with gap flow, current and pressure
+
+Start from [the gap study](BHSM_GAP_FLOW.md) after `e65d04a1`. The [record](../artifacts/systems/gap_flow.json) reads the saved materials and surface-flow results. It does not repeat the atom reconstruction or fit the action.
+
+```sh
+python -B scripts/bhsm_gap_flow.py --check
+python -B -m pytest -q tests/test_systems_gap_metric.py tests/test_systems_gap_stack.py tests/test_systems_gap_orbit.py tests/test_systems_gap_counterflow.py tests/test_systems_gap_reciprocity.py tests/test_systems_gap_observations.py tests/test_systems_gap_flow.py
+```
+
+Treat the fixed charge waves, the voltage-driven stack and the guided charge as separate controls. To replace them with one carbon calculation, determine which charge and momentum can move, include the material supports and direct electronic current, and test both interface forces on a reversible branch. The ordinary metric contribution has a stringent [scale bound](gap_metric.md#ordinary-gravity-gives-a-stringent-scale-test).
+
+## Continue with the detached electron and its environment
+
+Read [the coupling study](BHSM_KNOT_COUPLING.md) after `ecc4b27f`. It reuses the electron, materials and gap-flow records and keeps the [external comparison](novickis_comparison.md) separate. All checks below run offline.
+
+```sh
+python -B scripts/bhsm_knot_coupling.py --check
+python -B -m pytest -q tests/test_systems_knot_lift.py tests/test_systems_knot_inverse.py tests/test_systems_knot_current.py tests/test_systems_detached_surface.py tests/test_systems_novickis_comparison.py tests/test_systems_knot_coupling.py tests/test_systems_knot_environment.py tests/test_systems_knot_families.py
+```
+
+Work backward from a common intrinsic state to the [required environmental response](knot_environment.md). Preserve the distinction between the origin of charge, the measured electromagnetic field and the host. The [exterior and support tests](detached_surface.md) delimit which shape and branch can be used. Use [the saved family and Operation Muon comparison](knot_families.md) to distinguish common scaling, internal changes and transverse magnetic response. Retain the [current calculation](knot_current.md) as a conditional solution of part of the equations. Do not impose the illustrative compact cutoff on a new physical state.
+
+## Continue with parent flow and electric contact
+
+Read [the shared response law](BHSM_KNOT_RESPONSE.md) after `1bc00188`. Keep the knot in electrical contact. The [parent geometry](parent_support.md) carries differential flow before the knot forms. The [formation event](knot_formation.md) gives a local crossing condition. Distinguish bounded [internal motion](joint_caps.md) from free variation of the contact and pressure. The [replay](../scripts/bhsm_knot_response.py) uses the earlier electron, family, field and Operation Muon calculations in place.
+
+```sh
+python -B scripts/bhsm_knot_response.py --check
+python -B -m pytest -q tests/test_systems_knot_binding.py tests/test_systems_knot_stability.py tests/test_systems_family_concavity.py tests/test_systems_family_caps.py tests/test_systems_family_magnetic.py tests/test_systems_knot_response.py tests/test_systems_joint_caps.py tests/test_systems_electric_contact.py tests/test_systems_parent_support.py tests/test_systems_knot_formation.py
+```
+
+Next use the normal state and parent response to determine the relation between lateral contact width and normal spread. Compare the work along that variation, retaining angular current, normal stress and both moving faces. No external spring, background rotation rate or mass adjustment is selected.
+
+## Continue with the moving parent
+
+Start with [what holds the knot together](BHSM_FLOW_SUPPORT.md) following `77bd7987`. The [saved study](../artifacts/systems/flow_support.json) retains separate tests for local size, torque, normal spread, pressure and the evolving link. The new record checks both corrected cap charges against the earlier digest. Reuse the archived fields and family results.
+
+```sh
+python -B scripts/bhsm_flow_support.py --check
+python -B -m pytest -q tests/test_systems_flow_scale.py tests/test_systems_flow_pressure.py tests/test_systems_flow_torque.py tests/test_systems_flow_winding.py tests/test_systems_flow_normal.py tests/test_systems_flow_support.py
+```
+
+Next retain the normal state and local current on a finite moving surface. Derive the parent reaction to a change of shape and include angular recoil. Track the charge and the winding separately. An arbitrary signed return is insufficient without a current source and its work.
+
+## Finite moving surface checkpoint
+
+[Resume the finite surface work](BHSM_FINITE_SURFACE.md) after `bcdd8296`. The notes record which results need independent review and how to replay the calculations.
+
 ## Pick up any question
 
 ```sh

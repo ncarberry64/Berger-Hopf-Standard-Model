@@ -1,0 +1,526 @@
+{
+  "baseline": "bhsm-systems-2026-12-15",
+  "checkpoint": "77bd7987566f1efb69b3490dbbabf191cf16d140",
+  "electric_contact_retained": true,
+  "formal_promotion": false,
+  "input_correction": "northern charge for the forward and reverse launch, factor 1/2",
+  "inputs_sha256_lf": {
+    "artifacts/systems/bubble.json": "88364bc78596e188cc50860987edd3888680a881ad9e6165d1362e6afa81a58c",
+    "artifacts/systems/electron.json": "20b50bc11ae3750cfb5b2ba1f1ed14790baf7e8cf293af5902b70ff74132a660",
+    "artifacts/systems/knot_response.json": "84da4015913edc6806d16cb0d03538b51c55c2220c9730c5349aa5c62da185a6",
+    "artifacts/systems/surface_flow.json": "d34e12e0e7667645f3507f30517bbf2e186814bb0a4edfa903c69020807e5c59"
+  },
+  "open": [
+    "local current conservation and retention of winding on a finite moving surface",
+    "shared normal carrier, return current, angular recoil and stress from one state",
+    "coupled shape stability with both enclosures and regular pole data"
+  ],
+  "original_knot_response_sha256_lf": "5a92e3466d9800f3a4fa23acabe279911a8e1dc3bbe93bb08069f1bc46fee4f7",
+  "physical_prediction": false,
+  "pressure_closed": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "reference_action_fitted": false,
+  "results": {
+    "held_magnetic_torque": {
+      "alignment_in_time_proved": false,
+      "assumptions": [
+        "local held spatial Hopf spinor and co-rotated magnetic seed",
+        "radial electric occupation and opposite deficit centered together, zero gap",
+        "prescribed weak differential from independent aligned momentum, first order",
+        "tilt relative to the parent axis at fixed parent width and amplitude"
+      ],
+      "azimuthal_torque_about_parent_axis": "0",
+      "common_electric_field_retained": true,
+      "common_rotation_work": "0",
+      "derivative_order": [
+        "value",
+        "first_log_R",
+        "second_log_R"
+      ],
+      "empirical_reference": null,
+      "fixed_partner_canonical": {
+        "C_positive_for_R_at_least_L": true,
+        "pi_C_log_width_jet": [
+          "7/48",
+          "1/16",
+          "1/16"
+        ],
+        "pi_R2_radial_curvature_over_Omega_at_preferred": "0",
+        "pi_R_radial_force_over_Omega_at_preferred": "1/16",
+        "pi_tilt_curvature_over_Omega_at_preferred": "7/48",
+        "preferred_cosine": -1,
+        "width_stationary_at_equality": false
+      },
+      "fixed_partner_mechanical": {
+        "distinct_tilt_reversals_at_least": 2,
+        "lim_pi_C_small_R_over_L": "2/3",
+        "lim_pi_C_times_R_over_L_squared_large": "8",
+        "pi_C_log_width_jet": [
+          "-1/16",
+          "1/12",
+          "67/240"
+        ],
+        "pi_R2_radial_curvature_over_Omega_at_preferred": "47/240",
+        "pi_R_radial_force_over_Omega_at_preferred": "-1/12",
+        "pi_tilt_curvature_over_Omega_at_preferred": "1/16",
+        "preferred_cosine": 1,
+        "shift_term_negative_interior_minimum_below_equality": true,
+        "width_stationary_at_equality": false
+      },
+      "full_stability_proved": false,
+      "normal_gap": "0",
+      "physical_prediction": false,
+      "pi_component_jets_at_R_equal_L": {
+        "common_Maxwell": [
+          "0",
+          "1/48",
+          "67/240"
+        ],
+        "knot_matter": [
+          "-1/16",
+          "1/16",
+          "0"
+        ],
+        "partner_adjustment": [
+          "5/24",
+          "-1/48",
+          "-13/60"
+        ]
+      },
+      "relative_error": null,
+      "rigid_frame_change_relative_work": "0",
+      "status": "conditional",
+      "support_response_selected": false,
+      "work_convention": "H_shift=Omega*C(R/L)*cos(theta), Omega=2G S_parent/L^3 > 0"
+    },
+    "local_scale": {
+      "coarse_phase_residual_estimate": "4.6742e-05",
+      "compact_parent_limit_established": false,
+      "compensation": "mobile unpolarized deficit",
+      "drive_control": 16,
+      "energy_unit": "1/(m D^2)",
+      "fixed_angular_parent_footprint": {
+        "dE_dspread_at_restricted_branch": "-0.0752933",
+        "dlogD_dspread": "-0.106439656",
+        "energy_transferred_to_cap_problem": false
+      },
+      "free_common_scale_log_curvature_at_stationarity": "-2(K+U)",
+      "linked_radial_infimum_equals_unlinked_on_infinite_chart": true,
+      "local_zero_energy_crossing": {
+        "H": "11.812",
+        "K": "0.14145",
+        "L_over_D": "3.0252",
+        "R_over_D": "2.391",
+        "additional_shape_slope": "-0.028625",
+        "c": "1.9744",
+        "electric": "0.0068455",
+        "energy": "0",
+        "parent_log_curvature_floor": "1.7636",
+        "parent_log_slope": "-0.15515",
+        "phase_residual_estimate": "4.0103e-06",
+        "shear_work": "0.28975",
+        "slip": "0.011189",
+        "smallest_curvature": "0.014789",
+        "tilt": "0.1483",
+        "width_work": "0.28975"
+      },
+      "m_times_D_control": "842.207035",
+      "normal_gap": 0,
+      "phase_functions": 64,
+      "physical_prediction": false,
+      "q_squared_over_Z": "0.0625",
+      "quadrature_nodes": 384,
+      "radial_relaxation": {
+        "16": {
+          "energy_difference": "0.000157",
+          "linked": {
+            "K": "0.36569",
+            "L_over_D": "2.0245",
+            "R_over_D": "1.4342",
+            "electric": "0.02313",
+            "energy": "-0.12166",
+            "first_half_turn_over_R": "11.615",
+            "slip": "0.042964",
+            "tilt": "0.51048"
+          },
+          "unlinked": {
+            "K": "0.36565",
+            "L_over_D": "2.0231",
+            "R_over_D": "1.4329",
+            "electric": "0.023181",
+            "energy": "-0.12182",
+            "first_half_turn_over_R": null,
+            "slip": "0.04307",
+            "tilt": "0.51065"
+          }
+        },
+        "32": {
+          "energy_difference": "2.96e-05",
+          "linked": {
+            "K": "0.36579",
+            "L_over_D": "2.023",
+            "R_over_D": "1.4328",
+            "electric": "0.023182",
+            "energy": "-0.12182",
+            "first_half_turn_over_R": "23.93",
+            "slip": "0.043073",
+            "tilt": "0.51079"
+          },
+          "unlinked": {
+            "K": "0.36578",
+            "L_over_D": "2.0228",
+            "R_over_D": "1.4326",
+            "electric": "0.023191",
+            "energy": "-0.12185",
+            "first_half_turn_over_R": null,
+            "slip": "0.043091",
+            "tilt": "0.51082"
+          }
+        },
+        "4": {
+          "energy_difference": "0.0028",
+          "linked": {
+            "K": "0.35987",
+            "L_over_D": "2.0677",
+            "R_over_D": "1.4749",
+            "electric": "0.02169",
+            "energy": "-0.11692",
+            "first_half_turn_over_R": "3.6078",
+            "slip": "0.039987",
+            "tilt": "0.49849"
+          },
+          "unlinked": {
+            "K": "0.35862",
+            "L_over_D": "2.0442",
+            "R_over_D": "1.4528",
+            "electric": "0.022458",
+            "energy": "-0.11972",
+            "first_half_turn_over_R": null,
+            "slip": "0.041571",
+            "tilt": "0.50081"
+          }
+        },
+        "64": {
+          "energy_difference": "6.35e-06",
+          "linked": {
+            "K": "0.36579",
+            "L_over_D": "2.0228",
+            "R_over_D": "1.4326",
+            "electric": "0.02319",
+            "energy": "-0.12185",
+            "first_half_turn_over_R": "51.034",
+            "slip": "0.043089",
+            "tilt": "0.51083"
+          },
+          "unlinked": {
+            "K": "0.36579",
+            "L_over_D": "2.0228",
+            "R_over_D": "1.4326",
+            "electric": "0.023192",
+            "energy": "-0.12185",
+            "first_half_turn_over_R": null,
+            "slip": "0.043093",
+            "tilt": "0.51084"
+          }
+        },
+        "8": {
+          "energy_difference": "0.000771",
+          "linked": {
+            "K": "0.36469",
+            "L_over_D": "2.0333",
+            "R_over_D": "1.4425",
+            "electric": "0.022826",
+            "energy": "-0.12075",
+            "first_half_turn_over_R": "6.1364",
+            "slip": "0.042334",
+            "tilt": "0.50827"
+          },
+          "unlinked": {
+            "K": "0.36466",
+            "L_over_D": "2.0257",
+            "R_over_D": "1.4354",
+            "electric": "0.023088",
+            "energy": "-0.12152",
+            "first_half_turn_over_R": null,
+            "slip": "0.042878",
+            "tilt": "0.50927"
+          }
+        }
+      },
+      "restricted_branch": {
+        "H": "16",
+        "K": "0.37086",
+        "L_over_D": "1.9221",
+        "R_over_D": "1.3383",
+        "additional_shape_slope": "-0.053718",
+        "c": "2.5619",
+        "electric": "0.027093",
+        "energy": "-0.094112",
+        "parent_log_curvature_floor": "4.0008",
+        "parent_log_slope": "-0.70738",
+        "phase_residual_estimate": "5.8897e-06",
+        "shear_work": "0.76881",
+        "slip": "0.051291",
+        "smallest_curvature": "0.082554",
+        "tilt": "0.49206",
+        "width_work": "0.76881"
+      },
+      "scope": "slow charged contact on a local flat chart with prescribed weak axial shift",
+      "stationary_full_texture_derived": false,
+      "stationary_parent_derived": false
+    },
+    "normal_spread": {
+      "angular_term_added_to_saved_energy": false,
+      "bare_normal_rate": "0",
+      "dressed": {
+        "mean_tangent_squared": "0.135411807",
+        "normal": "2.130245334",
+        "normal_rate": "-3.643095095",
+        "normal_second_derivative": "8.510423486",
+        "pushforward_has_square_integrable_preimage": true
+      },
+      "inverse_loads": {
+        "e": {
+          "required_dE_dN_if_only_missing_term": "0.08817627382",
+          "saved_broadening_load": "0.3212345506"
+        },
+        "joint": {
+          "required_dE_dN_if_only_missing_term": "0.2387000659",
+          "saved_broadening_load": "0.8696070392"
+        },
+        "mu": {
+          "required_dE_dN_if_only_missing_term": "0.08801670296",
+          "saved_broadening_load": "0.3206532188"
+        },
+        "tau": {
+          "required_dE_dN_if_only_missing_term": "0.06228157638",
+          "saved_broadening_load": "0.2268977054"
+        }
+      },
+      "new_energy_coefficient_selected": false,
+      "normal_equation_closed": false,
+      "optional_squared_angular_comparison": {
+        "angular_rate": "0.6093531314",
+        "combined_rate": "-3.033741963",
+        "ground_exponent": "2.08113883",
+        "ground_has_square_integrable_preimage": false,
+        "ground_radial_stress_after_volume_division_exponent": "-0.8377223398",
+        "ground_volume_divided_stress_bounded": false,
+        "k": "3/2",
+        "lowest_dimensionless_value": "4.08113883",
+        "undressed_preimage_exponent": "-0.9188611699"
+      },
+      "physical_prediction": false,
+      "scope": "oriented squared form, fixed material, pushforward of normalized cap probability"
+    },
+    "pole_pressure": {
+      "arbitrary_signed_static_inverse_exists": true,
+      "archived_gain": "0.37261540451020589",
+      "empirical_reference": null,
+      "full_pressure_closure": false,
+      "gain_interval_for_bracket": [
+        "0.365",
+        "0.39"
+      ],
+      "inverse_arc_end_moment_below": -50,
+      "inverse_arc_start_moment_positive": true,
+      "material_factor": "0.186577865665801",
+      "odd_return_alone_removes_even_linear_tip": false,
+      "parent_geometry_solved": false,
+      "physical_prediction": false,
+      "regular_profile_basis": [
+        "(1-s^16)^3",
+        "(1-s^32)^3",
+        "c^6",
+        "c^6 s^1024",
+        "c^6 s^2048"
+      ],
+      "relative_error": null,
+      "rows": {
+        "e": {
+          "charged_inventory_moment_floor": "0.537955477862707",
+          "charged_pairs": 1,
+          "electric_only_peak_factor_ceiling": "1.00000004440132",
+          "independent_channels_squared_load_ceiling": "0.0582596798632901",
+          "inverse_arc_parameter": "0.363815930000813",
+          "necessary_peak_factor_above": "8.55042649172589",
+          "pressure_trace": "3.008177566",
+          "regular_field_coefficients": [
+            "-0.0772782177854731285781868539471",
+            "0.313154264048487010512771237911",
+            "0.169185746975080917906263640453",
+            "190371208.579082160127149352942",
+            "-1512465236.02311090691260183074"
+          ],
+          "sampled_max_multiplier": "288982064.238751",
+          "sampled_min_multiplier": "-42076830.2609812",
+          "source_norm": "0.01919234501",
+          "target_moment_per_source_norm": "-29.2439172761632",
+          "unit_transmission_moment_floor": "0.553582411804023"
+        },
+        "joint": {
+          "charged_inventory_moment_floor": "1.3070353022656",
+          "charged_pairs": 3,
+          "electric_only_peak_factor_ceiling": "1.10987514362202",
+          "independent_channels_squared_load_ceiling": "0.509779130594742",
+          "inverse_arc_parameter": "0.241436323070602",
+          "necessary_peak_factor_above": "5.19019223099485",
+          "pressure_trace": "8.098211163",
+          "regular_field_coefficients": [
+            "-0.105513357841205556464091705094",
+            "0.331169096563881462386151183718",
+            "0.186246710493153580708744588923",
+            "116637378.286539229575978554075",
+            "-926663129.345974105622894551352"
+          ],
+          "sampled_max_multiplier": "177054357.00012",
+          "sampled_min_multiplier": "-25780375.7410732",
+          "source_norm": "0.1402239962",
+          "target_moment_per_source_norm": "-10.7752381578717",
+          "unit_transmission_moment_floor": "1.4548573560235"
+        },
+        "mu": {
+          "charged_inventory_moment_floor": "0.536954987710701",
+          "charged_pairs": 1,
+          "electric_only_peak_factor_ceiling": "1.00181140357532",
+          "independent_channels_squared_load_ceiling": "0.0582299144584074",
+          "inverse_arc_parameter": "0.364095439711512",
+          "necessary_peak_factor_above": "8.55818532430091",
+          "pressure_trace": "3.002751433",
+          "regular_field_coefficients": [
+            "-0.0771910608154143090489745652258",
+            "0.313098736769287094182067537101",
+            "0.169133209160128649724640507163",
+            "190542018.792237417713729104084",
+            "-1513822292.64571308774675277026"
+          ],
+          "sampled_max_multiplier": "289241353.595486",
+          "sampled_min_multiplier": "-42114582.2305755",
+          "source_norm": "0.01912300501",
+          "target_moment_per_source_norm": "-29.2970144180318",
+          "unit_transmission_moment_floor": "0.552597751490064"
+        },
+        "tau": {
+          "charged_inventory_moment_floor": "0.375399403642895",
+          "charged_pairs": 1,
+          "electric_only_peak_factor_ceiling": "1.41540074488257",
+          "independent_channels_squared_load_ceiling": "0.0535366090158871",
+          "inverse_arc_parameter": "0.42339396779963",
+          "necessary_peak_factor_above": "10.176042279514",
+          "pressure_trace": "2.1268013",
+          "regular_field_coefficients": [
+            "-0.0563034287554402797220230621152",
+            "0.299798908875238355526822488211",
+            "0.15655401741426038574054194761",
+            "226187330.223296023519760517631",
+            "-1797017922.74698244680335942474"
+          ],
+          "sampled_max_multiplier": "343350825.421909",
+          "sampled_min_multiplier": "-49992797.8679031",
+          "source_norm": "0.009580082323",
+          "target_moment_per_source_norm": "-41.4207345897825",
+          "unit_transmission_moment_floor": "0.39298201432005"
+        }
+      },
+      "scope": "static round caps, material label transport, no extra stress or radial inertia",
+      "transmission_selected_by_action": false,
+      "unit_transmission_sufficient_on_saved_probability": false
+    },
+    "winding": {
+      "archived_northern_charge_over_q": "-0.3772561614",
+      "controls": {
+        "initial_transverse_field_and_velocity": "zero",
+        "mu": "0.000445936596847630147",
+        "q_squared_over_Z": "1/16"
+      },
+      "corrected_northern_charge_over_q": "-0.1886280807",
+      "exact_periodicity_derived": false,
+      "full_Dirac_Maxwell_solved": false,
+      "initial_continuity_error_cosine_and_axial": [
+        "0",
+        "0.0005211995043"
+      ],
+      "initial_omitted_squared_norm_per_leg": "1.650267209e-07",
+      "initial_transverse_current_rates": [
+        "0.0003963880861",
+        "0.0006048678878"
+      ],
+      "integrated_signed_charge_over_q": "0",
+      "minimum_additional_rest_column_zero_events": 4,
+      "occupied_density_times_volume_lower_bound": "1745041/648000000",
+      "occupied_plus_minus_gap_lower_bound": "1321/18000",
+      "physical_prediction": false,
+      "raw_local_continuity_exact": false,
+      "relative_winding_sequence": [
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "scope": "fixed round Coulomb projection with evolving opposite-spin reference deficit",
+      "time_over_R": [
+        "0",
+        "3"
+      ],
+      "unchanged_link_in_projection": false,
+      "window_half_width": "1/200",
+      "windows": [
+        {
+          "absolute_charge_cosine_lower_bound": "11291/27000",
+          "center_tau": "pi/6",
+          "charge_cosine_sign": 1,
+          "comparison_upper_lower_gaps": [
+            "-1/6",
+            "5/18"
+          ],
+          "loaded_gap_abs_lower_bound": "3943/27000",
+          "minimum_rescaled_column_norm_lower_bound": "3943/40500",
+          "relative_winding": -1,
+          "tau_upper_bound": 1
+        },
+        {
+          "absolute_charge_cosine_lower_bound": "25691/27000",
+          "center_tau": "2 atan(7)/3",
+          "charge_cosine_sign": 1,
+          "comparison_upper_lower_gaps": [
+            "7/150",
+            "29/450"
+          ],
+          "loaded_gap_abs_lower_bound": "703/27000",
+          "minimum_rescaled_column_norm_lower_bound": "703/40500",
+          "relative_winding": 0,
+          "tau_upper_bound": 1
+        },
+        {
+          "absolute_charge_cosine_lower_bound": "2653/6750",
+          "center_tau": "pi/2",
+          "charge_cosine_sign": -1,
+          "comparison_upper_lower_gaps": [
+            "5/18",
+            "-1/6"
+          ],
+          "loaded_gap_abs_lower_bound": "7207/54000",
+          "minimum_rescaled_column_norm_lower_bound": "7207/81000",
+          "relative_winding": 1,
+          "tau_upper_bound": 2
+        },
+        {
+          "absolute_charge_cosine_lower_bound": "177/500",
+          "center_tau": "5 pi/6",
+          "charge_cosine_sign": 1,
+          "comparison_upper_lower_gaps": [
+            "-1/6",
+            "5/18"
+          ],
+          "loaded_gap_abs_lower_bound": "2051/18000",
+          "minimum_rescaled_column_norm_lower_bound": "2051/27000",
+          "relative_winding": -1,
+          "tau_upper_bound": 3
+        }
+      ]
+    }
+  },
+  "same_state_across_reductions": false,
+  "scope": "Parent differential, contact and support in distinct conditional reductions",
+  "stable_electron_knot_derived": false
+}

@@ -1,0 +1,716 @@
+{
+  "baseline": "bhsm-systems-2026-12-15",
+  "checkpoint": "f29a0352600b63d29039d3f7515a11dd3cd052dc",
+  "electron_knot_selected": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/graphene_measurements.json": "2a9750a693d000cbe3f709b9da4b8abf29490603dd3c973d57d9b1ff3efcb499",
+    "artifacts/systems/knot_spacing.json": "b2b6dfa8a38f3628f302d627ff3cff163a12358de0b1a26285405e41494b304b"
+  },
+  "material_exchange_derived": false,
+  "open": [
+    "current and stress of the physical excitation in its host",
+    "independent loading and gap response of each interface in the same stack",
+    "moment and force at held filling across controlled offsets and field reversal"
+  ],
+  "physical_prediction": false,
+  "physical_spin_derived": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "reference_action_fitted": false,
+  "results": {
+    "dtn_response": {
+      "D_plus_4Jc_K_per_angstrom": -31.16045,
+      "D_plus_4Jc_K_per_kbar": 1.184097,
+      "cell_slope_angstrom_per_kbar": [
+        -0.038,
+        0.003
+      ],
+      "elastic": {
+        "conditional_Ezz_GPa_fixed_factor": [
+          9.262319,
+          0.681643
+        ],
+        "earlier_extrapolation_to_zero_K_GPa": [
+          7.5,
+          0.7
+        ],
+        "factor_from_listed_values": 2.493976,
+        "low_temperature_factor_known": false,
+        "printed_Ezz_GPa": [
+          4.9,
+          0.4
+        ],
+        "printed_factor": 4.76,
+        "printed_hydrostatic_c_modulus_GPa": [
+          23.1,
+          1.7
+        ],
+        "room_temperature_Ezz_GPa": 6.771981,
+        "room_temperature_xx_xy_xz_zz_GPa": [
+          26.1,
+          15.3,
+          12.4,
+          14.2
+        ]
+      },
+      "elastic_factor_used_for_field_constraint": false,
+      "endpoint_sensitivity_K_per_angstrom": [
+        -35.132552,
+        -27.769632
+      ],
+      "field_slope_T_per_kbar": [
+        0.78,
+        0.03
+      ],
+      "g": 2.26,
+      "independent_validation_of_pressure_fit": false,
+      "individual_slopes_identified_by_Hc2": false,
+      "mu_B_over_k_B_K_per_T": 0.67171381472,
+      "null_direction_D_Jc": [
+        -4,
+        1
+      ],
+      "physical_prediction": false,
+      "pressure_model": {
+        "D_and_Jc_slopes_K_per_angstrom": [
+          -4.1,
+          -6.5
+        ],
+        "field_slope_T_per_kbar": 0.753455,
+        "minus_measured_T_per_kbar": -0.026545
+      },
+      "prior_as_quoted_in_SI": {
+        "D_and_Jc_slopes_K_per_angstrom": [
+          0,
+          -2.5
+        ],
+        "field_slope_T_per_kbar": 0.250317,
+        "minus_measured_T_per_kbar": -0.529683
+      },
+      "scope": "DTN pressure path below instability, constant g and Ja",
+      "single_electron_scale_identified": false,
+      "source": "https://doi.org/10.1038/s41467-024-46527-x"
+    },
+    "graphene_registry": {
+      "assumptions": [
+        "relative heights in pm, no independence of atom rows",
+        "nominal twists only, both small angles taken as 1 degree for sensitivity",
+        "rigid registry with lattice constant 0.246 nm for period and offset calculations",
+        "no shared sample or absolute height calibration across magnetometry and microscopy"
+      ],
+      "atom_rows": 20541,
+      "contrasts": {
+        "Fig4": {
+          "AA_minus_AB_pm": "4.764543",
+          "AA_minus_SP_pm": "6.4583092",
+          "deduplicated_pm": "4.8272738",
+          "lower_pm": "-4.4297496",
+          "midplane_pm": "-2.0474781",
+          "upper_pm": "0.3347934"
+        },
+        "S12": {
+          "AA_minus_AB_pm": "6.2825101",
+          "AA_minus_SP_pm": "8.1068947",
+          "deduplicated_pm": "6.2992315",
+          "lower_pm": "0.0622866",
+          "midplane_pm": "3.203541655",
+          "upper_pm": "6.34479671"
+        },
+        "S13": {
+          "AA_minus_AB_pm": "0.5288856",
+          "AA_minus_SP_pm": "0.4788372",
+          "deduplicated_pm": "0.5331851",
+          "lower_pm": "-0.3367835",
+          "midplane_pm": "-0.07234075",
+          "upper_pm": "0.192102"
+        }
+      },
+      "elastic_screen": {
+        "Fig4": {
+          "bend_only_dimensionless_load_ratio_Dq4_over_K_at_1deg": "0.1527329483",
+          "effective_bending_length_nm": "1.214499104",
+          "independent_shape_test_SP_minus_AB_pm": {
+            "absolute_miss_pm": "0.2380640298",
+            "calculated": "-0.1880156298",
+            "reference": "0.0500484",
+            "relative_error": "4.756676134",
+            "status": "one amplitude misses central values, tiny reference relative to spreads"
+          },
+          "ratio": "0.1110044762",
+          "status": "two-point conditional inversion across scans, no measured elastic constant",
+          "tension_only_ratio_floor": "0.1275731698"
+        },
+        "S12": {
+          "bend_only_dimensionless_load_ratio_Dq4_over_K_at_1deg": "0.219482742",
+          "effective_bending_length_nm": "1.329731967",
+          "independent_shape_test_SP_minus_AB_pm": {
+            "absolute_miss_pm": "0.2036320359",
+            "calculated": "-0.1535836359",
+            "reference": "0.0500484",
+            "relative_error": "4.068702214",
+            "status": "one amplitude misses central values, tiny reference relative to spreads"
+          },
+          "ratio": "0.08418380418",
+          "status": "two-point conditional inversion across scans, no measured elastic constant",
+          "tension_only_ratio_floor": "0.1275731698"
+        }
+      },
+      "knot_geometry_selected": false,
+      "magnetic_cell": {
+        "area_inferred_period_nm": "12.25198229",
+        "area_nm2": 130,
+        "density_cm_inverse_squared": "2.36e+12",
+        "equivalent_cell_loop_nA": [
+          "142.6770779",
+          "285.3541559"
+        ],
+        "ideal_pattern_shift_one_bond_nm": "7.073685272",
+        "ideal_twist_deg_from_area": "1.150425963",
+        "nominal_filling": "3.068",
+        "observed_loop_current_nA": null,
+        "read_mT": 22,
+        "relative_error": null,
+        "reported_peak_muB_per_cell": [
+          2,
+          4
+        ],
+        "residual_equivalent_nA_at_low_peak_after_spin_allowance": "71.33853897",
+        "source": "https://arxiv.org/pdf/2006.08053#page=2",
+        "spin_only_scale_at_filling_three_muB": 1,
+        "status": "different bilayer sample, published magnetization inversion, assumed loop area",
+        "temperature_K": "2.1",
+        "trained_mT": [
+          -200,
+          200
+        ]
+      },
+      "magnetism_derived_from_spacing": false,
+      "offset_test": {
+        "first_harmonic_SP_pm": {
+          "absolute_miss_pm": "2.223159867",
+          "calculated": "355.5949008",
+          "reference": "353.3717409",
+          "relative_error": "0.006291278021"
+        },
+        "status": "Fig4 class centers as point values, rigid registry, identical interfaces",
+        "trilayer_measurement": null,
+        "trilayer_relative_error": null,
+        "two_shell_models": {
+          "3": {
+            "AB_slide_correlation": "-0.1759612536",
+            "AB_slide_covariance_pm2": "-0.3774192323",
+            "AB_slide_rms_mismatch_pm": "2.24602711",
+            "SP_over_AB_moment_change_for_bilinear_response": "1.133824205",
+            "SP_slide_covariance_pm2": "-0.7149665521",
+            "interface_variance_pm2": "2.144899656",
+            "mean_and_two_amplitudes_pm": [
+              "354.9863182",
+              "1.058787333",
+              "0.5557899667"
+            ],
+            "rms_gradient_at_1deg_pm_per_nm": "0.9021293606"
+          },
+          "4": {
+            "AB_slide_correlation": "-0.5",
+            "AB_slide_covariance_pm2": "-2.186821759",
+            "AB_slide_rms_mismatch_pm": "3.622282506",
+            "SP_over_AB_moment_change_for_bilinear_response": "0.7947179806",
+            "SP_slide_covariance_pm2": "-0.8400761983",
+            "interface_variance_pm2": "4.373643517",
+            "mean_and_two_amplitudes_pm": [
+              "356.6536881",
+              "1.6145773",
+              "-0.5557899667"
+            ],
+            "rms_gradient_at_1deg_pm_per_nm": "1.235767719"
+          }
+        }
+      },
+      "period_nm": {
+        "1": "14.09494066",
+        "2.8": "5.03434443"
+      },
+      "selected": 8282,
+      "source": "10.1038/s41563-026-02817-x",
+      "spacetime_compression_measured": false,
+      "status": "reconstructed height contrasts with separate transport and magnetic comparisons"
+    },
+    "material_strain": {
+      "causal_order_identified": false,
+      "hydrostatic_and_field": {
+        "apparent_jump_relative_entropy_sensitivity": 0.08,
+        "cooling": {
+          "apparent": {
+            "offset_MPa_per_T": 150.0,
+            "specific_moment_Am2_kg": 120.0,
+            "specific_volume_m3_kg": 8e-07
+          },
+          "field_K_per_T": -9.6,
+          "field_crossing_60_emu_g_K_at_1_3_5_T": [
+            299.24,
+            280.11,
+            261.06
+          ],
+          "magnetometry_K_per_T": -9.545,
+          "pressure_K_per_kbar": 6.4,
+          "pure_dilation_100_MPa_axial_shift_K": 2.133333,
+          "slope_minus_calorimetry_K_per_T": 0.055,
+          "slope_range_45_60_75_emu_g_K_per_T": [
+            -9.565,
+            -9.5425
+          ],
+          "three_T_measured_minus_endpoint_interpolation_K": -0.04
+        },
+        "entropy_J_kg_K_and_reported_spread": [
+          12.5,
+          1.0
+        ],
+        "heating": {
+          "apparent": {
+            "offset_MPa_per_T": 179.62963,
+            "specific_moment_Am2_kg": 121.25,
+            "specific_volume_m3_kg": 6.75e-07
+          },
+          "field_K_per_T": -9.7,
+          "field_crossing_60_emu_g_K_at_1_3_5_T": [
+            313.15,
+            293.97,
+            274.33
+          ],
+          "magnetometry_K_per_T": -9.705,
+          "pressure_K_per_kbar": 5.4,
+          "pure_dilation_100_MPa_axial_shift_K": 1.8,
+          "slope_minus_calorimetry_K_per_T": -0.005,
+          "slope_range_45_60_75_emu_g_K_per_T": [
+            -9.7725,
+            -9.6675
+          ],
+          "three_T_measured_minus_endpoint_interpolation_K": 0.23
+        },
+        "piece_relation": "separate cuts of one ingot for pressure and field calorimetry",
+        "source": "https://arxiv.org/pdf/1405.7156#page=6"
+      },
+      "hysteretic_peaks_establish_equilibrium": false,
+      "neutron": {
+        "AFM_fraction_time_s_and_reported_spread": [
+          50,
+          5
+        ],
+        "approximate_delta_V_over_V": 0.008,
+        "equivalent_cubic_delta_a_over_a": 0.002659587,
+        "hold_K": 333,
+        "lattice_time_s_and_reported_spread": [
+          50,
+          6
+        ],
+        "sampling_s": 12,
+        "source": "https://doi.org/10.1039/D5TC00193E",
+        "time_difference_s_endpoint_sensitivity": [
+          -11,
+          11
+        ]
+      },
+      "physical_prediction": false,
+      "scope": "collective Fe49Rh51 first-order transition, three distinct studies",
+      "single_electron_scale_identified": false,
+      "smooth_magnetoelastic_derivative_recovered": false,
+      "uniaxial": {
+        "compression_K_per_MPa_and_reported_spread": [
+          0.03,
+          0.01
+        ],
+        "field_K_per_T_and_reported_spread": [
+          -10.0,
+          0.4
+        ],
+        "local_field_offset_for_100_MPa_T": 0.3,
+        "shift_100_MPa_K_and_propagated_slope_spread": [
+          3.0,
+          1.0
+        ],
+        "source": "https://doi.org/10.1103/PhysRevMaterials.2.084413",
+        "thermal_extrema_minus_calorimetric_shift_K": 0.1,
+        "thermometric_extrema_shift_K_and_reported_spread": [
+          3.1,
+          0.3
+        ]
+      }
+    },
+    "site_exchange": {
+      "assumptions": [
+        "ideal square site grid and one scalar magnitude per nominal separation",
+        "second screen only: common amplitude times absolute held-field trace / 3, common L > 0",
+        "display sensitivity uses half a last printed digit, not experimental uncertainty"
+      ],
+      "display_sensitivity": {
+        "equal_length": {
+          "absolute_error_floor_meV": "0.8625",
+          "absolute_minimax_common_meV": "1.0875",
+          "difference_meV": "1.725",
+          "ratio": "8.66666666667",
+          "relative_error_floor": "0.793103448276",
+          "relative_errors_at_absolute_optimum": [
+            "0.442307692308",
+            "3.83333333333"
+          ],
+          "relative_minimax_common_meV": "0.403448275862"
+        },
+        "trace_without_nitrogen_pair": {
+          "B_over_A": "0.473333333333",
+          "B_over_A_lower_if_C_below_node": "0.544518749344",
+          "C_over_D": "1.72",
+          "C_over_D_upper_if_C_at_or_above_node": "1.423828125",
+          "both_branches_excluded": true,
+          "relative_error_floor": "0.0699368967473"
+        }
+      },
+      "equilibrium_spacing_derived": false,
+      "illustrative_tolerance": {
+        "absolute_allowance_per_value_meV": "0.1",
+        "conditions": "magnitude only, illustrative errors, amplitude and width fixed under strain",
+        "equal_length": {
+          "absolute_error_floor_meV": "0.79",
+          "absolute_minimax_common_meV": "1.11",
+          "difference_meV": "1.58",
+          "ratio": "5.9375",
+          "relative_error_floor": "0.711711711712",
+          "relative_errors_at_absolute_optimum": [
+            "0.415789473684",
+            "2.46875"
+          ],
+          "relative_minimax_common_meV": "0.547747747748"
+        },
+        "examples_chosen_from_data_without_nitrogen_pair": [
+          {
+            "amplitude_meV": "15",
+            "beta": "0.32",
+            "max_absolute_error_meV": "0.0662021238002",
+            "rows": {
+              "diagonal": {
+                "change_per_unit_axial_strain_meV": "-4.98462745209",
+                "relative_error": "0.0668995891726",
+                "residual_meV": "-0.0535196713381",
+                "template_meV": "0.746480328662"
+              },
+              "long_diagonal": {
+                "change_per_unit_axial_strain_meV": "0.339659313758",
+                "relative_error": "0.551684365002",
+                "residual_meV": "0.0662021238002",
+                "template_meV": "0.1862021238"
+              },
+              "oblique": {
+                "change_per_unit_axial_strain_meV": "-3.30234212264",
+                "relative_error": "0.183486837808",
+                "residual_meV": "-0.0642203932327",
+                "template_meV": "0.285779606767"
+              },
+              "vacancy": {
+                "change_per_unit_axial_strain_meV": "0.722961180789",
+                "relative_error": "0.293540578138",
+                "residual_meV": "-0.0645789271903",
+                "template_meV": "0.15542107281"
+              }
+            },
+            "width_squared_in_cells": "0.78125"
+          },
+          {
+            "amplitude_meV": "230",
+            "beta": "2.5",
+            "max_absolute_error_meV": "0.0901234567901",
+            "rows": {
+              "diagonal": {
+                "change_per_unit_axial_strain_meV": "-2.95781893004",
+                "relative_error": "0.112654320988",
+                "residual_meV": "-0.0901234567901",
+                "template_meV": "0.70987654321"
+              },
+              "long_diagonal": {
+                "change_per_unit_axial_strain_meV": "-0.539346369423",
+                "relative_error": "0.127579020796",
+                "residual_meV": "-0.0153094824956",
+                "template_meV": "0.104690517504"
+              },
+              "oblique": {
+                "change_per_unit_axial_strain_meV": "-1.97356081807",
+                "relative_error": "0.248725753979",
+                "residual_meV": "0.0870540138926",
+                "template_meV": "0.437054013893"
+              },
+              "vacancy": {
+                "change_per_unit_axial_strain_meV": "-0.714059521518",
+                "relative_error": "0.357346430634",
+                "residual_meV": "-0.0786162147394",
+                "template_meV": "0.141383785261"
+              }
+            },
+            "width_squared_in_cells": "0.1"
+          }
+        ]
+      },
+      "isolated_host_contribution_identified": false,
+      "physical_exchange_law_derived": false,
+      "physical_prediction": false,
+      "printed": {
+        "equal_length": {
+          "absolute_error_floor_meV": "0.89",
+          "absolute_minimax_common_meV": "1.11",
+          "difference_meV": "1.78",
+          "ratio": "9.09090909091",
+          "relative_error_floor": "0.801801801802",
+          "relative_errors_at_absolute_optimum": [
+            "0.445",
+            "4.04545454545"
+          ],
+          "relative_minimax_common_meV": "0.396396396396"
+        },
+        "trace_without_nitrogen_pair": {
+          "B_over_A": "0.4375",
+          "B_over_A_lower_if_C_below_node": "0.544518749344",
+          "C_over_D": "1.83333333333",
+          "C_over_D_upper_if_C_at_or_above_node": "1.423828125",
+          "both_branches_excluded": true,
+          "relative_error_floor": "0.108978315755"
+        }
+      },
+      "reference": {
+        "article": "https://doi.org/10.1038/ncomms10046",
+        "geometry": "Fig. 2e",
+        "location": "Supplementary Table 1, p. 1, J column",
+        "nominal_cell_angstrom": "3.6",
+        "table": "https://static-content.springer.com/esm/art%3A10.1038%2Fncomms10046/MediaObjects/41467_2015_BFncomms10046_MOESM1431_ESM.pdf",
+        "table_pdf_sha256": "93874ba684c707d3fd1226f41b6857729b6709aa2cace5d80835e03c238e3e15",
+        "use": "absolute values only, sign conflict with main text and Supplementary Fig. 1"
+      },
+      "rows": {
+        "diagonal": {
+          "N_v_cells": [
+            "1",
+            "1"
+          ],
+          "signed_table_J_meV": "0.8",
+          "squared_distance_cells": "2"
+        },
+        "long_diagonal": {
+          "N_v_cells": [
+            "3/2",
+            "3/2"
+          ],
+          "signed_table_J_meV": "0.12",
+          "squared_distance_cells": "9/2"
+        },
+        "nitrogen": {
+          "N_v_cells": [
+            "2",
+            "0"
+          ],
+          "signed_table_J_meV": "-2.0",
+          "squared_distance_cells": "4"
+        },
+        "oblique": {
+          "N_v_cells": [
+            "3/2",
+            "1/2"
+          ],
+          "signed_table_J_meV": "-0.35",
+          "squared_distance_cells": "5/2"
+        },
+        "vacancy": {
+          "N_v_cells": [
+            "0",
+            "2"
+          ],
+          "signed_table_J_meV": "-0.22",
+          "squared_distance_cells": "4"
+        }
+      },
+      "status": "conditional comparison with fitted exchange parameters"
+    },
+    "spin_spacing": {
+      "actual_equilibrium_spacing_selected": false,
+      "assumptions": [
+        "oxygen decay from original 2017 fit and 2018 article text",
+        "endpoint sensitivity only, no independence or confidence claim",
+        "force requires the fitted site trend to be a continuous local law",
+        "thermal example uses equal Zeeman couplings and a reversible two-spin ensemble"
+      ],
+      "conditional_mechanics": {
+        "endpoint_span_pN": [
+          "0.2631360232",
+          "0.3351881382"
+        ],
+        "force_measured": false,
+        "observed_force_pN": null,
+        "relative_error": null,
+        "singlet_stability_requires_host_stiffness_above_N_per_m": "0.00344151843",
+        "thermal_zero_force": {
+          "bias": "1.947656859",
+          "force_pN": "0",
+          "magnetic_stiffness_N_per_m": "-0.0008603796074",
+          "moment_fraction": "0.6317988952",
+          "moment_fraction_slope_per_pm": "0.002445042164",
+          "singlet_weight": "0.25",
+          "spin_correlation": "0",
+          "tau": 1
+        },
+        "triplet_minus_singlet_force_pN": "0.2964294541"
+      },
+      "inputs": {
+        "Planck_J_s": "6.62607015e-34",
+        "decay_pm": {
+          "bridge": [
+            "94",
+            "0.3"
+          ],
+          "mixed": [
+            "64.6",
+            "4.9"
+          ],
+          "oxygen": [
+            "40",
+            "2"
+          ]
+        },
+        "distance_pm": 720,
+        "exchange_GHz": [
+          "28.9",
+          "1.3"
+        ]
+      },
+      "physical_electron_length_inferred": false,
+      "physical_prediction": false,
+      "quantity": "Ti on MgO, exponential exchange fits",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6226279/",
+      "status": "empirical constraints and conditional force conversion, no action fit",
+      "transfer": {
+        "arithmetic_transfer": {
+          "calculated_pm": "67",
+          "endpoint_span_pm": [
+            "65.85",
+            "68.15"
+          ],
+          "relative_error": "0.03715170279"
+        },
+        "bridge_over_oxygen": "2.35",
+        "equal_log_attenuation_transfer": {
+          "calculated_pm": "56.11940299",
+          "endpoint_span_pm": [
+            "54.07137434",
+            "58.11592076"
+          ],
+          "relative_error": "0.1312785916"
+        },
+        "fixed_width_trace_slope_supremum_with_one_sign": "6.199662597",
+        "forced_zero_pm": "809.0984556",
+        "largest_zero_with_printed_decay_endpoints_pm": "818.1435697",
+        "lower_slope_at_slow_endpoint": "10.35971223",
+        "missing_log_slope_at_least_given_positive_variable_gain": "4.160049633",
+        "mixed_range_pm": [
+          "59.7",
+          "69.5"
+        ],
+        "reference_positive_out_to_pm": 920,
+        "required_log_slope": "11.14551084",
+        "status": "slope of reported exponential fit, conditional on a continuous one-sign exchange"
+      }
+    },
+    "titanium_spectrum": {
+      "angular_contrast_only_width_mimicking_dipole_A": "3.76502879",
+      "angular_intercept_slope_MHz": [
+        "105/2",
+        "-117"
+      ],
+      "bare_in_plane_short_MHz": {
+        "calculated": "-27.33901674",
+        "reference": 920,
+        "relative_error": "1.02971632"
+      },
+      "bare_sign_fails_for_all_nonzero_projections": true,
+      "cell_A": "2.88",
+      "exponential_plus_dipole": {
+        "compared_to_overlapping_published_fit": {
+          "length_A": {
+            "calculated": "0.4095964831",
+            "reference": 0.4,
+            "relative_error": "0.0239912078"
+          },
+          "short_J_MHz": {
+            "calculated": "953.8521203",
+            "reference": 970,
+            "relative_error": "0.0166472987"
+          }
+        },
+        "dipole_far_MHz": "39",
+        "plot_checks_in_plane_MHz": {
+          "k10_eta_four_fifths": {
+            "calculated": "223.8179975",
+            "reference": 200,
+            "relative_error": "0.119089987"
+          },
+          "k10_eta_one_fifth": {
+            "calculated": "327.8704067",
+            "reference": 330,
+            "relative_error": "0.00645331289"
+          },
+          "k18_eta_one": {
+            "calculated": "-47.72106129",
+            "reference": -50,
+            "relative_error": "0.0455787742"
+          }
+        },
+        "reference_status": "rough marker readings, 330 summarizes a spread not one precision datum",
+        "status": "three calibrated quantities assuming in-plane field, other tilts shown separately",
+        "tilt_sensitivity": {
+          "0.8": {
+            "length_A": "0.315891237",
+            "middle_eta_one_fifth_MHz": "250.961792",
+            "short_J_MHz": "936.92606"
+          },
+          "0.9": {
+            "length_A": "0.376101201",
+            "middle_eta_one_fifth_MHz": "302.675611",
+            "short_J_MHz": "946.329427"
+          },
+          "0.96": {
+            "length_A": "0.397888054",
+            "middle_eta_one_fifth_MHz": "319.345076",
+            "short_J_MHz": "951.03111"
+          },
+          "1": {
+            "length_A": "0.409596483",
+            "middle_eta_one_fifth_MHz": "327.870407",
+            "short_J_MHz": "953.85212"
+          }
+        }
+      },
+      "field_T": "0.9",
+      "geometry": "oxygen grid, [110] field projection, p is its squared fraction",
+      "overlap_plus_dipole": {
+        "absolute_miss_lower_bound_MHz": 220,
+        "bounded_boxes": 21,
+        "controls": "one positive common L and two arbitrary signed scales",
+        "excluded_boxes": 19,
+        "input_stress_MHz": 20,
+        "max_depth": 13,
+        "middle_marker_read_MHz": [
+          290,
+          380
+        ],
+        "relative_miss_lower_bound": "11/19",
+        "status": "excluded within stated stress window for p in [1/2,1]",
+        "stress_is_not_experimental_error": true,
+        "tested_lower_MHz": 600
+      },
+      "physical_electron_length_measured": false,
+      "physical_prediction": false,
+      "reference_MHz": {
+        "(0, 3)": 920,
+        "(2, -3)": 48,
+        "(3, 2)": -60
+      },
+      "scope": "retrospective label interpolation and cross-geometry screen, no action fit",
+      "source": "https://arxiv.org/pdf/1712.04082#page=4",
+      "temperature_K": "1.2"
+    }
+  },
+  "scope": "structural and magnetic inversions, conditional geometry and response tests",
+  "stable_spacing_derived": false
+}

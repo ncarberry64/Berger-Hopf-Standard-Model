@@ -1,0 +1,501 @@
+{
+  "assumptions": [
+    "polar spinor pair with one occupied state and an orthogonal reference deficit",
+    "lowest smooth source profiles and one ordinary spin orientation at a time",
+    "separate fixed-slice, linear scalar and stationary axial metric tests",
+    "internal fixed-shape dynamics and parent cap radius are separate comparisons"
+  ],
+  "baseline": "bhsm-systems-2026-12-15",
+  "checkpoint": "4f774d3bdbfd7f5c2e1a26df736188228364dbe5",
+  "empirical_reference": null,
+  "full_parent_solution": false,
+  "inputs_sha256_lf": {
+    "artifacts/BHSM_aether_post_cut_child_cap_reconstruction_v15_46.json": "a9932799b8a7c8f7ca95282a9b15b352af2729f45e7e096cc8a2e1319dca9223",
+    "artifacts/BHSM_aether_post_cut_self_similar_persistence_v15_47.json": "120aaade4aff79ed284a4ee807d25ea3b1622cbf897066f538715108f62c7489",
+    "artifacts/systems/baseline.json": "94e834f4cd266ebeada4572267946599643694c462f35b21cae7cceadd049dbe",
+    "artifacts/systems/electron.json": "20b50bc11ae3750cfb5b2ba1f1ed14790baf7e8cf293af5902b70ff74132a660",
+    "artifacts/systems/slice_path.json": "c0032f52677271fba63bc9b7a210883657849815773babe391c57f365144a3a0",
+    "artifacts/systems/surface_flow.json": "d34e12e0e7667645f3507f30517bbf2e186814bb0a4edfa903c69020807e5c59"
+  },
+  "open": [
+    "select the physical rotation domain, preparation and compensating state",
+    "solve polar and angular redistribution with the same current, metric and stress",
+    "derive material transmission and normal pressure from the responsive background",
+    "test linear and nonlinear stability including the boundary and radiation"
+  ],
+  "physical_electron_derived": false,
+  "physical_prediction": false,
+  "physical_spin_derived": false,
+  "pole_balance_established": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "relative_error": null,
+  "results": {
+    "cap": {
+      "adaptive_surface_stability_decided": false,
+      "bounded_nonconstant_cycle_for_any_nonnegative_shear": false,
+      "bounds": {
+        "FR_coefficient": [
+          "0.000000219347",
+          "0.000000219348"
+        ],
+        "abs_trace_rate": [
+          "0.138357535000",
+          "0.138357545000"
+        ],
+        "carrier_mean": [
+          "0.724623373045",
+          "0.724623373046"
+        ],
+        "carrier_variance": [
+          "0.070750383525",
+          "0.070750383526"
+        ],
+        "critical_shear_coefficient": [
+          "3.417430708745",
+          "3.417430708748"
+        ],
+        "formal_collapse_time_upper_bound": [
+          "1.806912662406",
+          "1.806912793005"
+        ],
+        "initial_RMS_rate_lower_bound": [
+          "0.613566773665",
+          "0.613566818012"
+        ],
+        "initial_pole_to_interface_rate_magnitude": [
+          "2.306733560097",
+          "2.306733726821"
+        ],
+        "minimum_H_squared": [
+          "0.003565806134",
+          "0.003565810976"
+        ],
+        "minimum_radius": [
+          "2.186761826081",
+          "2.186761836300"
+        ],
+        "minimum_y": [
+          "0.856061699000",
+          "0.856061707000"
+        ],
+        "relative_decrease_to_tangency": [
+          "0.216026115830",
+          "0.216026164725"
+        ],
+        "squared_shear_coefficient": [
+          "4.359112947196",
+          "4.359113219061"
+        ],
+        "tangency_y": [
+          "0.881055895175",
+          "0.881055895176"
+        ]
+      },
+      "independent_sigma_well_applies": false,
+      "intervals_conditioned_on": "archived trace rate within half a unit of its last digit",
+      "physical_particle_radius_selected": false,
+      "physical_prediction": false,
+      "pointwise_compatible_y": [
+        "1"
+      ],
+      "pointwise_test": "fixed TT shape with squared amplitude proportional to y^7",
+      "scope": "v15.46 regular child cap, continuum v15.47 averaged equation and local contrast",
+      "y": "(R_star/R)^2 for cap radius only"
+    },
+    "correction": {
+      "coefficients": {
+        "dQ": "-2.385926073532967e-7",
+        "dh": "2.6147462867676121e-7",
+        "dloop": "-0.000395785939676841",
+        "dsep": "-5.6217058684646325e-7",
+        "dx": "-7.7734070716075106e-11",
+        "g": "0.0015831434244508563",
+        "h": "0.00029729105142750161",
+        "squared_shape_norm": "3.9161670968519296e-8",
+        "v": "6.2753919201894944e-7",
+        "x": "0.99999995580901439"
+      },
+      "couplings_R_D": [
+        "3/2",
+        "5/2",
+        "-5/2"
+      ],
+      "exact_stationary_branch_proved": false,
+      "free_northern_charge_over_q": "0.00012617424099113",
+      "higher_order_error_bounded": false,
+      "material_boundary_solved": false,
+      "radial_and_meridional_current_through_first_order": "0",
+      "scope": "first stationary order in the self-potential on the fixed round metric",
+      "stationary_Dirac_residual_through_first_order": "0",
+      "truncated_loop_coefficient": "0.99960416986933755",
+      "truncated_northern_charge_over_q": "0.0001259356483837767"
+    },
+    "geometry": {
+      "absolute_charge_ratio_supremum": "32/(15 pi)",
+      "absolute_northern_angular_supremum": "8/(9 pi)",
+      "allowed_t": "-4/3 < t < 4/5",
+      "conformal_response_order": "first variation, homogeneous source removed",
+      "controls": [
+        {
+          "axial_series_error_bound_exact_arithmetic": "2.8265346865657227e-48",
+          "charge_separation_coefficient": "0.25",
+          "conformal_quadrupole": "-3.8317110945997019e-5",
+          "electric_quadrupole": "-2.2737416942608783e-6",
+          "electrostatic_energy": "3.3150670359740617e-5",
+          "initial_loss_empty_magnetic": "33.0",
+          "initial_loss_with_moving_cut_speed_half": "33.750945272920332",
+          "initial_loss_with_test_field": "33.000945272920332",
+          "matter_quadrupole": "-4.6113326967296286e-5",
+          "northern_canonical_angular": "-0.21220659078919378",
+          "northern_charge": "-0.10610329539459689",
+          "relative_equator_radius_change": "9.5792777364992546e-6",
+          "relative_meridian_length_change": "-9.5792777364992546e-6",
+          "required_q_sign_a": "1.65",
+          "shape_ratio_change": "-1.9158555472998509e-5",
+          "stationary_test_connection": "4.7263646016596777e-5",
+          "stationary_test_q_sign_a": "-4.7263646016596777e-5",
+          "t": "-1.0"
+        },
+        {
+          "axial_series_error_bound_exact_arithmetic": "0.0",
+          "charge_separation_coefficient": "1.0",
+          "conformal_quadrupole": "-2.8808759090877172e-5",
+          "electric_quadrupole": "-3.6379867108174052e-5",
+          "electrostatic_energy": "0.00053041072575584987",
+          "initial_loss_empty_magnetic": "9.0",
+          "initial_loss_with_moving_cut_speed_half": "9.75",
+          "initial_loss_with_test_field": "9.0",
+          "matter_quadrupole": "0.0",
+          "northern_canonical_angular": "0.0",
+          "northern_charge": "-0.42441318157838756",
+          "relative_equator_radius_change": "7.2021897727192929e-6",
+          "relative_meridian_length_change": "-7.2021897727192929e-6",
+          "required_q_sign_a": "2.25",
+          "shape_ratio_change": "-1.4404379545438586e-5",
+          "stationary_test_connection": "0.0",
+          "stationary_test_q_sign_a": "0.0",
+          "t": "0.0"
+        },
+        {
+          "axial_series_error_bound_exact_arithmetic": "1.6493605710648239e-34",
+          "charge_separation_coefficient": "1.375",
+          "conformal_quadrupole": "-3.6208278404781055e-5",
+          "electric_quadrupole": "-6.8780686251391567e-5",
+          "electrostatic_energy": "0.0010028077783821537",
+          "initial_loss_empty_magnetic": "6.8181818181818182",
+          "initial_loss_with_moving_cut_speed_half": "7.5678511209054541",
+          "initial_loss_with_test_field": "6.8178511209054541",
+          "matter_quadrupole": "2.3056663483648143e-5",
+          "northern_canonical_angular": "0.10610329539459689",
+          "northern_charge": "-0.5835681246702829",
+          "relative_equator_radius_change": "9.0520696011952638e-6",
+          "relative_meridian_length_change": "-9.0520696011952638e-6",
+          "required_q_sign_a": "2.6785714285714286",
+          "shape_ratio_change": "-1.8104139202390528e-5",
+          "stationary_test_connection": "-0.00012991678714305013",
+          "stationary_test_q_sign_a": "0.00012991678714305013",
+          "t": "0.5"
+        },
+        {
+          "axial_series_error_bound_exact_arithmetic": "2.8073491324340334e-33",
+          "charge_separation_coefficient": "1.5625",
+          "conformal_quadrupole": "-4.2946461872098949e-5",
+          "electric_quadrupole": "-8.8818034932065557e-5",
+          "electrostatic_energy": "0.0012949480609273678",
+          "initial_loss_empty_magnetic": "6.12",
+          "initial_loss_with_moving_cut_speed_half": "6.8695394481106869",
+          "initial_loss_with_test_field": "6.1195394481106869",
+          "matter_quadrupole": "3.4584995225472215e-5",
+          "northern_canonical_angular": "0.15915494309189534",
+          "northern_charge": "-0.66314559621623057",
+          "relative_equator_radius_change": "1.0736615468024737e-5",
+          "relative_meridian_length_change": "-1.0736615468024737e-5",
+          "required_q_sign_a": "2.9423076923076923",
+          "shape_ratio_change": "-2.1473230936049474e-5",
+          "stationary_test_connection": "-0.00022141917755439184",
+          "stationary_test_q_sign_a": "0.00022141917755439184",
+          "t": "0.75"
+        }
+      ],
+      "moving_cut_reverses_loss": false,
+      "previous_unit_charge_and_half_angular_supported_by_one_pair": false,
+      "scope": "normalized opposite-parity envelopes, held initial slice, separate metric comparisons",
+      "self_consistent_Einstein_Dirac_solution": false,
+      "shape_amplitude_dynamically_selected": false,
+      "stationary_axial_response_suffices_for_retention": false
+    },
+    "internal": {
+      "bare_squared_conformal_frequency": "10.0882704531537",
+      "bounded_reduced_linear_evolution": true,
+      "constrained_energy_minimum": false,
+      "continuum_bounds": {
+        "absolute_squared_frequency_shift_ceiling": "2e-7",
+        "common_low_ceiling": "6.3",
+        "isolated_squared_frequency_window": [
+          "9.8",
+          "10.3"
+        ],
+        "remaining_floor": "10.9"
+      },
+      "instantaneous_gauge": {
+        "proper_frequency": "3.00817740024279",
+        "radial_gain": "0.372615404510206",
+        "shift": "2.12983329688344e-9",
+        "squared_conformal_frequency": "10.0882704552835"
+      },
+      "negative_energy_modes": 1,
+      "nonlinear_stability_established": false,
+      "physical_prediction": false,
+      "pole_obstruction_removed": false,
+      "propagating_gauge": {
+        "proper_frequency": "3.00817739962445",
+        "radial_gain": "-0.352998815683194",
+        "shift": "-2.01753872354861e-9",
+        "squared_conformal_frequency": "10.0882704511361"
+      },
+      "radial_dimension_per_field": 16,
+      "scope": "linear fixed round caps, fixed material, one neutralized pair, weighted energy",
+      "shape_dynamics_included": false
+    },
+    "joint": {
+      "example": {
+        "R2_loop": "-0.12854822326653085",
+        "R_flux": "0.34279526204408226",
+        "c": "0",
+        "canonical_angular": "0.09794150344116636",
+        "charge": "-0.53867826892641498",
+        "kinetic": "0.72115384615384615",
+        "mass_coefficient": "1.6153846153846154",
+        "t": "1/2",
+        "x_y_h": [
+          "3/13",
+          "4/13",
+          "12/13"
+        ]
+      },
+      "first_missing_angular_dependence_in_radial_rate": "P2(cos(theta))",
+      "material_transmission_probability_determined": false,
+      "necessary_for_stationary_enclosed_charge_at_every_cut": {
+        "absolute_h_over_x_bound_at_t_half": "0.00024985370863064146",
+        "absolute_northern_charge_over_q_upper_bound": "0.00030324492974965429"
+      },
+      "scope": "one signed occupation, fixed unshifted round metric, no applied magnetic field",
+      "stationary_local_current_possible_in_this_pair": false
+    },
+    "rotation": {
+      "balanced_input_two_port": [
+        {
+          "abs_conditional_through_J_ceiling": "1/2",
+          "conditional_return_J": "0",
+          "conditional_through_J": "0",
+          "probabilities": [
+            "1/3",
+            "1/3"
+          ],
+          "return_moment": "0",
+          "through": "1/3",
+          "through_moment": "0"
+        },
+        {
+          "abs_conditional_through_J_ceiling": "1/2",
+          "conditional_return_J": "-1/2",
+          "conditional_through_J": "1/2",
+          "probabilities": [
+            "1",
+            "0"
+          ],
+          "return_moment": "-1/4",
+          "through": "1/2",
+          "through_moment": "1/4"
+        },
+        {
+          "abs_conditional_through_J_ceiling": "1/6",
+          "conditional_return_J": "-1/2",
+          "conditional_through_J": "1/6",
+          "probabilities": [
+            "1",
+            "1/2"
+          ],
+          "return_moment": "-1/8",
+          "through": "3/4",
+          "through_moment": "1/8"
+        },
+        {
+          "abs_conditional_through_J_ceiling": "0",
+          "conditional_return_J": null,
+          "conditional_through_J": "0",
+          "probabilities": [
+            "1",
+            "1"
+          ],
+          "return_moment": "0",
+          "through": "1",
+          "through_moment": "0"
+        }
+      ],
+      "flat_FR_sign_from_horizontal_phase_established": false,
+      "full_bubble_stability_established": false,
+      "full_diagonal_fiber_loop_contractible_in_Sp1": true,
+      "identity_cap": [
+        {
+          "antisymmetric_exit": "1.0",
+          "carrier": "0.0",
+          "covariant_angular_gap_squared": "0.25",
+          "d": "0",
+          "fundamental_half_trace": "-1.0",
+          "lambda": "0.5",
+          "localized_weight": "1.0",
+          "relative_inertia_density": "1.0",
+          "symmetric_exit": "0.0",
+          "two_R4_over_LF": "1.0"
+        },
+        {
+          "antisymmetric_exit": "0.8535533905932738",
+          "carrier": "0.3149623575257074",
+          "covariant_angular_gap_squared": "0.140625",
+          "d": ".25",
+          "fundamental_half_trace": "-0.7071067811865475",
+          "lambda": "0.625",
+          "localized_weight": "0.9007987133418484",
+          "relative_inertia_density": "0.81768244102923",
+          "symmetric_exit": "0.1464466094067262",
+          "two_R4_over_LF": "0.9682458365518542"
+        },
+        {
+          "antisymmetric_exit": "0.5",
+          "carrier": "0.6089977810442294",
+          "covariant_angular_gap_squared": "0.0625",
+          "d": ".5",
+          "fundamental_half_trace": "0.0",
+          "lambda": "0.75",
+          "localized_weight": "0.6291217026832049",
+          "relative_inertia_density": "0.408626532446832",
+          "symmetric_exit": "0.5",
+          "two_R4_over_LF": "0.8660254037844386"
+        },
+        {
+          "antisymmetric_exit": "0.1464466094067262",
+          "carrier": "0.8557063871856125",
+          "covariant_angular_gap_squared": "0.015625",
+          "d": ".75",
+          "fundamental_half_trace": "0.7071067811865475",
+          "lambda": "0.875",
+          "localized_weight": "0.2677665789297466",
+          "relative_inertia_density": "0.07748603813810313",
+          "symmetric_exit": "0.8535533905932738",
+          "two_R4_over_LF": "0.6614378277661476"
+        }
+      ],
+      "odd_ground": {
+        "0": {
+          "cyclic_phase_over_pi_mod_two": "0",
+          "energy_times_inertia": "1/8",
+          "mean_J": "-1/2",
+          "mean_J_squared": "1/4",
+          "variance": "0"
+        },
+        "1": {
+          "cyclic_phase_over_pi_mod_two": "0",
+          "energy_times_inertia": "1/8",
+          "mean_J": "1/2",
+          "mean_J_squared": "1/4",
+          "variance": "0"
+        },
+        "1/2": {
+          "cyclic_phase_over_pi_mod_two": "1",
+          "energy_times_inertia": "1/8",
+          "mean_J": "0",
+          "mean_J_squared": "1/4",
+          "variance": "1/4"
+        },
+        "3/4": {
+          "cyclic_phase_over_pi_mod_two": "1/2",
+          "energy_times_inertia": "1/8",
+          "mean_J": "1/4",
+          "mean_J_squared": "1/4",
+          "variance": "3/16"
+        }
+      },
+      "odd_rotor_energy_selects_signed_circulation": false,
+      "physical_prediction": false,
+      "physical_spin_derived": false,
+      "physical_transmission_selected": false,
+      "reciprocal_lossless_two_port_with_one_mode_per_orientation_filters_balance": false,
+      "rotation_controls": [
+        {
+          "free_action": true,
+          "spin_endpoint": 1,
+          "weights": [
+            1,
+            -1
+          ]
+        },
+        {
+          "free_action": true,
+          "spin_endpoint": 1,
+          "weights": [
+            1,
+            1
+          ]
+        },
+        {
+          "free_action": false,
+          "spin_endpoint": -1,
+          "weights": [
+            1,
+            0
+          ]
+        },
+        {
+          "free_action": false,
+          "spin_endpoint": -1,
+          "weights": [
+            2,
+            1
+          ]
+        }
+      ],
+      "scope": "regular cap mechanical transport and conditional rotor diagnostics",
+      "test_with_added_path_phase_pi_over_two_at_d_half": [
+        "1",
+        "0"
+      ],
+      "two_route_assumptions": [
+        "same endpoints, opposite semicircles, balanced coherent splitter and recombination",
+        "parallel transport in the fundamental, no added phase for cap rows",
+        "symmetric output is a test projection, not transmission through a material wall"
+      ]
+    },
+    "transport": {
+      "coupled_gravity_solved": false,
+      "free": {
+        "first_charge_zero_time_over_R": "0.523598781920610639",
+        "maximal_launch_R_squared_ddot_d": "-9",
+        "period_over_R": "2.09439500983981167",
+        "stationary_d": "0.00029729105142750161"
+      },
+      "localized_rest_electron_selected": false,
+      "maxwell_projection": {
+        "A": "-0.00158314342432762957",
+        "d": "0.00029755275623181642",
+        "d_upper_bound": "0.000297552769415722673",
+        "flux": "0",
+        "invariant_subspace_of_loaded_Dirac": false,
+        "linearly_bounded_inside_projection": true,
+        "mean_square_out_of_subspace_times_R_squared": "6.26585849466529843e-7",
+        "northern_charge_over_q": "0.000126285311959763594",
+        "squared_frequencies_times_R_squared": [
+          "4.00000000033707869",
+          "8.98733982550487392"
+        ],
+        "x": "0.99999995573117765"
+      },
+      "mu": "0.000445936596847630147",
+      "positive_charge_factor_at_maximal_separation": "0.424413181578387562",
+      "scope": "fixed round geometry, one angular doublet with signed reference deficit",
+      "unit_sphere_in_observables": "d^2 + y^2 + x^2 = 1"
+    }
+  },
+  "scope": "surface geometry, circulation, displacement and transmission in conditional BHSM controls",
+  "stable_electron_bubble_established": false
+}

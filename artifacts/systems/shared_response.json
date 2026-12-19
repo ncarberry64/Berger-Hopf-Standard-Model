@@ -1,0 +1,476 @@
+{
+  "action": "BHSM-AE-4.0.0",
+  "baseline": "bhsm-systems-2026-12-15",
+  "common_physical_state_selected": false,
+  "inputs_sha256_lf": {
+    "artifacts/action_extension/BHSM_AE4_CURRENT_C2_FACTORIZED_HS_CALDERON.json": "6a5b85025b4c62b85b86d88e6c2d401852cc293ee64088fd9db696502bfa6549",
+    "artifacts/action_extension/BHSM_AE4_CURRENT_C2_TERMINAL_HS_JET_TRANSPORT.json": "8b0598a2330f6f4d7b8940556fc9924af3172630dd35c346d09684393983f2da",
+    "artifacts/systems/baseline.json": "94e834f4cd266ebeada4572267946599643694c462f35b21cae7cceadd049dbe",
+    "docs/frozen_predictions.json": "a9735a4a17934b524c4de317254ae40838078fba99274c95c0dbae11a43c6c17",
+    "src/bhsm/interface/completion/pair_wake_neutrino_bvp_v14_55.py": "8c24f77cbfde520bdc2ff330452090c1c8db28a9b6cddbe51a5cbcd0f2188490",
+    "src/neutral_bridge_pmns_source.py": "c070a67a0533bcee02b08e876083b75e8057384a7293a59a687ba298528a665c"
+  },
+  "physical_prediction": false,
+  "results": {
+    "boundary": {
+      "channels": {
+        "minus": {
+          "control_midpoint_dynamic_jet": [
+            [
+              "22252665.50068933516678643135821746472696",
+              "22252665.50068933516678643135821746472697"
+            ],
+            [
+              "0.99999999999999999988827258345582",
+              "0.99999999999999999988827258345583"
+            ],
+            [
+              "-0.99999999999999999994413630115164",
+              "-0.99999999999999999994413630115163"
+            ]
+          ],
+          "load_at_half_response_span": [
+            "796676963816085980494873671.55628513376401318846355456633007",
+            "796676963816085980494873671.55628513376401318846355456633008"
+          ],
+          "load_interval": [
+            "0",
+            "2986702205446505/67108864"
+          ],
+          "slope_range_on_recorded_map": [
+            "0.99999999999999999988827258345582",
+            "1.00000000000000000000000000378489"
+          ]
+        },
+        "plus": {
+          "control_midpoint_dynamic_jet": [
+            [
+              "22252665.50068933516678643118977006835669",
+              "22252665.50068933516678643118977006835670"
+            ],
+            [
+              "0.99999999999999999988827257588606",
+              "0.99999999999999999988827257588607"
+            ],
+            [
+              "-0.99999999999999999994413629358188",
+              "-0.99999999999999999994413629358187"
+            ]
+          ],
+          "load_at_half_response_span": [
+            "796676963816085980494873674.57161289975314919883449526339886",
+            "796676963816085980494873674.57161289975314919883449526339887"
+          ],
+          "load_interval": [
+            "0",
+            "2986702205446505/67108864"
+          ],
+          "slope_range_on_recorded_map": [
+            "0.99999999999999999988827257588606",
+            "0.99999999999999999999999999621512"
+          ]
+        }
+      },
+      "control_terminal_derivatives": [
+        "1",
+        "-1"
+      ],
+      "cross_chirality_control": {
+        "change_if_only_minus_load_second_derivative_increases_by_one": [
+          "0",
+          "0",
+          [
+            "0.99999999999999999994413629362035",
+            "0.99999999999999999994413629362036"
+          ]
+        ],
+        "common_load_predicts_three_leaves": true,
+        "physical_equality_of_terminal_loads": null
+      },
+      "derivative_relative_tolerance": "1e-30",
+      "max_relative_discrepancy_by_derivative_order": [
+        "0.00000000000000000000000000000000000000000000000000000000000718889",
+        "0.00000000000000000000000000000000000000001797995693645704021689764",
+        "0.00000000000000002708473096025803062285587688081031125945626912220"
+      ],
+      "max_unused_derivative_relative_discrepancy": "0.00000000000000000000000000000000000001373220248303318828982041681",
+      "physical_history_hessian": null,
+      "physical_terminal_load": null,
+      "reciprocity_checks_at_three_separate_probes": 18,
+      "scope": "fixed scalar proof-center core, unit shift, z=-1, rounded inputs",
+      "unused_derivative_checks": 12
+    },
+    "family": {
+      "assumptions": "same two geometry coefficients for all bare weights, fixed assignments",
+      "candidate_only": {
+        "dual_contrast": [
+          0,
+          104,
+          438,
+          -261,
+          0,
+          0
+        ],
+        "sharp_minimum_max_absolute_log_error": "6/11",
+        "signed_errors": [
+          "-8/33",
+          "-6/11",
+          "-6/11",
+          "6/11",
+          "-4/11",
+          "-8/33"
+        ],
+        "unit": "log(2) of inverse ratio change",
+        "unrestricted_linear_witness": [
+          "-1/132",
+          "1/44"
+        ]
+      },
+      "cost_rows": [
+        [
+          35,
+          1
+        ],
+        [
+          99,
+          9
+        ],
+        [
+          48,
+          36
+        ],
+        [
+          120,
+          64
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          80,
+          16
+        ]
+      ],
+      "empirical_reference": null,
+      "free_common_coefficients": 2,
+      "independent_checks": 4,
+      "log_weights_on_u_t_and_s_b": [
+        [
+          "1/64",
+          "265/384"
+        ],
+        [
+          "9/64",
+          "219/128"
+        ],
+        [
+          "9/16",
+          "-13/32"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1/4",
+          "25/24"
+        ]
+      ],
+      "order": [
+        "mu/tau",
+        "e/tau",
+        "c/t",
+        "u/t",
+        "s/b",
+        "d/b"
+      ],
+      "physical_mass_prediction": false
+    },
+    "lepton": {
+      "assumptions": "canonical on-shell local lepton bubble, fixed charge and tree ratios",
+      "blocked": [
+        "same-state poles, residues, clock and kinetic derivatives",
+        "complete normalized soft current, contacts and limiting error"
+      ],
+      "independent_real_projections_with_unrestricted_soft_vertex": 5,
+      "log_ratio_weight_bounds": {
+        "e_over_mu": [
+          "7638732733383287333/7644119040000000000000000",
+          "7130696906352779599/191102976000000000000000"
+        ],
+        "e_over_tau": [
+          "11027532699289619/3057647616000000000000000",
+          "553023144800881426577/15288238080000000000000000"
+        ],
+        "mu_over_e": [
+          "19458524208200753472310331/61152952320000000000000000",
+          "4975105117588364408913589/15288238080000000000000000"
+        ],
+        "mu_over_tau": [
+          "4477328178766140504673/30576476160000000000000000",
+          "2073461710608584066297/10192158720000000000000000"
+        ],
+        "tau_over_e": [
+          "3324289830013849289615789/10192158720000000000000000",
+          "2264583426114796754986501/6794772480000000000000000"
+        ],
+        "tau_over_mu": [
+          "2849431032974930787403871/12230590464000000000000000",
+          "14674604043044682262295227/61152952320000000000000000"
+        ]
+      },
+      "muon_C2_slope_lower_on_8_minus_1": "77827876447671188137042433/30576476160000000000000000",
+      "muon_covector_on_scalar_filter_without_scale": [
+        [
+          "-209519687585447401206381383149417/101921587200000000000000000000000000000",
+          "-452426199352030752110146515932753/305764761600000000000000000000000000000"
+        ],
+        [
+          "5908789095782491632719183143066004321/30576476160000000000000000000000000000000",
+          "3021986005044467307935595712152669337/15288238080000000000000000000000000000000"
+        ],
+        [
+          "-249093092795403830126046736766308487/254803968000000000000000000000000000000000",
+          "-974247550894862738341017710152444873/1019215872000000000000000000000000000000000"
+        ]
+      ],
+      "order": [
+        "tau",
+        "mu",
+        "e"
+      ],
+      "oscillation_gain_lower": "528004067453043934001063/2264924160000000000000000",
+      "physical_F2": null,
+      "physical_poles": null,
+      "physical_prediction": false,
+      "relative_rank": 2,
+      "status": "conditional",
+      "two_mode_sign_relative_to_filter": -1
+    },
+    "mass_magnetic": {
+      "d_R": [
+        216,
+        0
+      ],
+      "d_R_over_d_negative_log_s_over_b_on_common_family": "9/2",
+      "d_t": [
+        64,
+        8
+      ],
+      "d_u": [
+        -35,
+        -1
+      ],
+      "determinant_lower_R_C2": "77827876447671188137042433/141557760000000000000000",
+      "directions": [
+        "common coefficient of k(k+2)",
+        "common coefficient of (k-2j)^2"
+      ],
+      "empirical_reference": null,
+      "independent_transverse_contribution_allowed": "y no longer identifiable from R and C2 alone",
+      "muon_C2_row_bounds": [
+        [
+          "622455061182810209786969407/30576476160000000000000000",
+          "23579879576483475163825031/1132462080000000000000000"
+        ],
+        [
+          "77827876447671188137042433/30576476160000000000000000",
+          "982681537694260054347071/377487360000000000000000"
+        ]
+      ],
+      "physical_moment": null,
+      "status": "differential of the conditional local two-loop coefficient",
+      "unseen_y_per_unit_C2_uncertainty_at_fixed_R_upper": "30576476160000000000000000/77827876447671188137042433"
+    },
+    "matter_cycle": {
+      "empirical_reference": null,
+      "global_epoch": null,
+      "isotropic": {
+        "determined_basis": [
+          {
+            "equation_weights": [
+              "1/6",
+              "1/6",
+              "1/6",
+              "1"
+            ],
+            "residual_gain_l1": "3/2",
+            "value": "3",
+            "weights": [
+              "1"
+            ]
+          }
+        ],
+        "free_coordinates": 3,
+        "individual": [
+          {
+            "unit_change": null,
+            "value": "3"
+          }
+        ],
+        "rank": 4
+      },
+      "order": [
+        "Bxx",
+        "Byy",
+        "Bzz",
+        "Bxy",
+        "Bxz",
+        "Byz",
+        "release"
+      ],
+      "physical_prediction": false,
+      "same_trace_with_shear": {
+        "determined_basis": [],
+        "free_coordinates": 3,
+        "individual": [
+          {
+            "unit_change": [
+              "0",
+              "0",
+              "0",
+              "2",
+              "0",
+              "0",
+              "1"
+            ],
+            "value": null
+          }
+        ],
+        "rank": 4
+      },
+      "shear_plus_diagonal_probe": {
+        "determined_basis": [
+          {
+            "equation_weights": [
+              "-1/12",
+              "-1/12",
+              "1/6",
+              "1/4",
+              "1"
+            ],
+            "residual_gain_l1": "19/12",
+            "value": "4",
+            "weights": [
+              "1"
+            ]
+          }
+        ],
+        "free_coordinates": 2,
+        "individual": [
+          {
+            "unit_change": null,
+            "value": "4"
+          }
+        ],
+        "rank": 5
+      },
+      "status": "conditional instantaneous homogeneous work balance"
+    },
+    "motion_light": {
+      "bounded_control": {
+        "absolute_error_per_readout": "1e-6",
+        "changed_series_fourth_required": [
+          "76.49512289",
+          "76.49598776"
+        ],
+        "changed_series_fourth_supplied": [
+          "76.49338369",
+          "76.49338570"
+        ],
+        "recovered_scale_cube": [
+          "0.99930263",
+          "1.00069752"
+        ]
+      },
+      "empirical_reference": null,
+      "indistinguishable_exteriors_half_radius_fractions": [
+        "17/64",
+        "109/512"
+      ],
+      "motion_ratio": [
+        "0.83709033361704",
+        "0.83709033361705"
+      ],
+      "other_optical_ratio": [
+        "0.0692624503378",
+        "0.0692624503379"
+      ],
+      "other_optical_scale_cube": "3/2",
+      "other_scale_excluded": true,
+      "physical_prediction": false,
+      "predicted_optical_ratio": [
+        "0.0665226957376",
+        "0.0665226957377"
+      ],
+      "radii": [
+        "3/2",
+        "8/5",
+        "5",
+        "11/2"
+      ],
+      "recovered_scale_cube": [
+        "0.999999999999999",
+        "1.000000000000001"
+      ],
+      "reference": "docs/metric_response.md",
+      "relative_error_upper": "1/4503599627370496",
+      "same_scale_control": [
+        "0.0665226957376",
+        "0.0665226957377"
+      ],
+      "search_bracket": [
+        "1/2",
+        "3/2"
+      ],
+      "source": "artifacts/systems/baseline.json#results/gravity/control",
+      "status": "conditional_spherical_exterior_recovery",
+      "synthetic_scale_cube": "1",
+      "unidentified": [
+        "interior profile",
+        "absolute amplitudes with free offsets and gains",
+        "physical length without distance calibration"
+      ]
+    },
+    "neutral": {
+      "assumptions": [
+        "historical seed as fixed coherent generator",
+        "source at slot 0"
+      ],
+      "empirical_reference": null,
+      "loss_only_m1_squared_upper": "325/2916",
+      "loss_t2_t4": [
+        "1/9",
+        "-341/3888"
+      ],
+      "physical_prediction": false,
+      "physical_retarded_response": null,
+      "recovered_squared_01_12_gap10": [
+        "1/9",
+        "1/36",
+        "9"
+      ],
+      "relative_error": null,
+      "self_energy_m0_m1_m2": [
+        "1/9",
+        "1/3",
+        "325/324"
+      ],
+      "slot2_appearance_t4": "1/1296",
+      "slot_labels": [
+        "M_(0,0)",
+        "M_(3,0)",
+        "M_(1,1)"
+      ],
+      "source_gram_determinant": "1/2916",
+      "status": "conditional",
+      "weak_slot_intertwiner": null
+    }
+  },
+  "scope": "conditional projections and controls on their stated domains"
+}

@@ -10,6 +10,32 @@ Consider hydrogen. The electric charges assigned to the constituents tell us why
 
 This milestone joins the definitions, calculations, contrary results and outstanding tests. It preserves the difference between Norman’s proposed physical picture and results obtained from its present equations. **The full physical derivation remains open.**
 
+The [shared-response study](BHSM_SHARED_RESPONSE.md) works back from observables to the parts of the environment each one can determine. It includes tests for rejecting a proposed transfer between sectors.
+
+[One change in the environment](BHSM_ENVIRONMENT.md) carries this question through mass, magnetism, inertia and gravity. It separates the common history seen in the saved calculations from the physical response still to be derived.
+
+[What a particle carries](BHSM_STATE.md) tests how formation, continuous evolution and the responding background enter the current and stress of the same state. It includes the charge and momentum inventory of a moving enclosure.
+
+[How the particle and its environment change each other](BHSM_COUPLED.md) follows waves into the parent, checks the local envelope separately and recovers the source from the resulting fields and geometry. It identifies the missing physical condition at their shared boundary.
+
+[Where the particle acts on the parent](BHSM_DISTRIBUTION.md) derives conditional volume distributions for the same current and stress. It separates transmission through the middle from the pressure needed near the two poles.
+
+[Can one electromagnetic excitation explain the electron?](BHSM_ELECTRON.md) tests the minimum spatial state, the three charged family labels and the pressure from the same current. It distinguishes a field that admits a particle at rest from one the particle can sustain.
+
+[The electron bubble and displacement work](BHSM_SURFACE_AND_BUBBLE.md) records Norman’s clarification about the hypercore surface. It explains why the local particle boundary and the gravitational work of making room for it belong in the same comparison.
+
+[How surface flow affects magnetism](BHSM_SURFACE_FLOW.md) follows the circulation around and through an obstacle into geometry, the electric field and a compact vacuum-mode comparison. It distinguishes a signal generated through geometry from one carried directly by a charge current.
+
+[Can circulation hold the electron bubble together?](BHSM_BUBBLE.md) reconstructs charge, angular momentum and transfer from one spatial pair. It tests spin, the first change of shape and the distinction between internal oscillation and a stable boundary.
+
+[The electron as a knotted excitation](BHSM_KNOT_SPACING.md) records Norman’s clarification that “bubble” is an analogy. It tests how orientation and separation affect two linked field profiles and asks what the surrounding material must supply.
+
+The [materials study](BHSM_MATERIALS.md) follows Norman’s suggestion to twist and offset carbon sheets. It separates the gap at each surface from the alignment of paths through a stack, checks which magnetic measurements already constrain the electron proposal and identifies a sliding test.
+
+The [gap flow study](BHSM_GAP_FLOW.md) asks how the same two interfaces can change charging, circulation and mechanical pressure. It derives a conditional relation between magnetic response and torque and checks the scale of the ordinary gravitational contribution.
+
+The [detached electron study](BHSM_KNOT_COUPLING.md) tests Norman’s proposal that the environment constrains a released knot to one electron state. It separates the knot’s linked core, its electromagnetic field and the material surface, and compares the equations with Alexander Novickis’s Hopf soliton work.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.
@@ -47,6 +73,10 @@ flowchart TD
 ```
 
 The diagram is a compression. The [research record](BHSM_RESEARCH.md) names the smaller connections, including the direction of each transfer and a test of it. For a named problem, start with its question. For a new idea, follow both its input and return paths.
+
+[Parent flow and electric contact](BHSM_KNOT_RESPONSE.md) follows the changing surface through a possible knot formation event and tests how one environment responds to three charged families. The study separates restoring forces and continuing motion from full particle stability.
+
+[What holds the electron knot together](BHSM_FLOW_SUPPORT.md) tests how a continuing differential can act on width and orientation. It follows the winding separately from the charge and bounds the pressure that the saved currents can supply.
 
 ## 1. What the words mean
 

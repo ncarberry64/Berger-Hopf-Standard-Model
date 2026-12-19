@@ -1,0 +1,836 @@
+{
+  "baseline": "bhsm-systems-2026-12-15",
+  "carbon_state_derived": false,
+  "checkpoint": "e65d04a1b7e40342501117357091a848f3affb99",
+  "electron_knot_selected": false,
+  "full_parent_solution": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/materials.json": "33db93e739eff1099776dc79ff09edfaa685f76f6075fdcc1d7c8850fdc4683b",
+    "artifacts/systems/surface_flow.json": "d34e12e0e7667645f3507f30517bbf2e186814bb0a4edfa903c69020807e5c59"
+  },
+  "metric_origin_of_observed_moment_established": false,
+  "open": [
+    "derive charged carbon states, screening and polarization with their supports",
+    "include the direct current, momentum feedback and all stress in the same state",
+    "test current, magnetic texture and force in one stack on a reversible branch"
+  ],
+  "physical_prediction": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "reference_action_fitted": false,
+  "results": {
+    "counterflow": {
+      "aligned": {
+        "advected_bottom_y": "0",
+        "advected_top_y": "0",
+        "electric_cross_energy": "0.07448779557",
+        "electric_opening_pressure": "0.07448779557",
+        "electric_pattern_shear": "0",
+        "mean_advected_ZBx_inside": "0",
+        "mean_combined_ZBx_inside": "0",
+        "mean_shift_ZBx_inside": "0",
+        "shift_interaction_integral_Mz": "-0.001266292525",
+        "vector_energy_fraction": "0.0025",
+        "vector_opening_pressure": "0.0001862194889",
+        "vector_pattern_shear": "0"
+      },
+      "assumptions": [
+        "common Pauli axis normal to two plane sheets, signed charge waves in x",
+        "zero normal-observer spatial current for the advection comparison",
+        "coordinate-pinned alternative omits advection",
+        "projected area averages with no added uniform magnetic field",
+        "vector pressure at fixed canonical momentum profiles, full support unknown"
+      ],
+      "empirical_reference": null,
+      "inputs": {
+        "Z": "1",
+        "height": "0.7",
+        "k": "1",
+        "kappa": "0.02",
+        "lower": "1",
+        "q": "-1",
+        "spin": "1",
+        "upper": "0.6"
+      },
+      "normal_transport_current": 0,
+      "phase_pi_over_3": {
+        "advected_bottom_y": "0.0006450832323",
+        "advected_top_y": "-0.0006450832323",
+        "electric_cross_energy": "0.03724389778",
+        "electric_opening_pressure": "0.03724389778",
+        "electric_pattern_shear": "0.06450832323",
+        "mean_advected_ZBx_inside": "0.0006450832323",
+        "mean_combined_ZBx_inside": "0",
+        "mean_shift_ZBx_inside": "-0.0006450832323",
+        "shift_interaction_integral_Mz": "-0.0006331462623",
+        "vector_energy_fraction": "0.0025",
+        "vector_opening_pressure": "9.310974446e-05",
+        "vector_pattern_shear": "0.0001612708081"
+      },
+      "physical_periodic_state_selected": false,
+      "relative_error": null,
+      "status": "analytic fixed-charge comparison, leading shift, not the fixed-voltage stack"
+    },
+    "metric": {
+      "SI_scale": {
+        "J_per_eV": "1.602176634e-19",
+        "alpha": "0.007297352564",
+        "electron_rest_eV": "510998.9507",
+        "epsilon0_F_per_m": "8.854187819e-12",
+        "ordinary_Planck_energy_eV": "1.22089e+28"
+      },
+      "assumptions": [
+        "flat local spin gradient, one common charge and polarization for all signed legs",
+        "first order in the Einstein coefficient, no other leading momentum current",
+        "coordinate current pinned for the stack, external support not derived",
+        "finite patch with returning edge currents for the magnetic moment",
+        "different magnetic sample, no independent transverse energy measurement"
+      ],
+      "electric_energy_bound_muB_per_eV": "1.879150645e-48",
+      "electron_energy_source": "https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev",
+      "formal_transverse_eV_needed_at_low_residual": "5.321553133e+47",
+      "inversion_status": "extrapolation of the coefficient outside the weak-field domain",
+      "material_polarization_derived": false,
+      "minimum_nonspin_scale_muB_per_cell": 1,
+      "reference_peak_muB_per_cell": [
+        2,
+        4
+      ],
+      "reference_source": "https://arxiv.org/pdf/2006.08053#page=2",
+      "relative_error": null,
+      "same_sample_prediction_muB": null,
+      "source": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=45",
+      "status": "conditional weak shift with separate ordinary SI scale comparison",
+      "steady_spinor_derived": false
+    },
+    "observations": {
+      "assumptions": [
+        "fixed projected area, reversible branch and common chemical-potential reference",
+        "zero-temperature insulating limit with unchanged signed integer Chern number",
+        "magnetic device and pressure device distinct, no joint calibration"
+      ],
+      "constants_SI": {
+        "e_C": 1.602176634e-19,
+        "h_J_s": 6.62607015e-34,
+        "h_over_e_Wb": "4.135667697e-15",
+        "k_B_J_per_K": 1.380649e-23,
+        "mu_B_J_per_T": 9.2740100657e-24
+      },
+      "magnetic_gap": {
+        "Hall_activation_endpoint_range_meV": [
+          "1.895813318",
+          "2.585199979"
+        ],
+        "Hall_activation_fit_K_and_spread": [
+          26,
+          4
+        ],
+        "area_nm2": 130,
+        "calculated_change_muB_per_cell": "1.35762728",
+        "equivalent_sheet_change_nA": "96.85114662",
+        "figure_2_gate_scan": {
+          "field_mT": 44,
+          "temperature_K": 2.2
+        },
+        "gap_meV_as_used_by_magnetometry_paper": 2.5,
+        "indirect_linecut_proxy": {
+          "fractional_shortfall_to_scale": "0.5474575733",
+          "required_ideal_gap_for_that_scale_meV": "5.524343912",
+          "rough_scale_muB_per_cell": 3.0,
+          "status": "proxy reported as roughly 3 or more, no direct moment error bound"
+        },
+        "measured_edge_current_nA": null,
+        "paper_rounded_calculation_muB_per_cell": 1.4,
+        "relative_error_to_measured_current": null,
+        "relative_error_to_rounded_calculation": "0.03026622851",
+        "sources": [
+          "https://arxiv.org/pdf/2006.08053#page=4",
+          "https://arxiv.org/pdf/1907.00261#page=3"
+        ],
+        "status": "conditional conversion for C=+1, finite-temperature proxy comparison"
+      },
+      "physical_prediction": false,
+      "pressure_scan": {
+        "calculated_BHSM_width_loss": null,
+        "normalized_width_secant_per_GPa": "-0.2537313433",
+        "one_positive_scale_about_zero_matches_both_trends": false,
+        "pressure_frames_GPa": [
+          0.01,
+          0.4,
+          0.68
+        ],
+        "relative_error": null,
+        "remote_bands_move_away_from_zero_bias": true,
+        "reported_approx_M_width_loss": 0.17,
+        "sample_twist_deg": 2.7,
+        "source": "https://arxiv.org/pdf/2208.05492#page=9",
+        "status": "reversible applied load, normalized secant assuming first pressure as baseline",
+        "temperature_K": 300
+      },
+      "simultaneous_moment_current_and_pressure_measured": false,
+      "streda": {
+        "field_pressure_slope_itself_known": false,
+        "illustration": {
+          "difference_from_moving_edges_nA": "38.74045865",
+          "edge_to_edge_changes_nA": [
+            "77.4809173",
+            "116.2213759"
+          ],
+          "final_edges_meV": [
+            -1,
+            2
+          ],
+          "fixed_pair_change_nA_at_either_spacing": "38.74045865",
+          "fixed_pair_meV": [
+            -0.5,
+            0.5
+          ],
+          "initial_edges_meV": [
+            -1,
+            1
+          ],
+          "status": "synthetic affine gap endpoints, C=+1"
+        },
+        "mu_derivative_of_field_pressure_slope_inside_gap": 0,
+        "slope_nA_per_meV_for_C_plus_one": "38.74045865",
+        "status": "conditional identity for per-area grand potential"
+      }
+    },
+    "orbit": {
+      "assumptions": [
+        "c = hbar = 1, length unit 1 nm, no SI conversion of this artificial drive",
+        "externally constrained midplane orbit, no spin transport or probe feedback",
+        "uniformly sampled centers give zero first-order correction, local values only",
+        "no carbon band, electrostatic loading or occupied population inferred"
+      ],
+      "empirical_reference": null,
+      "inputs": {
+        "applied_flux": "0",
+        "charge": "-1",
+        "g": "0",
+        "mass": "1",
+        "radius": "2",
+        "signed_coupling": "-0.01",
+        "voltage": "0.1",
+        "winding": 5
+      },
+      "macroscopic_moment_inferred": false,
+      "profiles": {
+        "3": {
+          "aligned": {
+            "mean_potential": "0",
+            "metric_magnetic_flux": "5.951203113e-07",
+            "orbital": {
+              "current_from_flux": "-1.930536579e-10",
+              "current_from_shift": "0",
+              "electric_opening_force": "0",
+              "geometric_opening_force": "7.283062559e-08",
+              "level": "2.692582448",
+              "moment_change": "-2.425983814e-09",
+              "reference_current": "-0.07388582745",
+              "total_current": "-0.07388582764",
+              "total_opening_force": "7.283062559e-08"
+            },
+            "shift_circulation": "0"
+          },
+          "bond": {
+            "mean_potential": "0.0002482033381",
+            "metric_magnetic_flux": "3.796071495e-07",
+            "orbital": {
+              "current_from_flux": "-1.23142409e-10",
+              "current_from_shift": "6.076279438e-08",
+              "electric_opening_force": "-0.000361139872",
+              "geometric_opening_force": "-2.729925185e-06",
+              "level": "2.692332319",
+              "moment_change": "7.620203406e-07",
+              "reference_current": "-0.07388582745",
+              "total_current": "-0.07388576681",
+              "total_opening_force": "-0.0003638697971"
+            },
+            "shift_circulation": "-9.595275886e-06"
+          },
+          "saddle": {
+            "mean_potential": "0.0002727606663",
+            "metric_magnetic_flux": "1.983734371e-07",
+            "orbital": {
+              "current_from_flux": "-6.435121931e-11",
+              "current_from_shift": "1.154644816e-07",
+              "electric_opening_force": "-0.0004015656014",
+              "geometric_opening_force": "-5.427520272e-06",
+              "level": "2.69230603",
+              "moment_change": "1.450160807e-06",
+              "reference_current": "-0.07388582745",
+              "total_current": "-0.07388571205",
+              "total_opening_force": "-0.0004069931217"
+            },
+            "shift_circulation": "-1.823342009e-05"
+          }
+        },
+        "4": {
+          "aligned": {
+            "mean_potential": "0",
+            "metric_magnetic_flux": "9.986997852e-08",
+            "orbital": {
+              "current_from_flux": "-3.239725532e-11",
+              "current_from_shift": "0",
+              "electric_opening_force": "0",
+              "geometric_opening_force": "6.966420938e-09",
+              "level": "2.692582411",
+              "moment_change": "-4.071159173e-10",
+              "reference_current": "-0.07388582745",
+              "total_current": "-0.07388582748",
+              "total_opening_force": "6.966420938e-09"
+            },
+            "shift_circulation": "0"
+          },
+          "bond": {
+            "mean_potential": "0.0003454779397",
+            "metric_magnetic_flux": "2.496749463e-08",
+            "orbital": {
+              "current_from_flux": "-8.099313831e-12",
+              "current_from_shift": "1.527089668e-08",
+              "electric_opening_force": "-0.0004962892663",
+              "geometric_opening_force": "-3.68835534e-07",
+              "level": "2.692236448",
+              "moment_change": "1.917979683e-07",
+              "reference_current": "-0.07388582745",
+              "total_current": "-0.07388581219",
+              "total_opening_force": "-0.0004966581019"
+            },
+            "shift_circulation": "-2.411483345e-06"
+          },
+          "saddle": {
+            "mean_potential": "0.0003348132076",
+            "metric_magnetic_flux": "-1.907194898e-07",
+            "orbital": {
+              "current_from_flux": "6.186832216e-11",
+              "current_from_shift": "8.196580371e-08",
+              "electric_opening_force": "-0.0004850254799",
+              "geometric_opening_force": "-3.757241697e-06",
+              "level": "2.692245001",
+              "moment_change": "1.030790127e-06",
+              "reference_current": "-0.07388582745",
+              "total_current": "-0.07388574542",
+              "total_opening_force": "-0.0004887827216"
+            },
+            "shift_circulation": "-1.294352091e-05"
+          }
+        }
+      },
+      "relative_error": null,
+      "source": "same two illustrative profiles, angle 1 degree, center at lower AA",
+      "stable_loop_selected": false,
+      "status": "conditional orbital principal symbol to first order in the heights"
+    },
+    "reciprocity": {
+      "assumptions": [
+        "same smooth reversible branch, temperature, carrier ensemble and reference area",
+        "charge conjugate to V, moment conjugate to B, internal opening force",
+        "no other charge path for interpreting dQ/dt as current across the moving cut",
+        "examples use prescribed derivatives, no carbon calibration or BHSM action fit"
+      ],
+      "at_origin_on_positive_branch": {
+        "both_gaps": {
+          "determinant_of_increment": "9/5",
+          "increment": [
+            [
+              "7/5",
+              "2/5"
+            ],
+            [
+              "2/5",
+              "7/5"
+            ]
+          ],
+          "motion": [
+            [
+              "3/5",
+              "3/5"
+            ],
+            [
+              "1/5",
+              "-4/5"
+            ]
+          ],
+          "relaxed": [
+            [
+              "32/5",
+              "9/10"
+            ],
+            [
+              "9/10",
+              "-8/5"
+            ]
+          ]
+        },
+        "clamped": [
+          [
+            "5",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "-3"
+          ]
+        ],
+        "force_slopes": [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "-1"
+          ]
+        ],
+        "middle_sheet_only": {
+          "determinant_of_increment": "0",
+          "direction": [
+            [
+              "1"
+            ],
+            [
+              "-1"
+            ]
+          ],
+          "increment": [
+            [
+              "1/3",
+              "2/3"
+            ],
+            [
+              "2/3",
+              "4/3"
+            ]
+          ],
+          "motion": [
+            [
+              "1/3",
+              "2/3"
+            ],
+            [
+              "-1/3",
+              "-2/3"
+            ]
+          ]
+        },
+        "parallel_slopes_control": {
+          "determinant_of_increment": "0",
+          "increment": [
+            [
+              "7/5",
+              "14/5"
+            ],
+            [
+              "14/5",
+              "28/5"
+            ]
+          ],
+          "magnetic_to_charge_gradient_ratio": "2"
+        },
+        "stiffness": [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "branch_selected": false,
+      "experimental_reference": null,
+      "order": [
+        "voltage",
+        "magnetic_field"
+      ],
+      "physical_prediction": false,
+      "prescribed_motion": {
+        "control_rates": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "controls": [
+          [
+            "1/2"
+          ],
+          [
+            "1/3"
+          ]
+        ],
+        "gap_displacements": [
+          [
+            "1/4"
+          ],
+          [
+            "-1/4"
+          ]
+        ],
+        "negative_branch_dQ_dt_dm_dt": [
+          [
+            "1/3"
+          ],
+          [
+            "-3"
+          ]
+        ],
+        "positive_branch_dQ_dt_dm_dt": [
+          [
+            "5/3"
+          ],
+          [
+            "3"
+          ]
+        ],
+        "velocity": [
+          [
+            "1"
+          ],
+          [
+            "-1"
+          ]
+        ]
+      },
+      "relative_error": null,
+      "status": "conditional derivative identities and exact dimensionless controls",
+      "sustained_transport_derived": false
+    },
+    "shape_check": {
+      "conditions": "transparent middle, angle 1 degree, supplied heights, 24 by 24 Fourier grid",
+      "models": {
+        "3": {
+          "bond_change_orders_2_to_5_F_per_m2": [
+            "-1.220758163e-07",
+            "1.152736591e-09",
+            "-1.510588378e-11",
+            "1.696760533e-13"
+          ],
+          "bond_fractional_correction_vs_second": "-0.00932044051",
+          "saddle_over_bond_through_fifth": "1.122883886"
+        },
+        "4": {
+          "bond_change_orders_2_to_5_F_per_m2": [
+            "-3.10901341e-07",
+            "8.607052338e-10",
+            "-2.314742153e-11",
+            "8.49582546e-14"
+          ],
+          "bond_fractional_correction_vs_second": "-0.002694239812",
+          "saddle_over_bond_through_fifth": "0.7987379465"
+        }
+      },
+      "status": "finite expansion check, no remainder or convergence claim"
+    },
+    "stack": {
+      "DC_current_derived": false,
+      "assumptions": [
+        "two saved illustrative shapes, same amplitudes at both angles",
+        "flat floating middle sheet, transparent, passive finite or ideal screening",
+        "fixed voltage, equal mean gaps, shear at fixed fractional registry, vacuum permittivity",
+        "ordinary SI scale and signed electron polarization +1, suppressed direct current",
+        "densities per projected area, torsion at fixed shape and fixed physical screening"
+      ],
+      "inputs": {
+        "angles_deg": [
+          "1",
+          "2.8"
+        ],
+        "bond_slide_nm": "0.1420281662",
+        "saddle_slide_nm": "0.123",
+        "voltage_V": "0.1"
+      },
+      "measured_joint_response": null,
+      "models": {
+        "3": {
+          "finite_screening_gH_2": {
+            "aligned": {
+              "C_F_per_m2": "0.01247138335",
+              "charge_C_per_m2": "0.001247138335",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87833.01836",
+              "signed_metric_muB_per_nm2": "-1.96737954e-58",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "1.677401191e-11",
+              "twist_torque_J_per_m2_per_radian": "1.922111382e-09"
+            },
+            "bond_minus_aligned": {
+              "C_F_per_m2": "-8.168291323e-08",
+              "charge_C_per_m2": "-8.168291323e-09",
+              "pressure_Pa": "1.937316235",
+              "signed_metric_muB_per_nm2": "-8.831782775e-59",
+              "transverse_J_per_m2": "7.530038126e-12",
+              "twist_torque_J_per_m2_per_radian": "8.628569043e-10"
+            },
+            "midway_to_bond": {
+              "C_F_per_m2": "0.01247131868",
+              "charge_C_per_m2": "0.001247131868",
+              "charge_per_t_C_per_m2": "-1.316945921e-08",
+              "pressure_Pa": "-87831.47544",
+              "signed_metric_muB_per_nm2": "-3.076249243e-58",
+              "slide_traction_Pa": "-4.636213914",
+              "transverse_J_per_m2": "2.62283105e-11",
+              "twist_torque_J_per_m2_per_radian": "3.005466695e-09"
+            },
+            "saddle_over_bond_changes": {
+              "charge_C_per_m2": "1.125008572",
+              "pressure_Pa": "1.129753762",
+              "signed_metric_muB_per_nm2": "1.588877917"
+            }
+          },
+          "fixed_H_nm": "0.7099726364",
+          "old_local_product_ratio": "1.133824205",
+          "perfect_screen_1deg": {
+            "aligned": {
+              "C_F_per_m2": "0.01247138335",
+              "charge_C_per_m2": "0.001247138335",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87833.01836",
+              "signed_metric_muB_per_nm2": "-1.96737954e-58",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "1.677401191e-11",
+              "twist_torque_J_per_m2_per_radian": "1.922111382e-09"
+            },
+            "bond_minus_aligned": {
+              "C_F_per_m2": "0",
+              "charge_C_per_m2": "0",
+              "pressure_Pa": "0",
+              "signed_metric_muB_per_nm2": "0",
+              "transverse_J_per_m2": "0",
+              "twist_torque_J_per_m2_per_radian": "0"
+            },
+            "midway_to_bond": {
+              "C_F_per_m2": "0.01247138335",
+              "charge_C_per_m2": "0.001247138335",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87833.01836",
+              "signed_metric_muB_per_nm2": "-1.96737954e-58",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "1.677401191e-11",
+              "twist_torque_J_per_m2_per_radian": "1.922111382e-09"
+            },
+            "saddle_over_bond_changes": null
+          },
+          "transmitting_1deg": {
+            "aligned": {
+              "C_F_per_m2": "0.01247138335",
+              "charge_C_per_m2": "0.001247138335",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87833.01836",
+              "signed_metric_muB_per_nm2": "-1.96737954e-58",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "1.677401191e-11",
+              "twist_torque_J_per_m2_per_radian": "1.922111382e-09"
+            },
+            "bond_minus_aligned": {
+              "C_F_per_m2": "-1.220758163e-07",
+              "charge_C_per_m2": "-1.220758163e-08",
+              "pressure_Pa": "2.617102407",
+              "signed_metric_muB_per_nm2": "-1.579500135e-58",
+              "transverse_J_per_m2": "1.346692569e-11",
+              "twist_torque_J_per_m2_per_radian": "1.543156837e-09"
+            },
+            "midway_to_bond": {
+              "C_F_per_m2": "0.01247128691",
+              "charge_C_per_m2": "0.001247128691",
+              "charge_per_t_C_per_m2": "-1.968187004e-08",
+              "pressure_Pa": "-87830.9335",
+              "signed_metric_muB_per_nm2": "-3.936842032e-58",
+              "slide_traction_Pa": "-6.928861565",
+              "transverse_J_per_m2": "3.356578321e-11",
+              "twist_torque_J_per_m2_per_radian": "3.846257788e-09"
+            },
+            "saddle_over_bond_changes": {
+              "charge_C_per_m2": "1.123340185",
+              "pressure_Pa": "1.129962976",
+              "signed_metric_muB_per_nm2": "1.58022306"
+            }
+          },
+          "transmitting_2p8deg": {
+            "aligned": {
+              "C_F_per_m2": "0.01247140567",
+              "charge_C_per_m2": "0.001247140567",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87833.1864",
+              "signed_metric_muB_per_nm2": "-1.460357574e-57",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "1.245110811e-10",
+              "twist_torque_J_per_m2_per_radian": "5.094671154e-09"
+            },
+            "bond_minus_aligned": {
+              "C_F_per_m2": "-1.0542888e-07",
+              "charge_C_per_m2": "-1.0542888e-08",
+              "pressure_Pa": "2.470103017",
+              "signed_metric_muB_per_nm2": "-1.010268442e-57",
+              "transverse_J_per_m2": "8.613617525e-11",
+              "twist_torque_J_per_m2_per_radian": "3.524469336e-09"
+            },
+            "midway_to_bond": {
+              "C_F_per_m2": "0.01247132813",
+              "charge_C_per_m2": "0.001247132813",
+              "charge_per_t_C_per_m2": "-1.699794094e-08",
+              "pressure_Pa": "-87831.29626",
+              "signed_metric_muB_per_nm2": "-2.509617708e-57",
+              "slide_traction_Pa": "-5.984003523",
+              "transverse_J_per_m2": "2.139717145e-10",
+              "twist_torque_J_per_m2_per_radian": "8.755168714e-09"
+            },
+            "saddle_over_bond_changes": {
+              "charge_C_per_m2": "1.068761559",
+              "pressure_Pa": "1.09854268",
+              "signed_metric_muB_per_nm2": "1.371928711"
+            }
+          }
+        },
+        "4": {
+          "finite_screening_gH_2": {
+            "aligned": {
+              "C_F_per_m2": "0.0124132976",
+              "charge_C_per_m2": "0.00124132976",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87018.24535",
+              "signed_metric_muB_per_nm2": "-3.67323454e-58",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "3.131824779e-11",
+              "twist_torque_J_per_m2_per_radian": "3.588715738e-09"
+            },
+            "bond_minus_aligned": {
+              "C_F_per_m2": "-2.082578948e-07",
+              "charge_C_per_m2": "-2.082578948e-08",
+              "pressure_Pa": "4.931733362",
+              "signed_metric_muB_per_nm2": "-2.943964272e-58",
+              "transverse_J_per_m2": "2.510043982e-11",
+              "twist_torque_J_per_m2_per_radian": "2.876225517e-09"
+            },
+            "midway_to_bond": {
+              "C_F_per_m2": "0.01241317257",
+              "charge_C_per_m2": "0.001241317257",
+              "charge_per_t_C_per_m2": "-3.019169147e-08",
+              "pressure_Pa": "-87015.27853",
+              "signed_metric_muB_per_nm2": "-5.708895316e-58",
+              "slide_traction_Pa": "-10.62876902",
+              "transverse_J_per_m2": "4.867443016e-11",
+              "twist_torque_J_per_m2_per_radian": "5.577537247e-09"
+            },
+            "saddle_over_bond_changes": {
+              "charge_C_per_m2": "0.7992759132",
+              "pressure_Pa": "0.7968459362",
+              "signed_metric_muB_per_nm2": "0.6170614944"
+            }
+          },
+          "fixed_H_nm": "0.7133073762",
+          "old_local_product_ratio": "0.7947179806",
+          "perfect_screen_1deg": {
+            "aligned": {
+              "C_F_per_m2": "0.0124132976",
+              "charge_C_per_m2": "0.00124132976",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87018.24535",
+              "signed_metric_muB_per_nm2": "-3.67323454e-58",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "3.131824779e-11",
+              "twist_torque_J_per_m2_per_radian": "3.588715738e-09"
+            },
+            "bond_minus_aligned": {
+              "C_F_per_m2": "0",
+              "charge_C_per_m2": "0",
+              "pressure_Pa": "0",
+              "signed_metric_muB_per_nm2": "0",
+              "transverse_J_per_m2": "0",
+              "twist_torque_J_per_m2_per_radian": "0"
+            },
+            "midway_to_bond": {
+              "C_F_per_m2": "0.0124132976",
+              "charge_C_per_m2": "0.00124132976",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87018.24535",
+              "signed_metric_muB_per_nm2": "-3.67323454e-58",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "3.131824779e-11",
+              "twist_torque_J_per_m2_per_radian": "3.588715738e-09"
+            },
+            "saddle_over_bond_changes": null
+          },
+          "transmitting_1deg": {
+            "aligned": {
+              "C_F_per_m2": "0.0124132976",
+              "charge_C_per_m2": "0.00124132976",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87018.24535",
+              "signed_metric_muB_per_nm2": "-3.67323454e-58",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "3.131824779e-11",
+              "twist_torque_J_per_m2_per_radian": "3.588715738e-09"
+            },
+            "bond_minus_aligned": {
+              "C_F_per_m2": "-3.10901341e-07",
+              "charge_C_per_m2": "-3.10901341e-08",
+              "pressure_Pa": "6.66303113",
+              "signed_metric_muB_per_nm2": "-5.235070697e-58",
+              "transverse_J_per_m2": "4.46345692e-11",
+              "twist_torque_J_per_m2_per_radian": "5.114615034e-09"
+            },
+            "midway_to_bond": {
+              "C_F_per_m2": "0.01241311108",
+              "charge_C_per_m2": "0.001241311108",
+              "charge_per_t_C_per_m2": "-4.512020217e-08",
+              "pressure_Pa": "-87014.23672",
+              "signed_metric_muB_per_nm2": "-7.283967922e-58",
+              "slide_traction_Pa": "-15.88424443",
+              "transverse_J_per_m2": "6.210360644e-11",
+              "twist_torque_J_per_m2_per_radian": "7.11636843e-09"
+            },
+            "saddle_over_bond_changes": {
+              "charge_C_per_m2": "0.8001274985",
+              "pressure_Pa": "0.7967547737",
+              "signed_metric_muB_per_nm2": "0.6205598395"
+            }
+          },
+          "transmitting_2p8deg": {
+            "aligned": {
+              "C_F_per_m2": "0.01241333925",
+              "charge_C_per_m2": "0.001241333925",
+              "charge_per_t_C_per_m2": "0",
+              "pressure_Pa": "-87018.55775",
+              "signed_metric_muB_per_nm2": "-2.723514345e-57",
+              "slide_traction_Pa": "0",
+              "transverse_J_per_m2": "2.322086874e-10",
+              "twist_torque_J_per_m2_per_radian": "9.50137844e-09"
+            },
+            "bond_minus_aligned": {
+              "C_F_per_m2": "-2.595134708e-07",
+              "charge_C_per_m2": "-2.595134708e-08",
+              "pressure_Pa": "6.158051366",
+              "signed_metric_muB_per_nm2": "-2.931488437e-57",
+              "transverse_J_per_m2": "2.499407001e-10",
+              "twist_torque_J_per_m2_per_radian": "1.02269265e-08"
+            },
+            "midway_to_bond": {
+              "C_F_per_m2": "0.01241318701",
+              "charge_C_per_m2": "0.001241318701",
+              "charge_per_t_C_per_m2": "-3.891555269e-08",
+              "pressure_Pa": "-87014.90351",
+              "signed_metric_muB_per_nm2": "-4.617954048e-57",
+              "slide_traction_Pa": "-13.69994197",
+              "transverse_J_per_m2": "3.937299063e-10",
+              "twist_torque_J_per_m2_per_radian": "1.611040864e-08"
+            },
+            "saddle_over_bond_changes": {
+              "charge_C_per_m2": "0.8267497103",
+              "pressure_Pa": "0.8131816407",
+              "signed_metric_muB_per_nm2": "0.7075236736"
+            }
+          }
+        }
+      },
+      "relative_error": null,
+      "spacetime_compression_measured": false,
+      "status": "second order in imposed heights, first order in the metric response"
+    }
+  },
+  "scope": "polarized vector constraint, changing gaps, orbital probe and mechanical work",
+  "steady_terminal_current_derived": false
+}
