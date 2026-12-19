@@ -1,32 +1,1473 @@
 cff-version: 1.2.0
-message: "Cite the reviewed commit or release you use. The archival citation below describes v1.1.0; Blackhole Tracker 0.2.0rc2 uses formal code commit 33f26a5113392c0d2c323d7e4a36c7e81bd3ee29. See docs/BLACKHOLE_TRACKER_RESEARCH_START.md for the manuscript and software citation."
-title: "Berger-Hopf Standard Model: Artifact-Backed Geometric Physics Research Framework"
+type: software
+message: >-
+  Cite the Zenodo DOI for the archived software and identify the exact release
+  or commit you used. Cite individual papers separately. Blackhole Tracker
+  0.2.0rc2 uses formal code commit 33f26a5113392c0d2c323d7e4a36c7e81bd3ee29.
+  See docs/BLACKHOLE_TRACKER_RESEARCH_START.md for the manuscript and software citation.
+title: "Berger-Hopf Standard Model: A No-Retuning Geometric Reinterpretation Framework for Standard Model Flavor, Couplings, and Generations"
 authors:
   - family-names: "Carberry"
-    given-names: "Norman P."
-    name: "Norman P. Carberry"
+    given-names: "Norman"
+    alias: "Norman P. Carberry"
     orcid: "https://orcid.org/0009-0000-6650-3485"
-version: "v1.1.0"
-date-released: "2026-06-26"
+    affiliation: "Independent Researcher, Oconomowoc, Wisconsin, USA"
 repository-code: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model"
 url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model"
-abstract: "Artifact-backed mathematical and computational research framework investigating candidate Berger-Hopf geometric organization of Standard Model-associated structures. The repository provides reproducible calculations and explicit claim boundaries; it does not claim empirical validation or a complete Standard Model derivation."
-license: "LicenseRef-AllRightsReserved"
+doi: "10.5281/zenodo.20663419"
+version: "v1.2.0"
+date-released: "2026-06-12"
+repository: "https://zenodo.org/records/20663419"
+abstract: "The Berger-Hopf Standard Model (BHSM) investigates whether the geometry of the Berger sphere and the Hopf fibration can explain patterns in particle families, masses and interactions. Related studies cover cosmology and gravitational lensing. The repository provides reproducible calculations and explicit claim boundaries; it does not claim empirical validation or a complete Standard Model derivation."
+# Custom terms (LicenseRef-AllRightsReserved) are outside CFF 1.2.0's SPDX list.
+license-url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/LICENSE.md"
 keywords:
   - "Berger-Hopf Standard Model"
-  - "mathematical physics"
-  - "particle physics"
-  - "differential geometry"
+  - "BHSM"
   - "Hopf fibration"
   - "Berger sphere"
+  - "differential geometry"
+  - "cosmology"
+  - "mathematical physics"
+  - "particle physics"
+  - "gravitational lensing"
   - "reproducible research"
 identifiers:
-  - type: "doi"
-    value: "10.5281/zenodo.20663419"
-    description: "Verified Zenodo archival DOI; its archival version metadata is distinct from GitHub's latest-release label."
-  - type: "other"
-    value: "v1.1.0"
-    description: "Published GitHub release inspected on 2026-07-27; historical version record, not a claim about the current research head."
+  - type: doi
+    value: "10.5281/zenodo.20663418"
+    description: "All versions of the software archive on Zenodo."
   - type: "other"
     value: "v15.7 research head"
     description: "Historical research campaign marker retained for older citations; not the current manuscript revision, a new archival release, or a DOI version."
+references:
+  # Related preprints
+  - type: unpublished
+    title: "A Hyperspherical Scalar–Topographic Framework for Late-Time Cosmological Anomalies"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    date-published: "2026-01-20"
+    version: "1"
+    publisher:
+      name: "Preprints.org"
+    doi: "10.20944/preprints202601.1427.v1"
+    url: "https://www.preprints.org/manuscript/202601.1427/v1"
+    repository: "https://zenodo.org/records/25109275"
+  - type: unpublished
+    title: "Lensing Signatures of Spatially Extended Black-Hole Populations in Galaxies"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    version: "1.0"
+    doi: "10.5281/zenodo.25103068"
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/tree/main/papers/bhsm_extended_population_lensing_20261210"
+    publisher:
+      name: "Zenodo"
+    date-published: "2026-12-11"
+    repository: "https://zenodo.org/records/25103068"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.25103067"
+        description: "All versions of the lensing preprint on Zenodo."
+    notes: "Author preprint with supporting calculations."
+  # GitHub release and repository manuscripts
+  - type: software
+    title: "BHSM v1.1.0 — Institutional HEP handoff and bounded collider-interface package"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    date-released: "2026-06-26"
+    version: "v1.1.0"
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/releases/tag/v1.1.0"
+    notes: "GitHub release. Its label and release date are distinct from those of the Zenodo archive."
+  - type: unpublished
+    title: "Blackhole Tracker: BHSM Boundary Interpretation of Compact-Lens Mass, Motion, and Conditional Response"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    commit: "1fd11510cd217218d6b230cb50516776eb746e1a"
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/papers/bhsm_blackhole_tracker_20261021/manuscript/main.pdf"
+  - type: unpublished
+    title: "Angular Selection Rules and Time-Delay Relations for Berger–Hopf Lensing in a Closed Cosmology"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/papers/bhsm_angular_lensing_20261021/manuscript/main.pdf"
+  - type: unpublished
+    title: "Hopf-Charge Bounds for Nodal States in Conditional Berger–Hopf Light Transfer"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/papers/bhsm_state_rotation_20261021/manuscript/main.pdf"
+  - type: unpublished
+    title: "Berger–Hopf Standard Model: Action-domain localization and an auditable route to physical predictions"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/manuscript/flagship/BHSM_flagship_working_manuscript.pdf"
+  - type: unpublished
+    title: "Berger-Hopf Standard Model: A No-Retuning Geometric Reinterpretation Framework for Standard Model Flavor, Couplings, and Generations"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/manuscript/BHSM_final_paper.pdf"
+  - type: unpublished
+    title: "The Berger-Hopf Standard Model v1.0.0: A Complete Internal Boundary No-Fit Prediction Package"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/manuscript/BHSM_v1_complete_internal_boundary_no_fit_package.pdf"
+  - type: unpublished
+    title: "The Berger–Hopf Standard Model: A Frozen v1.0 Geometric Reinterpretation of Standard Model Flavor, Couplings, and Generations"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/manuscript/BHSM_v1_technical_note.pdf"
+  - type: unpublished
+    title: "Mass from Local Curvature Thresholds in a Scalar Topographic Effective Field Theory"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/theory/legacy_sources/v1_1/mass_from_local_curvature_thresholds_scalar_topographic_eft.pdf"
+  - type: unpublished
+    title: "A Curvature-Threshold Scalar Topographic EFT as a Mass-Gap Analogue of Yang–Mills Theory"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/theory/legacy_sources/v1_1/mass_gap.pdf"
+  - type: unpublished
+    title: "Mass Without Higgs: A Geometric Framework for Emergent Particle Mass and Hyperspherical Gravity"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2025
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/theory/legacy_sources/v1_1/mass_without_higgs.pdf"
+    notes: "The manuscript also credits Copilot as an AI collaborator."
+  - type: unpublished
+    title: "Conditional axial optical transport for the first strong-lensing comparison"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Manuscript-Generation/blob/06cf7c1b85d6605bfee0cc0d07fb2af86a66cae9/docs/STRONG_LENSING_TRANSPORT_20261020.md"
+  - type: unpublished
+    title: "Coupled environmental realization of the physical n=2 state"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/00614fa0d479a2de78460ca061cc5304cdb610cf/museum/public/research/r1-coupled-environment-section.tex"
+  - type: unpublished
+    title: "Norman's core/surface hypothesis: authoritative amendment, 22 October 2026"
+    authors:
+      - family-names: "Carberry"
+        given-names: "Norman P."
+        orcid: "https://orcid.org/0009-0000-6650-3485"
+    year: 2026
+    url: "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/3c820fee74a5c715ef58bf30998edb1d7b26fe78/docs/BHSM_NORMAN_CORE_SURFACE_AMENDMENT_20261022.md"
+  # Data and software used in the research
+  - type: data
+    title: "Contents of EVN archive at JIVE for experiment GW019A"
+    authors:
+      - {name: "EVN archive at JIVE"}
+    doi: "10.48717/f7vn-s471"
+    url: "https://archive.jive.nl/scripts/info.php?exp=GW019A_080607"
+    notes: "The archive identifies this DOI for the observation. Attribution and title refer to the archive listing."
+  - type: software
+    title: "samana: substructure lensing with extended lensed arcs"
+    authors:
+      - {family-names: Gilman, given-names: Daniel}
+    year: 2026
+    url: "https://github.com/dangilman/samana/tree/762e4e66b99a8f934c9f7ef1c2d46151850e3dbf"
+  - type: data
+    title: "Events with two muons from 2010"
+    authors:
+      - {family-names: McCauley, given-names: Thomas}
+    year: 2014
+    doi: "10.7483/OPENDATA.CMS.4M97.3SQ9"
+  - type: data
+    title: "LCO light curves of gravitationally lensed quasars"
+    authors:
+      - {family-names: Sorgenfrei, given-names: Christian}
+      - {family-names: Schmidt, given-names: Robert W.}
+      - {family-names: Wambsganss, given-names: Joachim}
+    year: 2025
+    url: "https://dc.g-vo.org/mlcolour/q/web/info"
+  - type: data
+    title: "Dataset for: Charting the Galactic Underworld I: Comprehensive simulations of the kinematics, rates, and demographics of Milky Way black holes"
+    authors:
+      - {family-names: Wagg, given-names: Thomas}
+      - {family-names: Breivik, given-names: Katelyn}
+      - {family-names: Price-Whelan, given-names: Adrian}
+      - {family-names: Renzo, given-names: Mathieu}
+      - {family-names: Dalcanton, given-names: Julianne}
+      - {family-names: Abrams, given-names: Natasha}
+    publisher:
+      name: "Zenodo"
+    year: 2026
+    version: "v1"
+    doi: "10.5281/zenodo.23399541"
+    url: "https://zenodo.org/records/23399541"
+  # Literature cited in manuscripts, reviews and supporting materials
+  - type: article
+    title: "Higgs quartic coupling and neutrino sector evolution in 2UED models"
+    authors:
+      - {family-names: Abdalgabar, given-names: Ammar}
+      - {family-names: Cornell, given-names: A. S.}
+      - {family-names: Deandrea, given-names: Aldo}
+      - {family-names: Tarhini, given-names: Ahmad}
+    year: 2014
+    doi: "10.1140/epjc/s10052-014-2893-4"
+  - type: article
+    title: "General theory of cosmological perturbations in open and closed universes from the Horndeski action"
+    authors:
+      - {family-names: Akama, given-names: Shingo}
+      - {family-names: Kobayashi, given-names: Tsutomu}
+    year: 2019
+    doi: "10.1103/PhysRevD.99.043522"
+    url: "https://arxiv.org/abs/1810.01863"
+  - type: unpublished
+    title: "Oscillations of high energy neutrinos in matter: Precise formalism and parametric resonance"
+    authors:
+      - {family-names: Akhmedov, given-names: E. Kh.}
+      - {family-names: Maltoni, given-names: M.}
+      - {family-names: Smirnov, given-names: A. Yu.}
+    year: 2005
+    url: "https://arxiv.org/abs/hep-ph/0506064"
+  - type: article
+    title: "Discrete flavor symmetries and models of neutrino mixing"
+    authors:
+      - {family-names: Altarelli, given-names: G.}
+      - {family-names: Feruglio, given-names: F.}
+    year: 2010
+    doi: "10.1103/RevModPhys.82.2701"
+    url: "https://arxiv.org/abs/1002.0211"
+  - type: edited-work
+    title: "Modern Kaluza-Klein Theories"
+    authors:
+      - {family-names: Appelquist, given-names: T.}
+      - {family-names: Chodos, given-names: A.}
+      - {family-names: Freund, given-names: P. G. O.}
+    editors:
+      - {family-names: Appelquist, given-names: T.}
+      - {family-names: Chodos, given-names: A.}
+      - {family-names: Freund, given-names: P. G. O.}
+    year: 1987
+    isbn: "0-201-09829-6"
+  - type: unpublished
+    title: "Fermionic quantization and configuration spaces for the Skyrme and Faddeev-Hopf models"
+    authors:
+      - {family-names: Auckly, given-names: Dave}
+      - {family-names: Speight, given-names: Martin}
+    year: 2004
+    url: "https://arxiv.org/abs/hep-th/0411010"
+  - type: article
+    title: "Probing compact dark matter objects with microlensing in gravitationally lensed quasars"
+    authors:
+      - {family-names: Awad, given-names: P.}
+      - {family-names: Chan, given-names: J. H. H.}
+      - {family-names: Millon, given-names: M.}
+      - {family-names: Courbin, given-names: F.}
+      - {family-names: Paic, given-names: E.}
+    year: 2023
+    doi: "10.1051/0004-6361/202245615"
+  - type: article
+    title: "Large black-hole scalar charges induced by cosmology in Horndeski theories"
+    authors:
+      - {family-names: Babichev, given-names: Eugeny}
+      - {family-names: Esposito-Farèse, given-names: Gilles}
+      - {family-names: Sawicki, given-names: Ignacy}
+      - {family-names: Trombetta, given-names: Leonardo G.}
+    year: 2025
+    doi: "10.1103/bv8z-qbfj"
+    url: "https://arxiv.org/abs/2504.07882"
+  - type: article
+    title: "Full-sky lensing shear at second order"
+    authors:
+      - {family-names: Bernardeau, given-names: Francis}
+      - {family-names: Bonvin, given-names: Camille}
+      - {family-names: Vernizzi, given-names: Filippo}
+    year: 2010
+    doi: "10.1103/PhysRevD.81.083002"
+    url: "https://arxiv.org/abs/0911.2244"
+  - type: article
+    title: "Multipole Formulae for Gravitational Lensing Shear and Flexion"
+    authors:
+      - {family-names: Bernstein, given-names: Gary M.}
+      - {family-names: Nakajima, given-names: Reiko}
+    year: 2009
+    doi: "10.1088/0004-637X/693/2/1508"
+    url: "https://arxiv.org/abs/0807.1931"
+  - type: article
+    title: "Massive neutrinos and neutrino oscillations"
+    authors:
+      - {family-names: Bilenky, given-names: S. M.}
+      - {family-names: Petcov, given-names: S. T.}
+    year: 1987
+    doi: "10.1103/RevModPhys.59.671"
+  - type: article
+    title: "lenstronomy: Multi-purpose gravitational lens modelling software package"
+    authors:
+      - {family-names: Birrer, given-names: Simon}
+      - {family-names: Amara, given-names: Adam}
+    year: 2018
+    doi: "10.1016/j.dark.2018.11.002"
+    url: "https://arxiv.org/abs/1803.09746"
+  - type: article
+    title: "K-corrections and filter transformations in the ultraviolet, optical, and near infrared"
+    authors:
+      - {family-names: Blanton, given-names: Michael R.}
+      - {family-names: Roweis, given-names: Sam}
+    year: 2007
+    doi: "10.1086/510127"
+  - type: article
+    title: "H0LiCOW – V. New COSMOGRAIL time delays of HE 0435−1223: H₀ to 3.8 per cent precision from strong lensing in a flat ΛCDM model"
+    authors:
+      - {family-names: Bonvin, given-names: V.}
+      - {family-names: Courbin, given-names: F.}
+      - {family-names: Suyu, given-names: S. H.}
+      - {family-names: Marshall, given-names: P. J.}
+      - {family-names: Rusu, given-names: C. E.}
+      - {family-names: Sluse, given-names: D.}
+      - {family-names: Tewes, given-names: M.}
+      - {family-names: Wong, given-names: K. C.}
+      - {family-names: Collett, given-names: T.}
+      - {family-names: Fassnacht, given-names: C. D.}
+      - {family-names: Treu, given-names: T.}
+      - {family-names: Auger, given-names: M. W.}
+      - {family-names: Hilbert, given-names: S.}
+      - {family-names: Koopmans, given-names: L. V. E.}
+      - {family-names: Meylan, given-names: G.}
+      - {family-names: Rumbaugh, given-names: N.}
+      - {family-names: Sonnenfeld, given-names: A.}
+      - {family-names: Spiniello, given-names: C.}
+    year: 2017
+    doi: "10.1093/mnras/stw3006"
+  - type: unpublished
+    title: "3-Sasakian Manifolds"
+    authors:
+      - {family-names: Boyer, given-names: Charles P.}
+      - {family-names: Galicki, given-names: Krzysztof}
+    year: 1998
+    url: "https://arxiv.org/abs/hep-th/9810250"
+  - type: article
+    title: "The nonlinear dynamical stability of infrared modifications of gravity"
+    authors:
+      - {family-names: Brito, given-names: Richard}
+      - {family-names: Terrana, given-names: Alexandra}
+      - {family-names: Johnson, given-names: Matthew}
+      - {family-names: Cardoso, given-names: Vitor}
+    year: 2014
+    doi: "10.1103/PhysRevD.90.124035"
+    url: "https://arxiv.org/abs/1409.0886"
+  - type: article
+    title: "Quasilocal Energy and Conserved Charges Derived from the Gravitational Action"
+    authors:
+      - {family-names: Brown, given-names: J. David}
+      - {family-names: York, given-names: James W.}
+    year: 1993
+    doi: "10.1103/PhysRevD.47.1407"
+    url: "https://arxiv.org/abs/gr-qc/9209012"
+  - type: unpublished
+    title: "On boundary value problems for Dirac type operators. I. Regularity and self-adjointness"
+    authors:
+      - {family-names: Brüning, given-names: Jochen}
+      - {family-names: Lesch, given-names: Matthias}
+    year: 1999
+    url: "https://arxiv.org/abs/math/9905181"
+  - type: article
+    title: "An Introduction to Effective Field Theory"
+    authors:
+      - {family-names: Burgess, given-names: C. P.}
+    year: 2007
+    doi: "10.1146/annurev.nucl.56.080805.140508"
+    url: "https://arxiv.org/abs/hep-th/0701053"
+  - type: unpublished
+    title: "Boundary Value Problems for Elliptic Differential Operators of First Order"
+    authors:
+      - {family-names: Bär, given-names: Christian}
+      - {family-names: Ballmann, given-names: Werner}
+    year: 2011
+    url: "https://arxiv.org/abs/1101.1196"
+  - type: article
+    title: "Green-hyperbolic operators on globally hyperbolic spacetimes"
+    authors:
+      - {family-names: Bär, given-names: Christian}
+    year: 2015
+    url: "https://arxiv.org/abs/1310.0738"
+  - type: unpublished
+    title: "Boundary value problems for general first-order elliptic differential operators"
+    authors:
+      - {family-names: Bär, given-names: Christian}
+      - {family-names: Bandara, given-names: Lashi}
+    year: 2019
+    url: "https://arxiv.org/abs/1906.08581"
+  - type: article
+    title: "Unitary Symmetry and Leptonic Decays"
+    authors:
+      - {family-names: Cabibbo, given-names: N.}
+    year: 1963
+    doi: "10.1103/PhysRevLett.10.531"
+  - type: article
+    title: "Weak lensing analysis in three dimensions"
+    authors:
+      - {family-names: Castro, given-names: P. G.}
+      - {family-names: Heavens, given-names: A. F.}
+      - {family-names: Kitching, given-names: T. D.}
+    year: 2005
+    doi: "10.1103/PhysRevD.72.023516"
+    url: "https://arxiv.org/abs/astro-ph/0503479"
+  - type: unpublished
+    title: "Semiclassical analysis on principal bundles"
+    authors:
+      - {family-names: "Cekić", given-names: "Mihajlo"}
+      - {family-names: Lefeuvre, given-names: Thibault}
+    year: 2024
+    url: "https://arxiv.org/abs/2405.14846"
+  - type: article
+    title: "Gravity and the standard model with neutrino mixing"
+    authors:
+      - {family-names: Chamseddine, given-names: A. H.}
+      - {family-names: Connes, given-names: A.}
+      - {family-names: Marcolli, given-names: M.}
+    year: 2007
+    url: "https://arxiv.org/abs/hep-th/0610241"
+  - type: article
+    title: "RunDec: A Mathematica package for running and decoupling of the strong coupling and quark masses"
+    authors:
+      - {family-names: Chetyrkin, given-names: K. G.}
+      - {family-names: Kuhn, given-names: J. H.}
+      - {family-names: Steinhauser, given-names: M.}
+    year: 2000
+    doi: "10.1016/S0010-4655(00)00155-7"
+    url: "https://arxiv.org/abs/hep-ph/0004189"
+  - type: article
+    title: "Retarded Green's function of a Vainshtein system and Galileon waves"
+    authors:
+      - {family-names: Chu, given-names: Yi-Zen}
+      - {family-names: Trodden, given-names: Mark}
+    year: 2013
+    doi: "10.1103/PhysRevD.87.024011"
+    url: "https://arxiv.org/abs/1210.6651"
+  - type: book
+    title: "Noncommutative Geometry"
+    authors:
+      - {family-names: Connes, given-names: A.}
+    year: 1994
+    isbn: "0-12-185860-X"
+  - type: article
+    title: "Second Order Corrections to Weak Lensing by Large-Scale Structure"
+    authors:
+      - {family-names: Cooray, given-names: Asantha}
+      - {family-names: Hu, given-names: Wayne}
+    year: 2002
+    doi: "10.1086/340892"
+    url: "https://arxiv.org/abs/astro-ph/0202411"
+  - type: article
+    title: "COSMOGRAIL: the COSmological MOnitoring of GRAvItational Lenses. IX. Time delays, lens dynamics and baryonic fraction in HE 0435-1223"
+    authors:
+      - {family-names: Courbin, given-names: F.}
+      - {family-names: Chantry, given-names: V.}
+      - {family-names: Revaz, given-names: Y.}
+      - {family-names: Sluse, given-names: D.}
+      - {family-names: Faure, given-names: C.}
+      - {family-names: Tewes, given-names: M.}
+      - {family-names: Eulaers, given-names: E.}
+      - {family-names: Koleva, given-names: M.}
+      - {family-names: Asfandiyarov, given-names: I.}
+      - {family-names: Dye, given-names: S.}
+      - {family-names: Magain, given-names: P.}
+      - {family-names: van Winckel, given-names: H.}
+      - {family-names: Coles, given-names: J.}
+      - {family-names: Saha, given-names: P.}
+      - {family-names: Ibrahimov, given-names: M.}
+      - {family-names: Meylan, given-names: G.}
+    year: 2011
+    doi: "10.1051/0004-6361/201015709"
+  - type: article
+    title: "Probing motion of fast radio burst sources by timing strongly lensed repeaters"
+    authors:
+      - {family-names: Dai, given-names: Liang}
+      - {family-names: Lu, given-names: Wenbin}
+    year: 2017
+    doi: "10.3847/1538-4357/aa8873"
+    url: "https://arxiv.org/abs/1706.06103"
+  - type: article
+    title: "On the stability conditions for theories of modified gravity in presence of matter fields"
+    authors:
+      - {family-names: De Felice, given-names: Antonio}
+      - {family-names: Frusciante, given-names: Noemi}
+      - {family-names: Papadomanolakis, given-names: Georgios}
+    year: 2017
+    doi: "10.1088/1475-7516/2017/03/027"
+    url: "https://arxiv.org/abs/1609.03599"
+  - type: article
+    title: "Imperfect Dark Energy from Kinetic Gravity Braiding"
+    authors:
+      - {family-names: Deffayet, given-names: Cedric}
+      - {family-names: Pujolas, given-names: Oriol}
+      - {family-names: Sawicki, given-names: Ignacy}
+      - {family-names: Vikman, given-names: Alexander}
+    year: 2010
+    doi: "10.1088/1475-7516/2010/10/026"
+    url: "https://arxiv.org/abs/1008.0048"
+  - type: unpublished
+    title: "Equiconvergence of spectral decompositions of 1D Dirac operators with regular boundary conditions"
+    authors:
+      - {family-names: Djakov, given-names: Plamen}
+      - {family-names: Mityagin, given-names: Boris}
+    year: 2011
+    url: "https://arxiv.org/abs/1108.0344"
+  - type: unpublished
+    title: "The Feshbach-Schur map and perturbation theory"
+    authors:
+      - {family-names: Dusson, given-names: Geneviève}
+      - {family-names: Sigal, given-names: Israel}
+      - {family-names: Stamm, given-names: Benjamin}
+    year: 2021
+    url: "https://arxiv.org/abs/2105.02058"
+  - type: conference-paper
+    title: "The manifold of Riemannian metrics"
+    authors:
+      - {family-names: Ebin, given-names: David G.}
+    year: 1970
+    doi: "10.1090/pspum/015/0267604"
+  - type: article
+    title: "The Distribution of Stars in Globular Clusters"
+    authors:
+      - {family-names: Eddington, given-names: A. S.}
+    year: 1916
+    doi: "10.1093/mnras/76.7.572"
+  - type: article
+    title: "Eigenvalue estimates for the magnetic Hodge Laplacian on differential forms"
+    authors:
+      - {family-names: Egidi, given-names: Michela}
+      - {family-names: Gittins, given-names: Katie}
+      - {family-names: Habib, given-names: Georges}
+      - {family-names: Peyerimhoff, given-names: Norbert}
+    year: 2023
+    doi: "10.4171/JST/480"
+  - type: article
+    title: "Abundance of LIGO/Virgo Black Holes from Microlensing Observations of Quasars with Reverberation Mapping Size Estimates"
+    authors:
+      - {family-names: Esteban-Gutiérrez, given-names: A.}
+      - {family-names: Agües-Paszkowsky, given-names: N.}
+      - {family-names: Mediavilla, given-names: E.}
+      - {family-names: Jiménez-Vicente, given-names: J.}
+      - {family-names: Muñoz, given-names: J. A.}
+      - {family-names: Heydenreich, given-names: S.}
+    year: 2022
+    doi: "10.3847/1538-4357/ac57c5"
+  - type: unpublished
+    title: "Microcaustics: Fast GPU-Accelerated Dynamical Microlensing of Time-Dependent Extended Sources"
+    authors:
+      - {family-names: Fagin, given-names: Joshua}
+      - {family-names: Stone, given-names: Connor}
+      - {family-names: Chan, given-names: James Hung-Hsu}
+      - {family-names: Miskiewicz, given-names: Sophia}
+      - {family-names: Best, given-names: Henry}
+      - {family-names: Sharma, given-names: Paras}
+      - {family-names: "O'Dowd", given-names: "Matthew"}
+      - {family-names: Perreault-Levasseur, given-names: Laurence}
+      - {family-names: Hezaveh, given-names: Yashar}
+      - {family-names: Birrer, given-names: Simon}
+    year: 2026
+    doi: "10.48550/arXiv.2610.19703"
+  - type: unpublished
+    title: "Neglecting Dynamical Microlensing Can Bias Accretion Disk Size Measurements at the Population Level"
+    authors:
+      - {family-names: Fagin, given-names: Joshua}
+      - {family-names: Chan, given-names: James Hung-Hsu}
+      - {family-names: Stone, given-names: Connor}
+      - {family-names: Best, given-names: Henry}
+      - {family-names: Sharma, given-names: Paras}
+      - {family-names: Miskiewicz, given-names: Sophia}
+      - {family-names: "O’Dowd", given-names: "Matthew"}
+      - {family-names: Perreault-Levasseur, given-names: Laurence}
+      - {family-names: Hezaveh, given-names: Yashar}
+      - {family-names: Birrer, given-names: Simon}
+    year: 2026
+    doi: "10.48550/arXiv.2610.37475"
+  - type: article
+    title: "The gauge invariant cosmological Jacobi map from weak lensing at leading order"
+    authors:
+      - {family-names: Fanizza, given-names: Giuseppe}
+      - {family-names: Di Dio, given-names: Enea}
+      - {family-names: Durrer, given-names: Ruth}
+      - {family-names: Marozzi, given-names: Giovanni}
+    year: 2022
+    doi: "10.1088/1475-7516/2022/08/052"
+    url: "https://arxiv.org/abs/2201.11552"
+  - type: article
+    title: "Quantum superposition of molecules beyond 25 kDa"
+    authors:
+      - {family-names: Fein, given-names: Yaakov Y.}
+      - {family-names: Geyer, given-names: Philipp}
+      - {family-names: Zwick, given-names: Patrick}
+      - {family-names: Kialka, given-names: Filip}
+      - {family-names: Pedalino, given-names: Sebastian}
+      - {family-names: Mayor, given-names: Marcel}
+      - {family-names: Gerlich, given-names: Stefan}
+      - {family-names: Arndt, given-names: Markus}
+    year: 2019
+    doi: "10.1038/s41567-019-0663-9"
+  - type: unpublished
+    title: "Dynamical locality and covariance: What makes a physical theory the same in all spacetimes?"
+    authors:
+      - {family-names: Fewster, given-names: Christopher J.}
+      - {family-names: Verch, given-names: Rainer}
+    year: 2011
+    url: "https://arxiv.org/abs/1106.4785"
+  - type: article
+    title: "Connection between Spin, Statistics, and Kinks"
+    authors:
+      - {family-names: Finkelstein, given-names: David}
+      - {family-names: Rubinstein, given-names: Julio}
+    year: 1968
+    doi: "10.1063/1.1664510"
+  - type: article
+    title: "Gravitational lenses in arbitrary space-times"
+    authors:
+      - {family-names: Fleury, given-names: Pierre}
+      - {family-names: Larena, given-names: Julien}
+      - {family-names: Uzan, given-names: Jean-Philippe}
+    year: 2021
+    doi: "10.1088/1361-6382/abea2d"
+    url: "https://arxiv.org/abs/2011.04440"
+  - type: article
+    title: "Hierarchy of quark masses, Cabibbo angles and CP violation"
+    authors:
+      - {family-names: Froggatt, given-names: C. D.}
+      - {family-names: Nielsen, given-names: H. B.}
+    year: 1979
+    doi: "10.1016/0550-3213(79)90316-X"
+  - type: unpublished
+    title: "Atiyah-Patodi-Singer index from the domain-wall fermion Dirac operator"
+    authors:
+      - {family-names: Fukaya, given-names: Hidenori}
+      - {family-names: Onogi, given-names: Tetsuya}
+      - {family-names: Yamaguchi, given-names: Satoshi}
+    year: 2017
+    url: "https://arxiv.org/abs/1710.03379"
+  - type: unpublished
+    title: "The Atiyah-Patodi-Singer index and domain-wall fermion Dirac operators"
+    authors:
+      - {family-names: Fukaya, given-names: Hidenori}
+      - {family-names: Furuta, given-names: Mikio}
+      - {family-names: Matsuo, given-names: Shinichiroh}
+      - {family-names: Onogi, given-names: Tetsuya}
+      - {family-names: Yamaguchi, given-names: Satoshi}
+      - {family-names: Yamashita, given-names: Mayuko}
+    year: 2019
+    url: "https://arxiv.org/abs/1910.01987"
+  - type: article
+    title: "Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry"
+    authors:
+      - {name: "Gaia Collaboration"}
+    year: 2024
+    doi: "10.1051/0004-6361/202449763"
+  - type: article
+    title: "A supra-massive population of stellar-mass black holes in the globular cluster Palomar 5"
+    authors:
+      - {family-names: Gieles, given-names: Mark}
+      - {family-names: Erkal, given-names: Denis}
+      - {family-names: Antonini, given-names: Fabio}
+      - {family-names: Balbinot, given-names: Eduardo}
+      - {family-names: Peñarrubia, given-names: Jorge}
+    year: 2021
+    doi: "10.1038/s41550-021-01392-2"
+  - type: article
+    title: "JWST lensed quasar dark matter survey. IV. Stringent warm dark matter constraints from the joint reconstruction of extended lensed arcs and quasar flux ratios"
+    authors:
+      - {family-names: Gilman, given-names: D.}
+      - {family-names: Nierenberg, given-names: A. M.}
+      - {family-names: Treu, given-names: T.}
+      - {family-names: Gannon, given-names: C.}
+      - {family-names: Du, given-names: X.}
+      - {family-names: Paugnat, given-names: H.}
+      - {family-names: Birrer, given-names: S.}
+      - {family-names: Benson, given-names: A. J.}
+      - {family-names: Mozumdar, given-names: P.}
+      - {family-names: Wong, given-names: K. C.}
+      - {family-names: Williams, given-names: D.}
+      - {family-names: Keeley, given-names: R. E.}
+      - {family-names: Abazajian, given-names: K. N.}
+      - {family-names: Anguita, given-names: T.}
+      - {family-names: Bennert, given-names: V. N.}
+      - {family-names: Djorgovski, given-names: S. G.}
+      - {family-names: Hoenig, given-names: S. F.}
+      - {family-names: Kusenko, given-names: A.}
+      - {family-names: Malkan, given-names: M.}
+      - {family-names: Morishita, given-names: T.}
+      - {family-names: Motta, given-names: V.}
+      - {family-names: Moustakas, given-names: L. A.}
+      - {family-names: Sheu, given-names: W.}
+      - {family-names: Sluse, given-names: D.}
+      - {family-names: Stern, given-names: D.}
+      - {family-names: Stiavelli, given-names: M.}
+    year: 2026
+    doi: "10.1103/k2m5-kf6p"
+  - type: article
+    title: "Partial-symmetries of weak interactions"
+    authors:
+      - {family-names: Glashow, given-names: S. L.}
+    year: 1961
+    doi: "10.1016/0029-5582(61)90469-2"
+  - type: article
+    title: "A method for the microlensed flux variance of QSOs"
+    authors:
+      - {family-names: Goodman, given-names: Jeremy}
+      - {family-names: Sun, given-names: Ai-Lei}
+    year: 2014
+    doi: "10.1093/mnras/stu618"
+  - type: article
+    title: "Microlens Masses From Astrometry and Parallax in Space-Based Surveys: From Planets to Black Holes"
+    authors:
+      - {family-names: Gould, given-names: Andrew}
+      - {family-names: Yee, given-names: Jennifer C.}
+    year: 2014
+    doi: "10.1088/0004-637X/784/1/64"
+    url: "https://arxiv.org/abs/1401.2463"
+  - type: article
+    title: "Lensing by Kerr Black Holes"
+    authors:
+      - {family-names: Gralla, given-names: Samuel E.}
+      - {family-names: Lupsasca, given-names: Alexandru}
+    year: 2020
+    doi: "10.1103/PhysRevD.101.044031"
+    url: "https://arxiv.org/abs/1910.12873"
+  - type: unpublished
+    title: "Hadamard states for quantized Dirac fields on Lorentzian manifolds of bounded geometry"
+    authors:
+      - {family-names: Gérard, given-names: Christian}
+      - {family-names: Stoskopf, given-names: Theo}
+    year: 2021
+    url: "https://arxiv.org/abs/2108.11630"
+  - type: article
+    title: "On the detection of caustic crossing events associated with dark matter in the form of primordial black holes"
+    authors:
+      - {family-names: Hawkins, given-names: M. R. S.}
+    year: 2025
+    doi: "10.1093/mnras/staf736"
+  - type: article
+    title: "An analytical model for spherical galaxies and bulges"
+    authors:
+      - {family-names: Hernquist, given-names: Lars}
+    year: 1990
+    doi: "10.1086/168845"
+  - type: article
+    title: "Reconstruction of lensing from the cosmic microwave background polarization"
+    authors:
+      - {family-names: Hirata, given-names: Christopher M.}
+      - {family-names: "Seljak", given-names: "Uroš"}
+    year: 2003
+    doi: "10.1103/PhysRevD.68.083002"
+    url: "https://arxiv.org/abs/astro-ph/0306354"
+  - type: unpublished
+    title: "Adiabatic Hadamard States for Dirac Quantum Fields on Curved Space"
+    authors:
+      - {family-names: Hollands, given-names: S.}
+    year: 1999
+    url: "https://arxiv.org/abs/gr-qc/9901069"
+  - type: article
+    title: "Commutator of the quark mass matrices in the standard electroweak model and a measure of maximal CP nonconservation"
+    authors:
+      - {family-names: Jarlskog, given-names: C.}
+    year: 1985
+    doi: "10.1103/PhysRevLett.55.1039"
+  - type: article
+    title: "Fast Multipole Method for Gravitational Lensing: Application to High-magnification Quasar Microlensing"
+    authors:
+      - {family-names: Jiménez-Vicente, given-names: J.}
+      - {family-names: Mediavilla, given-names: E.}
+    year: 2022
+    doi: "10.3847/1538-4357/ac9e59"
+  - type: article
+    title: "Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic"
+    authors:
+      - {family-names: Johansson, given-names: Fredrik}
+    year: 2017
+    doi: "10.1109/TC.2017.2690633"
+    url: "https://arxiv.org/abs/1611.02831"
+  - type: article
+    title: "JWST lensed quasar dark matter survey. III. Dark matter sensitive flux ratios and warm dark matter constraint from the full sample"
+    authors:
+      - {family-names: Keeley, given-names: R. E.}
+      - {family-names: Nierenberg, given-names: A. M.}
+      - {family-names: Gilman, given-names: D.}
+      - {family-names: Treu, given-names: T.}
+      - {family-names: Du, given-names: X.}
+      - {family-names: Gannon, given-names: C.}
+      - {family-names: Mozumdar, given-names: P.}
+      - {family-names: Wong, given-names: K. C.}
+      - {family-names: Paugnat, given-names: H.}
+      - {family-names: Birrer, given-names: S.}
+      - {family-names: Malkan, given-names: M.}
+      - {family-names: Benson, given-names: A. J.}
+      - {family-names: Abazajian, given-names: K. N.}
+      - {family-names: Anguita, given-names: T.}
+      - {family-names: Bennert, given-names: V. N.}
+      - {family-names: Djorgovski, given-names: S. G.}
+      - {family-names: Hoenig, given-names: S. F.}
+      - {family-names: Kusenko, given-names: A.}
+      - {family-names: Larsson, given-names: H. R.}
+      - {family-names: Morishita, given-names: T.}
+      - {family-names: Motta, given-names: V.}
+      - {family-names: Moustakas, given-names: L. A.}
+      - {family-names: Sheu, given-names: W.}
+      - {family-names: Sluse, given-names: D.}
+      - {family-names: Stern, given-names: D.}
+      - {family-names: Stiavelli, given-names: M.}
+      - {family-names: Williams, given-names: D.}
+    year: 2026
+    doi: "10.1103/53tj-sjlg"
+  - type: unpublished
+    title: "Computational Methods for Gravitational Lensing"
+    authors:
+      - {family-names: Keeton, given-names: Charles R.}
+    year: 2001
+    url: "https://arxiv.org/abs/astro-ph/0102340"
+  - type: article
+    title: "Vainshtein screening in a cosmological background in the most general second-order scalar-tensor theory"
+    authors:
+      - {family-names: Kimura, given-names: Rampei}
+      - {family-names: Kobayashi, given-names: Tsutomu}
+      - {family-names: Yamamoto, given-names: Kazuhiro}
+    year: 2012
+    doi: "10.1103/PhysRevD.85.024023"
+    url: "https://arxiv.org/abs/1111.6749"
+  - type: article
+    title: "Neutrino mass and mixing with discrete symmetry"
+    authors:
+      - {family-names: King, given-names: S. F.}
+      - {family-names: Luhn, given-names: C.}
+    year: 2013
+    url: "https://arxiv.org/abs/1301.1340"
+  - type: article
+    title: "CP-Violation in the Renormalizable Theory of Weak Interaction"
+    authors:
+      - {family-names: Kobayashi, given-names: M.}
+      - {family-names: Maskawa, given-names: T.}
+    year: 1973
+    doi: "10.1143/PTP.49.652"
+  - type: article
+    title: "Generalized G-inflation: Inflation with the most general second-order field equations"
+    authors:
+      - {family-names: Kobayashi, given-names: Tsutomu}
+      - {family-names: Yamaguchi, given-names: Masahide}
+      - {family-names: "Yokoyama", given-names: "Jun'ichi"}
+    year: 2011
+    doi: "10.1143/PTP.126.511"
+    url: "https://arxiv.org/abs/1105.5723"
+  - type: unpublished
+    title: "Unscreened multipole moments of the fifth force in the EFT of dark energy"
+    authors:
+      - {family-names: Kobayashi, given-names: Tsutomu}
+      - {family-names: Takadera, given-names: Toshiki}
+    year: 2026
+    url: "https://arxiv.org/abs/2607.09098"
+  - type: article
+    title: "Quantitative Interpretation of Quasar Microlensing Light Curves"
+    authors:
+      - {family-names: Kochanek, given-names: Christopher S.}
+    year: 2004
+    doi: "10.1086/382180"
+  - type: unpublished
+    title: "Homotopy of Rational Maps and the Quantization of Skyrmions"
+    authors:
+      - {family-names: Krusch, given-names: Steffen}
+    year: 2002
+    url: "https://arxiv.org/abs/hep-th/0210310"
+  - type: article
+    title: "Extension technique for complete Bernstein functions of the Laplace operator"
+    authors:
+      - {family-names: "Kwaśnicki", given-names: "M."}
+      - {family-names: Mucha, given-names: J.}
+    year: 2017
+    url: "https://arxiv.org/abs/1707.02475"
+  - type: article
+    title: "The smallest Laplace eigenvalue of homogeneous 3-spheres"
+    authors:
+      - {family-names: Lauret, given-names: Emilio A.}
+    year: 2019
+    doi: "10.1112/blms.12213"
+    url: "https://arxiv.org/abs/1801.04259"
+  - type: unpublished
+    title: "Neural network reconstruction of density and velocity fields from the 2MASS Redshift Survey"
+    authors:
+      - {family-names: Lilow, given-names: Robert}
+      - {family-names: Ganeshaiah Veena, given-names: Punyakoti}
+      - {family-names: Nusser, given-names: Adi}
+    year: 2024
+    url: "https://arxiv.org/abs/2404.02278"
+  - type: article
+    title: "Scalar, vector and tensor harmonics on the three-sphere"
+    authors:
+      - {family-names: Lindblom, given-names: Lee}
+      - {family-names: Taylor, given-names: Nicholas W.}
+      - {family-names: Zhang, given-names: Fan}
+    year: 2017
+    doi: "10.1007/s10714-017-2303-y"
+    url: "https://arxiv.org/abs/1709.08020"
+  - type: unpublished
+    title: "The BAGLE Python Package for Bayesian Analysis of Gravitational Lensing Events"
+    authors:
+      - {family-names: Lu, given-names: J. R.}
+      - {family-names: Medford, given-names: Michael}
+      - {family-names: Lam, given-names: Casey Y.}
+      - {family-names: Bhadra, given-names: T. Dex}
+      - {family-names: Huston, given-names: Macy J.}
+      - {family-names: Abrams, given-names: Natasha S.}
+      - {family-names: Broadberry, given-names: Edward}
+      - {family-names: Chen, given-names: Jeff}
+      - {family-names: Terry, given-names: Sean K.}
+      - {family-names: Arredondo, given-names: Nijaid}
+      - {family-names: Scharf, given-names: Andrew}
+    year: 2025
+    url: "https://arxiv.org/abs/2512.03364v1"
+  - type: article
+    title: "Perturbative and numerical study of nonlinear relativistic effects in weak lensing"
+    authors:
+      - {family-names: Magi, given-names: Matteo}
+      - {family-names: Lepori, given-names: Francesca}
+      - {family-names: Adamek, given-names: Julian}
+    year: 2026
+    doi: "10.1088/1475-7516/2026/08/024"
+    url: "https://arxiv.org/abs/2603.24179"
+  - type: article
+    title: "Remarks on the Unified Model of Elementary Particles"
+    authors:
+      - {family-names: Maki, given-names: Z.}
+      - {family-names: Nakagawa, given-names: M.}
+      - {family-names: Sakata, given-names: S.}
+    year: 1962
+    doi: "10.1143/PTP.28.870"
+  - type: article
+    title: "Introduction to Effective Field Theories"
+    authors:
+      - {family-names: Manohar, given-names: A. V.}
+    year: 2020
+    doi: "10.1093/oso/9780198855743.003.0002"
+    url: "https://arxiv.org/abs/1804.05863"
+  - type: article
+    title: "Stellar population modelling of neutron stars and black holes: spatially resolved graveyards in MaNGA/SDSS-IV galaxies"
+    authors:
+      - {family-names: Maraston, given-names: Claudia}
+      - {family-names: Limongi, given-names: Marco}
+      - {family-names: Neumann, given-names: Justus}
+      - {family-names: Roberti, given-names: Lorenzo}
+      - {family-names: Chieffi, given-names: Alessandro}
+      - {family-names: Thomas, given-names: Daniel}
+      - {family-names: Lian, given-names: Jianhui}
+    year: 2025
+    doi: "10.1093/mnras/staf801"
+  - type: unpublished
+    title: "Exploring Triality Explicitly: Convenient bases for SO(8), Spin(1, 7), and G₂"
+    authors:
+      - {family-names: McRae, given-names: Craig}
+    year: 2025
+    url: "https://arxiv.org/abs/2502.14016"
+  - type: article
+    title: "COSMOGRAIL XIX: Time delays in 18 strongly lensed quasars from 15 years of optical monitoring"
+    authors:
+      - {family-names: Millon, given-names: M.}
+      - {family-names: Courbin, given-names: F.}
+      - {family-names: Bonvin, given-names: V.}
+      - {family-names: Paic, given-names: E.}
+      - {family-names: Meylan, given-names: G.}
+      - {family-names: Tewes, given-names: M.}
+      - {family-names: Sluse, given-names: D.}
+      - {family-names: Magain, given-names: P.}
+      - {family-names: Chan, given-names: J. H. H.}
+      - {family-names: Galan, given-names: A.}
+      - {family-names: Joseph, given-names: R.}
+      - {family-names: Lemon, given-names: C.}
+      - {family-names: Tihhonova, given-names: O.}
+      - {family-names: Anderson, given-names: R. I.}
+      - {family-names: Marmier, given-names: M.}
+      - {family-names: Chazelas, given-names: B.}
+      - {family-names: Lendl, given-names: M.}
+      - {family-names: Triaud, given-names: A. H. M. J.}
+      - {family-names: Wyttenbach, given-names: A.}
+    year: 2020
+    doi: "10.1051/0004-6361/202037740"
+  - type: unpublished
+    title: "Systematic errors as a source of mass discrepancy in black hole microlensing event OGLE-2011-BLG-0462"
+    authors:
+      - {family-names: Mróz, given-names: Przemek}
+      - {family-names: Udalski, given-names: Andrzej}
+      - {family-names: Gould, given-names: Andrew}
+    year: 2022
+    url: "https://arxiv.org/abs/2207.10729"
+  - type: article
+    title: "Lensing of Fast Radio Bursts as a Probe of Compact Dark Matter"
+    authors:
+      - {family-names: Muñoz, given-names: Julian B.}
+      - {family-names: Kovetz, given-names: Ely D.}
+      - {family-names: Dai, given-names: Liang}
+      - {family-names: Kamionkowski, given-names: Marc}
+    year: 2016
+    doi: "10.1103/PhysRevLett.117.091301"
+    url: "https://arxiv.org/abs/1605.00008"
+  - type: article
+    title: "A Universal Density Profile from Hierarchical Clustering"
+    authors:
+      - {family-names: Navarro, given-names: Julio F.}
+      - {family-names: Frenk, given-names: Carlos S.}
+      - {family-names: White, given-names: Simon D. M.}
+    year: 1997
+    doi: "10.1086/304888"
+  - type: article
+    title: "Probing dark matter substructure in the gravitational lens HE 0435−1223 with the WFC3 grism"
+    authors:
+      - {family-names: Nierenberg, given-names: A. M.}
+      - {family-names: Treu, given-names: T.}
+      - {family-names: Brammer, given-names: G.}
+      - {family-names: Peter, given-names: A. H. G.}
+      - {family-names: Fassnacht, given-names: C. D.}
+      - {family-names: Keeton, given-names: C. R.}
+      - {family-names: Kochanek, given-names: C. S.}
+      - {family-names: Schmidt, given-names: K. B.}
+      - {family-names: Sluse, given-names: D.}
+      - {family-names: Wright, given-names: S. A.}
+    year: 2017
+    doi: "10.1093/mnras/stx1400"
+  - type: article
+    title: "PyAutoLens: Open-Source Strong Gravitational Lensing"
+    authors:
+      - {family-names: Nightingale, given-names: James W.}
+      - {family-names: Hayes, given-names: Richard G.}
+      - {family-names: Kelly, given-names: Ashley}
+      - {family-names: Amvrosiadis, given-names: Aristeidis}
+      - {family-names: Etherington, given-names: Amy}
+      - {family-names: He, given-names: Qiuhan}
+      - {family-names: Li, given-names: Nan}
+      - {family-names: Cao, given-names: XiaoYue}
+      - {family-names: Frawley, given-names: Jonathan}
+      - {family-names: Cole, given-names: Shaun}
+      - {family-names: Enia, given-names: Andrea}
+      - {family-names: Frenk, given-names: Carlos S.}
+      - {family-names: Harvey, given-names: David R.}
+      - {family-names: Li, given-names: Ran}
+      - {family-names: Massey, given-names: Richard J.}
+      - {family-names: Negrello, given-names: Mattia}
+      - {family-names: Robertson, given-names: Andrew}
+    year: 2021
+    doi: "10.21105/joss.02825"
+    url: "https://arxiv.org/abs/2106.01384"
+  - type: article
+    title: "Abell 1201: Detection of an Ultramassive Black Hole in a Strong Gravitational Lens"
+    authors:
+      - {family-names: Nightingale, given-names: James W.}
+      - {family-names: Smith, given-names: Russell J.}
+      - {family-names: He, given-names: Qiuhan}
+      - {family-names: "O'Riordan", given-names: "Conor M."}
+      - {family-names: Kegerreis, given-names: Jacob A.}
+      - {family-names: Amvrosiadis, given-names: Aristeidis}
+      - {family-names: Edge, given-names: Alastair C.}
+      - {family-names: Etherington, given-names: Amy}
+      - {family-names: Hayes, given-names: Richard G.}
+      - {family-names: Kelly, given-names: Ash}
+      - {family-names: Lucey, given-names: John R.}
+      - {family-names: Massey, given-names: Richard J.}
+    year: 2023
+    doi: "10.1093/mnras/stad587"
+    url: "https://arxiv.org/abs/2303.15514"
+  - type: article
+    title: "Kaluza-Klein gravity"
+    authors:
+      - {family-names: Overduin, given-names: J. M.}
+      - {family-names: Wesson, given-names: P. S.}
+    year: 1997
+    doi: "10.1016/S0370-1573(96)00046-4"
+    url: "https://arxiv.org/abs/gr-qc/9805018"
+  - type: article
+    title: "Time-dependent black hole lensing from ringdown quasinormal mode"
+    authors:
+      - {family-names: Pantig, given-names: Reggie C.}
+    year: 2026
+    doi: "10.1088/1475-7516/2026/07/013"
+    url: "https://arxiv.org/abs/2510.19849"
+  - type: article
+    title: "Review of Particle Physics"
+    authors:
+      - {name: "Particle Data Group"}
+    year: 2024
+    doi: "10.1103/PhysRevD.110.030001"
+  - type: article
+    title: "Rotation in gravitational lenses"
+    authors:
+      - {family-names: Pen, given-names: Ue-Li}
+      - {family-names: Mao, given-names: Shude}
+    year: 2006
+    doi: "10.1111/j.1365-2966.2006.10056.x"
+    url: "https://arxiv.org/abs/astro-ph/0506053"
+  - type: article
+    title: "Planck 2018 results. VI. Cosmological parameters"
+    authors:
+      - {name: "Planck Collaboration"}
+    year: 2020
+    doi: "10.1051/0004-6361/201833910"
+  - type: article
+    title: "The Transverse Peculiar Velocity of the Q2237+0305 Lens Galaxy and the Mean Mass of Its Stars"
+    authors:
+      - {family-names: Poindexter, given-names: Shawn}
+      - {family-names: Kochanek, given-names: Christopher S.}
+    year: 2010
+    doi: "10.1088/0004-637X/712/1/658"
+  - type: unpublished
+    title: "Modeling microlensing events with MulensModel"
+    authors:
+      - {family-names: Poleski, given-names: Radoslaw}
+      - {family-names: Yee, given-names: Jennifer}
+    year: 2018
+    url: "https://arxiv.org/abs/1803.01003"
+  - type: article
+    title: "An Isolated Stellar-Mass Black Hole Detected Through Astrometric Microlensing"
+    authors:
+      - {family-names: Sahu, given-names: Kailash C.}
+      - {family-names: Anderson, given-names: Jay}
+      - {family-names: Casertano, given-names: Stefano}
+      - {family-names: Bond, given-names: H. E.}
+      - {family-names: Udalski, given-names: A.}
+      - {family-names: Dominik, given-names: M.}
+      - {family-names: Calamida, given-names: A.}
+      - {family-names: Bellini, given-names: A.}
+      - {family-names: Brown, given-names: T. M.}
+      - {family-names: Rejkuba, given-names: M.}
+      - {family-names: Bajaj, given-names: V.}
+      - {family-names: Kains, given-names: N.}
+      - {family-names: Ferguson, given-names: H. C.}
+      - {family-names: Fryer, given-names: C. L.}
+      - {family-names: Yock, given-names: P.}
+      - {family-names: Mróz, given-names: P.}
+      - {family-names: "Kozłowski", given-names: "S."}
+      - {family-names: Pietrukowicz, given-names: P.}
+      - {family-names: Poleski, given-names: R.}
+      - {family-names: Skowron, given-names: J.}
+      - {family-names: "Soszyński", given-names: "I."}
+      - {family-names: "Szymański", given-names: "M. K."}
+      - {family-names: Ulaczyk, given-names: K.}
+      - {family-names: "Wyrzykowski", given-names: "Ł."}
+      - {family-names: Barry, given-names: R. K.}
+      - {family-names: Bennett, given-names: D. P.}
+      - {family-names: Bond, given-names: I. A.}
+      - {family-names: Hirao, given-names: Y.}
+      - {family-names: Ishitani Silva, given-names: S.}
+      - {family-names: Kondo, given-names: I.}
+      - {family-names: Koshimoto, given-names: N.}
+      - {family-names: Ranc, given-names: C.}
+      - {family-names: Rattenbury, given-names: N. J.}
+      - {family-names: Sumi, given-names: T.}
+      - {family-names: Suzuki, given-names: D.}
+      - {family-names: Tristram, given-names: P. J.}
+      - {family-names: Vandorou, given-names: A.}
+      - {family-names: Beaulieu, given-names: J.-P.}
+      - {family-names: Marquette, given-names: J.-B.}
+      - {family-names: Cole, given-names: A.}
+      - {family-names: Fouqué, given-names: P.}
+      - {family-names: Hill, given-names: K.}
+      - {family-names: Dieters, given-names: S.}
+      - {family-names: Coutures, given-names: C.}
+      - {family-names: Dominis-Prester, given-names: D.}
+      - {family-names: Bennett, given-names: C.}
+      - {family-names: Bachelet, given-names: E.}
+      - {family-names: Menzies, given-names: J.}
+      - {family-names: Albrow, given-names: M.}
+      - {family-names: Pollard, given-names: K.}
+      - {family-names: Gould, given-names: A.}
+      - {family-names: Yee, given-names: J. C.}
+      - {family-names: Allen, given-names: W.}
+      - {family-names: Andrade de Almeida, given-names: L.}
+      - {family-names: Christie, given-names: G.}
+      - {family-names: Drummond, given-names: J.}
+      - {family-names: Gal-Yam, given-names: A.}
+      - {family-names: Gorbikov, given-names: E.}
+      - {family-names: Jablonski, given-names: F.}
+      - {family-names: Lee, given-names: C.-U.}
+      - {family-names: Maoz, given-names: D.}
+      - {family-names: Manulis, given-names: I.}
+      - {family-names: McCormick, given-names: J.}
+      - {family-names: Natusch, given-names: T.}
+      - {family-names: Pogge, given-names: R. W.}
+      - {family-names: Shvartzvald, given-names: Y.}
+      - {family-names: Jørgensen, given-names: U. G.}
+      - {family-names: Alsubai, given-names: K. A.}
+      - {family-names: Andersen, given-names: M. I.}
+      - {family-names: Bozza, given-names: V.}
+      - {family-names: Calchi Novati, given-names: S.}
+      - {family-names: Burgdorf, given-names: M.}
+      - {family-names: Hinse, given-names: T. C.}
+      - {family-names: Hundertmark, given-names: M.}
+      - {family-names: Husser, given-names: T.-O.}
+      - {family-names: Kerins, given-names: E.}
+      - {family-names: Longa-Peña, given-names: P.}
+      - {family-names: Mancini, given-names: L.}
+      - {family-names: Penny, given-names: M.}
+      - {family-names: Rahvar, given-names: S.}
+      - {family-names: Ricci, given-names: D.}
+      - {family-names: Sajadian, given-names: S.}
+      - {family-names: Skottfelt, given-names: J.}
+      - {family-names: Snodgrass, given-names: C.}
+      - {family-names: Southworth, given-names: J.}
+      - {family-names: Tregloan-Reed, given-names: J.}
+      - {family-names: Wambsganss, given-names: J.}
+      - {family-names: Wertz, given-names: O.}
+      - {family-names: Tsapras, given-names: Y.}
+      - {family-names: Street, given-names: R. A.}
+      - {family-names: Bramich, given-names: D. M.}
+      - {family-names: Horne, given-names: K.}
+      - {family-names: Steele, given-names: I. A.}
+    year: 2022
+    doi: "10.3847/1538-4357/ac739e"
+    url: "https://arxiv.org/abs/2201.13296"
+  - type: article
+    title: "Ten Simple Rules for Reproducible Computational Research"
+    authors:
+      - {family-names: Sandve, given-names: G. K.}
+      - {family-names: Nekrutenko, given-names: A.}
+      - {family-names: Taylor, given-names: J.}
+      - {family-names: Hovig, given-names: E.}
+    year: 2013
+    doi: "10.1371/journal.pcbi.1003285"
+  - type: article
+    title: "The cosmological lens equation and the equivalent single-plane gravitational lens"
+    authors:
+      - {family-names: Schneider, given-names: Peter}
+    year: 1997
+    doi: "10.1093/mnras/292.3.673"
+    url: "https://arxiv.org/abs/astro-ph/9706185"
+  - type: article
+    title: "Source-position transformation: an approximate invariance in strong gravitational lensing"
+    authors:
+      - {family-names: Schneider, given-names: Peter}
+      - {family-names: Sluse, given-names: Dominique}
+    year: 2014
+    doi: "10.1051/0004-6361/201322106"
+    url: "https://arxiv.org/abs/1306.4675"
+  - type: article
+    title: "Generalized multi-plane gravitational lensing: time delays, recursive lens equation, and the mass-sheet transformation"
+    authors:
+      - {family-names: Schneider, given-names: Peter}
+    year: 2019
+    doi: "10.1051/0004-6361/201424881"
+    url: "https://arxiv.org/abs/1409.0015"
+  - type: article
+    title: "The Black Hole Mass Function Across Cosmic Times. I. Stellar Black Holes and Light Seed Distribution"
+    authors:
+      - {family-names: Sicilia, given-names: Alex}
+      - {family-names: Lapi, given-names: Andrea}
+      - {family-names: Boco, given-names: Lumen}
+      - {family-names: Spera, given-names: Mario}
+      - {family-names: Di Carlo, given-names: Ugo N.}
+      - {family-names: Mapelli, given-names: Michela}
+      - {family-names: Shankar, given-names: Francesco}
+      - {family-names: Alexander, given-names: David M.}
+      - {family-names: Bressan, given-names: Alessandro}
+      - {family-names: Danese, given-names: Luigi}
+    year: 2022
+    doi: "10.3847/1538-4357/ac34fb"
+  - type: article
+    title: "Microlensing of the broad line region in 17 lensed quasars"
+    authors:
+      - {family-names: Sluse, given-names: D.}
+      - {family-names: Hutsemékers, given-names: D.}
+      - {family-names: Courbin, given-names: F.}
+      - {family-names: Meylan, given-names: G.}
+      - {family-names: Wambsganss, given-names: J.}
+    year: 2012
+    doi: "10.1051/0004-6361/201219125"
+  - type: article
+    title: "Stable black hole solutions with cosmological hair"
+    authors:
+      - {family-names: Smulders, given-names: Laurens}
+      - {family-names: Noller, given-names: Johannes}
+    year: 2026
+    doi: "10.1103/mbsl-cr4q"
+    url: "https://arxiv.org/abs/2603.22398"
+  - type: article
+    title: "Detection of colour variations from gravitational microlensing observations in the quadruple quasar HE0435-1223: Implications for the accretion disc"
+    authors:
+      - {family-names: Sorgenfrei, given-names: C.}
+      - {family-names: Schmidt, given-names: R. W.}
+      - {family-names: Wambsganss, given-names: J.}
+    year: 2025
+    doi: "10.1051/0004-6361/202555933"
+  - type: unpublished
+    title: "Weak Lensing On the Celestial Sphere"
+    authors:
+      - {family-names: Stebbins, given-names: Albert}
+    year: 1996
+    url: "https://arxiv.org/abs/astro-ph/9609149"
+  - type: book
+    title: "Noncommutative Geometry and the Standard Model of Elementary Particle Physics"
+    authors:
+      - {family-names: "Suijlekom", given-names: "W. D.", name-particle: "van"}
+    year: 2015
+    doi: "10.1007/978-94-017-9162-5"
+  - type: article
+    title: "The Galactic underworld: the spatial distribution of compact remnants"
+    authors:
+      - {family-names: Sweeney, given-names: David}
+      - {family-names: Tuthill, given-names: Peter}
+      - {family-names: Sharma, given-names: Sanjib}
+      - {family-names: Hirai, given-names: Ryosuke}
+    year: 2022
+    doi: "10.1093/mnras/stac2092"
+  - type: article
+    title: "Demonstration of single-electron buildup of an interference pattern"
+    authors:
+      - {family-names: Tonomura, given-names: A.}
+      - {family-names: Endo, given-names: J.}
+      - {family-names: Matsuda, given-names: T.}
+      - {family-names: Kawasaki, given-names: T.}
+      - {family-names: Ezawa, given-names: H.}
+    year: 1989
+    doi: "10.1119/1.16104"
+  - type: article
+    title: "A multipole-Taylor expansion for the potential of gravitational lens MG J0414+0534"
+    authors:
+      - {family-names: Trotter, given-names: Catherine S.}
+      - {family-names: Winn, given-names: Joshua N.}
+      - {family-names: Hewitt, given-names: Jacqueline N.}
+    year: 2000
+    doi: "10.1086/308861"
+    url: "https://arxiv.org/abs/astro-ph/0001022"
+  - type: article
+    title: "Multipole decomposition of gravitational lensing"
+    authors:
+      - {family-names: Turyshev, given-names: Slava G.}
+      - {family-names: Toth, given-names: Viktor T.}
+    year: 2022
+    doi: "10.1103/PhysRevD.105.024022"
+    url: "https://arxiv.org/abs/2107.13126"
+  - type: article
+    title: "Halometry from Astrometry"
+    authors:
+      - {family-names: Van Tilburg, given-names: Ken}
+      - {family-names: Taki, given-names: Anna-Maria}
+      - {family-names: Weiner, given-names: Neal}
+    year: 2018
+    doi: "10.1088/1475-7516/2018/07/041"
+    url: "https://arxiv.org/abs/1804.01991"
+  - type: unpublished
+    title: "Heat kernel expansion: user's manual"
+    authors:
+      - {family-names: Vassilevich, given-names: D. V.}
+    year: 2003
+    url: "https://arxiv.org/abs/hep-th/0306138"
+  - type: unpublished
+    title: "Charting the Galactic Underworld I: Comprehensive simulations of the kinematics, rates, and demographics of Milky Way black holes"
+    authors:
+      - {family-names: Wagg, given-names: Tom}
+      - {family-names: Breivik, given-names: Katelyn}
+      - {family-names: Price-Whelan, given-names: Adrian M.}
+      - {family-names: Renzo, given-names: Mathieu}
+      - {family-names: Dalcanton, given-names: Julianne J.}
+      - {family-names: Abrams, given-names: Natasha S.}
+    year: 2026
+    doi: "10.48550/arXiv.2607.22814"
+  - type: article
+    title: "The survival of star clusters with black hole subsystems"
+    authors:
+      - {family-names: Wang, given-names: Long}
+    year: 2020
+    doi: "10.1093/mnras/stz3179"
+  - type: article
+    title: "A Model of Leptons"
+    authors:
+      - {family-names: Weinberg, given-names: S.}
+    year: 1967
+    doi: "10.1103/PhysRevLett.19.1264"
+  - type: unpublished
+    title: "Ambiguities in gravitational lens models: impact on time delays of the source position transformation"
+    authors:
+      - {family-names: Wertz, given-names: Olivier}
+      - {family-names: Orthen, given-names: Bastian}
+      - {family-names: Schneider, given-names: Peter}
+    year: 2017
+    url: "https://arxiv.org/abs/1712.05033"
+  - type: article
+    title: "Good enough practices in scientific computing"
+    authors:
+      - {family-names: Wilson, given-names: G.}
+      - {family-names: Bryan, given-names: J.}
+      - {family-names: Cranston, given-names: K.}
+      - {family-names: Kitzes, given-names: J.}
+      - {family-names: Nederbragt, given-names: L.}
+      - {family-names: Teal, given-names: T. K.}
+    year: 2017
+    doi: "10.1371/journal.pcbi.1005510"
+  - type: article
+    title: "H0LiCOW – IV. Lens mass model of HE 0435−1223 and blind measurement of its time-delay distance for cosmology"
+    authors:
+      - {family-names: Wong, given-names: Kenneth C.}
+      - {family-names: Suyu, given-names: Sherry H.}
+      - {family-names: Auger, given-names: Matthew W.}
+      - {family-names: Bonvin, given-names: Vivien}
+      - {family-names: Courbin, given-names: Frederic}
+      - {family-names: Fassnacht, given-names: Christopher D.}
+      - {family-names: Halkola, given-names: Aleksi}
+      - {family-names: Rusu, given-names: Cristian E.}
+      - {family-names: Sluse, given-names: Dominique}
+      - {family-names: Sonnenfeld, given-names: Alessandro}
+      - {family-names: Treu, given-names: Tommaso}
+      - {family-names: Collett, given-names: Thomas E.}
+      - {family-names: Hilbert, given-names: Stefan}
+      - {family-names: Koopmans, given-names: Leon V. E.}
+      - {family-names: Marshall, given-names: Philip J.}
+      - {family-names: Rumbaugh, given-names: Nicholas}
+    year: 2017
+    doi: "10.1093/mnras/stw3077"
+  - type: article
+    title: "Updated Values of Running Quark and Lepton Masses"
+    authors:
+      - {family-names: Xing, given-names: Z.-z.}
+      - {family-names: Zhang, given-names: H.}
+      - {family-names: Zhou, given-names: S.}
+    year: 2008
+    doi: "10.1103/PhysRevD.77.113016"
+    url: "https://arxiv.org/abs/0712.1419"
+  - type: article
+    title: "Probing the cool interstellar and circumgalactic gas of three massive lensing galaxies at z = 0.4–0.7"
+    authors:
+      - {family-names: Zahedy, given-names: Fakhri S.}
+      - {family-names: Chen, given-names: Hsiao-Wen}
+      - {family-names: Rauch, given-names: Michael}
+      - {family-names: Wilson, given-names: Michelle L.}
+      - {family-names: Zabludoff, given-names: Ann}
+    year: 2016
+    doi: "10.1093/mnras/stw484"
+  - type: article
+    title: "Microlensing timescales and flux magnification probabilities of a sample of 204 lensed quasars"
+    authors:
+      - {family-names: Ávila-Vera, given-names: F.}
+      - {family-names: Motta, given-names: V.}
+      - {family-names: Mediavilla, given-names: E.}
+    year: 2026
+    doi: "10.1051/0004-6361/202557467"

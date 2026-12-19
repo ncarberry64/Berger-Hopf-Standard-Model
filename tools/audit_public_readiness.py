@@ -30,9 +30,13 @@ DOI = "10.5281/zenodo.20663419"
 ZENODO_ARCHIVE_VERSION = "v1.2.0"
 ZENODO_ARCHIVE_DATE = "2026-06-12"
 LICENSE_ID = "LicenseRef-AllRightsReserved"
+LICENSE_URL = f"{REPOSITORY}/blob/main/LICENSE.md"
+PREPRINT_DOI = "10.20944/preprints202601.1427.v1"
+LENSING_DOI = "10.5281/zenodo.25103068"
 CITATION_TITLE = (
     "Berger-Hopf Standard Model: "
-    "Artifact-Backed Geometric Physics Research Framework"
+    "A No-Retuning Geometric Reinterpretation Framework for Standard Model "
+    "Flavor, Couplings, and Generations"
 )
 
 REQUIRED_PUBLIC_FILES = [
@@ -114,7 +118,6 @@ MARKDOWN_LINK = re.compile(
     r"(?<![A-Za-z0-9_!])\[[^\]]+\]\(([^)]+)\)"
 )
 EXTERNAL_SCHEMES = ("http://", "https://", "mailto:")
-DOI_PATTERN = re.compile(r"10\.5281/zenodo\.\d+")
 LOCAL_PATH_PATTERNS = [
     re.compile(r"[A-Za-z]:\\Users\\[^\\\s]+", re.IGNORECASE),
     re.compile(r"/home/[A-Za-z0-9._-]+/"),
@@ -308,16 +311,21 @@ def check_current_claims_and_paths() -> dict:
 def check_citation() -> dict:
     cff = parse_cff_top_level()
     zenodo = json.loads(read_text(".zenodo.json"))
-    cff_dois = set(DOI_PATTERN.findall(read_text("CITATION.cff")))
-    zenodo_dois = set(DOI_PATTERN.findall(read_text(".zenodo.json")))
+    header, _, references = read_text("CITATION.cff").partition("\nreferences:")
+    related = {
+        (item.get("identifier"), item.get("relation"))
+        for item in zenodo.get("related_identifiers", [])
+    }
     failures: list[str] = []
     expected_cff = {
         "cff-version": "1.2.0",
         "title": CITATION_TITLE,
-        "version": LATEST_RELEASE_TAG,
-        "date-released": LATEST_RELEASE_DATE,
+        "type": "software",
+        "doi": DOI,
+        "version": ZENODO_ARCHIVE_VERSION,
+        "date-released": ZENODO_ARCHIVE_DATE,
         "repository-code": REPOSITORY,
-        "license": LICENSE_ID,
+        "license-url": LICENSE_URL,
     }
     for key, expected in expected_cff.items():
         if cff.get(key) != expected:
@@ -332,21 +340,42 @@ def check_citation() -> dict:
         zenodo["creators"][0].get("orcid") != "0009-0000-6650-3485"
     ):
         failures.append(".zenodo.json:creator_orcid")
-    if cff_dois != {DOI} or zenodo_dois != {DOI}:
-        failures.append("doi_consistency")
-    if "Norman P. Carberry" not in read_text("CITATION.cff"):
+    # The archived software, the GitHub release and the papers have separate identities.
+    if DOI not in zenodo.get("notes", "") or any(key == DOI for key, _ in related):
+        failures.append(".zenodo.json:archive_doi")
+    if (REPOSITORY, "isDerivedFrom") not in related:
+        failures.append(".zenodo.json:repository")
+    for paper in (PREPRINT_DOI, LENSING_DOI):
+        if f'doi: "{paper}"' not in references or (paper, "references") not in related:
+            failures.append(f"missing_reference:{paper}")
+    release_url = f"{REPOSITORY}/releases/tag/{LATEST_RELEASE_TAG}"
+    release = next(
+        (entry for entry in references.split("\n  - type:") if release_url in entry),
+        "",
+    )
+    if (
+        f'version: "{LATEST_RELEASE_TAG}"' not in release
+        or f'date-released: "{LATEST_RELEASE_DATE}"' not in release
+    ):
+        failures.append("CITATION.cff:github_release")
+    author_fields = (
+        'family-names: "Carberry"',
+        'given-names: "Norman"',
+        'orcid: "https://orcid.org/0009-0000-6650-3485"',
+    )
+    if not all(field in header for field in author_fields):
         failures.append("CITATION.cff:author")
     return {
         "passed": not failures,
         "failures": failures,
         "cff_version": cff.get("cff-version"),
         "title": cff.get("title"),
-        "release_tag": cff.get("version"),
-        "release_date": cff.get("date-released"),
+        "release_tag": zenodo.get("version"),
+        "release_date": LATEST_RELEASE_DATE,
         "doi": DOI,
-        "license": cff.get("license"),
-        "zenodo_archive_version": ZENODO_ARCHIVE_VERSION,
-        "zenodo_archive_date": ZENODO_ARCHIVE_DATE,
+        "license": zenodo.get("license"),
+        "zenodo_archive_version": cff.get("version"),
+        "zenodo_archive_date": cff.get("date-released"),
     }
 
 
@@ -359,8 +388,8 @@ def check_license_visibility() -> dict:
         failures.append("README license link")
     if "[LICENSE.md](../LICENSE.md)" not in handoff:
         failures.append("handoff license link")
-    if cff.get("license") != LICENSE_ID:
-        failures.append("CFF license")
+    if cff.get("license-url") != LICENSE_URL or "license" in cff:
+        failures.append("CFF custom license URL")
     return {"passed": not failures, "failures": failures}
 
 
