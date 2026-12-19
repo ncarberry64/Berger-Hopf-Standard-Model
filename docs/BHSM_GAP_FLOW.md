@@ -47,6 +47,8 @@ The same calculation connects the pinned magnetic contribution to the electric t
 
 **Check the scale against independent observations.** The [experimental comparison](gap_observations.md) gives a reversible pressure response in one device and a magnetic energy-window test in another. A gap of 2.5 meV gives an equivalent equilibrium current change of 96.85 nA on the specified Chern branch. A difference between this estimate and an indirect magnetic linecut remains unresolved. No joint pressure, current and moment observation has been inferred by combining samples.
 
+[Continue with the detached electron and its environment](BHSM_KNOT_COUPLING.md). The next study uses the charged spinor and the material constraints above, including a test of how the surrounding field would have to follow the knot.
+
 ## What remains to derive
 
 The calculation uses the existing local Einstein–Maxwell comparison for the phrase “spacetime flow.” It does not identify a measured interlayer distance with a metric compression. In particular the shift is transverse, controlled by momentum and the observer convention. If the intended flow is an additional electromagnetic surface degree of freedom, its equation, normalization, stress and coupling to charged matter are still needed.

@@ -34,6 +34,8 @@ The [materials study](BHSM_MATERIALS.md) follows Norman’s suggestion to twist 
 
 The [gap flow study](BHSM_GAP_FLOW.md) asks how the same two interfaces can change charging, circulation and mechanical pressure. It derives a conditional relation between magnetic response and torque and checks the scale of the ordinary gravitational contribution.
 
+The [detached electron study](BHSM_KNOT_COUPLING.md) tests Norman’s proposal that the environment constrains a released knot to one electron state. It separates the knot’s linked core, its electromagnetic field and the material surface, and compares the equations with Alexander Novickis’s Hopf soliton work.
+
 ## The whole picture
 
 Read down the middle for formation and up the return paths for feedback. Arrows name a physical relation to calculate. Dashed arrows indicate the proposed correspondence outside ordinary spacetime. Line style alone does not grade the evidence.

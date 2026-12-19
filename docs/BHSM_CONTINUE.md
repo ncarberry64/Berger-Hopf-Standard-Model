@@ -180,6 +180,17 @@ python -B -m pytest -q tests/test_systems_gap_metric.py tests/test_systems_gap_s
 
 Treat the fixed charge waves, the voltage-driven stack and the guided charge as separate controls. To replace them with one carbon calculation, determine which charge and momentum can move, include the material supports and direct electronic current, and test both interface forces on a reversible branch. The ordinary metric contribution has a stringent [scale bound](gap_metric.md#ordinary-gravity-gives-a-stringent-scale-test).
 
+## Continue with the detached electron and its environment
+
+Read [the coupling study](BHSM_KNOT_COUPLING.md) after `ecc4b27f`. It reuses the electron, materials and gap-flow records and keeps the [external comparison](novickis_comparison.md) separate. All checks below run offline.
+
+```sh
+python -B scripts/bhsm_knot_coupling.py --check
+python -B -m pytest -q tests/test_systems_knot_lift.py tests/test_systems_knot_inverse.py tests/test_systems_knot_current.py tests/test_systems_detached_surface.py tests/test_systems_novickis_comparison.py tests/test_systems_knot_coupling.py tests/test_systems_knot_environment.py tests/test_systems_knot_families.py
+```
+
+Work backward from a common intrinsic state to the [required environmental response](knot_environment.md). Preserve the distinction between the origin of charge, the measured electromagnetic field and the host. The [exterior and support tests](detached_surface.md) delimit which shape and branch can be used. Use [the saved family and Operation Muon comparison](knot_families.md) to distinguish common scaling, internal changes and transverse magnetic response. Retain the [current calculation](knot_current.md) as a conditional solution of part of the equations. Do not impose the illustrative compact cutoff on a new physical state.
+
 ## Pick up any question
 
 ```sh
