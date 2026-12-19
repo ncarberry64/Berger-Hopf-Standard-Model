@@ -98,9 +98,18 @@ def test_final_release_does_not_invent_zenodo_doi():
     )
     text = "\n".join(_read(path) for path in checked)
 
-    assert "10.5281/zenodo" not in text.lower()
-    assert "doi.org/10.5281" not in text.lower()
-    assert "DOI pending Zenodo release" in text or "Zenodo DOI: pending" in text
+    archive = "10.5281/zenodo.20663419"
+    provenance = _read("papers/bhsm_extended_population_lensing_20261210/PROVENANCE.json")
+    lensing = json.loads(provenance)["zenodo"]["doi"]
+    expected = {
+        archive, "10.5281/zenodo.20663418",  # Software version and all versions
+        lensing, "10.5281/zenodo.25103067",  # Preprint version and all versions
+        "10.5281/zenodo.23399541",  # Wagg et al. dataset in the lensing supplement
+    }
+    assert set(re.findall(r"10\.5281/zenodo\.\d+", text.lower())) == expected
+    assert f'doi: "{archive}"' in _read("CITATION.cff").split("\nreferences:")[0]
+    for doi in expected:
+        assert f"[{doi}](https://doi.org/{doi})" in _read("README.md")
 
 
 def test_readme_links_resolve_locally():
