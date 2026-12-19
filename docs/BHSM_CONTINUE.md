@@ -213,6 +213,10 @@ python -B -m pytest -q tests/test_systems_flow_scale.py tests/test_systems_flow_
 
 Next retain the normal state and local current on a finite moving surface. Derive the parent reaction to a change of shape and include angular recoil. Track the charge and the winding separately. An arbitrary signed return is insufficient without a current source and its work.
 
+## Finite moving surface checkpoint
+
+[Resume the finite surface work](BHSM_FINITE_SURFACE.md) after `bcdd8296`. The notes record which results need independent review and how to replay the calculations.
+
 ## Pick up any question
 
 ```sh

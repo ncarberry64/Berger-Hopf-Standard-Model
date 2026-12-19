@@ -1,0 +1,300 @@
+{
+  "baseline": "bhsm-systems-2026-12-15",
+  "checkpoint": "bcdd8296bf25623f1cbd67c31fd7d3adb3c1f0da",
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/electron.json": "20b50bc11ae3750cfb5b2ba1f1ed14790baf7e8cf293af5902b70ff74132a660",
+    "artifacts/systems/flow_support.json": "4cf53efb92cb744b027108402a4b251572df9a7cf274035b67ec443e0851493e",
+    "artifacts/systems/knot_response.json": "84da4015913edc6806d16cb0d03538b51c55c2220c9730c5349aa5c62da185a6"
+  },
+  "localized_electron_derived": false,
+  "parent_solved": false,
+  "physical_prediction": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "results": {
+    "link": {
+      "assumptions": [
+        "round spatial three-sphere with arbitrary positive time-dependent radius",
+        "one common electromagnetic connection, zero contact gap",
+        "new rest columns with the archived initial signed density only",
+        "constant current product at half the strict positivity ceiling",
+        "no direct material or gravitational stress added"
+      ],
+      "closed_parent_balance": false,
+      "coupling": "1/16",
+      "dipole_rotation_per_conformal_time": "-3/16",
+      "electric_contact": true,
+      "empirical_reference": null,
+      "fixed_pattern_solves_Dirac": false,
+      "lipschitz_concentration_pi_over_n": {
+        "1": {
+          "mean_gradient_squared": "3",
+          "volume_fraction": "1"
+        },
+        "16": {
+          "mean_gradient_squared": "0.5330742655",
+          "volume_fraction": "0.0015940401"
+        },
+        "4": {
+          "mean_gradient_squared": "1.953520911",
+          "volume_fraction": "0.09084505691"
+        },
+        "64": {
+          "mean_gradient_squared": "0.1340088457",
+          "volume_fraction": "2.508760882e-05"
+        }
+      },
+      "local_continuity_in_comparison": true,
+      "maxwell": {
+        "electric_R_energy": "0.0001042399009",
+        "equatorial_R4_Tnn": "-7.041140092e-06",
+        "magnetic_R_energy": "0",
+        "maximum_normal_speed": "0.1875"
+      },
+      "moving_latitude_winding_flux": "0",
+      "net_shell_charge_flux": "0",
+      "north_charge_over_q": "-0.1886280807",
+      "north_probability": "0.3113719193",
+      "north_winding": "-0.5",
+      "physical_gradient_ceiling_derived": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "required_equatorial_R4_stress_for_zero_total": "7.041140092e-06",
+      "required_opposite_axial_momentum": "-1",
+      "signed_density_cosine": "-8/9",
+      "status": "conditional kinematics and Maxwell solution with Dirac residual",
+      "total_signed_charge": 0,
+      "total_winding": -1,
+      "transverse_Dirac_residual_at_ring_conformal_units": "3/2",
+      "twice_amplitude_product": "1/18",
+      "unit_degree_requires": "(R K)^3+(R K)(R^2 B) >= 1"
+    },
+    "pressure": {
+      "assumptions": [
+        "identity material labels, exponential axial metric, zero shift",
+        "positive radius and common kinetic coefficient, strain in stated interval",
+        "same projected probability and electric reading at every time",
+        "P_t and P_t+P_l nonnegative, proper-time averages bounded as stated",
+        "regular endpoints, smooth fields and matched interior flux"
+      ],
+      "cut_terms_cancel_on_reunion": true,
+      "empirical_reference": null,
+      "fixed_shape_regular_periodic_implies_zero_mean_D_per_channel": true,
+      "material_reaction_derived": false,
+      "periodic_motion_measured": false,
+      "physical_prediction": false,
+      "positive_missing_moment_at_control_means": true,
+      "pressure_closed": false,
+      "proper_time_lower_bound_on_moment_plus_storage_rate": "Pi/25-gamma",
+      "relative_error": null,
+      "rows": {
+        "e": {
+          "mean_gamma_upper_control": "0.01919234501",
+          "mean_trace_lower_control": "3.008177566",
+          "minimum_mean_moment_if_storage_returns": "0.1011347576",
+          "minimum_storage_rate_if_moment_zero": "0.1011347576",
+          "necessary_gamma_factor_at_fixed_mean_trace_without_other_stress": "6.269536244"
+        },
+        "joint": {
+          "mean_gamma_upper_control": "0.1402239962",
+          "mean_trace_lower_control": "8.098211163",
+          "minimum_mean_moment_if_storage_returns": "0.1837044503",
+          "minimum_storage_rate_if_moment_zero": "0.1837044503",
+          "necessary_gamma_factor_at_fixed_mean_trace_without_other_stress": "2.310078555"
+        },
+        "mu": {
+          "mean_gamma_upper_control": "0.01912300501",
+          "mean_trace_lower_control": "3.002751433",
+          "minimum_mean_moment_if_storage_returns": "0.1009870523",
+          "minimum_storage_rate_if_moment_zero": "0.1009870523",
+          "necessary_gamma_factor_at_fixed_mean_trace_without_other_stress": "6.280919618"
+        },
+        "tau": {
+          "mean_gamma_upper_control": "0.009580082323",
+          "mean_trace_lower_control": "2.1268013",
+          "minimum_mean_moment_if_storage_returns": "0.07549196968",
+          "minimum_storage_rate_if_moment_zero": "0.07549196968",
+          "necessary_gamma_factor_at_fixed_mean_trace_without_other_stress": "8.880096134"
+        }
+      },
+      "status": "conditional analytic bounds, time-dependent metric and reciprocal radial wave",
+      "uniform_bounds": {
+        "A_Y_upper": "187/625",
+        "A_lower": "31/750",
+        "B_upper": "7931979/4014080",
+        "shape_interval": [
+          "-9/40",
+          "1/4"
+        ],
+        "sharp_h_sign_threshold": "-9/40"
+      }
+    },
+    "return": {
+      "assumptions": [
+        "same proper clock, R_parent=zeta R, angular averaging",
+        "projected spinor and intrinsic Maxwell energy, no extra bulk gauge copy",
+        "zero total radial momentum, no added angular stress, zero pole traction",
+        "no independent time-constant energy in the reconstructed response"
+      ],
+      "bounded_combined_mean_radial_stress": true,
+      "combined_radial_order_per_depth": 7,
+      "electric_perturbation": {
+        "R_trace_over_mu0_between": [
+          "0.979",
+          "1.001"
+        ],
+        "max_change_in_R_energy_upper": "4.281130219e-08",
+        "max_change_in_R_trace_over_mu0_upper": "1/7000",
+        "max_change_in_scalar_expectation": "1/31250",
+        "max_return_drift_in_R_energy_upper": "4.28099133e-08"
+      },
+      "empirical_reference": null,
+      "mean_energy_multiplier": "1.135471357",
+      "mean_force_and_work_balance": true,
+      "median_total_projected_response_per_trace": [
+        "0.3034704183",
+        "0.1798314243",
+        "0.123638994"
+      ],
+      "physical_prediction": false,
+      "pointwise_parent_solved": false,
+      "radial_work_per_trace": "0.1354713569",
+      "relative_error": null,
+      "required_pole_coefficient_per_trace": "0.2375583167",
+      "return_from_material_action_derived": false,
+      "screened_mean_work_per_return": "0",
+      "separately_bounded_material_increments": false,
+      "status": "inverse mean Ward balance on the two caps",
+      "zeta": "1.061251179"
+    },
+    "screened": {
+      "all_cycles_on_prescribed_surface": true,
+      "assumptions": [
+        "constant positive mass, conformal time, period one in the prescribed radius",
+        "R/R0=1+epsilon sin^2(pi tau), 0<=epsilon<=1/8",
+        "two signed orthogonal occupations, positive and negative energy components",
+        "negative Floquet axis on the positive spatial sign, d=-mu0/(2 E0)",
+        "identical pointwise currents, zero free electromagnetic data"
+      ],
+      "axial_angular_momentum": 1,
+      "cap_definition": "relative SU(2) degree density in the zero-potential gauge",
+      "d": "-0.0001486455257",
+      "each_leg_integrated_probability": 1,
+      "electric_contact_retained": true,
+      "electric_slip_curvature_times_R_lower_estimate": "0.0002638571441",
+      "empirical_reference": null,
+      "half_degree_cap_angle_below": "mu0",
+      "integrated_pressure_trace_times_R_over_mu0_between": [
+        "0.98",
+        "1"
+      ],
+      "locally_bound_charged_electron": false,
+      "mu0": "0.000445936596847630147",
+      "normal_gap": 0,
+      "occupied_fraction_in_half_degree_cap_below": "3.918799666e-18",
+      "opposite_deficit": true,
+      "physical_prediction": false,
+      "pressure_balanced_by_state": false,
+      "q_squared_over_Z": "1/16",
+      "relative_error": null,
+      "relative_winding": -1,
+      "rescaled_column_norm_strictly_above": "mu0/25",
+      "saved_crossing_evolves_to_this_state_proved": false,
+      "scope": "exact screened Dirac and Maxwell pair on a prescribed finite round metric",
+      "second_angular_momentum": "d",
+      "signed_charge_and_current_identically_zero": true,
+      "zero_net_work_over_a_radius_period": true
+    },
+    "transport": {
+      "all_spatial_modes_retained": true,
+      "analytic_weight": "21/20",
+      "assumptions": [
+        "intrinsic Maxwell-Dirac pair, opposite reference subtraction",
+        "smooth positive radius, spatially uniform mass, one scalar potential",
+        "zero initial transverse field and velocity, Gauss imposed"
+      ],
+      "dimensionless_source_upper": "1/300",
+      "empirical_reference": null,
+      "local_continuity_exact": true,
+      "parent_motion_derived": false,
+      "phase_offset": {
+        "comparison_coefficients": [
+          "7/30000000",
+          "97658632817/3515625000000",
+          "195315312509/4687500000000"
+        ],
+        "conformal_duration": 12,
+        "contrast_ceiling": "1/10000",
+        "cycles": 12,
+        "error_budget": "1/125000",
+        "estimated_upper_for_display": "7.789061738e-06",
+        "mass_error": "0",
+        "max_abs_signed_density_over_phase_above": "51/100",
+        "nonzero_electric_field": true,
+        "occupied_column_minimum_above": "9.837463874e-06",
+        "occupied_relative_winding": -1,
+        "offset_interval": "(0,1/10000]",
+        "strict_budget_verified": true,
+        "sustained_for_arbitrary_time_proved": false
+      },
+      "physical_prediction": false,
+      "pressure_of_perturbed_pair_closed": false,
+      "relative_error": null,
+      "saved_launch": {
+        "at_least_one_global_column_above": "541/27000",
+        "comparison_coefficients": [
+          "29/6000",
+          "14585101/450000000",
+          "12885101/300000000"
+        ],
+        "conformal_duration": 3,
+        "contrast_ceiling": "1",
+        "error_budget": "17/1000",
+        "estimated_upper_for_display": "0.0162284349",
+        "mass_error": "1/1000",
+        "minimum_further_node_times": 4,
+        "permanent_link": false,
+        "sequence": [
+          -1,
+          0,
+          1,
+          -1
+        ],
+        "strict_budget_verified": true,
+        "windows": [
+          {
+            "absolute_north_charge_over_q_above": "2977/74250",
+            "center": "pi/6",
+            "column_norm_above": "757/9000",
+            "north_charge_over_q_sign": 1,
+            "relative_winding": -1
+          },
+          {
+            "absolute_north_charge_over_q_above": "11377/74250",
+            "center": "2 atan(7)/3",
+            "column_norm_above": "37/9000",
+            "north_charge_over_q_sign": 1,
+            "relative_winding": 0
+          },
+          {
+            "absolute_north_charge_over_q_above": "2977/74250",
+            "center": "pi/2",
+            "column_norm_above": "757/9000",
+            "north_charge_over_q_sign": -1,
+            "relative_winding": 1
+          },
+          {
+            "absolute_north_charge_over_q_above": "2977/74250",
+            "center": "5 pi/6",
+            "column_norm_above": "757/9000",
+            "north_charge_over_q_sign": 1,
+            "relative_winding": -1
+          }
+        ]
+      },
+      "status": "conditional continuum bounds in prescribed round motion",
+      "total_signed_charge_over_q": 0
+    }
+  },
+  "scope": "Conditional moving surface comparisons, analytic bounds pending independent review"
+}
