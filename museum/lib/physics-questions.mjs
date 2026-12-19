@@ -144,6 +144,14 @@ const source = {
     title: 'Family-hierarchy interface',
     path: 'theory/ae3_family_hierarchy_interface.md',
   },
+  bareRatios: {
+    title: 'Geometric rule and the six archived bare ratios',
+    path: 'theory/ae3_c2_hopf_semigroup_transport.md',
+  },
+  dressedRatios: {
+    title: 'Historical bare and dressed ratios',
+    path: 'theory/bare_engine_triangulation_audit.md',
+  },
   leptonAction: {
     title: 'Attached charged-lepton action and conditional tree poles',
     path: 'theory/ae31_c2_intrinsic_m4_lepton_action.md',
@@ -171,6 +179,10 @@ const source = {
   neutrinoCapture: {
     title: 'Flavor source and necessary propagation conditions',
     path: 'theory/ae31_c2_capture_neutrino_propagation_gate.md',
+  },
+  neutralLabels: {
+    title: 'How the two sets of neutral mode labels agree',
+    path: 'theory/ae31_c2_neutral_seed_identification_bridge.md',
   },
   neutrinoTransport: {
     title: 'Neutral response gaps and no-mixing boundary',
@@ -220,6 +232,14 @@ const source = {
     title: 'Relative scale and absolute-unit boundary',
     path: 'theory/bhsm_scale_bridge_dimensional_closure.md',
   },
+  fermiCalibration: {
+    title: 'Tree-level electroweak calibration',
+    path: 'src/bhsm/interface/master_action/observable_transport.py',
+  },
+  universalScale: {
+    title: 'Universal Fermi scale equation',
+    path: 'src/bhsm/interface/universal_gf_scale.py',
+  },
   localMagnetic: {
     title: 'Local electromagnetic vertex and Ward identity',
     path: 'theory/ae31_c2_local_em_ward_identity.md',
@@ -227,6 +247,14 @@ const source = {
   magneticReadout: {
     title: 'Muon Pauli readout and local tree result',
     path: 'theory/muon_minimum_pauli_readout_20260930.md',
+  },
+  magneticScope: {
+    title: 'Magnetic moments and the limits of a local two-loop calculation',
+    path: 'docs/BHSM_RESEARCH.md',
+  },
+  operationMuon: {
+    title: 'Magnetism exhibit and link to the Operation Muon calculation',
+    path: 'museum/app/muon-result.tsx',
   },
   collisionReadout: {
     title: 'Collision and decay phase-space readout',
@@ -724,14 +752,16 @@ export const physicsQuestions = [
     answer:
       'BHSM proposes an order-three synchronization structure for the family slots. The recurring families are intended to arise from the organization of the common geometry.',
     detail:
-      'The three-slot ledger is retained as an upstream structure. Family-common localization alone cannot split it. The newer attached charged-lepton action includes a noncentral Yukawa operator and three distinct conditional local tree mass shells; this advances the hierarchy while retaining the inherited scale and mode assumptions.',
+      'The model starts with three family slots. With the same geometric shape and the archived modes, one rule reproduces six bare ratios across charged leptons and quarks. Its five independent consistency relations describe how the weights fit together. The local charged-lepton action also distinguishes the three families at tree level.',
     status: 'Family axiom · conditional local hierarchy',
     boundary:
-      'Independent physical mode identification and the global, dressed mass readout remain open; the conditional tree shells are not completed physical pole-mass predictions.',
-    formula: null,
+      'BHSM still needs to select the modes independently and show how interactions turn the geometric weights into observable masses. The historical halving of charm over top needs a separate mechanism.',
+    formula: 'Bare weight = exp[−λ/(4π)]',
     sources: [
       source.axioms,
       source.hierarchy,
+      source.bareRatios,
+      source.dressedRatios,
       source.leptonAction,
       source.massAudit,
     ],
@@ -778,14 +808,15 @@ export const physicsQuestions = [
     topic: 'particles',
     title: 'Why do neutrinos change flavor?',
     answer:
-      'BHSM seeks flavor change through relative phases and different production and propagation bases. A shared geometric phase alone cannot change flavor.',
+      'A neutrino can change flavor when the state produced at the source combines modes that accumulate different phases. A shared environmental phase leaves the flavor probabilities unchanged.',
     detail:
-      'The retained family-common response has an exact no-oscillation result. A newer noncentral internal response has two gaps, but its projectors still commute with the source: it supplies neither flavor mixing nor physical mass-squared differences. A physical propagation operator must also mix the produced flavor state. The Dirac-versus-Majorana observable map remains open.',
+      'The current and historical BHSM mode assignments agree exactly. Changing from (k, j) to (q, j) sends (3, 1) to (1, 1) and leaves the other two labels unchanged. One internal calculation gives three different weights. They share the same family axes as the charged leptons, so those weights alone produce no mixing.',
     status: 'Conditional no-oscillation result; mechanism open',
     boundary:
-      'A returned Lorentzian neutral self-energy, noncommuting propagation, PMNS mixing and physical mass splittings are still required.',
-    formula: 'U_common = exp(−iΦ) I₃ ⇒ no flavor change',
+      'BHSM still needs to derive two physical phase differences and how the produced flavor couples to the propagating modes. The mixing matrix, mass splittings and Dirac or Majorana character remain open.',
+    formula: 'q = k − 2j\nU_common = exp(−iΦ) I₃ ⇒ no flavor change',
     sources: [
+      source.neutralLabels,
       source.neutrinoCapture,
       source.neutrinoTransport,
       source.neutrinoIdentity,
@@ -963,13 +994,19 @@ export const physicsQuestions = [
     answer:
       'A retained BHSM candidate uses geometric exponential suppression to connect a Planck energy scale to an electroweak scale. It illustrates how a large hierarchy could arise from a common structural rule.',
     detail:
-      'The candidate inherits its dimensional energy anchor and a declared fine-structure input; it does not generate an absolute unit from dimensionless geometry. The current scale audit separates relative ratios, a single universal calibration and genuine absolute-unit generation.',
-    status: 'Retained scale candidate',
+      'The candidate takes an energy scale and a fine-structure input as given. Separately, the old electroweak calibration and the universal scale equation agree at tree level when v̂ is the Higgs vacuum value in units of Λ. Both implementations agreed to numerical precision in three synthetic cases.',
+    status: 'Retained scale candidate · tree-level identity',
     boundary:
-      'Current-action ownership of the suppression, the physical scale bridge and its observable map remain open; numerical agreement is a screen.',
+      'The action must still explain the suppression, determine the dimensionless coefficient c_F and match it to the physical weak interaction. A shared calibration alone cannot predict an absolute scale.',
     formula:
-      'v_candidate = 2√2 E_P exp[−4π² − ε_α/(4π²)]\nε_α = α⁻¹/(12π²) − 1',
-    sources: [source.scaleCandidate, source.gaugeScreens, source.scaleBridge],
+      'v_candidate = 2√2 E_P exp[−4π² − ε_α/(4π²)]\nε_α = α⁻¹/(12π²) − 1\nG_F = c_F / Λ²\nc_F = 1/(√2 v̂²)',
+    sources: [
+      source.scaleCandidate,
+      source.gaugeScreens,
+      source.scaleBridge,
+      source.fermiCalibration,
+      source.universalScale,
+    ],
     visual: 'geometry',
     caption:
       'Nested schematic scales illustrate a hierarchy; their sizes are not calibrated Planck or electroweak lengths.',
@@ -979,14 +1016,19 @@ export const physicsQuestions = [
     topic: 'physics-lab',
     title: 'What would BHSM predict for a magnetic moment?',
     answer:
-      'The attached local charged-lepton action supplies a charge vertex and its Ward identity. Its minimal tree vertex has no Pauli correction; the physical quantum magnetic correction must come from the renormalized interaction.',
+      'With the BHSM lepton ratios held fixed, Operation Muon calculates a local two-loop coefficient of about 0.758461579404. It multiplies the second power of α(0)/π in the expansion of the muon’s magnetic anomaly.',
     detail:
-      'The muon readout has been reduced to one projected soft-transfer derivative. After factoring out electric charge, the convention below reads the anomaly from F₂(0). Charge conservation alone cannot fix this transverse coefficient, so the local tree result does not substitute for a quantum-corrected moment.',
-    status: 'Local tree result; quantum readout open',
+      'The calculation compares how fast the spin and orbit turn at the same speed in a weak transverse magnetic field. The local charge identity leaves the extra magnetic response F₂ undetermined. It vanishes at the minimal tree level and receives quantum corrections.',
+    status: 'Conditional local coefficient · physical anomaly open',
     boundary:
-      'The normalized photon, physical external state and finite renormalized quantum vertex remain necessary; no physical BHSM muon anomaly has been computed.',
-    formula: 'F₂,tree = 0;  a_μ = lim(q² → 0) F₂(q²)',
-    sources: [source.localMagnetic, source.magneticReadout],
+      'A full BHSM prediction still requires matching the normalized photon and the physical, finite-lived muon to the same renormalized interaction.',
+    formula: 'a_μ = F₂(0)\na_μ = x/2 + C₂μ x² + …\nx = α(0)/π',
+    sources: [
+      source.localMagnetic,
+      source.magneticReadout,
+      source.magneticScope,
+      source.operationMuon,
+    ],
     visual: 'symmetry',
     caption:
       'A turning schematic response illustrates a magnetic moment; its cadence is not a derived moment or muon g−2 value.',

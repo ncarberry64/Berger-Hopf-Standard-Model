@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "title": "BHSM Museum AI navigation index",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "museum_url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/",
   "repository_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model",
   "guide_url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/llms.txt",
@@ -165,10 +165,22 @@
       "id": "science-unification",
       "title": "Forces",
       "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/#science-unification",
-      "keywords": "forces strong weak electromagnetic electromagnetism gravity aether spacetime fine structure constant fsc origin",
-      "summary": "Five reference-science and mathematics studies show quark–gluon exchange, the Coulomb law, neutron beta decay, Newtonian gravity and an S³ projection. The static force lines retain the supplied BHSM ontology; their moving highlight is a reading guide.",
-      "scope": "Qualitative BHSM interpretation, without calibrated force strengths or action-derived interaction rates.",
+      "keywords": "forces strong weak electromagnetic electromagnetism gravity aether spacetime fine structure constant fsc origin electroweak Fermi G_F c_F scale calibration",
+      "summary": "Five studies show quark–gluon exchange, the Coulomb law, neutron beta decay, Newtonian gravity and an S³ projection. The moving highlight helps visitors trace the proposed connections. The scale check compares two ways to use the same Fermi calibration. At tree level, G_F = c_F / Λ² with c_F = 1/(√2 v̂²).",
+      "scope": "Three synthetic inputs confirm the algebraic translation to numerical precision. Deriving the coefficient from the physical action and matching it to the weak interaction remain open.",
       "sources": [
+        {
+          "title": "Electroweak calibration from the Fermi constant",
+          "path": "src/bhsm/interface/master_action/observable_transport.py",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/main/src/bhsm/interface/master_action/observable_transport.py",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/src/bhsm/interface/master_action/observable_transport.py"
+        },
+        {
+          "title": "Universal scale from the same calibration",
+          "path": "src/bhsm/interface/universal_gf_scale.py",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/main/src/bhsm/interface/universal_gf_scale.py",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/src/bhsm/interface/universal_gf_scale.py"
+        },
         {
           "title": "Claim boundaries",
           "path": "CLAIMS.md",
@@ -180,18 +192,30 @@
           "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/research/museum-update-record.json"
         }
       ],
-      "classification": "BHSM interpretation",
-      "statement": "BHSM proposes that the four interaction regimes share one hyperspherical geometric origin.",
-      "question": "Which quantitative force relation follows from the stated action and normalization, and which part of the displayed hierarchy remains a geometric interpretation?"
+      "classification": "BHSM interpretation · tree-level scale check",
+      "statement": "BHSM proposes a shared geometric origin for the four interactions. Under the same tree-level convention, the older electroweak formula and the universal scale equation give the same scale for all three synthetic examples.",
+      "question": "Can the current action determine the dimensionless coefficient and connect it to a physical weak interaction?"
     },
     {
       "id": "science-predictions",
       "title": "Matter",
       "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/#science-predictions",
-      "keywords": "matter particles mass masses spectrum standard model generations yukawa mixing neutrino ledger",
-      "summary": "Explore three linked Hopf-fiber views, reference particle families and the mass-bubble formation sequence. The sequence begins with a virtual particle field, follows emerging quarks into a bound proton and ends with electron attraction and a hydrogen atom. The bubble holds back the field. This conceptual sequence retains the composite-minus-matched-parent rest-energy mass contract.",
-      "scope": "Conditional structural results and historical screens do not establish physical masses or mixing predictions.",
+      "keywords": "matter particles mass masses spectrum standard model generations yukawa mixing neutrino ledger family hierarchy six bare ratios geometric weights charm top",
+      "summary": "Explore three linked Hopf-fiber views and compare the six geometric weights for the archived lepton and quark assignments. The mass-bubble sequence begins with a virtual particle field, follows emerging quarks into a bound proton and ends with electron attraction and a hydrogen atom. The bubble holds back the field. Mass here refers to the difference in rest energy between the composite and its matched parent.",
+      "scope": "One geometric rule reproduces six archived bare ratios to better than 10⁻¹⁴ relative error before rounding. The five independent consistency relations test the internal calculation. Physical mass corrections and a mechanism for the historical halving of charm over top remain open.",
       "sources": [
+        {
+          "title": "Geometric weights and the six archived bare ratios",
+          "path": "theory/ae3_c2_hopf_semigroup_transport.md",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/main/theory/ae3_c2_hopf_semigroup_transport.md",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/theory/ae3_c2_hopf_semigroup_transport.md"
+        },
+        {
+          "title": "Historical bare and dressed ratios",
+          "path": "theory/bare_engine_triangulation_audit.md",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/main/theory/bare_engine_triangulation_audit.md",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/theory/bare_engine_triangulation_audit.md"
+        },
         {
           "title": "Science collection",
           "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/data/science-collection.json"
@@ -209,18 +233,24 @@
           "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/docs/current_bhsm_status.md"
         }
       ],
-      "classification": "BHSM proposal · conditional structure",
-      "statement": "BHSM proposes that the repeating particle families can be understood through different modes of a shared internal geometry.",
+      "classification": "BHSM proposal · internal consistency check",
+      "statement": "With the archived mode assignments, one geometric rule reproduces all six bare charged-lepton and quark ratios. That gives five independent consistency relations. The historical factor of one half for charm over top needs a separate physical explanation.",
       "question": "Can the family or mode-selection rule be obtained independently of the measured masses it is meant to explain?"
     },
     {
       "id": "science-magnetic",
       "title": "Magnetism",
       "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/#science-magnetic",
-      "keywords": "magnetism magnetic moments muon electron g2 g-2 anomaly",
-      "summary": "The muon feature explains the derived local Ward identity, zero tree Pauli term and minimum Pauli readout. Magnetic-precession animations use conventional edition-labeled measured moments.",
-      "scope": "Reference values are edition-labeled measurements; BHSM magnetic predictions remain gated in the displayed record.",
+      "keywords": "magnetism magnetic moments muon electron g2 g-2 anomaly Operation Muon spin orbital response two-loop coefficient",
+      "summary": "Operation Muon compares spin and orbital motion at the same speed in a weak transverse field. With fixed BHSM lepton ratios, the local expansion gives C₂μ ≈ 0.758461579404 as the coefficient of [α(0)/π]². The minimal tree Pauli term vanishes. The precession animations use edition-labeled measured moments.",
+      "scope": "The coefficient belongs to the separate Operation Muon calculation. A full physical g−2 prediction still requires matching the normalized photon and the finite-lived muon to the same renormalized interaction.",
       "sources": [
+        {
+          "title": "Operation Muon · local two-loop coefficient and moving spin and orbital response, 15 December 2026",
+          "path": "artifacts/operation_muon_family_pauli_20261215/README.md",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/f3a9238d7b2ce99bfad2449118f21d69da0f1dfd/artifacts/operation_muon_family_pauli_20261215/README.md",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/f3a9238d7b2ce99bfad2449118f21d69da0f1dfd/artifacts/operation_muon_family_pauli_20261215/README.md"
+        },
         {
           "title": "Experimental references",
           "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/data/reference-data.json"
@@ -244,9 +274,9 @@
           "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/docs/current_bhsm_status.md"
         }
       ],
-      "classification": "BHSM local tree result · quantum correction open",
-      "statement": "BHSM derives the local charged-lepton electromagnetic vertex and its Ward identity. The minimal tree Pauli term is zero; the physical quantum magnetic correction remains to be evaluated.",
-      "question": "Can you reproduce the local Ward identity and the Pauli readout, then identify the same-action quantum contribution that determines the physical correction?"
+      "classification": "Conditional local result · physical g−2 open",
+      "statement": "The local charge identity holds and the minimal tree Pauli term vanishes. With fixed BHSM lepton ratios, Operation Muon calculates a two-loop coefficient of about 0.758461579404 and compares the spin and orbital response at the same speed.",
+      "question": "How would you match that local calculation to a physical muon and photon to obtain the full magnetic anomaly?"
     },
     {
       "id": "science-decays",
@@ -382,10 +412,22 @@
       "id": "science-test",
       "title": "Comparisons",
       "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/#science-test",
-      "keywords": "comparisons reference data historical screens mass coupling error codata pdg sandbox",
-      "summary": "Compare historical BHSM screens with published reference data, retaining assumptions, editions and qualifications.",
-      "scope": "COMPARISON_ONLY. Matching a reference number does not turn a historical screen into an independently selected prediction.",
+      "keywords": "comparisons reference data historical screens mass coupling error codata pdg sandbox neutrinos neutral modes common phase flavor oscillation",
+      "summary": "Compare historical BHSM screens with reference data and their stated qualifications. In the neutrino example, q = k − 2j maps the three current labels exactly onto the historical ones. Changing the environmental phase equally for all three modes leaves flavor probabilities unchanged.",
+      "scope": "COMPARISON_ONLY. The archived numbers remain historical screens. To explain oscillations, BHSM still needs two physical phase differences and a map from the flavor produced at the source to the propagating modes.",
       "sources": [
+        {
+          "title": "Neutral mode coordinates and the historical assignments",
+          "path": "theory/ae31_c2_neutral_seed_identification_bridge.md",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/main/theory/ae31_c2_neutral_seed_identification_bridge.md",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/theory/ae31_c2_neutral_seed_identification_bridge.md"
+        },
+        {
+          "title": "Electron capture, shared phase and flavor probabilities",
+          "path": "theory/ae31_c2_capture_neutrino_propagation_gate.md",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/main/theory/ae31_c2_capture_neutrino_propagation_gate.md",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/main/theory/ae31_c2_capture_neutrino_propagation_gate.md"
+        },
         {
           "title": "Historical comparison snapshot",
           "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/data/sandbox-comparison.json"
@@ -396,8 +438,8 @@
         }
       ],
       "classification": "BHSM numerical results · historical screens",
-      "statement": "BHSM reports numerical screens for mass ratios, couplings, mixing and the electroweak scale. Explore all ten comparisons, including the close matches and larger discrepancies.",
-      "question": "Can you reproduce the displayed value and its relative difference while preserving the original inputs, reference edition and parameter-selection rules?"
+      "statement": "Explore ten historical comparisons of mass ratios, couplings, mixing and the electroweak scale. In the neutrino example, the old and new labels describe the same three modes. A phase shared by all three leaves flavor probabilities unchanged.",
+      "question": "Which phase differences and which connection to the flavor produced at the source would allow a neutrino to change flavor?"
     },
     {
       "id": "research-exhibit",
@@ -446,10 +488,22 @@
       "id": "details",
       "title": "Evidence & predictive tests",
       "url": "https://ncarberry64.github.io/Berger-Hopf-Standard-Model/#details",
-      "keywords": "evidence predictive predictions completion obligations open questions derivation falsifiability tests assumptions status",
-      "summary": "The evidence exhibit describes the path from geometry through calculations to predictive tests, with links to assumptions, current status and reproducible institutional setup.",
-      "scope": "Use the current claim boundaries and existing completion obligations; museum summaries do not supersede the scientific record.",
+      "keywords": "evidence predictive predictions completion obligations open questions derivation falsifiability tests assumptions status research findings family ratios scale neutrinos Operation Muon",
+      "summary": "Review four findings on family ratios, scale calibration, neutrino propagation and magnetic response. Open the related exhibits to inspect the assumptions and calculations, then follow the links to current status and reproduction instructions.",
+      "scope": "The research milestone and the separate Operation Muon calculation have distinct assumptions. Consult each source for the scope of its result.",
       "sources": [
+        {
+          "title": "BHSM research milestone · assumptions, checks and open calculations",
+          "path": "docs/BHSM_RESEARCH.md",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/c81caf7eb225226b44d1eba95e7d67b04dd84dec/docs/BHSM_RESEARCH.md",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/c81caf7eb225226b44d1eba95e7d67b04dd84dec/docs/BHSM_RESEARCH.md"
+        },
+        {
+          "title": "Operation Muon · local two-loop coefficient and moving spin and orbital response, 15 December 2026",
+          "path": "artifacts/operation_muon_family_pauli_20261215/README.md",
+          "url": "https://raw.githubusercontent.com/ncarberry64/Berger-Hopf-Standard-Model/f3a9238d7b2ce99bfad2449118f21d69da0f1dfd/artifacts/operation_muon_family_pauli_20261215/README.md",
+          "github_url": "https://github.com/ncarberry64/Berger-Hopf-Standard-Model/blob/f3a9238d7b2ce99bfad2449118f21d69da0f1dfd/artifacts/operation_muon_family_pauli_20261215/README.md"
+        },
         {
           "title": "Current research status (main; may change)",
           "path": "docs/current_bhsm_status.md",
@@ -482,7 +536,7 @@
         }
       ],
       "classification": "BHSM predictive programme",
-      "statement": "BHSM seeks testable predictions from independently specified dynamics, physical normalization and observable calculations.",
+      "statement": "Follow the checks on family ratios, electroweak calibration, neutrino phases and the muon’s magnetic response. Each identifies a result within BHSM and the steps needed to test it against experiment.",
       "question": null
     },
     {

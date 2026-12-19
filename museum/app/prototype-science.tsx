@@ -6,6 +6,7 @@ import { CollisionTheatre } from './collision-theatre';
 import { MagneticLab } from './magnetic-lab';
 import { MassStudy } from './mass-study';
 import { MuonResult } from './muon-result';
+import { FamilyRatios, ScaleTranslation } from './research-findings';
 import { ForceTree } from './force-tree';
 import { ScienceConsole } from './science-console';
 import { FamilyStudy } from './family-study';
@@ -122,6 +123,7 @@ export function PrototypeScience({
           accent="lavender"
         >
           <FamilyStudy motion={motion} />
+          <FamilyRatios />
           <MassStudy motion={motion} />
           <p className="console-caption">
             <b>Conditional BHSM structure</b> · The family selector shows the
@@ -322,6 +324,7 @@ export function UnificationConsole({
       accent="amber"
     >
       <ForceTree motion={motion} setMotion={setMotion} />
+      <ScaleTranslation />
       <Outputs exhibit="forces" />
     </ScienceConsole>
   );

@@ -59,6 +59,17 @@ export const currentSources = [
   repoSource('Existing gate ledger', 'theory/gate_ledger.md'),
 ];
 
+const systemsRecord = repoSource(
+  'BHSM research milestone · assumptions, checks and open calculations',
+  'docs/BHSM_RESEARCH.md',
+  'c81caf7eb225226b44d1eba95e7d67b04dd84dec',
+);
+const operationMuon = repoSource(
+  'Operation Muon · local two-loop coefficient and moving spin and orbital response, 15 December 2026',
+  'artifacts/operation_muon_family_pauli_20261215/README.md',
+  'f3a9238d7b2ce99bfad2449118f21d69da0f1dfd',
+);
+
 // Curated retrieval descriptions, not automatically generated scientific answers.
 const topics = {
   potential: {
@@ -122,12 +133,20 @@ const topics = {
   },
   'science-unification': {
     keywords:
-      'forces strong weak electromagnetic electromagnetism gravity aether spacetime fine structure constant fsc origin',
+      'forces strong weak electromagnetic electromagnetism gravity aether spacetime fine structure constant fsc origin electroweak Fermi G_F c_F scale calibration',
     summary:
-      'Five reference-science and mathematics studies show quark–gluon exchange, the Coulomb law, neutron beta decay, Newtonian gravity and an S³ projection. The static force lines retain the supplied BHSM ontology; their moving highlight is a reading guide.',
+      'Five studies show quark–gluon exchange, the Coulomb law, neutron beta decay, Newtonian gravity and an S³ projection. The moving highlight helps visitors trace the proposed connections. The scale check compares two ways to use the same Fermi calibration. At tree level, G_F = c_F / Λ² with c_F = 1/(√2 v̂²).',
     scope:
-      'Qualitative BHSM interpretation, without calibrated force strengths or action-derived interaction rates.',
+      'Three synthetic inputs confirm the algebraic translation to numerical precision. Deriving the coefficient from the physical action and matching it to the weak interaction remain open.',
     sources: [
+      repoSource(
+        'Electroweak calibration from the Fermi constant',
+        'src/bhsm/interface/master_action/observable_transport.py',
+      ),
+      repoSource(
+        'Universal scale from the same calibration',
+        'src/bhsm/interface/universal_gf_scale.py',
+      ),
       currentSources[1],
       source(
         'Exhibit scope and provenance',
@@ -137,12 +156,20 @@ const topics = {
   },
   'science-predictions': {
     keywords:
-      'matter particles mass masses spectrum standard model generations yukawa mixing neutrino ledger',
+      'matter particles mass masses spectrum standard model generations yukawa mixing neutrino ledger family hierarchy six bare ratios geometric weights charm top',
     summary:
-      'Explore three linked Hopf-fiber views, reference particle families and the mass-bubble formation sequence. The sequence begins with a virtual particle field, follows emerging quarks into a bound proton and ends with electron attraction and a hydrogen atom. The bubble holds back the field. This conceptual sequence retains the composite-minus-matched-parent rest-energy mass contract.',
+      'Explore three linked Hopf-fiber views and compare the six geometric weights for the archived lepton and quark assignments. The mass-bubble sequence begins with a virtual particle field, follows emerging quarks into a bound proton and ends with electron attraction and a hydrogen atom. The bubble holds back the field. Mass here refers to the difference in rest energy between the composite and its matched parent.',
     scope:
-      'Conditional structural results and historical screens do not establish physical masses or mixing predictions.',
+      'One geometric rule reproduces six archived bare ratios to better than 10⁻¹⁴ relative error before rounding. The five independent consistency relations test the internal calculation. Physical mass corrections and a mechanism for the historical halving of charm over top remain open.',
     sources: [
+      repoSource(
+        'Geometric weights and the six archived bare ratios',
+        'theory/ae3_c2_hopf_semigroup_transport.md',
+      ),
+      repoSource(
+        'Historical bare and dressed ratios',
+        'theory/bare_engine_triangulation_audit.md',
+      ),
       source('Science collection', 'data/science-collection.json'),
       repoSource(
         'Mass and mixing dependency audit',
@@ -152,12 +179,14 @@ const topics = {
     ],
   },
   'science-magnetic': {
-    keywords: 'magnetism magnetic moments muon electron g2 g-2 anomaly',
+    keywords:
+      'magnetism magnetic moments muon electron g2 g-2 anomaly Operation Muon spin orbital response two-loop coefficient',
     summary:
-      'The muon feature explains the derived local Ward identity, zero tree Pauli term and minimum Pauli readout. Magnetic-precession animations use conventional edition-labeled measured moments.',
+      'Operation Muon compares spin and orbital motion at the same speed in a weak transverse field. With fixed BHSM lepton ratios, the local expansion gives C₂μ ≈ 0.758461579404 as the coefficient of [α(0)/π]². The minimal tree Pauli term vanishes. The precession animations use edition-labeled measured moments.',
     scope:
-      'Reference values are edition-labeled measurements; BHSM magnetic predictions remain gated in the displayed record.',
+      'The coefficient belongs to the separate Operation Muon calculation. A full physical g−2 prediction still requires matching the normalized photon and the finite-lived muon to the same renormalized interaction.',
     sources: [
+      operationMuon,
       source('Experimental references', 'data/reference-data.json'),
       repoSource(
         'Local BHSM Ward identity and Pauli term',
@@ -269,12 +298,20 @@ const topics = {
   },
   'science-test': {
     keywords:
-      'comparisons reference data historical screens mass coupling error codata pdg sandbox',
+      'comparisons reference data historical screens mass coupling error codata pdg sandbox neutrinos neutral modes common phase flavor oscillation',
     summary:
-      'Compare historical BHSM screens with published reference data, retaining assumptions, editions and qualifications.',
+      'Compare historical BHSM screens with reference data and their stated qualifications. In the neutrino example, q = k − 2j maps the three current labels exactly onto the historical ones. Changing the environmental phase equally for all three modes leaves flavor probabilities unchanged.',
     scope:
-      'COMPARISON_ONLY. Matching a reference number does not turn a historical screen into an independently selected prediction.',
+      'COMPARISON_ONLY. The archived numbers remain historical screens. To explain oscillations, BHSM still needs two physical phase differences and a map from the flavor produced at the source to the propagating modes.',
     sources: [
+      repoSource(
+        'Neutral mode coordinates and the historical assignments',
+        'theory/ae31_c2_neutral_seed_identification_bridge.md',
+      ),
+      repoSource(
+        'Electron capture, shared phase and flavor probabilities',
+        'theory/ae31_c2_capture_neutrino_propagation_gate.md',
+      ),
       source('Historical comparison snapshot', 'data/sandbox-comparison.json'),
       source(
         'Edition-labeled experimental references',
@@ -303,12 +340,14 @@ const topics = {
   },
   details: {
     keywords:
-      'evidence predictive predictions completion obligations open questions derivation falsifiability tests assumptions status',
+      'evidence predictive predictions completion obligations open questions derivation falsifiability tests assumptions status research findings family ratios scale neutrinos Operation Muon',
     summary:
-      'The evidence exhibit describes the path from geometry through calculations to predictive tests, with links to assumptions, current status and reproducible institutional setup.',
+      'Review four findings on family ratios, scale calibration, neutrino propagation and magnetic response. Open the related exhibits to inspect the assumptions and calculations, then follow the links to current status and reproduction instructions.',
     scope:
-      'Use the current claim boundaries and existing completion obligations; museum summaries do not supersede the scientific record.',
+      'The research milestone and the separate Operation Muon calculation have distinct assumptions. Consult each source for the scope of its result.',
     sources: [
+      systemsRecord,
+      operationMuon,
       ...currentSources,
       repoSource(
         'Institutional reproduction guide',
@@ -381,7 +420,7 @@ const topics = {
 export const catalog = {
   schema_version: '1.0',
   title: 'BHSM Museum AI navigation index',
-  updated: '2026-12-14',
+  updated: '2026-12-15',
   museum_url: museumUrl,
   repository_url: repository,
   guide_url: local('llms.txt'),

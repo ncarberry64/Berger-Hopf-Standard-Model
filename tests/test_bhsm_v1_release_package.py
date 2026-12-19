@@ -47,7 +47,8 @@ def test_release_metadata_files_exist_and_parse() -> None:
     zenodo = read_json(".zenodo.json")
     assert zenodo["title"] == (
         "Berger-Hopf Standard Model: "
-        "Artifact-Backed Geometric Physics Research Framework"
+        "A No-Retuning Geometric Reinterpretation Framework for Standard Model "
+        "Flavor, Couplings, and Generations"
     )
     assert zenodo["version"] == "v1.1.0"
     assert zenodo["license"] == "LicenseRef-AllRightsReserved"
@@ -57,7 +58,9 @@ def test_release_metadata_files_exist_and_parse() -> None:
     assert 'version: "v1.1.0"' in citation
     assert 'date-released: "2026-06-26"' in citation
     assert "10.5281/zenodo.20663419" in citation
-    assert 'license: "LicenseRef-AllRightsReserved"' in citation
+    repository = "https://github.com/ncarberry64/Berger-Hopf-Standard-Model"
+    license_url = f"{repository}/blob/main/LICENSE.md"
+    assert f'license-url: "{license_url}"' in citation
 
     try:
         import yaml  # type: ignore
@@ -65,8 +68,27 @@ def test_release_metadata_files_exist_and_parse() -> None:
         yaml = None
     if yaml is not None:
         parsed = yaml.safe_load(citation)
-        assert parsed["version"] == "v1.1.0"
-        assert parsed["license"] == "LicenseRef-AllRightsReserved"
+        assert parsed["license-url"] == license_url
+        assert parsed["doi"] == "10.5281/zenodo.20663419"
+        assert parsed["version"] == "v1.2.0"
+        assert parsed["date-released"] == "2026-06-12"
+        assert parsed["identifiers"][0]["value"] == "10.5281/zenodo.20663418"
+        assert parsed["title"] == zenodo["title"]
+        assert parsed["keywords"] == zenodo["keywords"]
+        assert parsed["authors"][0]["given-names"] == "Norman"
+        assert parsed["authors"][0]["family-names"] == "Carberry"
+        assert parsed["authors"][0]["orcid"] == "https://orcid.org/" + zenodo["creators"][0]["orcid"]
+        release = next(
+            ref for ref in parsed["references"]
+            if ref.get("url") == f"{repository}/releases/tag/v1.1.0"
+        )
+        assert release["version"] == zenodo["version"]
+        assert release["date-released"] == "2026-06-26"
+        assert "doi" not in release
+        dois = [ref["doi"].casefold() for ref in parsed["references"] if "doi" in ref]
+        assert len(dois) == len(set(dois))
+        assert parsed["doi"] not in dois
+        assert {"10.20944/preprints202601.1427.v1", "10.5281/zenodo.25103068"} <= set(dois)
 
 
 def test_release_manifest_and_completion_artifact_are_consistent() -> None:
@@ -130,22 +152,21 @@ def test_release_docs_record_no_empirical_feedback() -> None:
 
 
 def test_current_metadata_uses_verified_doi_while_history_remains_frozen() -> None:
-    release_paths = [
+    historical_paths = [
         "docs/archive/README_status_history_pre_v0_7.md",
-        "CITATION.cff",
-        ".zenodo.json",
-        "docs/how_to_cite.md",
         "RELEASE_NOTES_v1.0.0.md",
         "artifacts/BHSM_v1_release_manifest.json",
         "manuscript/BHSM_v1_complete_internal_boundary_no_fit_package.md",
         "manuscript/BHSM_v1_complete_internal_boundary_no_fit_package.bib",
     ]
-    combined = "\n".join(read_text(path) for path in release_paths)
-    assert "PENDING_ZENODO_RELEASE" in combined
-    assert "10.5281/zenodo.20663419" in read_text("CITATION.cff")
-    assert "10.5281/zenodo.20663419" in read_text(".zenodo.json")
-    found = set(re.findall(r"10\.\d{4,9}/[-._;()/:A-Za-z0-9]+", combined))
-    assert found == {"10.5281/zenodo.20663419"}
+    history = "\n".join(read_text(path) for path in historical_paths)
+    assert "PENDING_ZENODO_RELEASE" in history
+    assert not re.search(r"10\.\d{4,9}/", history)
+    for path in ("README.md", "docs/how_to_cite.md", "CITATION.cff", ".zenodo.json"):
+        text = read_text(path)
+        assert "10.5281/zenodo.20663419" in text
+        assert "10.20944/preprints202601.1427.v1" in text
+        assert "10.5281/zenodo.25103068" in text
 
 
 def test_frozen_prediction_files_unchanged() -> None:

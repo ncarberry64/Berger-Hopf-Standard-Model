@@ -1389,6 +1389,7 @@ export function BHSMScaleSlices() {
           aria-label="Take the scale atlas with you"
         >
           <a href="#museum-visitor-guide">Take the narrated tour ↓</a>
+          <a href="#latest-findings">Explore the latest findings →</a>
           <a href="#science-decays">Explore the electron collision →</a>
           <a
             href="./learn/bhsm-scale-atlas.svg"

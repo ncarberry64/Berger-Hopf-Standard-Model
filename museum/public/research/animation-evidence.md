@@ -174,9 +174,11 @@ average spectral phase. Held-out attacks validate the fit. This reduces the
 small timing bias in the original cue estimates without introducing a guessed
 device-latency correction. Ambient diagrams retain their measured swells.
 
-Exhibit 7 moves the incoming particles from the start of Scott Buckley’s
-“Race The Sun”. The first collision lands on a quiet attack at 2.322 seconds.
-Each later collision still meets its original music cue. The time available
+Exhibit 7 moves the incoming particles from the start of the museum edit of
+Scott Buckley’s “Race The Sun”. The edit trims 7.10 seconds from the quiet
+introduction and lifts the remaining opening. The first collision lands on
+the strong attack at 1.793 seconds. All 34 cues were measured on the edited
+recording. The time available
 to read each event varies with the spacing between cues. Pausing the music
 or buffering holds the event. Selecting a new event starts a fresh approach.
 Silent viewing keeps the original eight-second cycle. No

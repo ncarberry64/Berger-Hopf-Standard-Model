@@ -10,6 +10,25 @@ scientific ambition is to explain patterns that are otherwise entered as
 separate quantities. Establishing that connection would be significant;
 the complete physical derivation and experimental validation remain open.
 
+## Citation & Publications
+
+**Norman Carberry** publishes as [Norman P. Carberry](https://orcid.org/0009-0000-6650-3485).
+
+| Work | Version DOI | All versions or repository copy |
+| --- | --- | --- |
+| Berger-Hopf Standard Model (BHSM) · Zenodo software v1.2.0 | [10.5281/zenodo.20663419](https://doi.org/10.5281/zenodo.20663419) | [10.5281/zenodo.20663418](https://doi.org/10.5281/zenodo.20663418) |
+| [A Hyperspherical Scalar–Topographic Framework for Late-Time Cosmological Anomalies](https://www.preprints.org/manuscript/202601.1427/v1) · Preprints.org v1 | [10.20944/preprints202601.1427.v1](https://doi.org/10.20944/preprints202601.1427.v1) | [Same version on Zenodo](https://zenodo.org/records/25109275) |
+| Lensing Signatures of Spatially Extended Black-Hole Populations in Galaxies · [Zenodo preprint v1.0 (PDF)](https://zenodo.org/records/25103068/files/BHSM_Lensing_Manuscript_MDPI_Final_2026-12-10.pdf) | [10.5281/zenodo.25103068](https://doi.org/10.5281/zenodo.25103068) | [10.5281/zenodo.25103067](https://doi.org/10.5281/zenodo.25103067) |
+
+Cite the paper or software you used. For code, include the relevant artifact
+and exact revision. See the [citation guide](docs/how_to_cite.md) and
+[CITATION.cff](CITATION.cff).
+
+The lensing supplement also cites the *Charting the Galactic Underworld I*
+dataset by Wagg et al. [10.5281/zenodo.23399541](https://doi.org/10.5281/zenodo.23399541).
+
+## Research guides
+
 **[BHSM systems milestone · 15 December 2026](docs/BHSM_SYSTEM.md)**
 
 Follow the physical picture from the common core to particles, matter and cosmic
@@ -145,8 +164,6 @@ and research achievements are collected in one separate Museum exhibit.
 
 ## Citation and permission
 
-Norman P. Carberry · [ORCID](https://orcid.org/0009-0000-6650-3485).
-Cite [CITATION.cff](CITATION.cff), the relevant artifact and the exact revision.
 The archival DOI [10.5281/zenodo.20663419](https://doi.org/10.5281/zenodo.20663419)
 identifies the recorded archive; it is not a claim that the current research
 is complete.
