@@ -1,0 +1,314 @@
+{
+  "checkpoint": "7fc5330eb7b9eab9405365ac6931a21b379cdb8c",
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/baseline.json": "94e834f4cd266ebeada4572267946599643694c462f35b21cae7cceadd049dbe",
+    "artifacts/systems/finite_surface.json": "058809429bcaf1a296972841016d79db13f0e7b3721a852c996d01d566ed2d4d",
+    "artifacts/systems/induction.json": "f939c41376d28abc86c29e3b5433edb30fc1886125ee0a72bc2f830285a2a141",
+    "artifacts/systems/parent_response.json": "0255ff8083407ea1a2bbe74e13ee8bf212ef42b0cc6ffc210d6b7a76e1c7b29e",
+    "artifacts/systems/restoration.json": "d9329c2c51944b45d97b13fd89b5506516be8e05a6d51d036c9df0d2f49c05c3"
+  },
+  "joint_conclusion": {
+    "assumes_common_smooth_development": true,
+    "duration": "some common positive time, no numerical duration claimed",
+    "full_return_established": false,
+    "gamma_closed": [
+      "2e-10",
+      "5e-6"
+    ],
+    "initial_relative_weight_error_decreases": true,
+    "preserves_degree": -1,
+    "s_interval_open": [
+      "-5.944407001e-05",
+      "5.947235224e-05"
+    ]
+  },
+  "open": [
+    "physical coupling and reference prescription",
+    "control of the evolving metric and neutral response throughout recovery",
+    "motion and pressure of the higher-dimensional material at both poles",
+    "a localized charged electron and repeated recovery"
+  ],
+  "parent_solved": false,
+  "physical_electron_derived": false,
+  "physical_prediction": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "results": {
+    "combined_launch": {
+      "all_directions_tested_analytically": true,
+      "assumptions": [
+        "positive homogeneous reference energy plus cosmological term fixed in the constraint",
+        "zero extrinsic curvature, zero transverse launch data, dependent charge reversals",
+        "local neutral kinetic ratio 3:5, pressure carried by the same fields",
+        "common smooth development near both endpoints and nonzero Higgs amplitude"
+      ],
+      "continuum": {
+        "ball_u_minus_one_over_gamma": "1",
+        "lipschitz_below": ".00005",
+        "nonlinear_initial_Dirac_budget_below": ".000032",
+        "nonlinear_initial_Maxwell_metric_budget_below": ".000021",
+        "outward_gamma_range_closed": [
+          "2e-10",
+          "5e-6"
+        ],
+        "outward_second_order_per_gamma_above": ".00024",
+        "physical_gamma_selected": false,
+        "weak_gamma_range_closed": [
+          "0",
+          "5e-11"
+        ],
+        "weak_upper_edge_second_order_below": "-2e-14"
+      },
+      "empirical_reference": null,
+      "explicit_duration_for_entire_open_weight_window": null,
+      "higher_dimensional_material_solved": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "same_state_full_recovery_established": false,
+      "scope": "same half-density and neutral momentum, nonlinear turning constraint, local smooth evolution",
+      "uniform_local_retention_in_outward_regime_conditional": true,
+      "zonal_examples_lower_upper_by_equatorial_axial_ray": {
+        "0": [
+          [
+            "-6.078638866e-14",
+            "-6.078638866e-14"
+          ],
+          [
+            "-6.112965403e-14",
+            "-6.112965403e-14"
+          ]
+        ],
+        "1e-08": [
+          [
+            "-6.009018675e-12",
+            "-6.009732505e-12"
+          ],
+          [
+            "5.88692569e-12",
+            "5.88763986e-12"
+          ]
+        ],
+        "2e-10": [
+          [
+            "-1.797510274e-13",
+            "-1.79765304e-13"
+          ],
+          [
+            "5.783144586e-14",
+            "5.784572926e-14"
+          ]
+        ],
+        "5e-06": [
+          [
+            "-2.974266001e-09",
+            "-2.97462292e-09"
+          ],
+          [
+            "2.974055609e-09",
+            "2.974412698e-09"
+          ]
+        ],
+        "5e-11": [
+          [
+            "-9.052754831e-14",
+            "-9.053111746e-14"
+          ],
+          [
+            "-3.138937909e-14",
+            "-3.138580824e-14"
+          ]
+        ]
+      }
+    },
+    "finite_time": {
+      "angular_cutoff_used": false,
+      "assumptions": [
+        "temporal gauge, zero shift, positive lapse, common spatial frame",
+        "same four half-density legs with opposite-side deficits",
+        "physical initial Maxwell constraints, analytic band bounds on coefficients",
+        "the field is evolved, the geometry and real scalar response are inputs"
+      ],
+      "duration_factor_vs_saved_interval": 50,
+      "empirical_reference": null,
+      "full_period_established": false,
+      "launch": {
+        "future_bounds_on_responding_solution_verified": false,
+        "linear_launch_gamma_at_most": "1/200000",
+        "linear_metric_Dirac_ceiling": "375363/12500000000",
+        "linear_metric_Maxwell_ceiling": "500601/25000000000"
+      },
+      "limits": {
+        "Dirac_disturbance": "1/25000",
+        "Maxwell_disturbance_with_one_derivative": "1/100",
+        "duration": "1/40",
+        "field_ceiling": "1/100",
+        "field_majorant": "46199781261925081/4687500000000000000",
+        "initial_connection": "1/100000",
+        "initial_displacement_and_magnetic": "9/1000",
+        "spinor_error_ceiling": "3/250000",
+        "spinor_majorant": "897408583/80000000000000"
+      },
+      "margin": {
+        "abs_weight_at_most": "mu0/30",
+        "displacement_rms_above": "0.0035",
+        "least_block_singular_value_over_mu0_above": "0.010",
+        "rank_lower_bound_over_mu0_for_display": "0.01153579017",
+        "relative_degree": -1,
+        "signed_dipole_above": "0.974"
+      },
+      "parent_solved": false,
+      "physical_gamma_selected": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "conditional full spatial Maxwell-Dirac transport with a prescribed metric and real mass"
+    },
+    "material": {
+      "assumptions": [
+        "identity material and normalized carrier on both sides",
+        "intrinsic angular energy reads the common inverse radius",
+        "the only other profile derivative is through the dressed normal form",
+        "explicit local stresses regular at the tips"
+      ],
+      "dynamic_width_excluded": false,
+      "empirical_reference": null,
+      "example_if_same_projected_trace": {
+        "R0_pressure": "8.002258267",
+        "R0_width_derivative_if_tip_regular": "0.06359306519"
+      },
+      "incompatible_for_nonzero_trace": true,
+      "normal_derivative_over_trace_needed_at_stationary_width": "0.02921682077",
+      "normal_derivative_over_trace_needed_at_tip": "0.02703546407",
+      "normal_law_selected": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "necessary derivatives for the folded material-label continuation",
+      "tip_moment_over_trace_if_width_stationary": "-0.015054037",
+      "width_derivative_over_trace_if_tip_regular": "0.007946889874"
+    },
+    "metric_control": {
+      "assumptions": [
+        "unit lapse and zero shift at a homogeneous turning slice",
+        "fixed rest mass, no other scalar source, free mean radius",
+        "zero extrinsic curvature and no free radiation at launch"
+      ],
+      "axial_separation_quadratic_per_gamma": "0.001189733219",
+      "change_in_initial_proper_speed": 0,
+      "empirical_reference": null,
+      "global_absence_of_rank_loss_established": false,
+      "lower_edge_A": {
+        "angular_rate": "0.9999999735",
+        "angular_rate_per_gamma_at_zero": "1.333916043",
+        "mean_per_gamma": "-0.0005947478479",
+        "minus_psi_pole_per_gamma": "1.333916079",
+        "proper_speed": "0.9999999735",
+        "quadratic_per_gamma": "-0.0005948754396",
+        "quadrupole_per_gamma": "-1.275916766e-07",
+        "s_at_launch": "-5.944407001e-05"
+      },
+      "lower_edge_balance_gamma_over_time_squared": {
+        "epsilon_1_over_128": "5.923638764",
+        "static": "5.91400523"
+      },
+      "parent_solved": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "linear scalar gravity response of axial zeros at fixed initial spinor half-density",
+      "upper_edge_B": {
+        "angular_rate": "0.9999999735",
+        "angular_rate_per_gamma_at_zero": "1.333876405",
+        "mean_per_gamma": "0.0005947301715",
+        "minus_psi_pole_per_gamma": "1.33387644",
+        "proper_speed": "0.9999999735",
+        "quadratic_per_gamma": "0.0005948577791",
+        "quadrupole_per_gamma": "1.276075966e-07",
+        "s_at_launch": "5.947235224e-05"
+      }
+    },
+    "relative_weights": {
+      "assumptions": [
+        "aligned nonzero Higgs, common connection in Coulomb gauge",
+        "fixed spatial chart and half densities, unit lapse, no transverse data",
+        "neutral ratio 3:5, same uniform compensating scalar momentum"
+      ],
+      "empirical_reference": null,
+      "equal_weights_stationary": false,
+      "initial_relative_restoring_sign": true,
+      "nonlinear": {
+        "abs_s_at_most": "61/1000000",
+        "absolute_acceleration_open": [
+          "-0.0026",
+          "-0.0025"
+        ],
+        "derivative_in_s_strictly_below": "-0.000004",
+        "gamma_closed": [
+          "0",
+          "1/200000"
+        ]
+      },
+      "physical_prediction": false,
+      "relative_error": null,
+      "return_established": false,
+      "round_derivative_at_equal_weights": "-5.069620849e-06",
+      "round_equal_weights_acceleration": "-0.002533029522",
+      "scope": "initial projected doublet probabilities on the nonlinear turning family",
+      "winding_recovery_established": false
+    },
+    "scalar": {
+      "W_over_R0": "869930.623",
+      "aligned_width_second_order": "-3.432653787e-16",
+      "assumptions": [
+        "unit initial amplitude at rest, no other weak charge carriers",
+        "uniform scalar phase momentum and separate neutral Gauss fields",
+        "structural kinetic weights 3:5, no free transverse fields"
+      ],
+      "complete_fourth_order_edge_motion": false,
+      "edges": {
+        "lower_edge_A": {
+          "aligned_angular_rate_change": "1.366639326e-10",
+          "aligned_s_second_order": "-6.078638866e-14",
+          "amplitude_only_s_fourth_order": "1.782966044e-16",
+          "mass_second_order": "1.069779659e-15",
+          "phase_rate": "2.299033839e-06",
+          "s_at_launch": "-5.944407001e-05",
+          "temporal_s_second_order": "-6.09434488e-14"
+        },
+        "upper_edge_B": {
+          "aligned_angular_rate_change": "-1.367289544e-10",
+          "aligned_s_second_order": "-6.112965403e-14",
+          "amplitude_only_s_fourth_order": "-1.782960657e-16",
+          "mass_second_order": "1.069776426e-15",
+          "phase_rate": "2.299033839e-06",
+          "s_at_launch": "5.947235224e-05",
+          "temporal_s_second_order": "-6.09724444e-14"
+        }
+      },
+      "empirical_reference": null,
+      "equal_weights": {
+        "critical_inertia": "9428769.743",
+        "critical_momentum": "0.6074978945",
+        "d": "0.9999999982",
+        "electric": "0.002110857985",
+        "energy": "8.002254093",
+        "longitudinal": "0.002251581851",
+        "mass_second_order": "1.069778043e-15",
+        "matter_energy": "8.000000212",
+        "momentum": "1.99999994",
+        "phase_rate": "2.299033839e-06",
+        "photon_only_energy_dipole": "-5.747584588e-07",
+        "radial_acceleration": "4.797893021e-12",
+        "real_acceleration": "-4.876635728e-13",
+        "scalar_kinetic": "2.29903377e-06",
+        "trace": "8.002258267",
+        "x": "0.99999997",
+        "z": "0.0002378328437"
+      },
+      "full_metric_evolution_solved": false,
+      "homogeneous_scalar_with_pure_photon_satisfies_local_gauss": false,
+      "longitudinal_energy_ratio": "16/15",
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "local neutral scalar launch on the round antipodal preparation"
+    }
+  },
+  "scope": "Local recovery in the intrinsic system, with separate folded material compatibility test"
+}

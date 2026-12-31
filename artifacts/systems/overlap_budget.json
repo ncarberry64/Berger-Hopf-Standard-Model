@@ -1,0 +1,231 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "assumptions": [
+    "initial round unit slice with zero extrinsic curvature",
+    "inherited charge phases, reflected vacancy and zero Maxwell data",
+    "monopole and dipole compensate pair energy and momentum",
+    "optional normalized harmonic cubic, preserving the first three angular moments",
+    "complete homogeneous transport or nondecreasing three-quarter inventory",
+    "both integrated regional targets, same total passing energy and proper volume"
+  ],
+  "checkpoint": "c02683b0ec37d4735bc11547282a711a8e388525",
+  "empirical_reference": null,
+  "formation_selected": false,
+  "full_nonlinear_solution": false,
+  "inputs_sha256_lf": {
+    "electron_integration": "64fb31c6b0aabff67c88fc03c38e8fdf16cd9ccbe3bcb94397c775aa8a99ef8d",
+    "formation_flow": "2fc6aa60ce02bffeda00ba5b0683df35ef73519f7bdf98caac78405c20967a44",
+    "loop_charge": "95f954027a4db42f5ac93d74a67fdbd3f4f5779d11bb1db127ef264c828d9d24"
+  },
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "cubic_limit": 0.0005,
+    "doubled_cubic": 0.001,
+    "doubled_loss": [
+      0.000435658227107,
+      0.00097900189383
+    ],
+    "gamma": 0.00105542899627,
+    "initial_direction_check": {
+      "hopf": {
+        "hessian_error": 1.02140518266e-14,
+        "initial": 2.04003480775e-15,
+        "stress_slope": [
+          [
+            2.16283083063,
+            1.02773077853,
+            1.01507365886
+          ],
+          [
+            1.02773077853,
+            -1.41014815339,
+            -2.29667416436
+          ],
+          [
+            1.01507365886,
+            -2.29667416436,
+            -0.752682677242
+          ]
+        ]
+      },
+      "mixed": {
+        "hessian_error": 5.10702591328e-15,
+        "initial": 1.88998122708e-15,
+        "stress_slope": [
+          [
+            1.12141256745,
+            -1.80430898804,
+            0.237662239539
+          ],
+          [
+            -1.80430898804,
+            -2.42695642148,
+            1.42698914704
+          ],
+          [
+            0.237662239539,
+            1.42698914704,
+            1.30554385403
+          ]
+        ]
+      },
+      "reference": {
+        "hessian_error": 4.88498130835e-15,
+        "initial": 3.77562564546e-15,
+        "stress_slope": [
+          [
+            -1.19171086525,
+            -2.73962421714,
+            -7.61902540896e-17
+          ],
+          [
+            -2.73962421714,
+            -0.0916700665576,
+            5.7074346788e-17
+          ],
+          [
+            -3.40168648427e-17,
+            1.13737577285e-16,
+            1.28338093181
+          ]
+        ]
+      },
+      "twin": {
+        "hessian_error": 1.33226762955e-14,
+        "initial": 3.14331893847e-15,
+        "stress_slope": [
+          [
+            2.9566441427,
+            0.91976146941,
+            1.65563024336
+          ],
+          [
+            0.91976146941,
+            -1.68806899019,
+            -1.05061411095e-16
+          ],
+          [
+            1.65563024336,
+            -1.13764778836e-16,
+            -1.26857515251
+          ]
+        ]
+      }
+    },
+    "inventory_loss_upper": 0.00023323517155,
+    "moment_change": 2.84217094304e-14,
+    "runs": {
+      "equal_energy": {
+        "doubled_cubic": {
+          "allowance": [
+            0.0942654448615,
+            0.0987288104984
+          ],
+          "narrow_witness_margin_lower": 0.000368140134412,
+          "wide_gap_lower": 0.00688807641484
+        },
+        "energy": 12.9994728131,
+        "equator": 35.1899791385,
+        "inventory": {
+          "angular": [
+            5.0,
+            -5.0
+          ],
+          "direct": 229.870224576,
+          "energy": 12.9994728131,
+          "lower": 229.870223249,
+          "sampled_min": 1288.98266854,
+          "tail": 1.56124294303e-06
+        },
+        "quadrature_change": 5.68434188608e-14,
+        "tests": [
+          {
+            "allowance_upper": 0.090732624896,
+            "excess_over_ceiling": 0.000387463019734,
+            "inventory_lower": 229.870223249,
+            "minimum_extra_energy": 0.00316467983117,
+            "minimum_volume_fraction": 6.74232002718e-06
+          },
+          {
+            "allowance_upper": 0.0926376188913,
+            "excess_over_ceiling": 0.000154227848185,
+            "inventory_lower": 229.869990013,
+            "minimum_extra_energy": 0.00125968583581,
+            "minimum_volume_fraction": 2.68374496115e-06
+          }
+        ]
+      },
+      "no_current": {
+        "doubled_cubic": {
+          "allowance": [
+            0.094794735076,
+            0.0992581013875
+          ],
+          "narrow_witness_margin_lower": 0.000897430348857,
+          "wide_gap_lower": 0.00635878552578
+        },
+        "energy": 13.0,
+        "equator": 35.19140625,
+        "inventory": {
+          "angular": [
+            5.0,
+            -5.0
+          ],
+          "direct": 229.870159773,
+          "energy": 13.0,
+          "lower": 229.870158445,
+          "sampled_min": 1288.98088761,
+          "tail": 1.56130991569e-06
+        },
+        "quadrature_change": 5.68434188608e-14,
+        "tests": [
+          {
+            "allowance_upper": 0.0912619165365,
+            "excess_over_ceiling": 0.000322659974785,
+            "inventory_lower": 229.870158445,
+            "minimum_extra_energy": 0.00263538819064,
+            "minimum_volume_fraction": 5.61466715321e-06
+          },
+          {
+            "allowance_upper": 0.0931669103529,
+            "excess_over_ceiling": 8.94248032353e-05,
+            "inventory_lower": 229.86992521,
+            "minimum_extra_energy": 0.000730394374216,
+            "minimum_volume_fraction": 1.55609551977e-06
+          }
+        ]
+      }
+    },
+    "target": {
+      "cost": 0.0469486523636,
+      "cut": 0.900052642116,
+      "energy": 1408.22356096,
+      "equator_occupied": 2.44217291867,
+      "moments": [
+        139.004429358,
+        2.79892020041,
+        44.7744916469
+      ],
+      "total_cost": 0.0938973047271,
+      "volume": 1.0
+    },
+    "total": 1421.22303377,
+    "two_region_ceiling": 229.869835785,
+    "wider_target": {
+      "cost": 0.0528084434566,
+      "cut": 0.800105284232,
+      "energy": 1408.22356096,
+      "equator_occupied": 2.44217291867,
+      "moments": [
+        279.301356481,
+        4.39823392701,
+        90.6428073789
+      ],
+      "total_cost": 0.105616886913,
+      "volume": 1.0
+    }
+  },
+  "stability_proved": false,
+  "status": "Conditional initial constraints and inventory bound"
+}

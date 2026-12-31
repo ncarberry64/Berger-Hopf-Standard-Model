@@ -1,0 +1,230 @@
+{
+  "checkpoint": "664eeb27bd36e2f0f413df86008e188ad8a2cde6",
+  "formal_promotion": false,
+  "full_recovery_with_preserved_winding": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/finite_surface.json": "058809429bcaf1a296972841016d79db13f0e7b3721a852c996d01d566ed2d4d",
+    "artifacts/systems/induction.json": "f939c41376d28abc86c29e3b5433edb30fc1886125ee0a72bc2f830285a2a141",
+    "artifacts/systems/parent_response.json": "0255ff8083407ea1a2bbe74e13ee8bf212ef42b0cc6ffc210d6b7a76e1c7b29e",
+    "artifacts/systems/recovery.json": "e48ab3d6c95c817a3a265d0e5e20fc9d9b187c35b06afc4027146135dfdf0bd8",
+    "artifacts/systems/restoration.json": "d9329c2c51944b45d97b13fd89b5506516be8e05a6d51d036c9df0d2f49c05c3"
+  },
+  "open": [
+    "common normal state and metric variation including both regular tip forces",
+    "radial momentum and energy balance with all angular work counted once",
+    "actual time-dependent parent, scalar and electromagnetic response on the same preparation",
+    "two invertible occupied rest blocks throughout recovery and comparison to the moving reference"
+  ],
+  "parent_solved": false,
+  "physical_electron_derived": false,
+  "physical_prediction": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "results": {
+    "fixed_material": {
+      "assumptions": [
+        "identity material with the probability per label changed by the width push",
+        "only angular ruler and squared normal cost contribute to profile work",
+        "regular independent local stresses, positive angular pressure",
+        "turning comparison at fixed other coordinates with reversible width energy"
+      ],
+      "empirical_reference": null,
+      "energy_law_derived_from_parent": false,
+      "fits_original_radius_comparison_with_parent_fixed": false,
+      "fixed_parent_angular_radius_ratio_at_inner_turn_open": [
+        "1.0167",
+        "1.017"
+      ],
+      "full_cycle_proved": false,
+      "inertia_selected": false,
+      "inverse_zeta_ratio_below_on_log_width_interval": "1.022",
+      "log_width_interval": [
+        "-0.2",
+        "0"
+      ],
+      "normalized_derivative_slope_above": "0.005",
+      "normalized_stiffness_at_stationary_width_open": [
+        "0.07313579",
+        "0.07313581"
+      ],
+      "physical_prediction": false,
+      "pointwise_material_balance_proved": false,
+      "relative_error": null,
+      "required_ratio_at_stationary_width_open": [
+        "0.02136099",
+        "0.02136101"
+      ],
+      "reversible_inner_turn_log_width_open": [
+        "-0.1825",
+        "-0.18"
+      ],
+      "round_pressure": {
+        "assumes": [
+          "zero tip traction, no external momentum source, projected angular trace",
+          "normalized label stress plus explicit inverse-square radial scaling of N"
+        ],
+        "direct_radial_scaling_derived_from_parent": false,
+        "extra_radial_pressure_over_trace_at_release_open": [
+          "0.02028",
+          "0.02030"
+        ],
+        "extra_time_integrated_radial_pressure_over_integrated_trace_above": "0.0027",
+        "if_only_extra_term_is_reversible_width_kinetic_pressure": {
+          "assumes_no_change_in_projected_angular_load_or_exchange": true,
+          "required_max_log_inertia_sensitivity_times_peak_to_mean_trace_exceeds": "9"
+        },
+        "periodic_momentum_from_these_terms_alone": false,
+        "reversible_energy_release_over_peak_trace_below": "0.00030"
+      },
+      "scope": "finite push of the dressed reading on fixed identity material",
+      "stationary_dilation_open": [
+        "0.92344634849636",
+        "0.92344634849639"
+      ]
+    },
+    "homogeneous_projection": {
+      "assumptions": [
+        "same preparation, time and norm conditions as the temporal gauge rank test",
+        "homogeneous angular ruler R_parent/zeta, fixed local mass for this contribution",
+        "log width in [-0.2,0] from zero, relative parent radius change at most 1/128"
+      ],
+      "homogeneous_mass_drift_below": "7/500000",
+      "later_bounds_derived_from_initial_data": false,
+      "metric_budget": "1/10000",
+      "other_Dirac_terms_at_most": "9/250000",
+      "physical_parent_selected": false,
+      "width_and_radius_alone_can_prevent_rank_loss_in_this_test": false
+    },
+    "moving_material": {
+      "assumptions": [
+        "same normalized angular reading, dressed normal cost only",
+        "regular simple poles and fixed nonzero angular pressure trace at the test time",
+        "localized Lorentzian eta and existing odd Hopf inertia, no other material source"
+      ],
+      "different_material_transport_excluded": false,
+      "empirical_reference": null,
+      "extra_gradient_sixth_required_per_trace_at_identity": "1.296644466",
+      "force_gradient_sixth_per_trace_at_identity": "-1.296644466",
+      "increment_width_acceleration_times_V0_D_over_trace_if_tip_regular": "-0.1911438666",
+      "kinetic_fraction_lost_to_Hopf_below": "1.65e-9",
+      "physical_prediction": false,
+      "pointwise_return_solved": false,
+      "q4_slope_at_zero": "1/2",
+      "relative_error": null,
+      "scope": "smooth reflected material evolution on the folded round join",
+      "smooth_cycle_with_only_the_tested_terms": false,
+      "smooth_push_width_supremum_excluded": "0.3465735903",
+      "width_inertia_over_V0_D": "0.04157543747"
+    },
+    "pattern": {
+      "actual_parent_budgets_proved": false,
+      "analytic_leg_field_and_RMS_leg_vector_upper": {
+        "1": [
+          "0.02722534862",
+          "0.001340571966",
+          "0.004455423971",
+          "5.4311867e-05"
+        ],
+        "2": [
+          "0.060165023034",
+          "0.004656149544",
+          "0.009127207469",
+          "0.000193587967"
+        ],
+        "3": [
+          "0.103146246915",
+          "0.010562167631",
+          "0.014149720745",
+          "0.000426469055"
+        ],
+        "4": [
+          "0.163175064477",
+          "0.020150584798",
+          "0.019676990719",
+          "0.000766225704"
+        ],
+        "5": [
+          "0.252823544933",
+          "0.035421529706",
+          "0.025893116397",
+          "0.001233228606"
+        ],
+        "6": [
+          "0.397775035449",
+          "0.060363296078",
+          "0.033030386742",
+          "0.001860170194"
+        ],
+        "6.4": [
+          "0.482834720513",
+          "0.074778039874",
+          "0.036210011017",
+          "0.002167294991"
+        ]
+      },
+      "assumptions": [
+        "antipodal launch, no free transverse data, no independent photon source",
+        "round Coulomb gauge for photon, constant-mass free reference",
+        "bounds on the actual time dependent coefficients throughout"
+      ],
+      "current_moment_at_one_below": "-0.83",
+      "current_zero_implies_full_return": false,
+      "dipole_at_one_between": [
+        "0.52",
+        "0.56"
+      ],
+      "empirical_reference": null,
+      "limits": {
+        "abs_s_at_most": "61/1000000",
+        "constitutive": "1/2000",
+        "dirac": "1/2000",
+        "end": "32/5",
+        "radius_decay_rate": "1/150"
+      },
+      "no_exact_comoving_pattern_return_through": "6.18",
+      "nonzero_current_at_prescribed_periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "physical_prediction": false,
+      "positive_dipole_current_moment_zero_between": [
+        "6.18",
+        "6.4"
+      ],
+      "relative_error": null,
+      "relative_recovery_excluded": false,
+      "scope": "conditional obstruction to exact pattern recurrence in a fixed chart",
+      "winding_established_by_moments": false
+    },
+    "rank": {
+      "Dirac_budget": "1/20000",
+      "abs_s_at_most": "mu0/30",
+      "all_parent_histories_excluded": false,
+      "angle_offset_at_most": "3/1000",
+      "assumptions": [
+        "same four initial half-densities and longitudinal electric displacement",
+        "no initial free radiation or spatial photon potential",
+        "same fixed round chart and rest frame aligned to nonzero scalar",
+        "no extra electric sources, smooth continuation with stated bounds"
+      ],
+      "boundary_margin_above": "0.000010",
+      "degree_after_rank_loss_determined": false,
+      "empirical_reference": null,
+      "interval_open": [
+        "3/50",
+        "4/5"
+      ],
+      "metric_budget": "1/10000",
+      "physical_couplings_selected": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "temporal gauge, full spatial Maxwell response plus bounded coefficient disturbances",
+      "spinor_error_below_at_end": "0.000150",
+      "upper_block_rank_loss_within_budget": true
+    }
+  },
+  "scope": "Separate conditional tests of width, pressure, rank and exact pattern return"
+}

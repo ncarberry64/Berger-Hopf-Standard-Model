@@ -1,0 +1,725 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "assumptions": [
+    "particle-line reachability, fixed gauge and scalar vertices",
+    "nonnegative Hopf weights on the four saved lines",
+    "one projected real phase generator in a fixed scalar orientation",
+    "local unitary maps on fixed Wigner columns with dense mixing",
+    "neutral slots are propagation candidates only"
+  ],
+  "checkpoint": "a9aab6c44d29a0a78d88c8a2c322b705b0c59d1c",
+  "dynamics_selected": false,
+  "empirical_reference": null,
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/seed_patterns.json": "bf3ec425953d5a97a662345d9ba3caf601b197d14af52b7b782b7a4a6bc3a249",
+    "artifacts/systems/weak.json": "594d5788a3564ef4e2c7eed888c8e9262f60363b889765bd9008b0f4522c0e67"
+  },
+  "physical_geometry_derived": false,
+  "physical_prediction": false,
+  "physical_seed_count": null,
+  "relative_error": null,
+  "results": {
+    "aligned_control": {
+      "J_squared": "0",
+      "M11_deficit": "0"
+    },
+    "labels": {
+      "band": {
+        "band_selected_by_dynamics": false,
+        "common_mode_only_possible": false,
+        "first_omitted": {
+          "D": [
+            10,
+            1
+          ],
+          "E": [
+            13,
+            4
+          ],
+          "N": null,
+          "U": [
+            14,
+            2
+          ]
+        },
+        "omitted_floor": 11,
+        "retained_ceiling": 10
+      },
+      "gauge_dimensions": {
+        "allow_cross": 24,
+        "full": 12,
+        "no_center": 11,
+        "no_color_edge": 7,
+        "no_weak_edge": 9
+      },
+      "minimal": {
+        "groups": [
+          [
+            1,
+            2,
+            4,
+            9,
+            10,
+            12,
+            17,
+            18,
+            20,
+            25,
+            26,
+            28
+          ],
+          [
+            7,
+            15,
+            23
+          ]
+        ],
+        "links": {
+          "color": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              26,
+              28
+            ]
+          ],
+          "scalar": [
+            [
+              1,
+              17
+            ],
+            [
+              2,
+              18
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              7,
+              23
+            ],
+            [
+              9,
+              25
+            ],
+            [
+              10,
+              26
+            ],
+            [
+              12,
+              28
+            ]
+          ],
+          "weak": [
+            [
+              9,
+              17
+            ],
+            [
+              10,
+              18
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              15,
+              23
+            ]
+          ]
+        },
+        "omitted": {
+          "color": 4,
+          "scalar": 5,
+          "weak": 4
+        }
+      },
+      "with_neutral_singlet": {
+        "groups": [
+          [
+            1,
+            2,
+            4,
+            9,
+            10,
+            12,
+            17,
+            18,
+            20,
+            25,
+            26,
+            28
+          ],
+          [
+            7,
+            15,
+            23,
+            31
+          ]
+        ],
+        "links": {
+          "color": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              17,
+              18
+            ],
+            [
+              18,
+              20
+            ],
+            [
+              25,
+              26
+            ],
+            [
+              26,
+              28
+            ]
+          ],
+          "scalar": [
+            [
+              1,
+              17
+            ],
+            [
+              2,
+              18
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              7,
+              23
+            ],
+            [
+              9,
+              25
+            ],
+            [
+              10,
+              26
+            ],
+            [
+              12,
+              28
+            ],
+            [
+              15,
+              31
+            ]
+          ],
+          "weak": [
+            [
+              9,
+              17
+            ],
+            [
+              10,
+              18
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              15,
+              23
+            ]
+          ]
+        },
+        "omitted": {
+          "color": 4,
+          "scalar": 6,
+          "weak": 4
+        }
+      }
+    },
+    "local": {
+      "additional_D1_complex_rows": 3,
+      "dimensions": {
+        "D": 17,
+        "E": 17,
+        "N": 9,
+        "U": 19
+      },
+      "missing_twice_spin": {
+        "D1D1": [
+          2,
+          6,
+          10
+        ],
+        "D1D2": [
+          2
+        ]
+      },
+      "physical_modes_selected": false,
+      "separate_minimum": 19,
+      "shared_minimum": 30,
+      "support": {
+        "DD": {
+          "-4": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "0": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "4": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "DE": {
+          "-4": [
+            [
+              2,
+              0
+            ]
+          ],
+          "-3": [
+            [
+              2,
+              1
+            ]
+          ],
+          "-1": [
+            [
+              2,
+              2
+            ]
+          ],
+          "0": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "1": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "3": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "EE": {
+          "-3": [
+            [
+              2,
+              0
+            ]
+          ],
+          "-2": [
+            [
+              2,
+              1
+            ]
+          ],
+          "-1": [
+            [
+              1,
+              0
+            ]
+          ],
+          "0": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "1": [
+            [
+              0,
+              1
+            ]
+          ],
+          "2": [
+            [
+              1,
+              2
+            ]
+          ],
+          "3": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "NN": {
+          "-3": [
+            [
+              1,
+              0
+            ]
+          ],
+          "-2": [
+            [
+              1,
+              2
+            ]
+          ],
+          "-1": [
+            [
+              2,
+              0
+            ]
+          ],
+          "0": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "1": [
+            [
+              0,
+              2
+            ]
+          ],
+          "2": [
+            [
+              2,
+              1
+            ]
+          ],
+          "3": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "UN": {
+          "-8": [
+            [
+              2,
+              0
+            ]
+          ],
+          "-7": [
+            [
+              2,
+              2
+            ]
+          ],
+          "-6": [
+            [
+              1,
+              0
+            ]
+          ],
+          "-5": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "-3": [
+            [
+              1,
+              1
+            ]
+          ],
+          "0": [
+            [
+              0,
+              0
+            ]
+          ],
+          "1": [
+            [
+              0,
+              2
+            ]
+          ],
+          "3": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "UU": {
+          "-8": [
+            [
+              2,
+              0
+            ]
+          ],
+          "-6": [
+            [
+              1,
+              0
+            ]
+          ],
+          "-2": [
+            [
+              2,
+              1
+            ]
+          ],
+          "0": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "2": [
+            [
+              1,
+              2
+            ]
+          ],
+          "6": [
+            [
+              0,
+              1
+            ]
+          ],
+          "8": [
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "orientations": {
+      "accepted_under_common_positive_weight": [],
+      "arbitrary_superpositions_excluded": false,
+      "extreme_bound": "30/7",
+      "through_origin": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "twice_j_sum_ceiling_millionths": 413887
+    },
+    "pulse": {
+      "connected_choices": 16,
+      "kinetic": {
+        "best_x": "-152/233",
+        "centered": {
+          "best_x": "-41/43",
+          "lower": "472960/129",
+          "negative": "1376*x**2 + 2624*x + 14752/3",
+          "nonnegative": "1248*x**2 + 1600*x + 14752/3"
+        },
+        "color_weak_coefficient": "-28*x - 48",
+        "common_coefficient": "104/3",
+        "lower": "1740384/233",
+        "negative": "3728*x**2 + 4864*x + 9056",
+        "nonnegative": "3600*x**2 + 3840*x + 9056",
+        "trace_NE": "-104",
+        "trace_UD": "84*x + 40"
+      },
+      "minimum": 5,
+      "physical_duration_selected": false,
+      "profile": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "quartet_cubic": {
+        "NE": "-sqrt(6)/30 + sqrt(10)/42",
+        "UD": "169/6930 - 2*sqrt(11)/165"
+      },
+      "sectors": {
+        "D": {
+          "half_trace_square": "113261/762300",
+          "squared_edges": {
+            "02": "1/9",
+            "12": "28561/762300"
+          }
+        },
+        "E": {
+          "half_trace_square": "89/294",
+          "squared_edges": {
+            "01": "1/6",
+            "12": "20/147"
+          }
+        },
+        "N": {
+          "half_trace_square": "41/100",
+          "squared_edges": {
+            "02": "1/4",
+            "12": "4/25"
+          }
+        },
+        "U": {
+          "half_trace_square": "471/1925",
+          "squared_edges": {
+            "01": "1/7",
+            "12": "28/275"
+          }
+        }
+      }
+    }
+  },
+  "status": "conditional minima on distinct classes of response"
+}

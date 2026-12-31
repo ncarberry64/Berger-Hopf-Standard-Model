@@ -1,0 +1,1117 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "checkpoint": "c04a39e6f17e27cdf021e032191480174357c0cc",
+  "empirical_reference": null,
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/angular_support.json": "aad1a43b76c913a2f27c127f17f85cddaf831c6a138888986f4b55615dd0f8a5",
+    "artifacts/systems/binding.json": "2b09cd4bd640b104280208de1e8384333248f70a465b20085b17c8b323a63130",
+    "artifacts/systems/coupled.json": "19a4be8ef2fd3072176ad180d400503dcb8fdf15ae67e6dab4b606e9727eb119",
+    "artifacts/systems/differential.json": "0db1db323307e61506b0b8b4882bd6eabc9c539b7a22eee2754c2d4020cc36b8",
+    "artifacts/systems/electron.json": "20b50bc11ae3750cfb5b2ba1f1ed14790baf7e8cf293af5902b70ff74132a660",
+    "artifacts/systems/localization.json": "3d9044d69adf3e712801f749648209a23fc7da933ad02a80b37701c7ccbeb090",
+    "artifacts/systems/mixed_flow.json": "d8a0648ae0d15aa8f071d6908ba6971c7d7c3001475eb68a309cf0248c29f25e",
+    "artifacts/systems/parent_return.json": "46498f530c42ac165971218012577490b5d9bf0ec2c2f77a03070331fd02ecf8",
+    "artifacts/systems/relaxation.json": "b034c2f88d95ea85a6f66c7e6e3e7708b3712865b583df795f633473964518c7",
+    "artifacts/systems/renewal.json": "8fa7310f00eff78d330cb45318ba1f0d7c3cbee363971720bcecf21498282994",
+    "artifacts/systems/slice_path.json": "c0032f52677271fba63bc9b7a210883657849815773babe391c57f365144a3a0",
+    "artifacts/systems/spikes.json": "d3888a564033650d82d671eca0beacc3e85fd1e28b3b60a6ebcfd5e4d8bbe252"
+  },
+  "open": [
+    "select the circulating sector and stream populations from the same parent",
+    "supply the absolute energy and gravitational coefficients and neutral dynamics",
+    "release the symmetry and check electric contact, angular transfer and stability"
+  ],
+  "physical_electron_derived": false,
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "joint": {
+      "charge_contrast": 0.96872199208,
+      "empirical_reference": null,
+      "free_contrast": 0.96875,
+      "hopf_current": 1.99999998562,
+      "inferred_lambda_radius_squared": 1.49999999998385,
+      "inferred_mean_parent_energy": 1408.22356096,
+      "inferred_parent_population_floor": 259.72633,
+      "inferred_stationary_pressure_and_momentum": true,
+      "matter_and_field_energy": 12.99947281307,
+      "old_threshold_fraction": 0.001055428989,
+      "physical_prediction": false,
+      "relative_error": null,
+      "selection_and_recovery_derived": false,
+      "self_sourced_common_field": true,
+      "spatial_rest_retained": false
+    },
+    "material": {
+      "assumed_energy_cap": 2.0583246936,
+      "assumptions": [
+        "one homogeneous signed pair with projected common current norm at most two",
+        "saved depth basis with moving width and axial shear, fixed lapse and radius",
+        "one fixed axis or a common rotating direction at every depth",
+        "planar wave generator at most one in magnitude, no extra counterrotation",
+        "contact ceilings use the sampled common-wave maximum as an imposed cap",
+        "spatial zero is a comparison target, not a required moving electron law"
+      ],
+      "axial": {
+        "box_spatial_zero_lower": 1.4854827631,
+        "comparison_constants": {
+          "chi": 0.001406454643,
+          "current": 0.001417010896,
+          "magnetic": 0.0016272035021,
+          "momentum": 0.0176884942114,
+          "residual": 0.0006475647556,
+          "speed": 0.0065452386903,
+          "speed0": 0.0063851905874
+        },
+        "cyclic_contact_ceiling": 0.0041479,
+        "cyclic_gap_magnitude_floor": 2712.21029,
+        "cyclic_gap_sign": "negative",
+        "cyclic_required_peak_energy": 2621079.195,
+        "launch_spatial_zero": 1.4989979896,
+        "launch_static_current_needed": 1065.799027,
+        "launch_static_wave_energy_needed": 798.815299,
+        "launch_steady_contact_ceiling": 0.002812909,
+        "magnetic_energy_floor": 678.05257,
+        "open_interval_contact_ceiling": 0.015571762,
+        "open_interval_required_peak_energy": 27887.249,
+        "static_work": {
+          "shear": {
+            "fixed_two_unit_force": -0.01810881195,
+            "target_change_force": -69.2088204,
+            "target_operator_force": -2354.0611729,
+            "target_reading_force": -2788.5134936,
+            "target_total_force": -5211.7834869
+          },
+          "width": {
+            "fixed_two_unit_force": -0.0010162679,
+            "target_change_force": -186.2798982,
+            "target_operator_force": -248.567232,
+            "target_reading_force": -40.034448,
+            "target_total_force": -474.8815782
+          }
+        }
+      },
+      "depth_modes": 40,
+      "empirical_reference": null,
+      "energy_unit": "rH",
+      "half_shear_range": 0.0025,
+      "half_width_range": 0.001,
+      "independent_material_photon_charge": false,
+      "launch_shear": 0.00023198415,
+      "launch_width": -0.0070860498,
+      "moving_parent_solution_derived": false,
+      "open_duration_over_pi": 2,
+      "physical_prediction": false,
+      "planar": {
+        "box_angular_required_at_saved_rate": 700.773763,
+        "box_max_phase_speed_at_spatial_zero": 0.0029411094,
+        "box_spatial_zero_lower": 1.4854827631,
+        "comparison_constants": {
+          "chi": 0.0015089309848,
+          "current": 0.0015169482347,
+          "magnetic": 0.0017412184474,
+          "momentum": 0.0189368652453,
+          "residual": 0.0004174547496,
+          "speed": 0.0064900257454,
+          "speed0": 0.0063851905874
+        },
+        "cyclic_contact_ceiling": 0.057090375,
+        "cyclic_gap_magnitude_floor": 1267.30741,
+        "cyclic_gap_sign": "positive",
+        "cyclic_required_peak_energy": 6305345.173,
+        "launch_angular_required_at_saved_rate": 725.299295,
+        "launch_spatial_zero": 1.4989979896,
+        "launch_static_current_needed": 993.417197,
+        "launch_static_wave_energy_needed": 744.565191,
+        "launch_steady_contact_ceiling": 0.056483618,
+        "magnetic_energy_floor": 633.6537,
+        "open_interval_contact_ceiling": 0.060600229,
+        "open_interval_required_peak_energy": 26451.4,
+        "static_work": {
+          "shear": {
+            "fixed_two_unit_force": 0.00968365799,
+            "target_change_force": -64.5086275,
+            "target_operator_force": 1090.1248728,
+            "target_reading_force": 1299.0217249,
+            "target_total_force": 2324.6379702
+          },
+          "width": {
+            "fixed_two_unit_force": -0.00109151554,
+            "target_change_force": -173.629033,
+            "target_operator_force": -235.2342755,
+            "target_reading_force": -34.0638185,
+            "target_total_force": -442.927127
+          }
+        }
+      },
+      "relative_error": null,
+      "sampled_connection_range": [
+        0.0555498169,
+        0.0557324881
+      ],
+      "saved_rate": 2.0610523327,
+      "status": "conditional coherent support bounds in the folded projection"
+    },
+    "moving": {
+      "assumptions": [
+        "unit optical comparison with fixed scalar and common electromagnetic field",
+        "positive addition and reflected negative-energy subtraction",
+        "chosen phase sectors, no external electromagnetic source",
+        "separation across a torus, no localized particle radius inferred"
+      ],
+      "empirical_reference": null,
+      "first_above_95": 5,
+      "fixed_point": {
+        "equator_contrast_floor": 0.955,
+        "image_upper": 0.0241997079,
+        "lipschitz_upper": 0.3276293796,
+        "radius": 0.025
+      },
+      "physical_prediction": false,
+      "refined": {
+        "angular_numbers": [
+          5,
+          -5
+        ],
+        "contrast": 0.96872199208,
+        "electric": 0.001224448149,
+        "free_contrast": 0.96875,
+        "free_state_difference": 0.000136489372,
+        "full_residual_below": 1e-09,
+        "hopf_current": 1.99999998562,
+        "hopf_potential": 0.001583143483,
+        "iterations": 3,
+        "level": 6.49947276069,
+        "magnetic": 0.00175173983,
+        "pair_energy": 12.99947281307,
+        "peak_voltage": 0.00180696947,
+        "potential_ratio_to_old": 0.001055428989,
+        "power": 5
+      },
+      "relative_error": null,
+      "scan": [
+        {
+          "angular_numbers": [
+            1,
+            -1
+          ],
+          "contrast": 0.49982425347,
+          "electric": 0.0002636718,
+          "free_contrast": 0.5,
+          "free_state_difference": 0.000164435633,
+          "full_residual_below": 1e-09,
+          "hopf_current": 1.99999992175,
+          "hopf_potential": 0.001583143432,
+          "iterations": 4,
+          "level": 2.49868061452,
+          "magnetic": 0.001583143377,
+          "pair_energy": 4.99868070061,
+          "peak_voltage": 0.00079111275,
+          "potential_ratio_to_old": 0.001055428955,
+          "power": 1
+        },
+        {
+          "angular_numbers": [
+            2,
+            -2
+          ],
+          "contrast": 0.74984618268,
+          "electric": 0.000593389163,
+          "free_contrast": 0.75,
+          "free_state_difference": 0.000187816507,
+          "full_residual_below": 1e-09,
+          "hopf_current": 1.99999994186,
+          "hopf_potential": 0.001583143448,
+          "iterations": 4,
+          "level": 3.49899717265,
+          "magnetic": 0.00159631098,
+          "pair_energy": 6.99899726712,
+          "peak_voltage": 0.001186766,
+          "potential_ratio_to_old": 0.001055428966,
+          "power": 2
+        },
+        {
+          "angular_numbers": [
+            3,
+            -3
+          ],
+          "contrast": 0.87490456905,
+          "electric": 0.000855362843,
+          "free_contrast": 0.875,
+          "free_state_difference": 0.000173248755,
+          "full_residual_below": 1e-09,
+          "hopf_current": 1.99999996407,
+          "hopf_potential": 0.001583143466,
+          "iterations": 4,
+          "level": 4.49921958323,
+          "magnetic": 0.001635860136,
+          "pair_energy": 8.99921966375,
+          "peak_voltage": 0.00145055801,
+          "potential_ratio_to_old": 0.001055428977,
+          "power": 3
+        },
+        {
+          "angular_numbers": [
+            4,
+            -4
+          ],
+          "contrast": 0.93744713005,
+          "electric": 0.001059880256,
+          "free_contrast": 0.9375,
+          "free_state_difference": 0.000153550567,
+          "full_residual_below": 1e-09,
+          "hopf_current": 1.99999997782,
+          "hopf_potential": 0.001583143477,
+          "iterations": 4,
+          "level": 5.49936913357,
+          "magnetic": 0.001690811441,
+          "pair_energy": 10.99936919833,
+          "peak_voltage": 0.00164839438,
+          "potential_ratio_to_old": 0.001055428985,
+          "power": 4
+        },
+        {
+          "angular_numbers": [
+            5,
+            -5
+          ],
+          "contrast": 0.96872199208,
+          "electric": 0.001224448149,
+          "free_contrast": 0.96875,
+          "free_state_difference": 0.000136489372,
+          "full_residual_below": 1e-09,
+          "hopf_current": 1.99999998562,
+          "hopf_potential": 0.001583143483,
+          "iterations": 3,
+          "level": 6.49947276069,
+          "magnetic": 0.00175173983,
+          "pair_energy": 12.99947281307,
+          "peak_voltage": 0.00180664749,
+          "potential_ratio_to_old": 0.001055428989,
+          "power": 5
+        },
+        {
+          "angular_numbers": [
+            6,
+            -6
+          ],
+          "contrast": 0.98436045515,
+          "electric": 0.001361254791,
+          "free_contrast": 0.984375,
+          "free_state_difference": 0.000122872108,
+          "full_residual_below": 1e-09,
+          "hopf_current": 1.99999999016,
+          "hopf_potential": 0.001583143487,
+          "iterations": 3,
+          "level": 7.49954772833,
+          "magnetic": 0.001813569727,
+          "pair_energy": 14.99954777159,
+          "peak_voltage": 0.00193850901,
+          "potential_ratio_to_old": 0.001055428991,
+          "power": 6
+        }
+      ],
+      "selected": {
+        "angular_numbers": [
+          5,
+          -5
+        ],
+        "contrast": 0.96872199208,
+        "electric": 0.001224448149,
+        "free_contrast": 0.96875,
+        "free_state_difference": 0.000136489372,
+        "full_residual_below": 1e-09,
+        "hopf_current": 1.99999998562,
+        "hopf_potential": 0.001583143483,
+        "iterations": 3,
+        "level": 6.49947276069,
+        "magnetic": 0.00175173983,
+        "pair_energy": 12.99947281307,
+        "peak_voltage": 0.00180664749,
+        "potential_ratio_to_old": 0.001055428989,
+        "power": 5
+      },
+      "stability_derived": false,
+      "status": "stationary, spatially circulating optical pair"
+    },
+    "shift": {
+      "assumptions": [
+        "held reference Hopf magnetic field, conformal spatial scale, F=1",
+        "one unit in each sign with prescribed density histories",
+        "linked tubes oriented about a transverse invariant axis",
+        "spatial shift chosen explicitly, no dynamical selection",
+        "cold stress comparison uses two positive masses equal to the saved mR",
+        "gravity checks conditional on the four-dimensional Einstein equation"
+      ],
+      "autonomous_flow_derived": false,
+      "construction": {
+        "added_normal_electric_energy": 1420.84806055,
+        "child_speed_ceiling": 0.8066848228,
+        "cold_carrier_energy_ceiling": 0.0024659052,
+        "delta": 6.59643123e-05,
+        "electromagnetic_killing_momentum": 2842.07106751,
+        "face_mean_stress_times_scale_fourth": [
+          1421.2201611175,
+          -0.0028724522
+        ],
+        "face_pressure_ratio": -2.021117e-06,
+        "imposed_enclosed": 0.9375,
+        "missing_countermomentum_with_cold_carriers": 2842.06860161,
+        "return_speed_ceiling": 0.0064553093,
+        "shift_range": [
+          0.9998021071,
+          0.9999340357
+        ]
+      },
+      "dirac_evolution_established": false,
+      "empirical_reference": null,
+      "physical_prediction": false,
+      "projection": {
+        "magnetic_energy": 1421.22303376,
+        "required_shift_momentum": 2836.44606751,
+        "shift_supremum_floor_arbitrary_density": 0.9972889573,
+        "shift_supremum_floor_saved_density": 0.9989445422,
+        "torus_tangent_momentum_ceiling": 4.71238898,
+        "transverse_electric_energy_floor": 1415.22936633
+      },
+      "relative_error": null,
+      "self_consistent_pressure": false,
+      "separate_clock_collar_expansion_derivative_ceiling": -812.70234,
+      "status": "conditional moving-frame Maxwell solution with two causal currents"
+    },
+    "streams": {
+      "assumptions": [
+        "positive null streams on background great circles",
+        "Einstein gravity with inferred gravitational and cosmological coefficients",
+        "mean spatial scale one and total density scale from the old held field energy",
+        "stationary branch, fixed mass, no action selecting the populated paths"
+      ],
+      "bath_scale": 1421.22303376,
+      "contrast": 0.96872199208,
+      "empirical_reference": null,
+      "energy_and_stress_residuals_below": 1e-08,
+      "equatorial_net_power": 0.0,
+      "equatorial_normal_pressure": 473.55330011,
+      "equatorial_one_way_power": 355.03032656,
+      "gamma": 0.00105542899627,
+      "lambda_correction": -1.6149e-11,
+      "lambda_radius_squared": 1.49999999998385,
+      "lower_density_scale_needed_at_these_corrections": 138.021258,
+      "max_parent_momentum": 35.95605697,
+      "max_scale_change": 9.02e-13,
+      "mean_parent_energy": 1408.22356096,
+      "min_scale_change": -4.25e-13,
+      "minimum_population_bound": 259.72633,
+      "parent_selection_derived": false,
+      "physical_prediction": false,
+      "pressure_scale": 473.741011252,
+      "relative_error": null,
+      "sample_columns": [
+        "y",
+        "charge",
+        "hopf_current",
+        "phase_one_momentum_covariant",
+        "charge_field_normal_pressure",
+        "charge_field_phase_one_pressure",
+        "parent_phase_one_pressure",
+        "scale_offset_times_1e12"
+      ],
+      "samples": [
+        [
+          0.000114231,
+          -5.994816657,
+          5.994816643,
+          -0.002393716,
+          2.998201055,
+          2.998199971,
+          470.742811248,
+          0.902403216
+        ],
+        [
+          0.001478511,
+          -5.954047191,
+          5.954047176,
+          -0.030771674,
+          2.977811489,
+          2.977797624,
+          470.763213595,
+          0.894464395
+        ],
+        [
+          0.004397112,
+          -5.867573669,
+          5.867573654,
+          -0.090186495,
+          2.934564466,
+          2.934524305,
+          470.806486914,
+          0.877579297
+        ],
+        [
+          0.008861219,
+          -5.737255138,
+          5.737255124,
+          -0.177711094,
+          2.869389705,
+          2.869312006,
+          470.871699214,
+          0.852011207
+        ],
+        [
+          0.014856925,
+          -5.565878674,
+          5.565878667,
+          -0.289055624,
+          2.783681045,
+          2.783557832,
+          470.95745339,
+          0.818158983
+        ],
+        [
+          0.022365534,
+          -5.35705903,
+          5.35705908,
+          -0.418819197,
+          2.679246267,
+          2.679073626,
+          471.061937597,
+          0.77654658
+        ],
+        [
+          0.031363632,
+          -5.115119704,
+          5.115120052,
+          -0.560796273,
+          2.558247681,
+          2.558026504,
+          471.182984721,
+          0.727811391
+        ],
+        [
+          0.041823159,
+          -4.844953207,
+          4.844954726,
+          -0.70832233,
+          2.423132388,
+          2.422869541,
+          471.318141686,
+          0.672690397
+        ],
+        [
+          0.053711498,
+          -4.55186606,
+          4.551871415,
+          -0.854636055,
+          2.276555124,
+          2.27626604,
+          471.464745189,
+          0.612004542
+        ],
+        [
+          0.066991574,
+          -4.241414778,
+          4.241430979,
+          -0.993234389,
+          2.121296933,
+          2.121011463,
+          471.619999768,
+          0.546641844
+        ],
+        [
+          0.081621975,
+          -3.919239185,
+          3.919282712,
+          -1.118197563,
+          1.960183098,
+          1.959957551,
+          471.781053682,
+          0.477539786
+        ],
+        [
+          0.097557076,
+          -3.590899267,
+          3.591005467,
+          -1.224463556,
+          1.796003679,
+          1.795943407,
+          471.945067829,
+          0.405667527
+        ],
+        [
+          0.114747183,
+          -3.261721306,
+          3.261960399,
+          -1.308035062,
+          1.63143988,
+          1.631738366,
+          472.109272872,
+          0.332008465
+        ],
+        [
+          0.133138691,
+          -2.936658259,
+          2.937161038,
+          -1.366106605,
+          1.468999063,
+          1.470001259,
+          472.271009981,
+          0.257543623
+        ],
+        [
+          0.152674245,
+          -2.620168494,
+          2.621165441,
+          -1.397104685,
+          1.310960819,
+          1.313260125,
+          472.427751117,
+          0.183236293
+        ],
+        [
+          0.173292924,
+          -2.316115868,
+          2.317994013,
+          -1.400639225,
+          1.159335863,
+          1.163915623,
+          472.577095621,
+          0.110018283
+        ],
+        [
+          0.194930431,
+          -2.027693092,
+          2.03107531,
+          -1.377369949,
+          1.015838934,
+          1.024270199,
+          472.716741047,
+          0.038778024
+        ],
+        [
+          0.217519288,
+          -1.757369159,
+          1.763220685,
+          -1.328796115,
+          0.881876109,
+          0.896583609,
+          472.844427639,
+          -0.029649309
+        ],
+        [
+          0.240989053,
+          -1.506860652,
+          1.516627235,
+          -1.256982187,
+          0.758546277,
+          0.78315368,
+          472.957857569,
+          -0.094489581
+        ],
+        [
+          0.265266537,
+          -1.277125814,
+          1.292907137,
+          -1.164235295,
+          0.646655809,
+          0.686419269,
+          473.054591982,
+          -0.155035431
+        ],
+        [
+          0.29027603,
+          -1.068379567,
+          1.093140183,
+          -1.05275256,
+          0.546744824,
+          0.609080405,
+          473.131930847,
+          -0.210650084
+        ],
+        [
+          0.315939541,
+          -0.880127149,
+          0.91794524,
+          -0.924257749,
+          0.45912293,
+          0.554228649,
+          473.186782604,
+          -0.260769422
+        ],
+        [
+          0.34217704,
+          -0.711213742,
+          0.767565549,
+          -0.779647026,
+          0.383911876,
+          0.525478914,
+          473.21553234,
+          -0.304902605
+        ],
+        [
+          0.368906705,
+          -0.559887329,
+          0.641962149,
+          -0.618663221,
+          0.32109227,
+          0.527092537,
+          473.213918717,
+          -0.342631531
+        ],
+        [
+          0.396045181,
+          -0.423872139,
+          0.540909478,
+          -0.439616863,
+          0.270551391,
+          0.564080411,
+          473.176930843,
+          -0.373609492
+        ],
+        [
+          0.423507837,
+          -0.300450203,
+          0.464087237,
+          -0.239170605,
+          0.232129127,
+          0.642274536,
+          473.098736718,
+          -0.39755935
+        ],
+        [
+          0.451209032,
+          -0.186548884,
+          0.411162921,
+          -0.012201503,
+          0.205659245,
+          0.768356663,
+          472.972654591,
+          -0.414271574
+        ],
+        [
+          0.47906238,
+          -0.078832595,
+          0.381860109,
+          0.248246854,
+          0.191003545,
+          0.949833704,
+          472.79117755,
+          -0.423602428
+        ],
+        [
+          0.506981021,
+          0.026202767,
+          0.376008447,
+          0.55091325,
+          0.188076855,
+          1.194951424,
+          472.54605983,
+          -0.425472555
+        ],
+        [
+          0.534877892,
+          0.132133788,
+          0.393572406,
+          0.906162824,
+          0.196861411,
+          1.51254049,
+          472.228470763,
+          -0.419866128
+        ],
+        [
+          0.562665998,
+          0.242512874,
+          0.434657112,
+          1.325723717,
+          0.217409774,
+          1.911792189,
+          471.829219063,
+          -0.406830673
+        ],
+        [
+          0.590258681,
+          0.3607718,
+          0.49949093,
+          1.822317899,
+          0.249836119,
+          2.401964942,
+          471.339046309,
+          -0.386477592
+        ],
+        [
+          0.617569895,
+          0.490126342,
+          0.588385796,
+          2.409191978,
+          0.294296399,
+          2.992026884,
+          470.748984365,
+          -0.358983311
+        ],
+        [
+          0.644514471,
+          0.633483043,
+          0.701677646,
+          3.099558432,
+          0.350958554,
+          3.690244084,
+          470.050767164,
+          -0.324590922
+        ],
+        [
+          0.671008383,
+          0.793349389,
+          0.839650433,
+          3.905962617,
+          0.419964514,
+          4.503728187,
+          469.23728306,
+          -0.283612106
+        ],
+        [
+          0.69696901,
+          0.971749014,
+          1.002448273,
+          4.839595843,
+          0.501386263,
+          5.437961085,
+          468.30305016,
+          -0.236429061
+        ],
+        [
+          0.722315394,
+          1.170143916,
+          1.18998098,
+          5.909579649,
+          0.5951786,
+          6.496317417,
+          467.244693826,
+          -0.183496131
+        ],
+        [
+          0.746968494,
+          1.38936598,
+          1.401828809,
+          7.12225072,
+          0.701131503,
+          7.679608041,
+          466.0614032,
+          -0.125340794
+        ],
+        [
+          0.77085143,
+          1.629560393,
+          1.637152354,
+          8.480479412,
+          0.81882507,
+          8.985668845,
+          464.755342394,
+          -0.062563656
+        ],
+        [
+          0.793889724,
+          1.890143672,
+          1.894613494,
+          9.983057111,
+          0.947589989,
+          10.409019282,
+          463.331991953,
+          0.004162851
+        ],
+        [
+          0.81601153,
+          2.169779024,
+          2.172312795,
+          11.624188383,
+          1.086476231,
+          11.940613698,
+          461.800397535,
+          0.074097387
+        ],
+        [
+          0.837147864,
+          2.46637153,
+          2.467748111,
+          13.393122643,
+          1.234232352,
+          13.567705824,
+          460.173305407,
+          0.146434453
+        ],
+        [
+          0.857232812,
+          2.777085276,
+          2.777798117,
+          15.273956807,
+          1.38929726,
+          15.273842911,
+          458.467168316,
+          0.220311144
+        ],
+        [
+          0.876203739,
+          3.098383897,
+          3.098733356,
+          17.245634863,
+          1.549805738,
+          17.039000847,
+          456.702010377,
+          0.294815976
+        ],
+        [
+          0.894001486,
+          3.426095213,
+          3.426256036,
+          19.282162698,
+          1.713608351,
+          18.839865618,
+          454.901145603,
+          0.36899979
+        ],
+        [
+          0.91057055,
+          3.75549968,
+          3.755568418,
+          21.353047043,
+          1.87830565,
+          20.650259852,
+          453.090751366,
+          0.441888603
+        ],
+        [
+          0.925859262,
+          4.081441289,
+          4.081468198,
+          23.423956462,
+          2.041295868,
+          22.441706209,
+          451.299305005,
+          0.512498197
+        ],
+        [
+          0.939819943,
+          4.398458456,
+          4.398467925,
+          25.457590549,
+          2.199834649,
+          24.184112539,
+          449.556898672,
+          0.579850156
+        ],
+        [
+          0.952409059,
+          4.700931335,
+          4.700934251,
+          27.414731527,
+          2.351104681,
+          25.846557268,
+          447.894453941,
+          0.642988944
+        ],
+        [
+          0.96358735,
+          4.983241004,
+          4.983241756,
+          29.255441135,
+          2.492292628,
+          27.398147857,
+          446.342863349,
+          0.700999585
+        ],
+        [
+          0.973319957,
+          5.239935125,
+          5.23993527,
+          30.940355756,
+          2.620670306,
+          28.808920678,
+          444.932090525,
+          0.75302543
+        ],
+        [
+          0.98157653,
+          5.465894094,
+          5.465894103,
+          32.432024964,
+          2.733676812,
+          30.050747554,
+          443.690263647,
+          0.798285473
+        ],
+        [
+          0.988331321,
+          5.656491344,
+          5.656491331,
+          33.696233718,
+          2.828998188,
+          31.098212774,
+          442.642798426,
+          0.836090672
+        ],
+        [
+          0.993563267,
+          5.807741467,
+          5.807741453,
+          34.703246737,
+          2.904641255,
+          31.929424676,
+          441.811586522,
+          0.86585875
+        ],
+        [
+          0.997256057,
+          5.916430158,
+          5.916430143,
+          35.428915798,
+          2.95899851,
+          32.526728239,
+          441.214282958,
+          0.887126991
+        ],
+        [
+          0.999398223,
+          5.980221513,
+          5.980221499,
+          35.855601923,
+          2.990901754,
+          32.877293684,
+          440.863717513,
+          0.899562786
+        ]
+      ],
+      "signed_distribution_ceiling": 1161.4967,
+      "status": "inverse stationary source on the conformal optical comparison"
+    },
+    "stress": {
+      "assumptions": [
+        "stationary optical branch, fixed scalar, no neutral-sector stress",
+        "Belinfante stress, physical field energy included once"
+      ],
+      "averages": {
+        "energy": 12.99947281307,
+        "field": 0.00297618798,
+        "flow1": 4.76569620885,
+        "flow2": -4.76569620885,
+        "force": -0.0,
+        "normal_field": 0.00052729168,
+        "normal_matter": 0.99976290796,
+        "p11": 5.99959127611,
+        "p12": 1.93002361696,
+        "p22": 5.99959127611,
+        "pressure": 1.00029019964
+      },
+      "empirical_reference": null,
+      "physical_prediction": false,
+      "ranges": {
+        "energy": [
+          2.4469252779,
+          38.9539022225
+        ],
+        "field": [
+          0.0015851777,
+          0.0032289754
+        ],
+        "flow1": [
+          -3.9256108688,
+          35.9553594343
+        ],
+        "flow2": [
+          -35.9553594343,
+          3.9256108688
+        ],
+        "force": [
+          -0.003736927,
+          0.003736927
+        ],
+        "normal_field": [
+          9.78e-05,
+          0.001581926
+        ],
+        "normal_matter": [
+          0.1879790554,
+          2.9966191291
+        ],
+        "p11": [
+          0.5221957135,
+          32.9575010133
+        ],
+        "p12": [
+          0.1599281501,
+          2.947702036
+        ],
+        "p22": [
+          0.5221957135,
+          32.9575010133
+        ],
+        "pressure": [
+          0.1880768554,
+          2.9982010551
+        ]
+      },
+      "relative_error": null,
+      "residuals_below": 1e-08,
+      "status": "local electromagnetic and kinetic pressure from the same two states",
+      "trace_variation": 1.719316e-07
+    },
+    "wave": {
+      "assumptions": [
+        "conformal comparison and prescribed longitudinal compensation",
+        "drive bounds allow both units of absolute charge at light speed",
+        "rotating launch driven transversely only by the child after launch",
+        "prepared electric and magnetic amplitudes three, no extra incident waves",
+        "no source action or gravitational balance for the supplied geometry"
+      ],
+      "autonomous_formation_derived": false,
+      "budget": {
+        "comparison_initial_field_energy": 1.9984243362,
+        "formation_cycles_lower": 146.79802335,
+        "formation_impulse_lower": 1844.71836683,
+        "instantaneous_projected_current_budget": 2.0,
+        "minimum_axial_field_pressure": 2839.44606751,
+        "minimum_constant_amplitude_rate": 1.9989442924,
+        "minimum_midpoint_angular_momentum": 1419.72303376,
+        "release_from_rest_zero_time_upper": 0.7859264355
+      },
+      "empirical_reference": null,
+      "physical_prediction": false,
+      "relative_error": null,
+      "release": {
+        "current_maximum_reference_time": 0.8713210307,
+        "cycle_charge_lower": 0.9316814246,
+        "early_comparison": [
+          0.087583388512,
+          0.000293305875,
+          0.000779869144,
+          2.252078e-06,
+          0.000314958429
+        ],
+        "exact_cycle_return": false,
+        "final_axial_potential_upper": -7.4842832e-05,
+        "final_comparison": [
+          1.957399456753,
+          0.048468416761,
+          0.005818575385,
+          0.00017260792,
+          0.075151114684
+        ],
+        "final_reference_induced_axial_potential": -0.000290328595,
+        "homogeneous_field_error_upper": 0.0031045823,
+        "launch_energy": 2842.44606751,
+        "moving_reference_error_upper": 0.0108314959,
+        "net_curl_pairing_lower": 17.96273835,
+        "peak_axial_potential_lower": 0.000290228392,
+        "peak_current_lower": 0.9209176711,
+        "peak_current_upper": 0.925236175,
+        "peak_reference_current": 0.9230769231,
+        "peak_reference_induced_axial_potential": 0.000293206921,
+        "peak_spin_lower": 0.690610112,
+        "peak_spin_upper": 0.6940052726,
+        "pointwise_incident_projection_lower": 2.83097469,
+        "projected_current_error_upper": 0.0216629917,
+        "stress_error_upper": 4.16577411
+      },
+      "status": "finite-time projected forcing and nonlinear rotating comparison"
+    }
+  },
+  "scope": "circulating optical charge pair with inferred parent stress and separate controls"
+}

@@ -1,0 +1,111 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "assumptions": [
+    "the seed leaves the gravity topology and returns, one step per change",
+    "minimum support needed to hold geometry divided by total cycle supply",
+    "timing controls use arbitrary units and no carryover between phases",
+    "the positive-duration bound concerns the old skin lapse only"
+  ],
+  "checkpoint": "3a15f8e787a8acfc71e6ac9a1d5b5b97c0cba0a8",
+  "empirical_reference": null,
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/forward_contact.json": "978bb851bf52b08f21158c9ffcfd6c628ad9cb217f7120ea5591a846b86064ba"
+  },
+  "minimum_support_derived": false,
+  "physical_alpha_derived": false,
+  "physical_cycle_derived": false,
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "clock_comparisons": [
+      {
+        "binary_identity_defect": 0.01517385427,
+        "extremal_height": 0.02803392066,
+        "floor": 0.0,
+        "half_interval": 0.1,
+        "positive_fraction_lower": 0.5568791529
+      },
+      {
+        "binary_identity_defect": 0.003893406554,
+        "extremal_height": 0.007053843196,
+        "floor": 0.0,
+        "half_interval": 0.05,
+        "positive_fraction_lower": 0.5558764242
+      },
+      {
+        "binary_identity_defect": 0.000979645656,
+        "extremal_height": 0.001766229196,
+        "floor": 0.0,
+        "half_interval": 0.025,
+        "positive_fraction_lower": 0.5556351343
+      },
+      {
+        "binary_identity_defect": 0.0002453055012,
+        "extremal_height": 0.0004417292472,
+        "floor": 0.0,
+        "half_interval": 0.0125,
+        "positive_fraction_lower": 0.5555754102
+      },
+      {
+        "binary_identity_defect": 0.1604143695,
+        "extremal_height": 0.2006970384,
+        "floor": 0.2,
+        "half_interval": 0.1,
+        "positive_fraction_lower": 0.9999790068
+      },
+      {
+        "binary_identity_defect": 0.05085647297,
+        "extremal_height": 0.05420783925,
+        "floor": 0.05,
+        "half_interval": 0.1,
+        "positive_fraction_lower": 0.9919469148
+      },
+      {
+        "binary_identity_defect": 0.01968446836,
+        "extremal_height": 0.02648794943,
+        "floor": 0.01,
+        "half_interval": 0.1,
+        "positive_fraction_lower": 0.7633681212
+      },
+      {
+        "binary_identity_defect": 0.01534130491,
+        "extremal_height": 0.02779402399,
+        "floor": 0.001,
+        "half_interval": 0.1,
+        "positive_fraction_lower": 0.5677440447
+      }
+    ],
+    "illustrative_supply_controls": [
+      {
+        "available": 6,
+        "departures": 1,
+        "direct_share": 0.8333333333,
+        "minimum_share": 0.3333333333,
+        "net_presence": 0,
+        "passes_direct_budget_only": true,
+        "period": 2,
+        "required": 2,
+        "returns": 1,
+        "steps": 2,
+        "time_share": 0.5
+      },
+      {
+        "available": 6,
+        "departures": 1,
+        "direct_share": 0.1666666667,
+        "minimum_share": 0.3333333333,
+        "net_presence": 0,
+        "passes_direct_budget_only": false,
+        "period": 2,
+        "required": 2,
+        "returns": 1,
+        "steps": 2,
+        "time_share": 0.5
+      }
+    ],
+    "isolated_pinch_is_return_cycle": false
+  },
+  "status": "owner definition of the support ratio and conditional accounting checks",
+  "support_measure_selected": false
+}
