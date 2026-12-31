@@ -2,7 +2,7 @@
 from copy import deepcopy
 from fractions import Fraction as Q
 from hashlib import sha256
-from math import cos, pi, sin, sqrt
+from math import cos, pi, sin, sqrt, ulp
 
 import numpy as np
 import pytest
@@ -25,10 +25,21 @@ def spike_error(keys, value):
     if (section, field) == ("period", "max_virtual_work_error") or (
             (section, field) == ("flow", "work") and keys[-1] in ("energy_da", "energy_db")):
         return 4*eps/1e-5
+    if (section, field) == ("flow", "quarter_contours"):
+        # Dividing the tip strength by each fixed radius also scales its
+        # roundoff. The unit-width radius bracket is bisected 42 times.
+        if keys[-1] == "intensity":
+            return 16*ulp(value)
+        if keys[-1] in ("min_radius_ratio", "max_radius_ratio", "max_relative_level_error"):
+            return 2.**-42+4*eps
     if (section, field) in (("flow", "by_gap"), ("flow", "translation"), ("period", "cases")):
         # Prescribed fluxes and periods stay exact. A regular tip has
         # intensity proportional to the square of a vanishing difference.
+        if field == "translation" and keys[-1] == "curvature":
+            return 16*eps
         if field == "cases":
+            if keys[-1] in ("gap_integral", "side_integral", "dperiod_dthrough"):
+                return 16*eps
             if keys[-1] == "period" and keys[-2] in ("passive", "period_-1", "period_1"):
                 return None
             if keys[-2:] == ("balanced_net_gap", "through"):
@@ -39,12 +50,15 @@ def spike_error(keys, value):
                         "inner_tip", "outer_tip", "period", "circulation_cost"):
             return 16*eps
     if section == "flow" and keys[-1] in ("max_flux_error", "max_quadrature_change",
-                                         "max_relative_level_error", "tip_da", "tip_db"):
+                                         "tip_da", "tip_db"):
         return 16*eps
     if (section, field) == ("skin", "arcs") and (
             keys[-2] == "resultant" or keys[-1] in ("scaled_normal_mean", "scaled_normal_min",
                                                     "scaled_normal_max", "scaled_shear_peak")):
-        return 16*eps
+        # In velocity(), sinh(K*z)**2 cancels the squared sine at each
+        # tip. The remaining denominator factor scales with the arc radius.
+        radius = (.02, .005, .00125)[keys[4]]
+        return eps/radius
     if (section, field) == ("joint", "same_planar_cut") and keys[-1] in (
             "around_share_without_period", "through_share_without_period"):
         return 16*eps
@@ -66,6 +80,28 @@ def test_replay_rejects_mutations(tmp_path):
     path.write_bytes(close)
     with pytest.raises(AssertionError, match="changed artifact"):
         assert_replay(path, digest, close, close, spike_error)
+
+
+def test_contour_replay_bounds(tmp_path):
+    path = tmp_path/"contours.json"
+    row = dict(reference_radius=.02, intensity=5.377680788916802,
+               min_radius_ratio=.86, max_radius_ratio=1.2, max_relative_level_error=3e-13)
+
+    def encode(**changes):
+        return study.encode(dict(results=dict(flow=dict(quarter_contours=[row | changes]))))
+
+    raw = encode()
+    path.write_bytes(raw)
+    digest = sha256(raw).hexdigest()
+    # Two intensity ulps on Linux and one bisection step in the extrema.
+    close = encode(intensity=5.377680788916804, min_radius_ratio=.86+2.**-42,
+                   max_radius_ratio=1.2-2.**-42, max_relative_level_error=2.8e-13)
+    assert_replay(path, digest, close, close, spike_error)
+    for key, value in row.items():
+        delta = ulp(value) if key == "reference_radius" else 1e-12
+        changed = encode(**{key: value+delta})
+        with pytest.raises(AssertionError, match=key):
+            assert_replay(path, digest, changed, changed, spike_error)
 
 
 def test_build_and_adverse_controls(tmp_path):

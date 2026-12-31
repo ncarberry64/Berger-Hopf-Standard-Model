@@ -39,3 +39,19 @@ def test_restore_rebuilds_local_path_and_checks_both_solutions():
     d.h[0, 0] += 1.e-6
     with pytest.raises(ValueError, match="eigenfrequencies"):
         af.restore(d, w, 1., physical, 1.)
+
+
+def test_sensitivity_budget_requires_independent_shift_and_absolute_cap():
+    # With a charged diagonal scale of 512 and unit sensitivity the raw
+    # budget is 1024 eps. A 700 eps shift is above the 1e-13 floor.
+    eps = np.spacing(1.)
+    d = SimpleNamespace(n=2, c=2, s=3, g=np.eye(4), rates=np.zeros(1),
+                        h=np.diag([1.+700*eps, 512., 0., 2.]))
+    w = np.array([1., 0., 0., 0.])
+    np.testing.assert_array_equal(af.restore(d, w, 1.+700*eps, w[:3], 1.), w)
+    d.h[0, 0] = 1.
+    with pytest.raises(ValueError, match="eigenfrequencies"):
+        af.restore(d, w, 1.+700*eps, w[:3], 1.)
+    d.h[0, 0] = 1.+1500*eps
+    with pytest.raises(ValueError, match="eigenfrequencies"):
+        af.restore(d, w, 1.+1500*eps, w[:3], 1.)

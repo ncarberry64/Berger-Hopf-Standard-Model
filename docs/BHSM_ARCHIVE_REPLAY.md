@@ -72,6 +72,22 @@ work. Types, keys and research claims must match exactly. The moving-edge
 spline rate is also checked against a separate dense solve with a componentwise
 roundoff estimate. Storage and the remaining rates still match exactly.
 
+The restored Ubuntu run at `b0cf568d` exposed two further differences. The
+first quarter-contour intensity varied by two binary64 steps. The replay now
+checks intensity in units of the last place, radius extrema at the resolution
+of the 42 bisections and arc stresses with the small-radius conditioning
+included. A changed input radius still fails.
+
+The pressure mean at the fixed width −0.00708605 was 0.002101738 on that run.
+The locally measured slope is approximately 79,811 per unit width, giving
+an estimated root offset of 2.63e-8. A fixed-coordinate residual below 0.001
+is therefore not reproducible across these builds. The test now brackets
+the zero within 5e-8 of the archived width, checks the solved width against
+that interval and requires residual below 0.001 at the solved zero. It also
+repeats the audit with both alternate median-fit intervals. This tests a
+nearby pressure balance. It does not establish equality at the old fixed
+width or give a law for the environmental pressure.
+
 For a controlled comparison, run the systems test suite with one thread per
 numerical library, using each supported OpenBLAS kernel on compatible hardware.
 GitHub runs the suite using its native kernel. The checks do not establish

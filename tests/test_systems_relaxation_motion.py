@@ -44,7 +44,11 @@ def test_pressure_mean(flow):
     model = flow.chart.model
     assert 570 < p.mean(model, 0.) < 571
     assert p.mean(model, -.01) < -200
-    assert abs(p.mean(model, -.00708605)) < .001
+    # Median flux subtraction is sensitive to the profile near cos(2f)=0.
+    # The local slope is about 79811 per unit width. Check the location
+    # separately from the actual residual, resolving seven decimal places.
+    center = saved("relaxation")["results"]["pressure"]["balanced_width"]
+    assert p.mean(model, center-5.e-8) < 0 < p.mean(model, center+5.e-8)
 
 
 def test_affine_carrier(flow):
@@ -59,6 +63,12 @@ def test_affine_carrier(flow):
 
 def test_reconstructed_pressure_and_unused_mode(flow):
     w, b, pressure, g, H, _, err = p.balance(flow, count=4)
+    model = flow.chart.model
+    center = saved("relaxation")["results"]["pressure"]["balanced_width"]
+    assert abs(w-center) < 5.e-8
+    assert abs(p.mean(model, w)) < .001
+    # Independent median-fit intervals from the original pressure audit.
+    assert max(abs(p.mean(model, w, span)) for span in (.035, .055)) < .1
     assert err < 1.e-7 and np.linalg.eigvalsh(H)[0] > 400
     env = p.Environment(flow.chart.model, pressure, w)
     assert abs(env.force(w)-g[-1]) < 1.e-5
