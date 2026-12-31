@@ -1,0 +1,3909 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "checkpoint": "30ba033580d5f4fdb0dbacc987b2521f19570f1c",
+  "empirical_reference": null,
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "artifacts/BHSM_aether_cycle_scale_renormalization_v15_89.json": "dc488b37ca654b72f9426626490a302965985053ec204fdadd18aeb18b7ade90",
+    "artifacts/BHSM_aether_one_cycle_joint_residues_v15_86.json": "53af85b4e42b133132e759779e8005b258c53fe842984ac65b064cce2693e52c",
+    "artifacts/BHSM_aether_post_cut_self_similar_persistence_v15_47.json": "120aaade4aff79ed284a4ee807d25ea3b1622cbf897066f538715108f62c7489",
+    "artifacts/systems/passage.json": "a3d8a9950e948a13208f8e79a0ef0ae7ee7e677031c3f5d372f46a912264a431",
+    "artifacts/systems/weak.json": "594d5788a3564ef4e2c7eed888c8e9262f60363b889765bd9008b0f4522c0e67"
+  },
+  "open": [
+    "nonround parent, material and charged junction on one clock",
+    "formation, neutralization, incident fields and physical normalization",
+    "survival or recovery with remaining spin and frequency channels"
+  ],
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "clock": {
+      "assumptions": [
+        "identity profile, pure scale velocity, zero shift, no extra bulk momentum or energy",
+        "median sources depend on the value of the lapse there",
+        "positive correction floors use uniform lapse and the continuum eta contribution only",
+        "separate frozen shear test assumes squared profile scaling as cap radius^-14",
+        "nonround sample compared by fractional excursion only, with fixed v in passage"
+      ],
+      "empirical_reference": null,
+      "local_constraint": {
+        "GL96_exact_rule_moment_error_below": 1e-70,
+        "GL96_moving_zero_shift_exclusion_up_to_cap_radius": 100,
+        "constant_lapse_continuum_round_constraint_satisfied": false,
+        "fixed_shape_shear_can_balance_two_distinct_radii": false,
+        "fraction_of_localized_lapse_energy": "52765/726726",
+        "localized_moment_times_pi_squared": "675392/31216185",
+        "log_lapse_cosine_coefficients": [
+          "5/64",
+          "1/2",
+          "27/64"
+        ],
+        "median_value": "0",
+        "positive_bulk_energy_fraction_floor": "105530/1090089",
+        "volume_moment": "0"
+      },
+      "nonround_sample": {
+        "archived_log_mean_R4": 1.020827793518,
+        "continuous_solution_certified": false,
+        "extended_coordinate_time": 0.1060372,
+        "interpolated_radius_factor": 1.0192337740656596,
+        "last_controlled_R4": 1.031092979734,
+        "last_controlled_coordinate_time": 0.10602,
+        "massive_passage_state": false,
+        "reset_R4": 1.011635412768
+      },
+      "physical_prediction": false,
+      "relative_error": null,
+      "runs": {
+        "mu_0.1": {
+          "first_match_factor_divided_by_sample_span": 39.988072670723284,
+          "first_match_radius_factor": 40.75719422579316,
+          "round_station_tests": {
+            "e": {
+              "cap_radius": 9.416748859339682,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9999999999082145,
+              "extra_positive_bulk_floor_normalized_per_cap": 757.6026200492148,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 295189.5303358909,
+              "retained_cap_lapse_variation": -568.2019650369114
+            },
+            "field": {
+              "cap_radius": 8.151438845158632,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9999999997818404,
+              "extra_positive_bulk_floor_normalized_per_cap": 368.2827868188204,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 143496.36602996234,
+              "retained_cap_lapse_variation": -276.21209011411617
+            },
+            "launch": {
+              "cap_radius": 0.2,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.0,
+              "extra_positive_bulk_floor_normalized_per_cap": 4.386191399757814,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 1709.0196694062697,
+              "retained_cap_lapse_variation": -3.289643578681329
+            },
+            "turn": {
+              "cap_radius": 9.46383260363638,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9999999999109205,
+              "extra_positive_bulk_floor_normalized_per_cap": 776.7302197749779,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 302642.3387476861,
+              "retained_cap_lapse_variation": -582.5476648312336
+            }
+          },
+          "sample_excursion_reaches_first_at_fixed_v": false
+        },
+        "mu_1": {
+          "first_match_factor_divided_by_sample_span": 31.171001388946863,
+          "first_match_radius_factor": 31.77053738706223,
+          "round_station_tests": {
+            "e": {
+              "cap_radius": 94.16748859339681,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9999999999082145,
+              "extra_positive_bulk_floor_normalized_per_cap": 75750946.29775874,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 29515323295.320843,
+              "retained_cap_lapse_variation": -56813209.72331906
+            },
+            "field": {
+              "cap_radius": 63.54107477412446,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9999999990275827,
+              "extra_positive_bulk_floor_normalized_per_cap": 10596340.487082792,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 4128719580.5341334,
+              "retained_cap_lapse_variation": -7947255.365312094
+            },
+            "launch": {
+              "cap_radius": 2.0,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.0,
+              "extra_positive_bulk_floor_normalized_per_cap": 0.7659844570072073,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 298.4553988129839,
+              "retained_cap_lapse_variation": -0.5744883451878381
+            },
+            "turn": {
+              "cap_radius": 94.6383260363638,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9999999999109205,
+              "extra_positive_bulk_floor_normalized_per_cap": 77663752.61713688,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 30260622194.899723,
+              "retained_cap_lapse_variation": -58247814.46285266
+            }
+          },
+          "sample_excursion_reaches_first_at_fixed_v": false
+        },
+        "tau_0.1": {
+          "first_match_factor_divided_by_sample_span": 2.7412840087262738,
+          "first_match_radius_factor": 2.794009245999921,
+          "round_station_tests": {
+            "e": {
+              "cap_radius": 0.5656854999438385,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9980468765535888,
+              "extra_positive_bulk_floor_normalized_per_cap": 1.5513440736838957,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 604.4600643941391,
+              "retained_cap_lapse_variation": -1.163508065466548
+            },
+            "field": {
+              "cap_radius": 0.5588018491999842,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.997897998767918,
+              "extra_positive_bulk_floor_normalized_per_cap": 1.5704119563141656,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 611.8896048539697,
+              "retained_cap_lapse_variation": -1.1778089775650147
+            },
+            "launch": {
+              "cap_radius": 0.2,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.0,
+              "extra_positive_bulk_floor_normalized_per_cap": 4.386191399757814,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 1709.0196694062697,
+              "retained_cap_lapse_variation": -3.289643578681329
+            },
+            "mu": {
+              "cap_radius": 0.5687578828436995,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9981093314482921,
+              "extra_positive_bulk_floor_normalized_per_cap": 1.54298331129601,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 601.2024073359182,
+              "retained_cap_lapse_variation": -1.1572374936204828
+            },
+            "turn": {
+              "cap_radius": 0.5716016722579179,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9981650719911187,
+              "extra_positive_bulk_floor_normalized_per_cap": 1.5353251811608057,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 598.2185213539568,
+              "retained_cap_lapse_variation": -1.1514938959685592
+            }
+          },
+          "sample_excursion_reaches_first_at_fixed_v": false
+        },
+        "tau_1": {
+          "first_match_factor_divided_by_sample_span": 2.026721659578109,
+          "first_match_radius_factor": 2.0657031660724128,
+          "round_station_tests": {
+            "e": {
+              "cap_radius": 5.656854999438385,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9980468765535888,
+              "extra_positive_bulk_floor_normalized_per_cap": 59.41462600152921,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 23150.098851736664,
+              "retained_cap_lapse_variation": -44.56096950115748
+            },
+            "field": {
+              "cap_radius": 4.1314063321448256,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9871295862341207,
+              "extra_positive_bulk_floor_normalized_per_cap": 12.525583298114292,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 4880.422734959981,
+              "retained_cap_lapse_variation": -9.394187473675878
+            },
+            "launch": {
+              "cap_radius": 2.0,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.0,
+              "extra_positive_bulk_floor_normalized_per_cap": 0.7659844570072073,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 298.4553988129839,
+              "retained_cap_lapse_variation": -0.5744883451878381
+            },
+            "mu": {
+              "cap_radius": 5.687578828436995,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9981093314482921,
+              "extra_positive_bulk_floor_normalized_per_cap": 61.04063322954758,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 23783.650396120614,
+              "retained_cap_lapse_variation": -45.78047492217086
+            },
+            "turn": {
+              "cap_radius": 5.716016722579179,
+              "eta_fraction_still_required_after_launch_tuned_frozen_shear": 0.9981650719911187,
+              "extra_positive_bulk_floor_normalized_per_cap": 62.57732367109779,
+              "extra_positive_bulk_floor_orbit_integrated_per_cap": 24382.400872568796,
+              "retained_cap_lapse_variation": -46.932992753333174
+            }
+          },
+          "sample_excursion_reaches_first_at_fixed_v": false
+        }
+      },
+      "scope": "retained moving round lapse constraint and archived nonround radius comparison"
+    },
+    "joint": {
+      "averaged_join_selects_return_trip": false,
+      "bound_requires_scalar_above_fraction": 0.99,
+      "full_parent_clock_derived": false,
+      "physical_prediction": false,
+      "runs": {
+        "mu": {
+          "conditional_upper_for_any_phase_at_this_occupation": 0.548111802,
+          "extra_energy_for_instantaneous_rest": -476911220263935.44,
+          "extra_trace_for_instantaneous_rest": 3339709751386886.0,
+          "field_match_expanding_tau": 4.772541831,
+          "heavy_probability_after_free_contraction": 0.4998141247,
+          "heavy_probability_on_inward_arrival": 0.4998076795,
+          "minimum_half_load_time_from_empty_fixed_scalar": 148.3747084754183,
+          "prior_held_final_heavy_probability": 0.98361387,
+          "time_in_relative_1e_minus_4_bracket": 1.593669746e-05
+        },
+        "tau": {
+          "conditional_upper_for_any_phase_at_this_occupation": 0.5410823859,
+          "extra_energy_for_instantaneous_rest": -1531252.3913552216,
+          "extra_trace_for_instantaneous_rest": 12224847.049991243,
+          "field_match_expanding_tau": 3.541153399,
+          "heavy_probability_after_free_contraction": 0.4980946067,
+          "heavy_probability_on_inward_arrival": 0.4975915481,
+          "minimum_half_load_time_from_empty_fixed_scalar": 126.44598367504702,
+          "prior_held_final_heavy_probability": 0.94086248,
+          "time_in_relative_1e_minus_4_bracket": 0.0003005533834
+        }
+      }
+    },
+    "mean": {
+      "lower_line_for_21G_intercept": "3219726191172938334791491/50000000000000000000000000",
+      "lower_line_for_21G_slope": "446487829281887809597/10000000000000000000000",
+      "mean_G_above": "8/2625",
+      "physical_prediction": false,
+      "scope": "one-scale mean using analytic carrier and archived initial constraint",
+      "shear_coefficient_above": 17900,
+      "tangent_point_inverse_J_squared": "2093/10000",
+      "turn_with_nonnegative_added_energy": false
+    },
+    "pressure": {
+      "absolute_interaction_difference_below": 1e-11,
+      "absolute_matrix_difference_below": 2e-09,
+      "distinct_path_points": 18,
+      "max_abs_Pi_change_if_frame_omitted": 0.010335831,
+      "physical_prediction": false,
+      "prescribed_no_pause_readings": {
+        "mu_0.1": {
+          "after_field": {
+            "Pi": 0.071125855,
+            "field_Pi": 0.045763936,
+            "field_scalar_force": -0.00774497,
+            "scalar_force": -0.049446633
+          },
+          "before_e": {
+            "Pi": 0.058975015,
+            "field_Pi": 0.037729922,
+            "field_scalar_force": -0.006749837,
+            "scalar_force": -0.0492059
+          },
+          "finish": {
+            "Pi": 3.150871719,
+            "field_Pi": 1.650872461,
+            "field_scalar_force": -2.62e-07,
+            "scalar_force": -0.002379926
+          },
+          "launch": {
+            "Pi": 1.497300598,
+            "field_Pi": 0.0,
+            "field_scalar_force": 0.0,
+            "scalar_force": -0.005403671
+          },
+          "release": {
+            "Pi": 0.077299547,
+            "field_Pi": 0.050547348,
+            "field_scalar_force": -0.008344954,
+            "scalar_force": -0.045089274
+          },
+          "turn": {
+            "Pi": 0.058850189,
+            "field_Pi": 0.037704498,
+            "field_scalar_force": -0.006833725,
+            "scalar_force": -0.049288117
+          }
+        },
+        "mu_1": {
+          "after_field": {
+            "Pi": 0.061840864,
+            "field_Pi": 0.027272121,
+            "field_scalar_force": -1.41e-07,
+            "scalar_force": -0.039890768
+          },
+          "before_e": {
+            "Pi": 0.03965584,
+            "field_Pi": 0.018409636,
+            "field_scalar_force": -1.9e-08,
+            "scalar_force": -0.042442419
+          },
+          "finish": {
+            "Pi": 4.944674686,
+            "field_Pi": 3.444705599,
+            "field_scalar_force": -0.379078044,
+            "scalar_force": -0.379178785
+          },
+          "launch": {
+            "Pi": 1.497300593,
+            "field_Pi": 0.0,
+            "field_scalar_force": 0.0,
+            "scalar_force": -0.005403668
+          },
+          "release": {
+            "Pi": 0.100418699,
+            "field_Pi": 0.053620797,
+            "field_scalar_force": -2.74e-07,
+            "scalar_force": -0.001313838
+          },
+          "turn": {
+            "Pi": 0.039442997,
+            "field_Pi": 0.018320759,
+            "field_scalar_force": -1.9e-08,
+            "scalar_force": -0.042457986
+          }
+        },
+        "tau_0.1": {
+          "after_field": {
+            "Pi": 0.887081987,
+            "field_Pi": 0.528188946,
+            "field_scalar_force": -5.351e-06,
+            "scalar_force": -0.706113846
+          },
+          "before_e": {
+            "Pi": 0.875324806,
+            "field_Pi": 0.521764115,
+            "field_scalar_force": -5.551e-06,
+            "scalar_force": -0.707082875
+          },
+          "finish": {
+            "Pi": 3.247009691,
+            "field_Pi": 0.796169997,
+            "field_scalar_force": -1.32e-07,
+            "scalar_force": -0.38293753
+          },
+          "launch": {
+            "Pi": 1.060660172,
+            "field_Pi": 0.0,
+            "field_scalar_force": 0.0,
+            "scalar_force": -1.060660172
+          },
+          "release": {
+            "Pi": 1.089729979,
+            "field_Pi": 0.284967589,
+            "field_scalar_force": -2.887e-06,
+            "scalar_force": -0.510836866
+          },
+          "turn": {
+            "Pi": 1.38272391,
+            "field_Pi": 0.516333386,
+            "field_scalar_force": -5.727e-06,
+            "scalar_force": -0.186173969
+          }
+        },
+        "tau_1": {
+          "after_field": {
+            "Pi": 1.169533107,
+            "field_Pi": 0.64687998,
+            "field_scalar_force": -0.08675618,
+            "scalar_force": -0.757251677
+          },
+          "before_e": {
+            "Pi": 0.724840863,
+            "field_Pi": 0.368520737,
+            "field_scalar_force": -0.022998144,
+            "scalar_force": -0.720114607
+          },
+          "finish": {
+            "Pi": 4.758507077,
+            "field_Pi": 3.284508289,
+            "field_scalar_force": -0.357569684,
+            "scalar_force": -0.420695031
+          },
+          "launch": {
+            "Pi": 1.06065969,
+            "field_Pi": 0.0,
+            "field_scalar_force": 0.0,
+            "scalar_force": -1.060659337
+          },
+          "release": {
+            "Pi": 1.909167576,
+            "field_Pi": 1.207570336,
+            "field_scalar_force": -0.162227602,
+            "scalar_force": -0.244272685
+          },
+          "turn": {
+            "Pi": 0.712764281,
+            "field_Pi": 0.361694996,
+            "field_scalar_force": -0.021714474,
+            "scalar_force": -0.720863134
+          }
+        }
+      },
+      "saved_states_checked": 100,
+      "scope": "integrated spatial trace and logarithmic scalar force of one projection",
+      "units": "inverse initial radius"
+    },
+    "residence": {
+      "assumptions": [
+        "closed round four-dimensional Einstein equations, zero Lambda, total compatible stress",
+        "fixed scalar, empty three-mode field, R >= Ri through expansion and return",
+        "nonnegative integrated pressure trace for time, probability and energy ceilings",
+        "1+Pi/E >= epsilon > 0 for inverse limits, Pi is the integrated spatial trace"
+      ],
+      "empirical_reference": null,
+      "energy_unit": "free heavy launch energy, exchange excludes geometric work",
+      "history_selected_by_action": false,
+      "nonnegative_pressure_conformal_time_in_one_bracket_at_most": 0.056568542589204705,
+      "physical_prediction": false,
+      "relative_bracket_half_width": 0.0001,
+      "relative_error": null,
+      "runs": {
+        "mu_0.1": {
+          "any_turn": {
+            "outward": {
+              "conformal_time_ceiling": 3.141592653589793,
+              "epsilon_for_half_loading_at_most": 9.08469263594621e-05,
+              "field_energy_and_absolute_exchange_ceiling": 0.00014943580832497364,
+              "field_probability_ceiling": 2.8019214060932558e-05
+            },
+            "round_trip": {
+              "conformal_time_ceiling": 6.283185307179586,
+              "epsilon_for_half_loading_at_most": 0.0003633877054378484,
+              "field_energy_and_absolute_exchange_ceiling": 0.0005977264850042873,
+              "field_probability_ceiling": 0.00011207371593830386
+            }
+          },
+          "coupling_ceiling_at_launch": 0.005293342588285979,
+          "epsilon_for_half_loading_inside_field_bracket_from_empty_at_most": 8.752024558809194e-11,
+          "launch_vR": 209.93141785361613,
+          "minimum_conformal_time_to_half_load": 148.3747084754183,
+          "minimum_time_to_half_load_inside_field_bracket_from_empty": 6046.7320778469075,
+          "saved_turn": {
+            "outward": {
+              "conformal_time_ceiling": 2.84981426230149,
+              "epsilon_for_half_loading_at_most": 1.733665404551244e-05,
+              "field_energy_and_absolute_exchange_ceiling": 1.2365309290231826e-05,
+              "field_probability_ceiling": 2.3184954919184672e-06
+            },
+            "round_trip": {
+              "conformal_time_ceiling": 5.69962852460298,
+              "epsilon_for_half_loading_at_most": 6.934661618204976e-05,
+              "field_energy_and_absolute_exchange_ceiling": 4.946112248527192e-05,
+              "field_probability_ceiling": 9.273960465988485e-06
+            }
+          },
+          "stations": {
+            "e": {
+              "saved_conformal_hold": 463777006.98840517,
+              "vR": 9884.357198063008,
+              "weighted_stress_magnitude_ceiling": 1.487755459944281e-20
+            },
+            "field": {
+              "saved_conformal_hold": 19717.385392485634,
+              "vR": 8556.215571555973,
+              "weighted_stress_magnitude_ceiling": 8.230975887636249e-12
+            }
+          },
+          "turn_ratio": 47.3191630181819
+        },
+        "mu_1": {
+          "any_turn": {
+            "outward": {
+              "conformal_time_ceiling": 3.141592653589793,
+              "epsilon_for_half_loading_at_most": 9.08469263594621e-05,
+              "field_energy_and_absolute_exchange_ceiling": 0.00014943580832497364,
+              "field_probability_ceiling": 2.8019214060932558e-05
+            },
+            "round_trip": {
+              "conformal_time_ceiling": 6.283185307179586,
+              "epsilon_for_half_loading_at_most": 0.0003633877054378484,
+              "field_energy_and_absolute_exchange_ceiling": 0.0005977264850042873,
+              "field_probability_ceiling": 0.00011207371593830386
+            }
+          },
+          "coupling_ceiling_at_launch": 0.005293342588285979,
+          "epsilon_for_half_loading_inside_field_bracket_from_empty_at_most": 1.4403497581314483e-10,
+          "launch_vR": 209.93141785361613,
+          "minimum_conformal_time_to_half_load": 148.3747084754183,
+          "minimum_time_to_half_load_inside_field_bracket_from_empty": 4713.472828490444,
+          "saved_turn": {
+            "outward": {
+              "conformal_time_ceiling": 2.84981426230149,
+              "epsilon_for_half_loading_at_most": 1.733665404551244e-05,
+              "field_energy_and_absolute_exchange_ceiling": 1.2365309290231826e-05,
+              "field_probability_ceiling": 2.3184954919184672e-06
+            },
+            "round_trip": {
+              "conformal_time_ceiling": 5.69962852460298,
+              "epsilon_for_half_loading_at_most": 6.934661618204976e-05,
+              "field_energy_and_absolute_exchange_ceiling": 4.946112248527192e-05,
+              "field_probability_ceiling": 9.273960465988485e-06
+            }
+          },
+          "stations": {
+            "e": {
+              "saved_conformal_hold": 463777006.98840517,
+              "vR": 9884.357198063008,
+              "weighted_stress_magnitude_ceiling": 1.487755459944281e-20
+            },
+            "field": {
+              "saved_conformal_hold": 12504.35980006782,
+              "vR": 6669.6339596372945,
+              "weighted_stress_magnitude_ceiling": 2.046572134607587e-11
+            }
+          },
+          "turn_ratio": 47.3191630181819
+        },
+        "tau_0.1": {
+          "any_turn": {
+            "outward": {
+              "conformal_time_ceiling": 3.141592653589793,
+              "epsilon_for_half_loading_at_most": 0.00012508922937187476,
+              "field_energy_and_absolute_exchange_ceiling": 0.000205760888638685,
+              "field_probability_ceiling": 3.8580166619753435e-05
+            },
+            "round_trip": {
+              "conformal_time_ceiling": 6.283185307179586,
+              "epsilon_for_half_loading_at_most": 0.000500356917487499,
+              "field_energy_and_absolute_exchange_ceiling": 0.0008230118013972698,
+              "field_probability_ceiling": 0.0001543147127619881
+            }
+          },
+          "coupling_ceiling_at_launch": 0.006211333413450597,
+          "epsilon_for_half_loading_inside_field_bracket_from_empty_at_most": 2.5643133092213432e-08,
+          "launch_vR": 209.93141785361613,
+          "minimum_conformal_time_to_half_load": 126.44598367504702,
+          "minimum_time_to_half_load_inside_field_bracket_from_empty": 353.25591838288574,
+          "saved_turn": {
+            "outward": {
+              "conformal_time_ceiling": 1.875711208505204,
+              "epsilon_for_half_loading_at_most": 7.185287164158029e-05,
+              "field_energy_and_absolute_exchange_ceiling": 0.00018721644556283332,
+              "field_probability_ceiling": 3.510308354303125e-05
+            },
+            "round_trip": {
+              "conformal_time_ceiling": 3.751422417010408,
+              "epsilon_for_half_loading_at_most": 0.00028741148656632115,
+              "field_energy_and_absolute_exchange_ceiling": 0.0007488394947532164,
+              "field_probability_ceiling": 0.00014040740526622807
+            }
+          },
+          "stations": {
+            "e": {
+              "saved_conformal_hold": 1673594.601434196,
+              "vR": 593.7757953122085,
+              "weighted_stress_magnitude_ceiling": 1.1424822125870808e-15
+            },
+            "field": {
+              "saved_conformal_hold": 226984.77145905435,
+              "vR": 586.5503225088763,
+              "weighted_stress_magnitude_ceiling": 6.210928612647874e-14
+            },
+            "mu": {
+              "saved_conformal_hold": 1695859.7371546507,
+              "vR": 597.0007438039936,
+              "weighted_stress_magnitude_ceiling": 1.1126795881028002e-15
+            }
+          },
+          "turn_ratio": 2.8580083612895897
+        },
+        "tau_1": {
+          "any_turn": {
+            "outward": {
+              "conformal_time_ceiling": 3.141592653589793,
+              "epsilon_for_half_loading_at_most": 0.00012508922937187476,
+              "field_energy_and_absolute_exchange_ceiling": 0.000205760888638685,
+              "field_probability_ceiling": 3.8580166619753435e-05
+            },
+            "round_trip": {
+              "conformal_time_ceiling": 6.283185307179586,
+              "epsilon_for_half_loading_at_most": 0.000500356917487499,
+              "field_energy_and_absolute_exchange_ceiling": 0.0008230118013972698,
+              "field_probability_ceiling": 0.0001543147127619881
+            }
+          },
+          "coupling_ceiling_at_launch": 0.006211333413450597,
+          "epsilon_for_half_loading_inside_field_bracket_from_empty_at_most": 4.691275456293951e-08,
+          "launch_vR": 209.93141785361613,
+          "minimum_conformal_time_to_half_load": 126.44598367504702,
+          "minimum_time_to_half_load_inside_field_bracket_from_empty": 261.17374882780376,
+          "saved_turn": {
+            "outward": {
+              "conformal_time_ceiling": 1.875711208505204,
+              "epsilon_for_half_loading_at_most": 7.185287164158029e-05,
+              "field_energy_and_absolute_exchange_ceiling": 0.00018721644556283332,
+              "field_probability_ceiling": 3.510308354303125e-05
+            },
+            "round_trip": {
+              "conformal_time_ceiling": 3.751422417010408,
+              "epsilon_for_half_loading_at_most": 0.00028741148656632115,
+              "field_energy_and_absolute_exchange_ceiling": 0.0007488394947532164,
+              "field_probability_ceiling": 0.00014040740526622807
+            }
+          },
+          "stations": {
+            "e": {
+              "saved_conformal_hold": 1673594.601434196,
+              "vR": 593.7757953122085,
+              "weighted_stress_magnitude_ceiling": 1.1424822125870808e-15
+            },
+            "field": {
+              "saved_conformal_hold": 823.7449378110977,
+              "vR": 433.65599451828547,
+              "weighted_stress_magnitude_ceiling": 4.715898642118283e-09
+            },
+            "mu": {
+              "saved_conformal_hold": 1695859.7371546507,
+              "vR": 597.0007438039936,
+              "weighted_stress_magnitude_ceiling": 1.1126795881028002e-15
+            }
+          },
+          "turn_ratio": 2.8580083612895897
+        }
+      },
+      "scope": "conditional one-excursion bounds, forced holds used only as timing targets",
+      "static_required_Pi_over_E": -1
+    },
+    "timing": {
+      "assumptions": [
+        "pair of charge-conjugate copies, no mutual interaction",
+        "homogeneous radial scalar with test quartic 1/8, prepared at rest",
+        "positive heavy spatial sign, three longitudinal modes",
+        "mean join from archived shear or separate closed 4D comparison",
+        "local budget only for positive distributed contents, homogeneous trace rate and lapse"
+      ],
+      "closed_strength": {
+        "mu": 256,
+        "mu_same_strength": 1,
+        "tau": 1
+      },
+      "empirical_reference": null,
+      "history_selected_by_full_action": false,
+      "local_budget": {
+        "mu_expand": {
+          "first_match_radius_ratio": 31.77053365,
+          "maximum_radius_ratio_if_contents_do_not_gain": 1.224525582,
+          "source_weight": 1.0,
+          "stations": {
+            "out_e": {
+              "contents_budget": 0.1889564286,
+              "fraction_available": 3.021092534e-12,
+              "maximum_log_radius_average_Pi_for_reach": -16426443660.0,
+              "shear_budget": 8.185733259e-09,
+              "two_cap_requirement": 62545729630.0
+            },
+            "out_field": {
+              "contents_budget": 0.2011222861,
+              "fraction_available": 2.29876843e-11,
+              "maximum_log_radius_average_Pi_for_reach": -2559154858.0,
+              "shear_budget": 1.285236254e-07,
+              "two_cap_requirement": 8749137666.0
+            }
+          }
+        },
+        "tau_expand": {
+          "first_match_radius_ratio": 2.058522772,
+          "maximum_radius_ratio_if_contents_do_not_gain": 1.224667366,
+          "source_weight": 1.0,
+          "stations": {
+            "out_e": {
+              "contents_budget": 3.145381768,
+              "fraction_available": 0.0001232447886,
+              "maximum_log_radius_average_Pi_for_reach": -47716.80855,
+              "shear_budget": 2.899607258,
+              "two_cap_requirement": 49048.63803
+            },
+            "out_field": {
+              "contents_budget": 3.296887724,
+              "fraction_available": 0.002964420459,
+              "maximum_log_radius_average_Pi_for_reach": -14186.11285,
+              "shear_budget": 26.80802415,
+              "two_cap_requirement": 10155.41226
+            },
+            "out_mu": {
+              "contents_budget": 3.143498397,
+              "fraction_available": 0.0001177828253,
+              "maximum_log_radius_average_Pi_for_reach": -48769.17848,
+              "shear_budget": 2.791724146,
+              "two_cap_requirement": 50391.23936
+            }
+          }
+        },
+        "tau_orbit_weight": {
+          "first_match_radius_ratio": 2.058522772,
+          "maximum_radius_ratio_if_contents_do_not_gain": 1.447277397,
+          "source_weight": 389.6363641,
+          "stations": {
+            "out_e": {
+              "contents_budget": 1225.554515,
+              "fraction_available": 0.02504563167,
+              "maximum_log_radius_average_Pi_for_reach": -118.3948922,
+              "shear_budget": 2.899607258,
+              "two_cap_requirement": 49048.63803
+            },
+            "out_field": {
+              "contents_budget": 1284.586943,
+              "fraction_available": 0.1291326175,
+              "maximum_log_radius_average_Pi_for_reach": -30.54735001,
+              "shear_budget": 26.80802415,
+              "two_cap_requirement": 10155.41226
+            },
+            "out_mu": {
+              "contents_budget": 1224.820682,
+              "fraction_available": 0.02436162361,
+              "maximum_log_radius_average_Pi_for_reach": -121.1168887,
+              "shear_budget": 2.791724147,
+              "two_cap_requirement": 50391.23936
+            }
+          }
+        }
+      },
+      "physical_prediction": false,
+      "reference_Ri_join": 1.011635415,
+      "relative_error": null,
+      "runs": {
+        "mu_0.1_closed": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.609468197e-12,
+            "max_field_work_error": 6.440494424e-19,
+            "max_force_matrix_error": 1.347728714e-11,
+            "max_frame_error": 1.09128262e-11,
+            "max_norm_error": 3.552713679e-15,
+            "max_relative_constraint_error": 3.584473812e-09,
+            "max_trace_matrix_error": 2.705058399e-11,
+            "max_work_error": 2.552313916e-11,
+            "min_trace_over_energy": 0.1044088579
+          },
+          "conditional_join_bound": null,
+          "max_refinement_change": 4.820510995e-07,
+          "peak_field_1001_samples": 1.465731407e-08,
+          "peak_scalar_change_solver_nodes": 1.053134186e-12,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999999927,
+                  9.390433535e-10
+                ],
+                [
+                  -5.057758694e-10,
+                  -2.312096194e-08
+                ],
+                [
+                  -0.0001016544018,
+                  5.805307318e-05
+                ],
+                [
+                  2.782738428e-05,
+                  -7.345217474e-06
+                ],
+                [
+                  -9.860215405e-06,
+                  -4.685438125e-06
+                ]
+              ],
+              "energy": 3.005408629,
+              "field": 1.465126942e-08,
+              "field_energy": 9.123615037e-08,
+              "force": -0.01080734206,
+              "heavy": 0.9999999853,
+              "internal_to_field": 2.118260975e-09,
+              "matter_to_scalar": 1.216141598e-14,
+              "products": 5.348346901e-16,
+              "proper_time": 138.3687257,
+              "radius": 1.0,
+              "scalar_change": -1.053134186e-12,
+              "scalar_energy": 6.55449912e-15,
+              "scalar_speed": -5.337851723e-11,
+              "scalar_to_field": -6.999181203e-25,
+              "scale_speed": -27.71975124,
+              "scale_to_field": 8.91178894e-08,
+              "tau": 4.591252834,
+              "trace": 2.994601287,
+              "work_on_contents": 9.114346022e-08
+            },
+            "in_e": {
+              "amplitudes": [
+                [
+                  0.9999999971,
+                  7.999601106e-10
+                ],
+                [
+                  -1.104068723e-08,
+                  9.878674199e-09
+                ],
+                [
+                  2.818436824e-05,
+                  -6.92365035e-05
+                ],
+                [
+                  -1.299599203e-05,
+                  -5.171931648e-06
+                ],
+                [
+                  -4.801151493e-06,
+                  -9.188462849e-07
+                ]
+              ],
+              "bracket_time": 0.001008445684,
+              "energy": 0.1911550157,
+              "field": 5.80759205e-09,
+              "field_energy": 5.842136018e-10,
+              "force": -0.1699169556,
+              "heavy": 0.9999999942,
+              "internal_to_field": 6.947572368e-10,
+              "matter_to_scalar": -9.522382385e-15,
+              "products": 2.194849785e-16,
+              "proper_time": 86.23760919,
+              "radius": 47.0837443,
+              "reference_hold": 463777007.0,
+              "scalar_change": -3.762033892e-16,
+              "scalar_energy": 7.407162359e-17,
+              "scalar_speed": -8.494192885e-15,
+              "scalar_to_field": -8.079614303e-27,
+              "scale_speed": -0.1983252033,
+              "scale_to_field": -1.10543635e-10,
+              "tau": 2.649472387,
+              "trace": 0.02123806045,
+              "vR": 9884.357198,
+              "work_on_contents": -2.814253522
+            },
+            "in_field": {
+              "amplitudes": [
+                [
+                  0.9999999957,
+                  3.373668271e-10
+                ],
+                [
+                  -9.245531534e-09,
+                  1.065046877e-08
+                ],
+                [
+                  4.246373605e-05,
+                  -7.981376345e-05
+                ],
+                [
+                  -1.523216568e-05,
+                  -1.185674353e-05
+                ],
+                [
+                  -7.394232025e-06,
+                  -3.355601652e-06
+                ]
+              ],
+              "bracket_time": 0.0004237382925,
+              "energy": 0.1946751541,
+              "field": 8.611941683e-09,
+              "field_energy": 1.093782376e-09,
+              "force": -0.1668444977,
+              "heavy": 0.9999999914,
+              "internal_to_field": 1.018192284e-09,
+              "matter_to_scalar": -9.54083291e-15,
+              "products": 1.989123383e-16,
+              "proper_time": 105.5528737,
+              "radius": 40.75719423,
+              "reference_hold": 19717.38539,
+              "scalar_change": -2.686371349e-16,
+              "scalar_energy": 2.394005915e-17,
+              "scalar_speed": -4.222446658e-15,
+              "scalar_to_field": 4.755896524e-28,
+              "scale_speed": -0.4719894555,
+              "scale_to_field": 7.559009184e-11,
+              "tau": 3.085666672,
+              "trace": 0.02783065705,
+              "vR": 8556.215572,
+              "work_on_contents": -2.810733384
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 3.005408538,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -0.0108073422,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": 27.71975082,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.994601196,
+              "work_on_contents": 0.0
+            },
+            "out_e": {
+              "amplitudes": [
+                [
+                  0.9999999988,
+                  8.45392849e-10
+                ],
+                [
+                  -1.116477293e-08,
+                  1.123076222e-08
+                ],
+                [
+                  -7.42303413e-06,
+                  -4.623200409e-05
+                ],
+                [
+                  -1.109997394e-05,
+                  -1.513902273e-06
+                ],
+                [
+                  -4.163688502e-06,
+                  -3.867661273e-07
+                ]
+              ],
+              "bracket_time": 0.001008445685,
+              "energy": 0.1911550157,
+              "field": 2.335486849e-09,
+              "field_energy": 2.405120869e-10,
+              "force": -0.1699169563,
+              "heavy": 0.9999999977,
+              "internal_to_field": 3.62487407e-10,
+              "matter_to_scalar": -9.550471589e-15,
+              "products": 2.507821747e-16,
+              "proper_time": 52.13111679,
+              "radius": 47.0837443,
+              "reference_hold": 463777007.0,
+              "scalar_change": -2.108905033e-16,
+              "scalar_energy": 3.439062116e-17,
+              "scalar_speed": 1.635443904e-14,
+              "scalar_to_field": 2.170085988e-26,
+              "scale_speed": 0.198325203,
+              "scale_to_field": -1.219753201e-10,
+              "tau": 1.941780462,
+              "trace": 0.02123805962,
+              "vR": 9884.357198,
+              "work_on_contents": -2.814253522
+            },
+            "out_field": {
+              "amplitudes": [
+                [
+                  0.9999999995,
+                  4.984450042e-10
+                ],
+                [
+                  -1.264589141e-08,
+                  1.065172436e-08
+                ],
+                [
+                  -1.309352911e-05,
+                  -2.652565265e-05
+                ],
+                [
+                  -1.052327489e-05,
+                  -2.516583105e-06
+                ],
+                [
+                  -4.329749456e-06,
+                  -9.375558548e-07
+                ]
+              ],
+              "bracket_time": 0.0004237382939,
+              "energy": 0.1946751538,
+              "field": 1.011748999e-09,
+              "field_energy": 1.383427174e-10,
+              "force": -0.1668444989,
+              "heavy": 0.999999999,
+              "internal_to_field": 2.165321489e-10,
+              "matter_to_scalar": -9.536913239e-15,
+              "products": 2.733778015e-16,
+              "proper_time": 32.81585225,
+              "radius": 40.75719423,
+              "reference_hold": 19717.38539,
+              "scalar_change": -2.921280652e-16,
+              "scalar_energy": 3.250367013e-17,
+              "scalar_speed": -1.278629799e-14,
+              "scalar_to_field": 1.752135701e-26,
+              "scale_speed": 0.471989454,
+              "scale_to_field": -7.818943152e-11,
+              "tau": 1.505586175,
+              "trace": 0.02783065502,
+              "vR": 8556.215572,
+              "work_on_contents": -2.810733384
+            },
+            "turn": {
+              "amplitudes": [
+                [
+                  0.9999999981,
+                  9.508961998e-10
+                ],
+                [
+                  -1.115674022e-08,
+                  1.049637534e-08
+                ],
+                [
+                  8.436147894e-06,
+                  -6.047537307e-05
+                ],
+                [
+                  -1.188749955e-05,
+                  -2.34519057e-06
+                ],
+                [
+                  -4.285291497e-06,
+                  -2.161784758e-07
+                ]
+              ],
+              "energy": 0.1904391847,
+              "field": 3.89366236e-09,
+              "field_energy": 3.730593043e-10,
+              "force": -0.1705556471,
+              "heavy": 0.9999999961,
+              "internal_to_field": 5.105143292e-10,
+              "matter_to_scalar": -9.532376393e-15,
+              "products": 2.346467474e-16,
+              "proper_time": 69.184363,
+              "radius": 48.7524311,
+              "scalar_change": -3.168020125e-16,
+              "scalar_energy": 6.32290713e-17,
+              "scalar_speed": 1.219518784e-14,
+              "scalar_to_field": 9.584767558e-27,
+              "scale_speed": -3.447762909e-17,
+              "scale_to_field": -1.374550249e-10,
+              "tau": 2.295626424,
+              "trace": 0.01988353776,
+              "work_on_contents": -2.814969353
+            }
+          }
+        },
+        "mu_1_closed": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.080113859e-12,
+            "max_field_work_error": 7.957281616e-17,
+            "max_force_matrix_error": 1.710046549e-10,
+            "max_frame_error": 6.40443254e-12,
+            "max_norm_error": 1.998401444e-15,
+            "max_relative_constraint_error": 3.584080743e-09,
+            "max_trace_matrix_error": 3.440909779e-10,
+            "max_work_error": 2.55213628e-11,
+            "min_trace_over_energy": 0.1044088721
+          },
+          "conditional_join_bound": null,
+          "max_refinement_change": 4.823135171e-07,
+          "peak_field_1001_samples": 5.662659752e-08,
+          "peak_scalar_change_solver_nodes": 1.053232493e-12,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999999717,
+                  -1.830031773e-08
+                ],
+                [
+                  1.988409603e-08,
+                  -1.6897652e-08
+                ],
+                [
+                  -1.325177063e-05,
+                  -0.0001953047014
+                ],
+                [
+                  -1.426102182e-05,
+                  -0.0001050760821
+                ],
+                [
+                  -2.002789355e-05,
+                  -8.161853603e-05
+                ]
+              ],
+              "energy": 3.005408947,
+              "field": 5.662659752e-08,
+              "field_energy": 4.153480616e-07,
+              "force": -0.01080748796,
+              "heavy": 0.9999999434,
+              "internal_to_field": 2.419158336e-08,
+              "matter_to_scalar": 1.216168672e-14,
+              "products": 6.809079179e-16,
+              "proper_time": 138.3687242,
+              "radius": 1.0,
+              "scalar_change": -1.053232493e-12,
+              "scalar_energy": 6.558107699e-15,
+              "scalar_speed": -5.343482837e-11,
+              "scalar_to_field": -8.968746354e-20,
+              "scale_speed": -27.71975271,
+              "scale_to_field": 3.911564783e-07,
+              "tau": 4.591252795,
+              "trace": 2.994601898,
+              "work_on_contents": 4.04648208e-07
+            },
+            "in_e": {
+              "amplitudes": [
+                [
+                  0.9999999871,
+                  -1.903784014e-10
+                ],
+                [
+                  -2.392945184e-09,
+                  2.652402719e-09
+                ],
+                [
+                  0.0001401217393,
+                  -7.875455536e-05
+                ],
+                [
+                  9.035143695e-07,
+                  -1.43422266e-06
+                ],
+                [
+                  1.320723823e-06,
+                  -3.558378025e-07
+                ]
+              ],
+              "bracket_time": 0.001008445734,
+              "energy": 0.191155015,
+              "field": 2.584112607e-08,
+              "field_energy": 1.901864513e-09,
+              "force": -0.1699169517,
+              "heavy": 0.9999999742,
+              "internal_to_field": 3.451814269e-09,
+              "matter_to_scalar": -9.522371958e-15,
+              "products": 1.276142683e-17,
+              "proper_time": 86.23760743,
+              "radius": 47.0837443,
+              "reference_hold": 463777007.0,
+              "scalar_change": -3.762748321e-16,
+              "scalar_energy": 7.409456167e-17,
+              "scalar_speed": -8.489065601e-15,
+              "scalar_to_field": 6.788560575e-24,
+              "scale_speed": -0.1983251933,
+              "scale_to_field": -1.549949757e-09,
+              "tau": 2.649472352,
+              "trace": 0.02123806328,
+              "vR": 9884.357198,
+              "work_on_contents": -2.814253527
+            },
+            "in_field": {
+              "amplitudes": [
+                [
+                  0.9999999854,
+                  -7.370240462e-09
+                ],
+                [
+                  8.844807104e-11,
+                  4.95908202e-09
+                ],
+                [
+                  0.0001686323158,
+                  -2.848264894e-05
+                ],
+                [
+                  -1.216159072e-06,
+                  -1.218271977e-06
+                ],
+                [
+                  -1.318227533e-06,
+                  3.722603789e-07
+                ]
+              ],
+              "bracket_time": 0.0002501064275,
+              "energy": 0.2034624242,
+              "field": 2.925295875e-08,
+              "field_energy": 3.190582656e-09,
+              "force": -0.1596387034,
+              "heavy": 0.9999999707,
+              "internal_to_field": 3.737478058e-09,
+              "matter_to_scalar": -9.493823517e-15,
+              "products": 2.460031754e-17,
+              "proper_time": 120.0608555,
+              "radius": 31.77053739,
+              "reference_hold": 12504.3598,
+              "scalar_change": -5.580274886e-16,
+              "scalar_energy": 4.78681562e-17,
+              "scalar_speed": 9.420411542e-16,
+              "scalar_to_field": 6.78857358e-24,
+              "scale_speed": -0.7996595799,
+              "scale_to_field": -5.468954025e-10,
+              "tau": 3.48348645,
+              "trace": 0.0438237207,
+              "vR": 6669.63396,
+              "work_on_contents": -2.801946118
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 3.005408542,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -0.01080733535,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": 27.71975084,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.994601186,
+              "work_on_contents": 0.0
+            },
+            "out_e": {
+              "amplitudes": [
+                [
+                  0.9999999908,
+                  2.742654698e-09
+                ],
+                [
+                  -3.462096619e-09,
+                  2.279129489e-09
+                ],
+                [
+                  2.979243355e-05,
+                  -0.000132066698
+                ],
+                [
+                  1.615966746e-06,
+                  -4.751391852e-07
+                ],
+                [
+                  -5.424812905e-07,
+                  1.260776424e-06
+                ]
+              ],
+              "bracket_time": 0.001008445737,
+              "energy": 0.191155015,
+              "field": 1.833392278e-08,
+              "field_energy": 1.349534094e-09,
+              "force": -0.1699169533,
+              "heavy": 0.9999999817,
+              "internal_to_field": 2.912307716e-09,
+              "matter_to_scalar": -9.550479793e-15,
+              "products": 1.718054423e-17,
+              "proper_time": 52.13111725,
+              "radius": 47.0837443,
+              "reference_hold": 463777007.0,
+              "scalar_change": -2.10852295e-16,
+              "scalar_energy": 3.43819406e-17,
+              "scalar_speed": 1.635402157e-14,
+              "scalar_to_field": 6.788566503e-24,
+              "scale_speed": 0.1983251927,
+              "scale_to_field": -1.562773622e-09,
+              "tau": 1.941780472,
+              "trace": 0.02123806162,
+              "vR": 9884.357198,
+              "work_on_contents": -2.814253527
+            },
+            "out_field": {
+              "amplitudes": [
+                [
+                  0.9999999957,
+                  1.858890258e-09
+                ],
+                [
+                  -5.911030437e-09,
+                  9.202590678e-10
+                ],
+                [
+                  -4.165095175e-05,
+                  -8.286911523e-05
+                ],
+                [
+                  7.644823405e-07,
+                  1.49087469e-06
+                ],
+                [
+                  5.704197715e-07,
+                  -1.248576025e-06
+                ]
+              ],
+              "bracket_time": 0.0002501064301,
+              "energy": 0.2034624225,
+              "field": 8.606783502e-09,
+              "field_energy": 9.393994074e-10,
+              "force": -0.1596387078,
+              "heavy": 0.9999999914,
+              "internal_to_field": 2.076445355e-09,
+              "matter_to_scalar": -9.615364807e-15,
+              "products": 3.578715758e-17,
+              "proper_time": 18.30786903,
+              "radius": 31.77053739,
+              "reference_hold": 12504.3598,
+              "scalar_change": 2.0325788e-16,
+              "scalar_energy": 2.896543621e-16,
+              "scalar_speed": 1.425158287e-13,
+              "scalar_to_field": 6.788559758e-24,
+              "scale_speed": 0.7996595715,
+              "scale_to_field": -1.137045948e-09,
+              "tau": 1.107766369,
+              "trace": 0.04382371465,
+              "vR": 6669.63396,
+              "work_on_contents": -2.80194612
+            },
+            "turn": {
+              "amplitudes": [
+                [
+                  0.9999999887,
+                  1.748141596e-09
+                ],
+                [
+                  -2.849949482e-09,
+                  2.304948835e-09
+                ],
+                [
+                  9.159953304e-05,
+                  -0.0001189728622
+                ],
+                [
+                  1.344940012e-06,
+                  -1.017117025e-06
+                ],
+                [
+                  8.93774261e-07,
+                  1.036144834e-06
+                ]
+              ],
+              "energy": 0.1904391839,
+              "field": 2.254973222e-08,
+              "field_energy": 1.602895241e-09,
+              "force": -0.1705556435,
+              "heavy": 0.9999999775,
+              "internal_to_field": 3.215472001e-09,
+              "matter_to_scalar": -9.532387797e-15,
+              "products": 1.343500118e-17,
+              "proper_time": 69.18436236,
+              "radius": 48.75243091,
+              "scalar_change": -3.167451892e-16,
+              "scalar_energy": 6.321483489e-17,
+              "scalar_speed": 1.219986903e-14,
+              "scalar_to_field": 6.788564497e-24,
+              "scale_speed": -4.119968255e-18,
+              "scale_to_field": -1.61257676e-09,
+              "tau": 2.295626412,
+              "trace": 0.01988354039,
+              "work_on_contents": -2.814969358
+            }
+          }
+        },
+        "mu_contract": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 3.410605132e-12,
+            "max_field_work_error": 9.074429814e-23,
+            "max_force_matrix_error": 4.29051239e-10,
+            "max_frame_error": 1.224720325e-11,
+            "max_norm_error": 5.551115123e-16,
+            "max_relative_constraint_error": 1.323270594e-16,
+            "max_trace_matrix_error": 8.563212361e-10,
+            "max_work_error": 2.997602166e-15,
+            "min_trace_over_energy": 0.9964040309
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.00517151577,
+            "field_probability_at_most": 2.674433694e-05,
+            "heavy_probability_at_most": 1.0,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 0.9424146634
+          },
+          "max_refinement_change": 6.892264537e-13,
+          "peak_field_1001_samples": 6.148758631e-10,
+          "peak_scalar_change_solver_nodes": 2.316525791e-12,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999999997,
+                  1.371606804e-10
+                ],
+                [
+                  -1.306409721e-08,
+                  -4.148276263e-08
+                ],
+                [
+                  -6.127275863e-06,
+                  -1.514920931e-05
+                ],
+                [
+                  -8.663852339e-06,
+                  -1.061707537e-05
+                ],
+                [
+                  -1.044696603e-05,
+                  -7.135130326e-06
+                ]
+              ],
+              "energy": 3.163033303,
+              "field": 6.148758631e-10,
+              "field_energy": 5.806979706e-09,
+              "force": -0.0102687739,
+              "heavy": 0.9999999994,
+              "internal_to_field": 5.609843431e-09,
+              "matter_to_scalar": 2.410907237e-14,
+              "products": 1.891490231e-15,
+              "proper_time": 0.2746598331,
+              "radius": 0.95,
+              "scalar_change": -2.283939337e-12,
+              "scalar_energy": 2.307634794e-14,
+              "scalar_speed": 6.637579097e-11,
+              "scalar_to_field": -1.845662269e-21,
+              "scale_speed": -0.237960852,
+              "scale_to_field": 1.971362755e-10,
+              "tau": 0.2811282844,
+              "trace": 3.152764524,
+              "work_on_contents": 0.1576247605
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 3.005408542,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -0.01080733521,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": -0.1400821057,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.994601186,
+              "work_on_contents": 0.0
+            }
+          }
+        },
+        "mu_expand": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.552624778e-12,
+            "max_field_work_error": 5.200898101e-23,
+            "max_force_matrix_error": 2.735515148e-10,
+            "max_frame_error": 2.156541612e-11,
+            "max_norm_error": 1.554312234e-15,
+            "max_relative_constraint_error": 1.849672037e-15,
+            "max_trace_matrix_error": 5.481934906e-10,
+            "max_work_error": 7.549516567e-15,
+            "min_trace_over_energy": 0.1101225353
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.04784829267,
+            "field_probability_at_most": 0.002287712437,
+            "heavy_probability_at_most": 1.0,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 17.52747211
+          },
+          "max_refinement_change": 3.88356014e-13,
+          "peak_field_1001_samples": 8.488037174e-09,
+          "peak_scalar_change_solver_nodes": 2.237911712e-12,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999999963,
+                  2.461996159e-08
+                ],
+                [
+                  2.014521575e-08,
+                  -2.265785977e-08
+                ],
+                [
+                  -8.437249338e-05,
+                  1.146102607e-05
+                ],
+                [
+                  -8.007527388e-06,
+                  -6.740386292e-06
+                ],
+                [
+                  6.161967765e-06,
+                  2.746284209e-06
+                ]
+              ],
+              "energy": 0.1910495869,
+              "field": 7.405137984e-09,
+              "field_energy": 5.618049793e-10,
+              "force": -0.170010722,
+              "heavy": 0.9999999926,
+              "internal_to_field": 2.554681891e-08,
+              "matter_to_scalar": -1.010402413e-14,
+              "products": 9.192083269e-16,
+              "proper_time": 12.65905909,
+              "radius": 47.31916302,
+              "scalar_change": -2.835948844e-15,
+              "scalar_energy": 4.203596905e-15,
+              "scalar_speed": -5.099872355e-14,
+              "scalar_to_field": 2.532966289e-21,
+              "scale_speed": 18.69866486,
+              "scale_to_field": -2.498501393e-08,
+              "tau": 4.798719727,
+              "trace": 0.02103886488,
+              "work_on_contents": -2.814358955
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 3.005408542,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -0.01080733521,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": 0.1400821057,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.994601186,
+              "work_on_contents": 0.0
+            },
+            "out_e": {
+              "amplitudes": [
+                [
+                  0.9999999963,
+                  2.461889716e-08
+                ],
+                [
+                  2.014520274e-08,
+                  -2.265741048e-08
+                ],
+                [
+                  -8.436855589e-05,
+                  1.150249077e-05
+                ],
+                [
+                  -8.005776606e-06,
+                  -6.742697833e-06
+                ],
+                [
+                  6.159473917e-06,
+                  2.751646712e-06
+                ]
+              ],
+              "bracket_time": 1.074946457e-05,
+              "energy": 0.1911550151,
+              "field": 7.405427628e-09,
+              "field_energy": 5.646353962e-10,
+              "force": -0.1699169555,
+              "heavy": 0.9999999926,
+              "internal_to_field": 2.554684016e-08,
+              "matter_to_scalar": -1.056488748e-14,
+              "products": 9.19187443e-16,
+              "proper_time": 12.64643751,
+              "radius": 47.0837443,
+              "reference_hold": 463777007.0,
+              "scalar_change": -1.243068886e-16,
+              "scalar_energy": 3.624703929e-15,
+              "scalar_speed": -2.822532279e-13,
+              "scalar_to_field": 2.532966312e-21,
+              "scale_speed": 18.60557804,
+              "scale_to_field": -2.498220476e-08,
+              "tau": 4.798452328,
+              "trace": 0.02123805956,
+              "vR": 9884.357198,
+              "work_on_contents": -2.814253527
+            },
+            "out_field": {
+              "amplitudes": [
+                [
+                  0.9999999963,
+                  2.449797827e-08
+                ],
+                [
+                  2.057198747e-08,
+                  -2.221190439e-08
+                ],
+                [
+                  -8.419033714e-05,
+                  1.412946782e-05
+                ],
+                [
+                  -7.704558572e-06,
+                  -7.109915421e-06
+                ],
+                [
+                  5.830472626e-06,
+                  3.372753601e-06
+                ]
+              ],
+              "bracket_time": 1.593669746e-05,
+              "energy": 0.2034624273,
+              "field": 7.442935727e-09,
+              "field_energy": 8.408905137e-10,
+              "force": -0.1596387042,
+              "heavy": 0.9999999926,
+              "internal_to_field": 2.555031662e-08,
+              "matter_to_scalar": -9.878212089e-15,
+              "products": 9.165753651e-16,
+              "proper_time": 11.65075393,
+              "radius": 31.77053365,
+              "reference_hold": 12504.3598,
+              "scalar_change": -4.416632879e-15,
+              "scalar_energy": 5.282332784e-15,
+              "scalar_speed": 4.046994943e-13,
+              "scalar_to_field": 2.532966191e-21,
+              "scale_speed": 12.54965168,
+              "scale_to_field": -2.470942611e-08,
+              "tau": 4.772541831,
+              "trace": 0.04382372313,
+              "vR": 6669.633176,
+              "work_on_contents": -2.801946115
+            }
+          }
+        },
+        "mu_loaded_delayed": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.692956969e-12,
+            "max_field_work_error": 1.976196984e-13,
+            "max_force_matrix_error": 2.761076923e-10,
+            "max_frame_error": 2.081801398e-11,
+            "max_norm_error": 4.296563105e-14,
+            "max_relative_constraint_error": 9.902294736e-14,
+            "max_trace_matrix_error": 5.52999424e-10,
+            "max_work_error": 2.389199949e-13,
+            "min_trace_over_energy": 0.6078433031
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.04837867786,
+            "field_probability_at_most": 0.5484946437,
+            "heavy_probability_at_most": 0.548111802,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 17.54406309
+          },
+          "max_refinement_change": 2.743232308e-09,
+          "peak_field_1001_samples": 0.5001940852,
+          "peak_scalar_change_solver_nodes": 5.031763165e-11,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.4836509263,
+                  -0.5156509538
+                ],
+                [
+                  -0.001359069432,
+                  -0.0003174685161
+                ],
+                [
+                  -0.6051418828,
+                  0.3572562372
+                ],
+                [
+                  -0.01914219202,
+                  0.07676076465
+                ],
+                [
+                  -0.002509375641,
+                  0.009501295033
+                ]
+              ],
+              "energy": 5.762230056,
+              "field": 0.5001839275,
+              "field_energy": 2.759645207,
+              "force": -0.4822624999,
+              "heavy": 0.4998141247,
+              "internal_to_field": 0.0001769239394,
+              "matter_to_scalar": 2.076580021e-11,
+              "products": 1.94785598e-06,
+              "proper_time": 11.83154416,
+              "radius": 1.0,
+              "scalar_change": -5.031763165e-11,
+              "scalar_energy": 1.213360871e-11,
+              "scalar_speed": -2.438027778e-12,
+              "scalar_to_field": -2.040043943e-11,
+              "scale_speed": -0.1598681654,
+              "scale_to_field": 2.704929657,
+              "tau": 4.846260083,
+              "trace": 6.710543324,
+              "work_on_contents": 5.55876864
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  0.4836889258,
+                  -0.5156090599
+                ],
+                [
+                  -1.030405307e-06,
+                  -6.186126276e-06
+                ],
+                [
+                  0.375702818,
+                  0.5991992263
+                ],
+                [
+                  -9.535229811e-06,
+                  -2.848248582e-06
+                ],
+                [
+                  4.26441757e-06,
+                  6.350939188e-06
+                ]
+              ],
+              "energy": 0.2034614167,
+              "field": 0.5001923204,
+              "field_energy": 0.05453862655,
+              "force": -0.07978959693,
+              "heavy": 0.4998076795,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 3.93298934e-11,
+              "proper_time": 0.0,
+              "radius": 31.77053739,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": -12.40510957,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 0.1236726596,
+              "work_on_contents": 0.0
+            }
+          }
+        },
+        "mu_loaded_immediate": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.689404255e-12,
+            "max_field_work_error": 1.625366508e-13,
+            "max_force_matrix_error": 2.760894846e-10,
+            "max_frame_error": 2.085176476e-11,
+            "max_norm_error": 4.50750548e-14,
+            "max_relative_constraint_error": 3.372076006e-13,
+            "max_trace_matrix_error": 5.529852132e-10,
+            "max_work_error": 1.998401444e-13,
+            "min_trace_over_energy": 0.6083061856
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.04837867786,
+            "field_probability_at_most": 0.549068575,
+            "heavy_probability_at_most": 0.5475377636,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 17.54406309
+          },
+          "max_refinement_change": 2.717628789e-09,
+          "peak_field_1001_samples": 0.5008548101,
+          "peak_scalar_change_solver_nodes": 5.035474979e-11,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.4836033736,
+                  -0.5151236045
+                ],
+                [
+                  0.001329952772,
+                  0.0003415851613
+                ],
+                [
+                  0.6056688581,
+                  -0.3571827519
+                ],
+                [
+                  0.01917719157,
+                  -0.07678058532
+                ],
+                [
+                  0.002503701344,
+                  -0.009486211855
+                ]
+              ],
+              "energy": 5.765719897,
+              "field": 0.5007735637,
+              "field_energy": 2.762882138,
+              "force": -0.482618692,
+              "heavy": 0.4992245509,
+              "internal_to_field": -0.0001946924986,
+              "matter_to_scalar": 2.080357074e-11,
+              "products": 1.885454799e-06,
+              "proper_time": 11.83154044,
+              "radius": 1.0,
+              "scalar_change": -5.035474979e-11,
+              "scalar_energy": 1.215151662e-11,
+              "scalar_speed": -2.415405329e-12,
+              "scalar_to_field": -2.04375042e-11,
+              "scale_speed": -0.1598682905,
+              "scale_to_field": 2.708475325,
+              "tau": 4.84625668,
+              "trace": 6.714766971,
+              "work_on_contents": 5.562256468
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  0.4835653428,
+                  -0.5151655614
+                ],
+                [
+                  -1.539044416e-05,
+                  -2.783377559e-05
+                ],
+                [
+                  -0.3757386805,
+                  -0.5996577744
+                ],
+                [
+                  8.432356385e-06,
+                  -5.559575486e-06
+                ],
+                [
+                  -9.263562847e-06,
+                  4.59661844e-06
+                ]
+              ],
+              "energy": 0.2034634289,
+              "field": 0.5007690026,
+              "field_energy": 0.05460150529,
+              "force": -0.079696208,
+              "heavy": 0.4992309964,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 1.011584835e-09,
+              "proper_time": 0.0,
+              "radius": 31.77053739,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": -12.40510957,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 0.1237680624,
+              "work_on_contents": 0.0
+            }
+          }
+        },
+        "mu_same_strength": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.243538688e-12,
+            "max_field_work_error": 4.274869406e-21,
+            "max_force_matrix_error": 2.783583364e-10,
+            "max_frame_error": 2.05732098e-11,
+            "max_norm_error": 6.661338148e-16,
+            "max_relative_constraint_error": 1.751478184e-15,
+            "max_trace_matrix_error": 5.580726992e-10,
+            "max_work_error": 4.440892099e-15,
+            "min_trace_over_energy": 0.989231629
+          },
+          "conditional_join_bound": null,
+          "max_refinement_change": 3.40616424e-13,
+          "peak_field_1001_samples": 8.743361347e-09,
+          "peak_scalar_change_solver_nodes": 2.131908639e-12,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999999966,
+                  1.173404466e-08
+                ],
+                [
+                  -4.224980158e-08,
+                  -5.302910122e-09
+                ],
+                [
+                  -6.025356252e-05,
+                  4.761381538e-05
+                ],
+                [
+                  -2.329797996e-05,
+                  1.341698157e-05
+                ],
+                [
+                  -2.507605432e-06,
+                  9.614449836e-06
+                ]
+              ],
+              "energy": 3.005408562,
+              "field": 6.719104207e-09,
+              "field_energy": 4.058678798e-08,
+              "force": -0.01080735726,
+              "heavy": 0.9999999933,
+              "internal_to_field": 1.472623821e-08,
+              "matter_to_scalar": 2.31248094e-14,
+              "products": 1.813166589e-15,
+              "proper_time": 2.847599421,
+              "radius": 1.0,
+              "scalar_change": -2.131908639e-12,
+              "scalar_energy": 2.276937842e-14,
+              "scalar_speed": 4.765807708e-11,
+              "scalar_to_field": -1.948357482e-20,
+              "scale_speed": -1.416124487,
+              "scale_to_field": 2.586054977e-08,
+              "tau": 1.919631681,
+              "trace": 2.99460125,
+              "work_on_contents": 2.035891278e-08
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 3.005408542,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -0.01080733535,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": 1.41612448,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.994601186,
+              "work_on_contents": 0.0
+            },
+            "turn": {
+              "amplitudes": [
+                [
+                  0.9999999969,
+                  3.326519031e-09
+                ],
+                [
+                  -5.765765799e-08,
+                  -1.445281527e-08
+                ],
+                [
+                  -6.599324932e-05,
+                  -4.000972031e-05
+                ],
+                [
+                  -1.121428825e-05,
+                  8.788046223e-06
+                ],
+                [
+                  9.904559437e-07,
+                  -1.329978537e-06
+                ]
+              ],
+              "energy": 1.73674529,
+              "field": 6.161626538e-09,
+              "field_energy": 1.539894097e-08,
+              "force": -0.0187019272,
+              "heavy": 0.9999999938,
+              "internal_to_field": 1.975402674e-08,
+              "matter_to_scalar": -3.029934788e-16,
+              "products": 3.533289395e-15,
+              "proper_time": 1.423799712,
+              "radius": 1.73674529,
+              "scalar_change": -2.574083682e-13,
+              "scalar_energy": 7.40320612e-15,
+              "scalar_speed": 5.018988025e-11,
+              "scalar_to_field": 1.496423762e-21,
+              "scale_speed": -1.734723476e-17,
+              "scale_to_field": -4.355085763e-09,
+              "tau": 0.9598158413,
+              "trace": 1.718043373,
+              "work_on_contents": -1.268663252
+            }
+          }
+        },
+        "tau_0.1_closed": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 1.446842646e-12,
+            "max_field_work_error": 1.137373342e-24,
+            "max_force_matrix_error": 1.3705308e-09,
+            "max_frame_error": 1.113204581e-16,
+            "max_norm_error": 2.109423747e-15,
+            "max_relative_constraint_error": 3.400298107e-15,
+            "max_trace_matrix_error": 4.909228579e-11,
+            "max_work_error": 2.137179322e-14,
+            "min_trace_over_energy": 0.09167308679
+          },
+          "conditional_join_bound": null,
+          "max_refinement_change": 6.716183165e-12,
+          "peak_field_1001_samples": 9.789218282e-11,
+          "peak_scalar_change_solver_nodes": 3.997461881e-10,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999999999,
+                  3.048104561e-11
+                ],
+                [
+                  -2.269337943e-06,
+                  -1.021254706e-06
+                ],
+                [
+                  -2.268118979e-06,
+                  -9.428915259e-07
+                ],
+                [
+                  -8.514221948e-06,
+                  -4.765108778e-06
+                ],
+                [
+                  1.488302126e-06,
+                  -5.943820845e-07
+                ],
+                [
+                  -1.889735643e-07,
+                  2.998357674e-07
+                ]
+              ],
+              "energy": 4.242640688,
+              "field": 9.789218282e-11,
+              "field_energy": 5.904528514e-10,
+              "force": -2.121320344,
+              "heavy": 0.9999999999,
+              "internal_to_field": 2.302628102e-10,
+              "matter_to_scalar": 5.523344896e-10,
+              "products": 1.222626401e-11,
+              "proper_time": 8.456666924,
+              "radius": 1.0,
+              "scalar_change": -2.621053778e-10,
+              "scalar_energy": 5.780470455e-10,
+              "scalar_speed": -2.391726131e-08,
+              "scalar_to_field": -4.067356186e-26,
+              "scale_speed": -1.800733375,
+              "scale_to_field": 3.601900412e-10,
+              "tau": 3.592761517,
+              "trace": 2.121320344,
+              "work_on_contents": 4.799851679e-10
+            },
+            "in_e": {
+              "amplitudes": [
+                [
+                  1.0,
+                  2.027564367e-11
+                ],
+                [
+                  -1.842716133e-07,
+                  -1.559055878e-06
+                ],
+                [
+                  -2.351699664e-07,
+                  -1.543584761e-06
+                ],
+                [
+                  1.445163055e-06,
+                  -7.081749551e-06
+                ],
+                [
+                  -2.887771893e-06,
+                  -1.098180685e-08
+                ],
+                [
+                  -9.542901139e-07,
+                  4.053258691e-07
+                ]
+              ],
+              "bracket_time": 0.0005656858412,
+              "energy": 3.181980469,
+              "field": 6.165397874e-11,
+              "field_energy": 1.452034362e-10,
+              "force": -2.828427166,
+              "heavy": 0.9999999999,
+              "internal_to_field": 1.425603783e-10,
+              "matter_to_scalar": -1.440734808e-10,
+              "products": 4.902570086e-12,
+              "proper_time": 6.110336307,
+              "radius": 2.8284275,
+              "reference_hold": 1673594.601,
+              "scalar_change": 2.745741891e-11,
+              "scalar_energy": 1.381504653e-10,
+              "scalar_speed": -2.393782161e-09,
+              "scalar_to_field": 5.081099933e-26,
+              "scale_speed": -0.3535531564,
+              "scale_to_field": 2.643057945e-12,
+              "tau": 2.415461998,
+              "trace": 0.3535533022,
+              "vR": 593.7757953,
+              "work_on_contents": -1.060660218
+            },
+            "in_field": {
+              "amplitudes": [
+                [
+                  1.0,
+                  2.05571031e-11
+                ],
+                [
+                  -1.855451899e-07,
+                  -1.574856755e-06
+                ],
+                [
+                  -2.375389098e-07,
+                  -1.559119282e-06
+                ],
+                [
+                  1.451031192e-06,
+                  -7.197788055e-06
+                ],
+                [
+                  -2.884840086e-06,
+                  9.01599922e-08
+                ],
+                [
+                  -8.946122712e-07,
+                  4.157226471e-07
+                ]
+              ],
+              "bracket_time": 0.0005337119893,
+              "energy": 3.186359559,
+              "field": 6.321723199e-11,
+              "field_energy": 1.499639401e-10,
+              "force": -2.824539991,
+              "heavy": 0.9999999999,
+              "internal_to_field": 1.455137707e-10,
+              "matter_to_scalar": 4.283009729e-11,
+              "products": 5.001878484e-12,
+              "proper_time": 6.204867524,
+              "radius": 2.794009246,
+              "reference_hold": 226984.7715,
+              "scalar_change": -3.864891202e-11,
+              "scalar_energy": 3.236511412e-10,
+              "scalar_speed": 4.201998138e-09,
+              "scalar_to_field": -2.690748595e-26,
+              "scale_speed": -0.3747339855,
+              "scale_to_field": 4.450169319e-12,
+              "tau": 2.449086845,
+              "trace": 0.3618195677,
+              "vR": 586.5503225,
+              "work_on_contents": -1.056281128
+            },
+            "in_mu": {
+              "amplitudes": [
+                [
+                  1.0,
+                  2.014141445e-11
+                ],
+                [
+                  -1.845351075e-07,
+                  -1.551770276e-06
+                ],
+                [
+                  -2.34913788e-07,
+                  -1.536395307e-06
+                ],
+                [
+                  1.438638115e-06,
+                  -7.028343393e-06
+                ],
+                [
+                  -2.886640593e-06,
+                  -5.557659111e-08
+                ],
+                [
+                  -9.810470179e-07,
+                  3.987741387e-07
+                ]
+              ],
+              "bracket_time": 0.0005816001279,
+              "energy": 3.180075191,
+              "field": 6.092454721e-11,
+              "field_energy": 1.430414503e-10,
+              "force": -2.830121761,
+              "heavy": 0.9999999999,
+              "internal_to_field": 1.411790703e-10,
+              "matter_to_scalar": 4.375840294e-11,
+              "products": 4.857739224e-12,
+              "proper_time": 6.066282253,
+              "radius": 2.843789414,
+              "reference_hold": 1695859.737,
+              "scalar_change": -3.89373107e-11,
+              "scalar_energy": 3.271534764e-10,
+              "scalar_speed": -4.000004887e-09,
+              "scalar_to_field": -2.929325784e-26,
+              "scale_speed": -0.3438789033,
+              "scale_to_field": 1.862380025e-12,
+              "tau": 2.39992888,
+              "trace": 0.3499534299,
+              "vR": 597.0007438,
+              "work_on_contents": -1.062565496
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 4.242640687,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -2.121320344,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": 1.800733375,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.121320344,
+              "work_on_contents": 0.0
+            },
+            "out_e": {
+              "amplitudes": [
+                [
+                  1.0,
+                  5.173584335e-12
+                ],
+                [
+                  -6.446944241e-07,
+                  -8.865244519e-07
+                ],
+                [
+                  -6.524660637e-07,
+                  -8.770083144e-07
+                ],
+                [
+                  -6.478999097e-07,
+                  -2.448053787e-06
+                ],
+                [
+                  -1.410102406e-06,
+                  -6.094942495e-07
+                ],
+                [
+                  -7.344263476e-07,
+                  -1.273228227e-07
+                ]
+              ],
+              "bracket_time": 0.0005656858731,
+              "energy": 3.181980469,
+              "field": 9.328206835e-12,
+              "field_energy": 2.491875503e-11,
+              "force": -2.828427166,
+              "heavy": 1.0,
+              "internal_to_field": 3.099002409e-11,
+              "matter_to_scalar": -6.959545645e-11,
+              "products": 2.396412052e-12,
+              "proper_time": 2.346330616,
+              "radius": 2.8284275,
+              "reference_hold": 1673594.601,
+              "scalar_change": 1.13437812e-12,
+              "scalar_energy": 2.125616294e-10,
+              "scalar_speed": -4.64574052e-09,
+              "scalar_to_field": 1.184349977e-26,
+              "scale_speed": 0.3535531563,
+              "scale_to_field": -6.071269053e-12,
+              "tau": 1.177299518,
+              "trace": 0.3535533027,
+              "vR": 593.7757953,
+              "work_on_contents": -1.060660218
+            },
+            "out_field": {
+              "amplitudes": [
+                [
+                  1.0,
+                  4.828284025e-12
+                ],
+                [
+                  -6.439834941e-07,
+                  -8.71096507e-07
+                ],
+                [
+                  -6.511414937e-07,
+                  -8.62107768e-07
+                ],
+                [
+                  -6.498834215e-07,
+                  -2.330287411e-06
+                ],
+                [
+                  -1.365014541e-06,
+                  -5.987151135e-07
+                ],
+                [
+                  -7.172904138e-07,
+                  -1.088335213e-07
+                ]
+              ],
+              "bracket_time": 0.000533711959,
+              "energy": 3.186359559,
+              "field": 8.600662635e-12,
+              "field_energy": 2.337583037e-11,
+              "force": -2.824539991,
+              "heavy": 1.0,
+              "internal_to_field": 2.915163097e-11,
+              "matter_to_scalar": 6.845476114e-11,
+              "products": 2.340738914e-12,
+              "proper_time": 2.2517994,
+              "radius": 2.794009246,
+              "reference_hold": 226984.7715,
+              "scalar_change": -4.773162224e-11,
+              "scalar_energy": 3.509271435e-10,
+              "scalar_speed": 3.447838644e-09,
+              "scalar_to_field": -1.270201122e-26,
+              "scale_speed": 0.3747339855,
+              "scale_to_field": -5.775800597e-12,
+              "tau": 1.143674671,
+              "trace": 0.3618195671,
+              "vR": 586.5503225,
+              "work_on_contents": -1.056281128
+            },
+            "out_mu": {
+              "amplitudes": [
+                [
+                  1.0,
+                  5.33695079e-12
+                ],
+                [
+                  -6.445433026e-07,
+                  -8.938880057e-07
+                ],
+                [
+                  -6.52612238e-07,
+                  -8.841283057e-07
+                ],
+                [
+                  -6.456087848e-07,
+                  -2.503391991e-06
+                ],
+                [
+                  -1.430874895e-06,
+                  -6.146796242e-07
+                ],
+                [
+                  -7.431857124e-07,
+                  -1.360032265e-07
+                ]
+              ],
+              "bracket_time": 0.0005816001379,
+              "energy": 3.180075191,
+              "field": 9.679838051e-12,
+              "field_energy": 2.566369484e-11,
+              "force": -2.830121761,
+              "heavy": 1.0,
+              "internal_to_field": 3.18719428e-11,
+              "matter_to_scalar": -1.504089201e-10,
+              "products": 2.42205743e-12,
+              "proper_time": 2.39038467,
+              "radius": 2.843789414,
+              "reference_hold": 1695859.737,
+              "scalar_change": 2.967255808e-11,
+              "scalar_energy": 1.321359756e-10,
+              "scalar_speed": 1.873069175e-09,
+              "scalar_to_field": 2.906432482e-26,
+              "scale_speed": 0.3438789034,
+              "scale_to_field": -6.208247961e-12,
+              "tau": 1.192832637,
+              "trace": 0.3499534296,
+              "vR": 597.0007438,
+              "work_on_contents": -1.062565496
+            },
+            "turn": {
+              "amplitudes": [
+                [
+                  1.0,
+                  1.305681195e-11
+                ],
+                [
+                  -4.390358553e-07,
+                  -1.244271054e-06
+                ],
+                [
+                  -4.656703371e-07,
+                  -1.228148726e-06
+                ],
+                [
+                  1.97977801e-07,
+                  -4.878477008e-06
+                ],
+                [
+                  -2.25099145e-06,
+                  -8.013156703e-07
+                ],
+                [
+                  -1.284355081e-06,
+                  -1.772208736e-07
+                ]
+              ],
+              "energy": 3.1477495,
+              "field": 3.122877765e-11,
+              "field_energy": 7.134066046e-11,
+              "force": -2.859185587,
+              "heavy": 1.0,
+              "internal_to_field": 8.141566001e-11,
+              "matter_to_scalar": 3.211031093e-11,
+              "products": 3.466161093e-12,
+              "proper_time": 4.228333462,
+              "radius": 3.1477495,
+              "scalar_change": -3.45763889e-11,
+              "scalar_energy": 3.195808136e-10,
+              "scalar_speed": 3.222612304e-09,
+              "scalar_to_field": -3.803856174e-26,
+              "scale_speed": 1.669671346e-17,
+              "scale_to_field": -1.007499955e-11,
+              "tau": 1.796380758,
+              "trace": 0.2885639131,
+              "work_on_contents": -1.094891187
+            }
+          }
+        },
+        "tau_1_closed": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.309263891e-12,
+            "max_field_work_error": 1.626303259e-19,
+            "max_force_matrix_error": 1.370508818e-09,
+            "max_frame_error": 1.523881021e-11,
+            "max_norm_error": 1.998401444e-15,
+            "max_relative_constraint_error": 7.662316794e-15,
+            "max_trace_matrix_error": 4.436442325e-10,
+            "max_work_error": 1.687538997e-14,
+            "min_trace_over_energy": 0.09167529534
+          },
+          "conditional_join_bound": null,
+          "max_refinement_change": 6.834310895e-12,
+          "peak_field_1001_samples": 3.223361573e-06,
+          "peak_scalar_change_solver_nodes": 3.997458672e-10,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999983883,
+                  -2.534429249e-06
+                ],
+                [
+                  2.592487563e-07,
+                  -3.478237025e-07
+                ],
+                [
+                  2.442013825e-07,
+                  -3.234595938e-07
+                ],
+                [
+                  0.001109426555,
+                  -0.001080089695
+                ],
+                [
+                  1.416969165e-05,
+                  -0.0007425267642
+                ],
+                [
+                  -0.0002730949313,
+                  -0.0004470043893
+                ]
+              ],
+              "energy": 4.242662377,
+              "field": 3.223361573e-06,
+              "field_energy": 2.221376809e-05,
+              "force": -2.121314918,
+              "heavy": 0.9999967766,
+              "internal_to_field": 8.708992037e-06,
+              "matter_to_scalar": 5.517060288e-10,
+              "products": 3.524516697e-13,
+              "proper_time": 8.45665403,
+              "radius": 1.0,
+              "scalar_change": -2.618106335e-10,
+              "scalar_energy": 5.774108794e-10,
+              "scalar_speed": -2.392225333e-08,
+              "scalar_to_field": -1.016083249e-15,
+              "scale_speed": -1.800739397,
+              "scale_to_field": 1.350477606e-05,
+              "tau": 3.592756752,
+              "trace": 2.12135667,
+              "work_on_contents": 2.098686231e-05
+            },
+            "in_e": {
+              "amplitudes": [
+                [
+                  0.9999986732,
+                  -8.550139593e-07
+                ],
+                [
+                  2.871007249e-07,
+                  -3.803815617e-07
+                ],
+                [
+                  2.633832253e-07,
+                  -3.856065165e-07
+                ],
+                [
+                  0.00162096351,
+                  5.46746072e-05
+                ],
+                [
+                  -6.349457568e-05,
+                  9.531937751e-05
+                ],
+                [
+                  -9.90908767e-05,
+                  -8.678320817e-06
+                ]
+              ],
+              "bracket_time": 0.0005656860361,
+              "energy": 3.181980225,
+              "field": 2.653523673e-06,
+              "field_energy": 3.429044601e-06,
+              "force": -2.828418134,
+              "heavy": 0.9999973465,
+              "internal_to_field": 4.318404026e-06,
+              "matter_to_scalar": -1.441415816e-10,
+              "products": 4.451800677e-13,
+              "proper_time": 6.110326206,
+              "radius": 2.8284275,
+              "reference_hold": 1673594.601,
+              "scalar_change": 2.748161457e-11,
+              "scalar_energy": 1.380820676e-10,
+              "scalar_speed": -2.389267201e-09,
+              "scalar_to_field": 3.016655329e-17,
+              "scale_speed": -0.3535530346,
+              "scale_to_field": -8.893594249e-07,
+              "tau": 2.415458936,
+              "trace": 0.3535625236,
+              "vR": 593.7757953,
+              "work_on_contents": -1.060661165
+            },
+            "in_field": {
+              "amplitudes": [
+                [
+                  0.9999987829,
+                  -1.623135395e-06
+                ],
+                [
+                  1.562256508e-07,
+                  -2.768415067e-07
+                ],
+                [
+                  1.285187741e-07,
+                  -2.770340936e-07
+                ],
+                [
+                  0.001547769602,
+                  0.0001580292983
+                ],
+                [
+                  0.0001066554571,
+                  -6.402720006e-06
+                ],
+                [
+                  3.743127914e-05,
+                  2.714466144e-05
+                ]
+              ],
+              "bracket_time": 0.0002553392623,
+              "energy": 3.333041935,
+              "field": 2.434118316e-06,
+              "field_energy": 4.611834319e-06,
+              "force": -2.700230539,
+              "heavy": 0.9999975659,
+              "internal_to_field": 3.941942407e-06,
+              "matter_to_scalar": 1.933388207e-10,
+              "products": 1.943126381e-13,
+              "proper_time": 7.517453918,
+              "radius": 2.065703166,
+              "reference_hold": 823.7449378,
+              "scalar_change": -9.512452591e-11,
+              "scalar_energy": 4.458738574e-10,
+              "scalar_speed": 4.073882814e-09,
+              "scalar_to_field": -4.961738363e-17,
+              "scale_speed": -0.7832716408,
+              "scale_to_field": 6.698919122e-07,
+              "tau": 2.983662178,
+              "trace": 0.632814083,
+              "vR": 433.6559945,
+              "work_on_contents": -0.9095994549
+            },
+            "in_mu": {
+              "amplitudes": [
+                [
+                  0.9999986725,
+                  -8.35675556e-07
+                ],
+                [
+                  2.873411838e-07,
+                  -3.844812874e-07
+                ],
+                [
+                  2.637518652e-07,
+                  -3.89602396e-07
+                ],
+                [
+                  0.001621722349,
+                  3.62941729e-05
+                ],
+                [
+                  -6.659479432e-05,
+                  9.589135236e-05
+                ],
+                [
+                  -9.921615193e-05,
+                  -1.252712571e-05
+                ]
+              ],
+              "bracket_time": 0.0005816003815,
+              "energy": 3.180074898,
+              "field": 2.654931435e-06,
+              "field_energy": 3.410930562e-06,
+              "force": -2.830112728,
+              "heavy": 0.9999973451,
+              "internal_to_field": 4.320658303e-06,
+              "matter_to_scalar": 4.364361731e-11,
+              "products": 4.517458896e-13,
+              "proper_time": 6.066272135,
+              "radius": 2.843789414,
+              "reference_hold": 1695859.737,
+              "scalar_change": -3.889685485e-11,
+              "scalar_energy": 3.270383223e-10,
+              "scalar_speed": -4.002901566e-09,
+              "scalar_to_field": 1.880421288e-17,
+              "scale_speed": -0.3438787533,
+              "scale_to_field": -9.097277411e-07,
+              "tau": 2.399925811,
+              "trace": 0.3499625845,
+              "vR": 597.0007438,
+              "work_on_contents": -1.062566492
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 4.24264139,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -2.121318674,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": 1.80073357,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.12131938,
+              "work_on_contents": 0.0
+            },
+            "out_e": {
+              "amplitudes": [
+                [
+                  0.9999993513,
+                  1.278586947e-07
+                ],
+                [
+                  -1.406644204e-07,
+                  -5.714113518e-07
+                ],
+                [
+                  -1.466874862e-07,
+                  -5.673359372e-07
+                ],
+                [
+                  0.0001871361265,
+                  -0.001105623071
+                ],
+                [
+                  -0.0001767919934,
+                  6.134030136e-05
+                ],
+                [
+                  5.768580892e-05,
+                  4.123334826e-05
+                ]
+              ],
+              "bracket_time": 0.0005656863941,
+              "energy": 3.181979817,
+              "field": 1.297468188e-06,
+              "field_energy": 1.724431915e-06,
+              "force": -2.828423115,
+              "heavy": 0.9999987025,
+              "internal_to_field": 2.746563377e-06,
+              "matter_to_scalar": -6.95916023e-11,
+              "products": 6.896846964e-13,
+              "proper_time": 2.34633091,
+              "radius": 2.8284275,
+              "reference_hold": 1673594.601,
+              "scalar_change": 1.133023506e-12,
+              "scalar_energy": 2.125651224e-10,
+              "scalar_speed": -4.645782358e-09,
+              "scalar_to_field": 2.44516862e-17,
+              "scale_speed": 0.3535528307,
+              "scale_to_field": -1.022131462e-06,
+              "tau": 1.177299595,
+              "trace": 0.3535568867,
+              "vR": 593.7757953,
+              "work_on_contents": -1.060661573
+            },
+            "out_field": {
+              "amplitudes": [
+                [
+                  0.9999997721,
+                  8.084343497e-08
+                ],
+                [
+                  -1.555262213e-07,
+                  -4.659739707e-07
+                ],
+                [
+                  -1.567310063e-07,
+                  -4.647314669e-07
+                ],
+                [
+                  -0.0001556109906,
+                  -0.0006197654556
+                ],
+                [
+                  -0.0001745715722,
+                  -7.751146997e-05
+                ],
+                [
+                  -9.695623484e-05,
+                  3.974199956e-05
+                ]
+              ],
+              "bracket_time": 0.0002553395812,
+              "energy": 3.333038693,
+              "field": 4.557872002e-07,
+              "field_energy": 9.829762844e-07,
+              "force": -2.700237377,
+              "heavy": 0.9999995442,
+              "internal_to_field": 1.518754157e-06,
+              "matter_to_scalar": 9.271506122e-11,
+              "products": 4.818600915e-13,
+              "proper_time": 0.9392019634,
+              "radius": 2.065703166,
+              "reference_hold": 823.7449378,
+              "scalar_change": -5.7934953e-11,
+              "scalar_energy": 3.504379662e-10,
+              "scalar_speed": 7.377031551e-09,
+              "scalar_to_field": 1.547775684e-17,
+              "scale_speed": 0.7832706389,
+              "scale_to_field": -5.357778729e-07,
+              "tau": 0.6090958437,
+              "trace": 0.6328016185,
+              "vR": 433.6559945,
+              "work_on_contents": -0.909602697
+            },
+            "out_mu": {
+              "amplitudes": [
+                [
+                  0.999999338,
+                  1.257121151e-07
+                ],
+                [
+                  -1.360117193e-07,
+                  -5.7336348e-07
+                ],
+                [
+                  -1.422424984e-07,
+                  -5.69230667e-07
+                ],
+                [
+                  0.0002079043322,
+                  -0.001113903953
+                ],
+                [
+                  -0.000175866275,
+                  6.364062005e-05
+                ],
+                [
+                  5.962958705e-05,
+                  3.750837449e-05
+                ]
+              ],
+              "bracket_time": 0.000581600718,
+              "energy": 3.18007452,
+              "field": 1.323947869e-06,
+              "field_energy": 1.747103152e-06,
+              "force": -2.83011762,
+              "heavy": 0.9999986761,
+              "internal_to_field": 2.779491529e-06,
+              "matter_to_scalar": -1.504105147e-10,
+              "products": 6.915013486e-13,
+              "proper_time": 2.390385005,
+              "radius": 2.843789414,
+              "reference_hold": 1695859.737,
+              "scalar_change": 2.967317236e-11,
+              "scalar_energy": 1.32134049e-10,
+              "scalar_speed": 1.87291054e-09,
+              "scalar_to_field": 2.669039558e-17,
+              "scale_speed": 0.3438785604,
+              "scale_to_field": -1.032388378e-06,
+              "tau": 1.192832728,
+              "trace": 0.349957085,
+              "vR": 597.0007438,
+              "work_on_contents": -1.06256687
+            },
+            "turn": {
+              "amplitudes": [
+                [
+                  0.9999988532,
+                  -1.766286171e-07
+                ],
+                [
+                  1.35458715e-07,
+                  -5.57341626e-07
+                ],
+                [
+                  1.191682217e-07,
+                  -5.552012497e-07
+                ],
+                [
+                  0.001211748877,
+                  -0.0008879886217
+                ],
+                [
+                  -0.0001396350971,
+                  0.0001029421915
+                ],
+                [
+                  2.360091802e-06,
+                  -8.198678433e-05
+                ]
+              ],
+              "energy": 3.147748453,
+              "field": 2.293681591e-06,
+              "field_energy": 2.653284515e-06,
+              "force": -2.859177902,
+              "heavy": 0.9999977063,
+              "internal_to_field": 3.909886191e-06,
+              "matter_to_scalar": 3.215278607e-11,
+              "products": 6.514282443e-13,
+              "proper_time": 4.228328821,
+              "radius": 3.147748453,
+              "scalar_change": -3.459131703e-11,
+              "scalar_energy": 3.196229217e-10,
+              "scalar_speed": 3.221332195e-09,
+              "scalar_to_field": 2.142133004e-17,
+              "scale_speed": -1.582935172e-17,
+              "scale_to_field": -1.256601676e-06,
+              "tau": 1.796379354,
+              "trace": 0.2885707691,
+              "work_on_contents": -1.094892937
+            }
+          }
+        },
+        "tau_contract": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 3.414157845e-12,
+            "max_field_work_error": 5.29395592e-22,
+            "max_force_matrix_error": 1.724083321e-09,
+            "max_frame_error": 1.230093805e-11,
+            "max_norm_error": 4.440892099e-16,
+            "max_relative_constraint_error": 1.11990854e-16,
+            "max_trace_matrix_error": 8.56360316e-10,
+            "max_work_error": 3.899658374e-15,
+            "min_trace_over_energy": 0.499999692
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.006068378943,
+            "field_probability_at_most": 3.682477096e-05,
+            "heavy_probability_at_most": 1.0,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 0.9424146634
+          },
+          "max_refinement_change": 1.372502112e-11,
+          "peak_field_1001_samples": 1.052928675e-07,
+          "peak_scalar_change_solver_nodes": 4.888304545e-10,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999999474,
+                  2.016063794e-08
+                ],
+                [
+                  -1.242219614e-07,
+                  -5.501299859e-07
+                ],
+                [
+                  -1.243475935e-07,
+                  -5.498241296e-07
+                ],
+                [
+                  -6.276216905e-05,
+                  -0.0002028070168
+                ],
+                [
+                  -0.0001012774643,
+                  -0.0001482940464
+                ],
+                [
+                  -0.000129436728,
+                  -0.0001059291084
+                ]
+              ],
+              "energy": 4.355721004,
+              "field": 1.052928675e-07,
+              "field_energy": 9.997627467e-07,
+              "force": -2.066247659,
+              "heavy": 0.9999998947,
+              "internal_to_field": 9.664989927e-07,
+              "matter_to_scalar": 9.543001533e-10,
+              "products": 6.358429946e-13,
+              "proper_time": 0.274596078,
+              "radius": 0.95,
+              "scalar_change": -4.553922715e-10,
+              "scalar_energy": 9.136076244e-10,
+              "scalar_speed": 1.284234497e-08,
+              "scalar_to_field": -6.315370033e-17,
+              "scale_speed": -0.2379954691,
+              "scale_to_field": 3.326375409e-08,
+              "tau": 0.281063254,
+              "trace": 2.289472416,
+              "work_on_contents": 0.1130795744
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 4.242641429,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -2.121318622,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": -0.1401293026,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.121319408,
+              "work_on_contents": 0.0
+            }
+          }
+        },
+        "tau_expand": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.50111043e-12,
+            "max_field_work_error": 6.67038446e-21,
+            "max_force_matrix_error": 1.530208404e-09,
+            "max_frame_error": 2.062960913e-11,
+            "max_norm_error": 2.553512957e-15,
+            "max_relative_constraint_error": 5.398485572e-16,
+            "max_trace_matrix_error": 5.473062004e-10,
+            "max_work_error": 1.565414465e-14,
+            "min_trace_over_energy": 0.1090729477
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.04929457494,
+            "field_probability_at_most": 0.002427987529,
+            "heavy_probability_at_most": 1.0,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 11.64071898
+          },
+          "max_refinement_change": 6.752376436e-12,
+          "peak_field_1001_samples": 8.56935658e-07,
+          "peak_scalar_change_solver_nodes": 4.191704595e-10,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.9999996341,
+                  2.739665909e-06
+                ],
+                [
+                  1.656220572e-07,
+                  -3.55354274e-07
+                ],
+                [
+                  1.56347328e-07,
+                  -3.636539314e-07
+                ],
+                [
+                  -0.0004456636983,
+                  -0.0007160999827
+                ],
+                [
+                  2.277265439e-05,
+                  -9.59627893e-05
+                ],
+                [
+                  -9.881189953e-05,
+                  -2.99068495e-05
+                ]
+              ],
+              "energy": 3.178337094,
+              "field": 7.318009791e-07,
+              "field_energy": 9.672649668e-07,
+              "force": -2.831666735,
+              "heavy": 0.9999992682,
+              "internal_to_field": 3.781623427e-06,
+              "matter_to_scalar": -1.298818469e-10,
+              "products": 3.103959947e-13,
+              "proper_time": 5.440544726,
+              "radius": 2.858008361,
+              "scalar_change": 2.230942157e-11,
+              "scalar_energy": 1.532704915e-10,
+              "scalar_speed": 3.100103816e-09,
+              "scalar_to_field": 1.595626593e-16,
+              "scale_speed": 1.027883905,
+              "scale_to_field": -2.81435846e-06,
+              "tau": 3.938014054,
+              "trace": 0.3466705955,
+              "work_on_contents": -1.064304335
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 4.242641429,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -2.121318622,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": 0.1401293026,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.121319408,
+              "work_on_contents": 0.0
+            },
+            "out_e": {
+              "amplitudes": [
+                [
+                  0.9999996398,
+                  2.736057435e-06
+                ],
+                [
+                  1.634978723e-07,
+                  -3.524166559e-07
+                ],
+                [
+                  1.543088455e-07,
+                  -3.606926237e-07
+                ],
+                [
+                  -0.0004544901768,
+                  -0.0007023894422
+                ],
+                [
+                  2.316324093e-05,
+                  -9.573582792e-05
+                ],
+                [
+                  -9.810918827e-05,
+                  -3.297955244e-05
+                ]
+              ],
+              "bracket_time": 0.0001970403177,
+              "energy": 3.18197959,
+              "field": 7.203271975e-07,
+              "field_energy": 9.641936237e-07,
+              "force": -2.828425306,
+              "heavy": 0.9999992797,
+              "internal_to_field": 3.766649082e-06,
+              "matter_to_scalar": 7.885344261e-11,
+              "products": 3.048394422e-13,
+              "proper_time": 5.411584798,
+              "radius": 2.8284275,
+              "reference_hold": 1673594.601,
+              "scalar_change": -5.142806833e-11,
+              "scalar_energy": 3.598966916e-10,
+              "scalar_speed": -2.725161957e-09,
+              "scalar_to_field": 1.530374045e-16,
+              "scale_speed": 1.015020715,
+              "scale_to_field": -2.802455458e-06,
+              "tau": 3.927828235,
+              "trace": 0.3535545275,
+              "vR": 593.7757953,
+              "work_on_contents": -1.060661839
+            },
+            "out_field": {
+              "amplitudes": [
+                [
+                  0.9999998025,
+                  2.552972451e-06
+                ],
+                [
+                  1.532189034e-07,
+                  -1.539497109e-07
+                ],
+                [
+                  1.47982765e-07,
+                  -1.634188986e-07
+                ],
+                [
+                  -0.0005689139356,
+                  -0.0002475640266
+                ],
+                [
+                  3.408847612e-05,
+                  -3.629583611e-05
+                ],
+                [
+                  -1.244781237e-06,
+                  -8.67111329e-05
+                ]
+              ],
+              "bracket_time": 0.0003005533834,
+              "energy": 3.335248381,
+              "field": 3.949507953e-07,
+              "field_energy": 7.790257376e-07,
+              "force": -2.698448424,
+              "heavy": 0.999999605,
+              "internal_to_field": 3.221133354e-06,
+              "matter_to_scalar": -1.571565331e-10,
+              "products": 9.578118102e-14,
+              "proper_time": 4.485008928,
+              "radius": 2.058522772,
+              "reference_hold": 823.7449378,
+              "scalar_change": 3.458756324e-11,
+              "scalar_energy": 9.775967005e-11,
+              "scalar_speed": 3.547517642e-09,
+              "scalar_to_field": 1.631572512e-16,
+              "scale_speed": 0.6654391939,
+              "scale_to_field": -2.442107617e-06,
+              "tau": 3.541153399,
+              "trace": 0.6368002938,
+              "vR": 432.1486043,
+              "work_on_contents": -0.9073930482
+            },
+            "out_mu": {
+              "amplitudes": [
+                [
+                  0.9999996368,
+                  2.737953926e-06
+                ],
+                [
+                  1.645870806e-07,
+                  -3.539687078e-07
+                ],
+                [
+                  1.553531704e-07,
+                  -3.62256402e-07
+                ],
+                [
+                  -0.0004499423138,
+                  -0.000709545419
+                ],
+                [
+                  2.295695041e-05,
+                  -9.586159191e-05
+                ],
+                [
+                  -9.848931197e-05,
+                  -3.137591633e-05
+                ]
+              ],
+              "bracket_time": 0.0001957513522,
+              "energy": 3.180074306,
+              "field": 7.263038464e-07,
+              "field_energy": 9.658191722e-07,
+              "force": -2.830119877,
+              "heavy": 0.9999992737,
+              "internal_to_field": 3.774475173e-06,
+              "matter_to_scalar": 4.207411528e-11,
+              "products": 3.077470616e-13,
+              "proper_time": 5.42666976,
+              "radius": 2.843789414,
+              "reference_hold": 1695859.737,
+              "scalar_change": -3.843383711e-11,
+              "scalar_energy": 3.275215839e-10,
+              "scalar_speed": 4.057835434e-09,
+              "scalar_to_field": 1.541914985e-16,
+              "scale_speed": 1.021704309,
+              "scale_to_field": -2.808656001e-06,
+              "tau": 3.933147158,
+              "trace": 0.349954668,
+              "vR": 597.0007438,
+              "work_on_contents": -1.062567124
+            }
+          }
+        },
+        "tau_loaded_delayed": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.462030579e-12,
+            "max_field_work_error": 4.662936703e-15,
+            "max_force_matrix_error": 7.39650341e-10,
+            "max_frame_error": 2.053068826e-11,
+            "max_norm_error": 1.254552018e-14,
+            "max_relative_constraint_error": 3.137020602e-16,
+            "max_trace_matrix_error": 5.479225962e-10,
+            "max_work_error": 7.993605777e-15,
+            "min_trace_over_energy": 0.7013097096
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.04350807217,
+            "field_probability_at_most": 0.5458230044,
+            "heavy_probability_at_most": 0.5410823859,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 9.345187109
+          },
+          "max_refinement_change": 2.467348104e-09,
+          "peak_field_1001_samples": 0.5023793114,
+          "peak_scalar_change_solver_nodes": 2.196043444e-10,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  -0.04547853334,
+                  -0.7042913529
+                ],
+                [
+                  -0.0005901838822,
+                  -0.0004895118362
+                ],
+                [
+                  0.004482990526,
+                  0.001997069008
+                ],
+                [
+                  0.2942782444,
+                  0.6341986402
+                ],
+                [
+                  0.04660657367,
+                  0.1008658126
+                ],
+                [
+                  0.02310492153,
+                  0.01389954024
+                ]
+              ],
+              "energy": 6.417393387,
+              "field": 0.5018807198,
+              "field_energy": 2.799960647,
+              "force": -1.64172559,
+              "heavy": 0.4980946067,
+              "internal_to_field": 0.0001899211432,
+              "matter_to_scalar": 3.327450789e-10,
+              "products": 2.467342753e-05,
+              "proper_time": 4.587400162,
+              "radius": 1.0,
+              "scalar_change": -2.065939792e-10,
+              "scalar_energy": 2.119561297e-10,
+              "scalar_speed": 4.128293771e-09,
+              "scalar_to_field": -9.229892497e-11,
+              "scale_speed": -0.1598916411,
+              "scale_to_field": 1.854899661,
+              "tau": 3.604215607,
+              "trace": 6.528992712,
+              "work_on_contents": 3.08474561
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  -0.04522472541,
+                  -0.7039504758
+                ],
+                [
+                  0.001578999976,
+                  -0.0007185638512
+                ],
+                [
+                  0.001305617997,
+                  0.00494229182
+                ],
+                [
+                  0.6431355902,
+                  0.297902742
+                ],
+                [
+                  0.002796479065,
+                  -0.001369335916
+                ],
+                [
+                  -0.0001214844547,
+                  0.0004125477482
+                ]
+              ],
+              "energy": 3.332647777,
+              "field": 0.5023793114,
+              "field_energy": 0.9448710654,
+              "force": -1.518167498,
+              "heavy": 0.4975915481,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 2.914046172e-05,
+              "proper_time": 0.0,
+              "radius": 2.065703166,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": -0.6574291083,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.337218244,
+              "work_on_contents": 0.0
+            }
+          }
+        },
+        "tau_loaded_immediate": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.449596082e-12,
+            "max_field_work_error": 1.221245327e-14,
+            "max_force_matrix_error": 7.327269902e-10,
+            "max_frame_error": 2.04273265e-11,
+            "max_norm_error": 1.665334537e-14,
+            "max_relative_constraint_error": 9.265019881e-16,
+            "max_trace_matrix_error": 5.478977272e-10,
+            "max_work_error": 1.376676551e-14,
+            "min_trace_over_energy": 0.7101437935
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.04350807217,
+            "field_probability_at_most": 0.5541660864,
+            "heavy_probability_at_most": 0.5327201481,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 9.345187109
+          },
+          "max_refinement_change": 2.524504161e-09,
+          "peak_field_1001_samples": 0.5121381056,
+          "peak_scalar_change_solver_nodes": 2.186283674e-10,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  -0.04307591968,
+                  -0.6977484273
+                ],
+                [
+                  -7.932601072e-06,
+                  -0.002610853038
+                ],
+                [
+                  0.005263561356,
+                  -0.0003958698247
+                ],
+                [
+                  -0.2952820636,
+                  -0.6411404935
+                ],
+                [
+                  -0.04629570179,
+                  -0.1008102672
+                ],
+                [
+                  -0.02293295638,
+                  -0.01312885682
+                ]
+              ],
+              "energy": 6.459925095,
+              "field": 0.5112569189,
+              "field_energy": 2.850771159,
+              "force": -1.625997445,
+              "heavy": 0.4887084027,
+              "internal_to_field": -0.0002117139018,
+              "matter_to_scalar": 3.264529685e-10,
+              "products": 3.467840758e-05,
+              "proper_time": 4.587357307,
+              "radius": 1.0,
+              "scalar_change": -2.046599821e-10,
+              "scalar_energy": 2.078880956e-10,
+              "scalar_speed": 4.056281835e-09,
+              "scalar_to_field": -9.30326565e-11,
+              "scale_speed": -0.159893165,
+              "scale_to_field": 1.890327797,
+              "tau": 3.604176312,
+              "trace": 6.603767128,
+              "work_on_contents": 3.126381876
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  -0.04333478971,
+                  -0.6980927994
+                ],
+                [
+                  0.0009900063906,
+                  -0.001102578114
+                ],
+                [
+                  0.001060093369,
+                  0.004639618592
+                ],
+                [
+                  -0.6478429669,
+                  -0.3017392397
+                ],
+                [
+                  -0.003052587725,
+                  0.002626149947
+                ],
+                [
+                  -0.0006265623756,
+                  -8.792915715e-05
+                ]
+              ],
+              "energy": 3.33354322,
+              "field": 0.5107636938,
+              "field_energy": 0.960655076,
+              "force": -1.497901601,
+              "heavy": 0.4892114606,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 2.484564978e-05,
+              "proper_time": 0.0,
+              "radius": 2.065703166,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": -0.6574291085,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.367295028,
+              "work_on_contents": 0.0
+            }
+          }
+        },
+        "tau_orbit_weight": {
+          "checks_81_samples": {
+            "max_energy_matrix_error": 2.495781359e-12,
+            "max_field_work_error": 1.482307658e-20,
+            "max_force_matrix_error": 1.399904637e-09,
+            "max_frame_error": 2.040101421e-11,
+            "max_norm_error": 1.665334537e-15,
+            "max_relative_constraint_error": 1.187626839e-15,
+            "max_trace_matrix_error": 5.715428131e-10,
+            "max_work_error": 1.310063169e-14,
+            "min_trace_over_energy": 0.1090734029
+          },
+          "conditional_join_bound": {
+            "angle_at_most": 0.04929457494,
+            "field_probability_at_most": 0.002427987529,
+            "heavy_probability_at_most": 1.0,
+            "scalar_floor_assumed": 0.99,
+            "time_at_most": 11.64071898
+          },
+          "max_refinement_change": 6.817435505e-12,
+          "peak_field_1001_samples": 1.872066484e-06,
+          "peak_scalar_change_solver_nodes": 4.173334522e-10,
+          "stations": {
+            "finish": {
+              "amplitudes": [
+                [
+                  0.999999064,
+                  2.77160317e-06
+                ],
+                [
+                  2.043320779e-08,
+                  5.505868058e-07
+                ],
+                [
+                  3.64299634e-08,
+                  5.425275573e-07
+                ],
+                [
+                  -0.001000285132,
+                  -0.0009103465509
+                ],
+                [
+                  -0.0001260496175,
+                  0.0001211724239
+                ],
+                [
+                  -3.884272803e-05,
+                  0.0001033696092
+                ]
+              ],
+              "energy": 3.17833552,
+              "field": 1.872066484e-06,
+              "field_energy": 2.436530471e-06,
+              "force": -2.831664037,
+              "heavy": 0.9999981279,
+              "internal_to_field": 7.522090996e-06,
+              "matter_to_scalar": -1.427106494e-10,
+              "products": 5.992266394e-13,
+              "proper_time": 4.604138288,
+              "radius": 2.858008361,
+              "scalar_change": 2.684308424e-11,
+              "scalar_energy": 1.403867916e-10,
+              "scalar_speed": 2.426235896e-09,
+              "scalar_to_field": 1.996597037e-16,
+              "scale_speed": 1.027917586,
+              "scale_to_field": -5.085560525e-06,
+              "tau": 3.172775063,
+              "trace": 0.3466718707,
+              "work_on_contents": -1.064305909
+            },
+            "launch": {
+              "amplitudes": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "energy": 4.242641429,
+              "field": 0.0,
+              "field_energy": 0.0,
+              "force": -2.121318622,
+              "heavy": 1.0,
+              "internal_to_field": 0.0,
+              "matter_to_scalar": 0.0,
+              "products": 0.0,
+              "proper_time": 0.0,
+              "radius": 1.0,
+              "scalar_change": 0.0,
+              "scalar_energy": 0.0,
+              "scalar_speed": 0.0,
+              "scalar_to_field": 0.0,
+              "scale_speed": 0.193031553,
+              "scale_to_field": 0.0,
+              "tau": 0.0,
+              "trace": 2.121319408,
+              "work_on_contents": 0.0
+            },
+            "out_e": {
+              "amplitudes": [
+                [
+                  0.9999990709,
+                  2.763479213e-06
+                ],
+                [
+                  1.824424316e-08,
+                  5.551671439e-07
+                ],
+                [
+                  3.412699564e-08,
+                  5.470939158e-07
+                ],
+                [
+                  -0.001011300202,
+                  -0.0008901417794
+                ],
+                [
+                  -0.0001290126753,
+                  0.0001193477327
+                ],
+                [
+                  -4.305376174e-05,
+                  0.000102125234
+                ]
+              ],
+              "bracket_time": 0.0001970333347,
+              "energy": 3.181978029,
+              "field": 1.858251827e-06,
+              "field_energy": 2.448481514e-06,
+              "force": -2.828422635,
+              "heavy": 0.9999981417,
+              "internal_to_field": 7.505584055e-06,
+              "matter_to_scalar": 8.994279292e-11,
+              "products": 6.090198146e-13,
+              "proper_time": 4.575179348,
+              "radius": 2.8284275,
+              "reference_hold": 1673594.601,
+              "scalar_change": -5.535063247e-11,
+              "scalar_energy": 3.713950704e-10,
+              "scalar_speed": -1.994999395e-09,
+              "scalar_to_field": 1.877554223e-16,
+              "scale_speed": 1.015056686,
+              "scale_to_field": -5.057102541e-06,
+              "tau": 3.162589591,
+              "trace": 0.3535558086,
+              "vR": 593.7757953,
+              "work_on_contents": -1.0606634
+            },
+            "out_field": {
+              "amplitudes": [
+                [
+                  0.9999992571,
+                  2.368073163e-06
+                ],
+                [
+                  -2.12227066e-07,
+                  7.840419724e-07
+                ],
+                [
+                  -1.984340133e-07,
+                  7.783110595e-07
+                ],
+                [
+                  -0.001135560086,
+                  -0.0003309580226
+                ],
+                [
+                  -0.0002516704697,
+                  1.204637447e-05
+                ],
+                [
+                  -0.0001480154612,
+                  -3.75251705e-05
+                ]
+              ],
+              "bracket_time": 0.0003004262568,
+              "energy": 3.335247335,
+              "field": 1.485829778e-06,
+              "field_energy": 3.028149955e-06,
+              "force": -2.698446939,
+              "heavy": 0.9999985142,
+              "internal_to_field": 6.965029878e-06,
+              "matter_to_scalar": -1.709426969e-10,
+              "products": 1.304906305e-12,
+              "proper_time": 3.648748963,
+              "radius": 2.058522772,
+              "reference_hold": 823.7449378,
+              "scalar_change": 3.970493963e-11,
+              "scalar_energy": 8.393780998e-11,
+              "scalar_speed": 2.180189131e-09,
+              "scalar_to_field": 2.420699735e-16,
+              "scale_speed": 0.66572078,
+              "scale_to_field": -3.936879923e-06,
+              "tau": 2.775979116,
+              "trace": 0.6368025417,
+              "vR": 432.1486043,
+              "work_on_contents": -0.9073940942
+            },
+            "out_mu": {
+              "amplitudes": [
+                [
+                  0.9999990673,
+                  2.767741371e-06
+                ],
+                [
+                  1.941306484e-08,
+                  5.527608481e-07
+                ],
+                [
+                  3.535476861e-08,
+                  5.446941585e-07
+                ],
+                [
+                  -0.001005631757,
+                  -0.0009006607857
+                ],
+                [
+                  -0.0001274574852,
+                  0.0001203055245
+                ],
+                [
+                  -4.085218662e-05,
+                  0.0001027906685
+                ]
+              ],
+              "bracket_time": 0.0001957446926,
+              "energy": 3.180072738,
+              "field": 1.865438733e-06,
+              "field_energy": 2.442232739e-06,
+              "force": -2.830117193,
+              "heavy": 0.9999981346,
+              "internal_to_field": 7.514192507e-06,
+              "matter_to_scalar": 2.24702698e-11,
+              "products": 6.038631082e-13,
+              "proper_time": 4.590263786,
+              "radius": 2.843789414,
+              "reference_hold": 1695859.737,
+              "scalar_change": -3.150767863e-11,
+              "scalar_energy": 3.077981087e-10,
+              "scalar_speed": 4.453274871e-09,
+              "scalar_to_field": 1.912582629e-16,
+              "scale_speed": 1.021739069,
+              "scale_to_field": -5.071959768e-06,
+              "tau": 3.16790833,
+              "trace": 0.3499559464,
+              "vR": 597.0007438,
+              "work_on_contents": -1.062568691
+            }
+          }
+        }
+      },
+      "scope": "conditional averaged scale equations with no pauses",
+      "shear": 17949.586217835487,
+      "units": "proper energy in inverse initial radius, proper time in initial radius"
+    }
+  },
+  "scope": "conditional round dynamics, independent constraints and return tests"
+}

@@ -1,0 +1,245 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "assumptions": [
+    "round overlap trials with inherited normalized cubic up to absolute 0.001",
+    "nondecreasing three-quarter inventory on complete normal slices",
+    "common time weights, proper volume scale times integrated optical moments",
+    "disjoint regions, free phase and boundary motion",
+    "rotation, volume share and resolved bin tests are separate alternatives",
+    "comparison sky tests moments and inventory only"
+  ],
+  "checkpoint": "97edf50f7aabfa1dac24ab6f60a6d8849a253c5c",
+  "empirical_reference": null,
+  "formation_selected": false,
+  "full_nonlinear_solution": false,
+  "inputs_sha256_lf": {
+    "overlap_budget": "72a4068b71d64afa00c0e82e572d64baf178d53c8fddc6a6d6998b13238087b9"
+  },
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "bin_change": 1.7763568394e-15,
+    "control": {
+      "exterior_cubic": [
+        0.0,
+        0.125
+      ],
+      "inventories": [
+        229.869823154,
+        229.831165856
+      ],
+      "linear": 0.060406424745,
+      "quadratic": -0.0841871449481,
+      "rotation": 5.45737862654,
+      "share": 0.197364609655
+    },
+    "endpoint": 0.001,
+    "energy": 1408.22356096,
+    "joint_cost": 0.0989277719347,
+    "length_upper": 1.0,
+    "narrow": [
+      {
+        "bins_per_cap": 1,
+        "cost": 0.0959741973268,
+        "currents_cost": 0.0428493002955,
+        "energy_penalty": 0.0914104459687,
+        "max_argument": 0.0413855056279,
+        "max_tail": 1.15148834671e-16,
+        "projected": 0.187384643295
+      },
+      {
+        "bins_per_cap": 2,
+        "cost": 0.0978147218816,
+        "currents_cost": 0.0436407540312,
+        "energy_penalty": 0.0930201876654,
+        "max_argument": 0.0466741176974,
+        "max_tail": 5.53331815082e-16,
+        "projected": 0.190834909547
+      },
+      {
+        "bins_per_cap": 4,
+        "cost": 0.0983079031485,
+        "currents_cost": 0.0438487054646,
+        "energy_penalty": 0.0934512738744,
+        "max_argument": 0.049597129829,
+        "max_tail": 1.22311265267e-15,
+        "projected": 0.191759177023
+      },
+      {
+        "bins_per_cap": 8,
+        "cost": 0.0984380157918,
+        "currents_cost": 0.0439026095147,
+        "energy_penalty": 0.0935651751435,
+        "max_argument": 0.0511333456838,
+        "max_tail": 1.82177674522e-15,
+        "projected": 0.192003190935
+      },
+      {
+        "bins_per_cap": 16,
+        "cost": 0.0984721251161,
+        "currents_cost": 0.0439165173817,
+        "energy_penalty": 0.0935950906801,
+        "max_argument": 0.0519207925621,
+        "max_tail": 2.2242970914e-15,
+        "projected": 0.192067215796
+      },
+      {
+        "bins_per_cap": 32,
+        "cost": 0.0984810358225,
+        "currents_cost": 0.0439200981796,
+        "energy_penalty": 0.0936029202529,
+        "max_argument": 0.0523194355576,
+        "max_tail": 2.45802199519e-15,
+        "projected": 0.192083956075
+      },
+      {
+        "bins_per_cap": 64,
+        "cost": 0.0984833580628,
+        "currents_cost": 0.0439210189287,
+        "energy_penalty": 0.0936049642761,
+        "max_argument": 0.0525199976836,
+        "max_tail": 2.58400340819e-15,
+        "projected": 0.192088322339
+      }
+    ],
+    "old_cost": 0.0938973047271,
+    "pair_moments": [
+      278.008858715,
+      5.59784040081,
+      89.5489832937
+    ],
+    "pair_share": 0.199894715768,
+    "rotation": 10.0,
+    "rotation_test": {
+      "c": 0.989463446278,
+      "eta": 5.10906750939e-05,
+      "exterior": 3.63109570011e-06,
+      "first_inverse_fourth_upper": 0.0202147452936,
+      "inverse_fourth_lower": 1.00033872624,
+      "t": 0.0023338045227
+    },
+    "runs": {
+      "equal_energy": {
+        "endpoint_allowance": [
+          0.0949009310282,
+          0.0969172115156
+        ],
+        "endpoint_inventory": [
+          229.869466047,
+          229.869712908
+        ],
+        "extra_energy_at_reference_rotation": 0.00201055311863,
+        "mean_rotation_over_length_upper": 9.13850521772,
+        "narrow": {
+          "extra_energy_at_reference_bin_moments": 0.00156614654727,
+          "mean_cost_fraction_upper": 0.984097348242,
+          "projection_fraction_at_reference_bin_energies": 0.991846737333
+        },
+        "volume": {
+          "extra_energy_at_reference_share": 0.00405639422797,
+          "max_share": 0.199016229798,
+          "min_share": 0.195719047188
+        },
+        "wider": {
+          "extra_energy_at_reference_bin_moments": 0.0354957831535,
+          "mean_cost_fraction_upper": 0.73193127123,
+          "projection_fraction_at_reference_bin_energies": 0.862918860141
+        }
+      },
+      "no_current": {
+        "endpoint_allowance": [
+          0.095430221153,
+          0.0974465025452
+        ],
+        "endpoint_inventory": [
+          229.869401244,
+          229.869648105
+        ],
+        "extra_energy_at_reference_rotation": 0.00148126401095,
+        "mean_rotation_over_length_upper": 9.36529843216,
+        "narrow": {
+          "extra_energy_at_reference_bin_moments": 0.00103685551769,
+          "mean_cost_fraction_upper": 0.989471769261,
+          "projection_fraction_at_reference_bin_energies": 0.994602193902
+        },
+        "volume": {
+          "extra_energy_at_reference_share": 0.00352668450705,
+          "max_share": 0.199155402138,
+          "min_share": 0.195580936558
+        },
+        "wider": {
+          "extra_energy_at_reference_bin_moments": 0.034966492124,
+          "mean_cost_fraction_upper": 0.735928545296,
+          "projection_fraction_at_reference_bin_energies": 0.864962928794
+        }
+      }
+    },
+    "wider": [
+      {
+        "bins_per_cap": 1,
+        "cost": 0.119902295963,
+        "currents_cost": 0.0532018433759,
+        "energy_penalty": 0.115356265993,
+        "max_argument": 0.0327456755299,
+        "max_tail": 5.42944585953e-18,
+        "projected": 0.235258561955
+      },
+      {
+        "bins_per_cap": 2,
+        "cost": 0.128981159343,
+        "currents_cost": 0.0572019919613,
+        "energy_penalty": 0.123484413012,
+        "max_argument": 0.0413855056279,
+        "max_tail": 1.15148834671e-16,
+        "projected": 0.252465572355
+      },
+      {
+        "bins_per_cap": 4,
+        "cost": 0.131512090214,
+        "currents_cost": 0.0582993401932,
+        "energy_penalty": 0.125729056185,
+        "max_argument": 0.0466741176974,
+        "max_tail": 5.53331815082e-16,
+        "projected": 0.257241146399
+      },
+      {
+        "bins_per_cap": 8,
+        "cost": 0.132181647936,
+        "currents_cost": 0.0585853721127,
+        "energy_penalty": 0.12632194004,
+        "max_argument": 0.049597129829,
+        "max_tail": 1.22311265267e-15,
+        "projected": 0.258503587976
+      },
+      {
+        "bins_per_cap": 16,
+        "cost": 0.132356098739,
+        "currents_cost": 0.0586588992893,
+        "energy_penalty": 0.126476488897,
+        "max_argument": 0.0511333456838,
+        "max_tail": 1.82177674522e-15,
+        "projected": 0.258832587636
+      },
+      {
+        "bins_per_cap": 32,
+        "cost": 0.13240130801,
+        "currents_cost": 0.0586777194236,
+        "energy_penalty": 0.126516578838,
+        "max_argument": 0.0519207925621,
+        "max_tail": 2.2242970914e-15,
+        "projected": 0.258917886848
+      },
+      {
+        "bins_per_cap": 64,
+        "cost": 0.132412994669,
+        "currents_cost": 0.0586825286945,
+        "energy_penalty": 0.126526952795,
+        "max_argument": 0.0523194355576,
+        "max_tail": 2.45802199519e-15,
+        "projected": 0.258939947465
+      }
+    ]
+  },
+  "stability_proved": false,
+  "status": "Conditional inequalities for moving regional means"
+}

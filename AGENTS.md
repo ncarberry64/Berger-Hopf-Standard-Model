@@ -3,6 +3,25 @@
 ## Project
 Berger-Hopf Standard Model Completion Program
 
+## Working with Norman
+
+Before answering a BHSM question, read `docs/BHSM_WORKING_CONTEXT.md`.
+Use the system and continuation documents below to recover the actual assumptions
+and the newest result for the question. Follow the source links, especially when
+an author's clarification changes an earlier interpretation. Apply relativity
+when comparing clocks, motion, fields, density, pressure or boundaries without
+waiting for a reminder. Discuss a question directly. Resume calculations only
+when requested. Leave Gate 7 paused unless Norman explicitly reopens it.
+
+To find a passage, use `python -B scripts/bhsm_context.py "question"` from
+this checkout. It searches the linked working documents. Follow references
+into the original work for context. To make a fresh reading packet for a
+chat without repository access, run the following with a new filename.
+
+`python -B scripts/bhsm_context.py --packet PATH.md`
+
+See `docs/BHSM_RESEARCH_PARTNER.md`.
+
 ## Resuming the systems milestone
 
 For whole-system research, start with `docs/BHSM_SYSTEM.md` and

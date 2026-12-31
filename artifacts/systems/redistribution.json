@@ -1,0 +1,286 @@
+{
+  "checkpoint": "7b63decaadc7b14639fcd2ace775bcac1de7f651",
+  "formal_promotion": false,
+  "full_recovery_with_preserved_winding": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/cycle.json": "aaefa7448b5b72c46d48f4c0f52211ec54fb625a5d26ed05c838c9ec9457c44d",
+    "artifacts/systems/finite_surface.json": "058809429bcaf1a296972841016d79db13f0e7b3721a852c996d01d566ed2d4d",
+    "artifacts/systems/induction.json": "f939c41376d28abc86c29e3b5433edb30fc1886125ee0a72bc2f830285a2a141",
+    "artifacts/systems/parent_response.json": "0255ff8083407ea1a2bbe74e13ee8bf212ef42b0cc6ffc210d6b7a76e1c7b29e",
+    "artifacts/systems/recovery.json": "e48ab3d6c95c817a3a265d0e5e20fc9d9b187c35b06afc4027146135dfdf0bd8",
+    "artifacts/systems/restoration.json": "d9329c2c51944b45d97b13fd89b5506516be8e05a6d51d036c9df0d2f49c05c3"
+  },
+  "open": [
+    "one action for the normal state, material force and regular radial stress",
+    "operator response beyond a common round angular radius",
+    "closed energy, charge and momentum inventory for any additional carriers",
+    "preserved winding and recovery relative to a moving reference on one derived trajectory"
+  ],
+  "parent_solved": false,
+  "physical_electron_derived": false,
+  "physical_prediction": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "results": {
+    "contraction": {
+      "abs_s_at_most": "mu0/30",
+      "assumptions": [
+        "opposite-side launch, both spins, no free radiation or other sources",
+        "local neutral kinetic weights 6 and 10, uniform initial scalar momentum",
+        "positive scalar quartic, initial unit modulus at rest, aligned rest frame"
+      ],
+      "empirical_reference": null,
+      "late_real_first_mass_response_below": "0.000021",
+      "log_radius_total_variation_at_most": "1.2",
+      "neutral_potentials_norm_sum_below": "0.0005",
+      "occupied_remainder_at_end_below": "0.000122",
+      "parent_width_to_radius_law_proved": false,
+      "physical_prediction": false,
+      "radius_ratio_at_launch": "1",
+      "radius_ratio_between_inclusive": [
+        "0.57",
+        "1.033"
+      ],
+      "rank_loss_interval_open": [
+        "3/50",
+        "4/5"
+      ],
+      "relative_error": null,
+      "robustness": {
+        "additional_neutral_source": false,
+        "extra_conserved_photon_current_integral_at_most": "0.0004",
+        "extra_initial_charge_zero": true,
+        "same_rank_loss_interval": true
+      },
+      "scalar_modulus_error_below": "0.000003",
+      "scope": "conditional rank obstruction with spatial photon, neutral vector and scalar",
+      "through": "0.8",
+      "upper_block_rank_loss_with_neutral_feedback": true,
+      "winding_after_zero_determined": false
+    },
+    "geometry": {
+      "assumptions": [
+        "fixed identity material, normalized inverse angular radius, log width in [-0.2,0]",
+        "regular leading pressure, whole normal cost scaling inversely with radial length squared",
+        "unit lapse and spatially uniform radial scale for numerical bounds",
+        "returning radial momentum, zero tip traction, positive angular trace, no other thrust"
+      ],
+      "common_angular_taper": {
+        "homogeneous_projection": {
+          "absolute_dimensionless_mass_shift_above_somewhere": "0.00011",
+          "assumes": "round release, parent relative excursion at most 1/128, fixed local mass",
+          "effective_angular_radius_over_release_below_somewhere": "0.746",
+          "total_operator_or_winding_conclusion": false
+        },
+        "necessary_minimum_median_radius_over_parent_below": "0.697",
+        "q_at_most": "0.5",
+        "radius_over_parent": "cos(y) exp(q cos(y)^2)",
+        "zero_at_log_width_minus_point_two_q_open": [
+          "-0.361298",
+          "-0.361297"
+        ],
+        "zero_at_release_q_open": [
+          "-0.524898",
+          "-0.524897"
+        ]
+      },
+      "cycle_solved": false,
+      "empirical_reference": null,
+      "fixed_ruler_and_normal_cost": {
+        "c_at_release_open": [
+          "1.09606060",
+          "1.09606061"
+        ],
+        "direction": "t-c t^2 with t=cos(y)^2 and c=<t>/<t^2> in the angular measure",
+        "tip_ratio_derivative_at_release_open": [
+          "-0.02377378",
+          "-0.02377377"
+        ],
+        "tip_ratio_derivative_below": "-0.014",
+        "two_scalar_energy_sufficient_in_open_angular_neighborhood": false
+      },
+      "parent_geometry_selected": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "shear_only": {
+        "assumes": "unchanged round trace, tip ratio and integrated radial stress",
+        "required_supremum_of_minus_s_times_two_thirds_axial_minus_transverse_over_trace_above": "0.0261984",
+        "shape_log_axial_over_transverse": "s cos(y)^2"
+      },
+      "status": "conditional constraints on separate angular deformations"
+    },
+    "independent_profile": {
+      "actual_metric_pressure_derived": false,
+      "added_potential_selected": false,
+      "assumptions": [
+        "independent bare variation at fixed label, normalized cubic carrier applied once",
+        "oriented even cap, H(log zeta, N) with positive angular derivative",
+        "static radial pressure comparison with zero tip traction and no momentum rate"
+      ],
+      "empirical_reference": null,
+      "finite_push": {
+        "kinetic_pressure_integral": "2 chi (N + 1/4)",
+        "missing_probability_derivative_mod_constant": "chi G''/G - Pi sec(y)/zeta",
+        "release_chi_over_Pi_if_only_integrated_kinetic_open": [
+          "0.02845743",
+          "0.02845744"
+        ],
+        "release_chi_over_Pi_if_whole_cost_scales_open": [
+          "0.03179712",
+          "0.03179713"
+        ],
+        "required_pressure_integral": "Pi W",
+        "singular_part": "12 chi/rho^2 - Pi/(zeta rho)"
+      },
+      "necessary_supremum_of_abs_rho_squared_G_second_over_G_on_every_tip_exceeds": {
+        "assumes": "G''=QG, Q locally integrable on the open cap, ratio interpreted as Q",
+        "bare_L2": "15/4",
+        "oriented_bare_H1_zero_trace": "35/4"
+      },
+      "nonzero_stationary_state_with_only_these_two_readings": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "status": "conditional obstruction and inverse force requirement",
+      "time_dependent_parent_solved": false
+    },
+    "inverse_current": {
+      "abs_s_at_most": "mu0/30",
+      "all_legs_analytic_error_below": "0.00020",
+      "assumptions": [
+        "same initial spinors, scalar and Maxwell data, additional current initially zero",
+        "integer harmonics of the prescribed unit breathing cycle, fixed temporal gauge",
+        "round amplitude from 0 to 1/128, full neutral difference and modulus response",
+        "extra source contributes no difference charge, scalar source or other operator"
+      ],
+      "both_block_least_singular_values_above": "0.0000025",
+      "complete_recovery": false,
+      "empirical_reference": null,
+      "extra_charge_dipole_at_one_above": "0.45",
+      "extra_current_supplied_by_parent": false,
+      "field_returns": true,
+      "first_sufficient_harmonic": 12,
+      "mean_conformal_photon_trace_over_launch_inclusive": [
+        "0.5",
+        "0.723"
+      ],
+      "occupied_pair_operator_error_below": "0.000019",
+      "peak_extra_current_projection_abs_above": "71",
+      "physical_prediction": false,
+      "relative_degree_throughout_inverse_test": -1,
+      "relative_error": null,
+      "scope": "inverse total Maxwell field with an additional conserved electric current",
+      "time_closed": [
+        "0",
+        "1"
+      ],
+      "transverse_amplitude_abs_at_most": "1/2"
+    },
+    "joint_projection": {
+      "all_parent_responses_excluded": false,
+      "angular_log_variation_below": "1.175",
+      "angular_radius_inside": [
+        "0.57",
+        "1.033"
+      ],
+      "assumptions": [
+        "round angular projection only, unit lapse, same canonical launch",
+        "no additional force, angular connection or difference source",
+        "closed excursion in conformal time one, initial log width and taper zero"
+      ],
+      "log_width_interval": [
+        "-0.2",
+        "0"
+      ],
+      "parent_radius_relative_excursion_at_most": "1/128",
+      "preserves_winding_for_full_period": false,
+      "pressure_balance_guaranteed": false,
+      "rank_loss_interval_open": [
+        "3/50",
+        "4/5"
+      ],
+      "scope": "single narrowing and return with angular taper on fixed material",
+      "taper_interval": [
+        "-0.55",
+        "0"
+      ],
+      "total_variation_maxima": {
+        "log_parent_radius": ".032",
+        "log_width": ".4",
+        "taper": "1.10"
+      }
+    },
+    "material": {
+      "assumptions": [
+        "regular simple collapse, positive lapse, smooth moving join and fixed material endpoints",
+        "same two charged levels at fixed canonical data with one intrinsic neutral sector",
+        "angular projection with the common effective scalar and electric metric",
+        "localized join, odd rotation and dressed normal cost with smooth even leading coefficients"
+      ],
+      "carrier_part_over_P8_C_over_b": "-12/5",
+      "direct_part_over_P8_C_over_b": "2",
+      "empirical_reference": null,
+      "independent_normal_state_excluded": false,
+      "modified_label_derived": false,
+      "parent_solved": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "necessary local material equation on smooth reflected axial caps at launch",
+      "sixth_gradient_over_P8_C_over_b": "-2/5",
+      "smooth_geometry_alone_sufficient": false,
+      "source": {
+        "absolute_s_at_most": ".000061",
+        "angular_coefficient_times_B0_over_n0_above": "8.00212",
+        "direct_high_inverse_length": "Z = mean(n/a)",
+        "effective_high_inverse_length": "sqrt(XY)",
+        "equal_only_for_constant_c_over_a": true,
+        "round_equal_weights": {
+          "derivative": "8.002258267",
+          "neutral": "0.002251581851",
+          "scalar": "6.89710131e-06",
+          "spin": "7.999999788"
+        }
+      },
+      "tied_label_required_56_kappa0_chi_alpha_over_C": "1"
+    },
+    "neutral": {
+      "abs_s_at_most": "mu0/30",
+      "assumptions": [
+        "opposite-side launch, both spins, no free radiation or other sources",
+        "local neutral kinetic weights 6 and 10, uniform initial scalar momentum",
+        "positive scalar quartic, initial unit modulus at rest, aligned rest frame"
+      ],
+      "difference_vector_reference_mass_between": [
+        "52",
+        "57"
+      ],
+      "empirical_reference": null,
+      "log_radius_total_variation_at_most": "0.08",
+      "mass_and_neutral_leg_forcing_below": "0.000123",
+      "mass_and_neutral_multiplier_below": "0.000063",
+      "neutral_potentials_norm_sum_below": "2/15625",
+      "neutral_vector_energy_norm_error_below": "1/5000",
+      "physical_prediction": false,
+      "radius_ratio_at_launch": "1",
+      "radius_ratio_between_inclusive": [
+        "0.967",
+        "1.033"
+      ],
+      "rank_loss_interval_open": [
+        "3/50",
+        "4/5"
+      ],
+      "rank_proof_forcing_allowance": "0.000125",
+      "relative_error": null,
+      "responding_parent_geometry_solved": false,
+      "scalar_inertia_at_launch_between": [
+        "869000",
+        "870000"
+      ],
+      "scalar_modulus_error_below": "1/10000000",
+      "scope": "conditional theorem on a prescribed moving round sphere",
+      "through": "4/5",
+      "upper_block_rank_loss_with_neutral_feedback": true,
+      "winding_after_zero_determined": false
+    }
+  },
+  "scope": "conditional pressure, charged evolution and inverse field return tests"
+}

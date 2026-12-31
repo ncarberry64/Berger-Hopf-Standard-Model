@@ -1,0 +1,583 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "additional_trips": 0,
+  "checkpoint": "fd6128b984ee3fe0e0444670475fe4a4a89267d6",
+  "empirical_reference": null,
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "baseline": "94e834f4cd266ebeada4572267946599643694c462f35b21cae7cceadd049dbe",
+    "circulation": "b0378f00388a68f9e3bbe7cd531031912a6d35eab0195f4527cb5794225196dd",
+    "coupled_response": "8ee2ec49ef136bdabfad080c16acd29ee6d89532240604ccf4d9c761c25e6eca",
+    "deformation": "44969c7049280a2c68b89b7e03ed0c1e61e8301dae9c02045032a5c26cf92e20",
+    "electron": "20b50bc11ae3750cfb5b2ba1f1ed14790baf7e8cf293af5902b70ff74132a660",
+    "evolving_flow": "6b93fc38fc05e31072a66c2f34b97530b8d63c5f2f52d8c44c330b2c49cda5af",
+    "joint_equilibrium": "18693d94914fbd44b7544b4324522c74d070cc31bb77e0efa652b1cf90464ac5",
+    "timing": "47ab288cc1c02781e845b850c257c093ec62d2a8c0abb8307d1e27e7f7b6ddd8"
+  },
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "applied_spatial_constraints_are_free_solutions": false,
+    "assumptions": [
+      "same n=5 smooth spatial branch in the fixed projection",
+      "historical internal assignments and fixed overlap width",
+      "internal round control rebalances stationary paths at changed mass",
+      "spatial controls constrain only mean axial strains at original mass",
+      "equal amplitudes on both angular axes, cubic fundamental only"
+    ],
+    "common_shape_derived": false,
+    "formation_selected": false,
+    "geometry": {
+      "homogeneous_shares": [
+        0.1012176804676,
+        0.1132001151363
+      ],
+      "mean": {
+        "amplitude": [
+          0.01155578989457,
+          0.01222093963354
+        ],
+        "log_fiber_ratio": [
+          0.007076447204127,
+          0.007483766569882
+        ],
+        "shares": [
+          0.1051718730806,
+          0.1176276802776
+        ]
+      },
+      "outside_fraction": 0.7855822043961,
+      "second_squared": 0.001319357010784,
+      "sectors": [
+        {
+          "homogeneous": [
+            0.0001335362800874,
+            0.0001493513655266
+          ],
+          "key": [
+            0,
+            0
+          ],
+          "squared": 0.001269695748264,
+          "weights": [
+            0,
+            0
+          ]
+        },
+        {
+          "homogeneous": [
+            0.0,
+            0.0
+          ],
+          "key": [
+            2,
+            0
+          ],
+          "squared": 2.482620136113e-05,
+          "weights": [
+            2,
+            2
+          ]
+        },
+        {
+          "homogeneous": [
+            0.0,
+            0.0
+          ],
+          "key": [
+            0,
+            2
+          ],
+          "squared": 2.482620136111e-05,
+          "weights": [
+            2,
+            -2
+          ]
+        },
+        {
+          "homogeneous": [
+            5.976252818954e-09,
+            0.0
+          ],
+          "key": [
+            1,
+            1
+          ],
+          "squared": 8.14099636726e-09,
+          "weights": [
+            2,
+            0
+          ]
+        },
+        {
+          "homogeneous": [
+            0.0,
+            4.533567837795e-38
+          ],
+          "key": [
+            1,
+            -1
+          ],
+          "squared": 7.188014781741e-10,
+          "weights": [
+            0,
+            2
+          ]
+        }
+      ],
+      "signs": [
+        1,
+        -1
+      ],
+      "stationary": {
+        "A": {
+          "amplitudes": [
+            0.00158314348303,
+            -3.457573601441e-20
+          ],
+          "shares": [
+            0.9797458160457,
+            4.673214654883e-34
+          ]
+        },
+        "B": {
+          "amplitudes": [
+            0.003166286966059,
+            4.48330858028e-20
+          ],
+          "shares": [
+            0.9037549095909,
+            1.811954912941e-34
+          ]
+        },
+        "J": {
+          "amplitudes": [
+            1.999999985621,
+            2.499414232846e-17
+          ],
+          "shares": [
+            0.6088402711621,
+            9.50867191299e-35
+          ]
+        }
+      }
+    },
+    "internal": {
+      "mass": 0.0004459365968476,
+      "modes": [
+        {
+          "cost": 0.0,
+          "factor": 1.0,
+          "mode": [
+            0,
+            0
+          ],
+          "round_factor": 1.0,
+          "sector": "charged_lepton",
+          "weight": 0
+        },
+        {
+          "cost": 35.33877427302,
+          "factor": 0.06007447093261,
+          "mode": [
+            5,
+            2
+          ],
+          "round_factor": 0.06171603445563,
+          "sector": "charged_lepton",
+          "weight": 1
+        },
+        {
+          "cost": 102.0489684572,
+          "factor": 0.0002972910645649,
+          "mode": [
+            9,
+            3
+          ],
+          "round_factor": 0.0003789259770964,
+          "sector": "charged_lepton",
+          "weight": 3
+        },
+        {
+          "cost": 0.0,
+          "factor": 1.0,
+          "mode": [
+            0,
+            0
+          ],
+          "round_factor": 1.0,
+          "sector": "down",
+          "weight": 0
+        },
+        {
+          "cost": 48.0,
+          "factor": 0.02193397149544,
+          "mode": [
+            6,
+            3
+          ],
+          "round_factor": 0.02193397149544,
+          "sector": "down",
+          "weight": 0
+        },
+        {
+          "cost": 85.42038836829,
+          "factor": 0.0011165200546,
+          "mode": [
+            8,
+            2
+          ],
+          "round_factor": 0.001718681720358,
+          "sector": "down",
+          "weight": 4
+        },
+        {
+          "cost": 0.0,
+          "factor": 1.0,
+          "mode": [
+            0,
+            0
+          ],
+          "round_factor": 1.0,
+          "sector": "up",
+          "weight": 0
+        },
+        {
+          "cost": 60.19587382864,
+          "factor": 0.008310500554068,
+          "mode": [
+            6,
+            0
+          ],
+          "round_factor": 0.02193397149544,
+          "sector": "up",
+          "weight": 6
+        },
+        {
+          "cost": 141.6815534731,
+          "factor": 1.269046301761e-05,
+          "mode": [
+            10,
+            1
+          ],
+          "round_factor": 7.125136468582e-05,
+          "sector": "up",
+          "weight": 8
+        }
+      ],
+      "round_mass": 0.0005683889656446,
+      "shape": 1.157054135733
+    },
+    "linear": {
+      "control": {
+        "checks": {
+          "column": 2.479150396921e-12,
+          "dipole": 1.379551334444e-16,
+          "frequency": 1.138164023372e-15,
+          "retained": 2.912609447342e-16
+        },
+        "density_overlap": 1.0,
+        "fractional_growth_change": -1.430886376053e-08,
+        "frequency": [
+          -1.000276684148,
+          0.00112760033546
+        ],
+        "mass": 0.0005683889656446,
+        "reference_charge": 0.9687219920794,
+        "shift": [
+          -1.771269797501e-10,
+          -1.613467974677e-11
+        ]
+      },
+      "frequency": [
+        -1.000276683971,
+        0.001127600351595
+      ],
+      "growth_refinement": -1.490400012606e-11,
+      "spatial_degree": 5
+    },
+    "physical_stability_proved": false,
+    "rates_in_order": [
+      "dominant charged component",
+      "proper circumference",
+      "projected path density"
+    ],
+    "spatial": {
+      "free": {
+        "boundary_growth_ratio_at_0p010": 0.8884930278344,
+        "dipole_size": 1.749636359845e-10,
+        "rate": [
+          [
+            -0.2027818251026,
+            -1.27176530307
+          ],
+          [
+            -0.2514559583911,
+            -1.257353010192
+          ],
+          [
+            1.641454799067,
+            -5.391374717737
+          ]
+        ]
+      },
+      "held": [
+        {
+          "boundary_growth_ratio_at_0p010": 0.8883454521739,
+          "change": [
+            [
+              -0.005719620699743,
+              -0.001721170629411
+            ],
+            [
+              0.0178154003822,
+              -0.001664063667254
+            ],
+            [
+              0.01451993416028,
+              0.005658990995611
+            ]
+          ],
+          "checks": {
+            "free": 1.429166834051e-14,
+            "held": 0.0,
+            "omitted": 3.949279598225e-09,
+            "returned": 9.155133597044e-16,
+            "spin": 3.469446951954e-18
+          },
+          "dipole": [
+            -4.056441351731e-08,
+            1.842554929483e-07
+          ],
+          "dipole_size": 1.886678518604e-07,
+          "held": [
+            1
+          ],
+          "mean": [
+            0.0,
+            0.01222093963305
+          ],
+          "rate": [
+            [
+              -0.2085014458023,
+              -1.273486473699
+            ],
+            [
+              -0.2336405580089,
+              -1.259017073859
+            ],
+            [
+              1.655974733227,
+              -5.385715726741
+            ]
+          ],
+          "reaction": [
+            [
+              -24.08792389077,
+              1.3498041912e-15
+            ],
+            [
+              -8.470329472543e-22,
+              1.372343417422e-15
+            ]
+          ]
+        },
+        {
+          "boundary_growth_ratio_at_0p010": 0.8883608236807,
+          "change": [
+            [
+              0.001636511157526,
+              -0.001491420990277
+            ],
+            [
+              0.01582705670895,
+              -0.001490734502056
+            ],
+            [
+              0.01528773758493,
+              0.005892471528005
+            ]
+          ],
+          "checks": {
+            "free": 8.292816161249e-15,
+            "held": 0.0,
+            "omitted": 2.389712322786e-09,
+            "returned": 1.051401868461e-15,
+            "spin": 3.469446959828e-18
+          },
+          "dipole": [
+            -3.067681789971e-07,
+            1.093928159161e-06
+          ],
+          "dipole_size": 1.136127428175e-06,
+          "held": [
+            -1
+          ],
+          "mean": [
+            0.01155578989405,
+            0.0
+          ],
+          "rate": [
+            [
+              -0.2011453139451,
+              -1.27325672406
+            ],
+            [
+              -0.2356289016822,
+              -1.258843744694
+            ],
+            [
+              1.656742536652,
+              -5.385482246209
+            ]
+          ],
+          "reaction": [
+            [
+              0.0,
+              3.435218069258e-16
+            ],
+            [
+              -25.47191609437,
+              5.326729459843e-16
+            ]
+          ]
+        },
+        {
+          "boundary_growth_ratio_at_0p010": 0.8882132480202,
+          "change": [
+            [
+              -0.004083109542027,
+              -0.003212591619552
+            ],
+            [
+              0.03364245708971,
+              -0.003154798168621
+            ],
+            [
+              0.02980767174395,
+              0.01155146252313
+            ]
+          ],
+          "checks": {
+            "free": 2.319670363335e-14,
+            "held": 0.0,
+            "omitted": 6.338991920731e-09,
+            "returned": 2.401779625492e-15,
+            "spin": 3.469446961402e-18
+          },
+          "dipole": [
+            -3.473338761721e-07,
+            1.278358610985e-06
+          ],
+          "dipole_size": 1.324704329205e-06,
+          "held": [
+            1,
+            -1
+          ],
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "rate": [
+            [
+              -0.2068649346446,
+              -1.27497789469
+            ],
+            [
+              -0.2178135013014,
+              -1.260507808361
+            ],
+            [
+              1.671262470811,
+              -5.379823255214
+            ]
+          ],
+          "reaction": [
+            [
+              -24.08792388969,
+              1.412782387396e-14
+            ],
+            [
+              -25.47191609335,
+              -1.647697320886e-15
+            ]
+          ]
+        }
+      ],
+      "optical_orders": [
+        50,
+        64
+      ],
+      "refinement": {
+        "both": {
+          "boundary_growth_ratio_at_0p010": 0.8882132480202,
+          "change": [
+            [
+              -0.00408310954203,
+              -0.003212591619551
+            ],
+            [
+              0.03364245708971,
+              -0.00315479816862
+            ],
+            [
+              0.02980767174395,
+              0.01155146252313
+            ]
+          ],
+          "checks": {
+            "free": 2.319670363346e-14,
+            "held": 0.0,
+            "omitted": 6.338991920723e-09,
+            "returned": 2.121078110322e-15,
+            "spin": 3.469446961402e-18
+          },
+          "dipole": [
+            -3.47333876173e-07,
+            1.278358610982e-06
+          ],
+          "dipole_size": 1.324704329203e-06,
+          "held": [
+            1,
+            -1
+          ],
+          "mean": [
+            0.0,
+            0.0
+          ],
+          "rate": [
+            [
+              -0.2068649346446,
+              -1.27497789469
+            ],
+            [
+              -0.2178135013014,
+              -1.260507808361
+            ],
+            [
+              1.671262470811,
+              -5.379823255214
+            ]
+          ],
+          "reaction": [
+            [
+              -24.08792388969,
+              1.412782387396e-14
+            ],
+            [
+              -25.47191609335,
+              -5.200410999703e-15
+            ]
+          ]
+        },
+        "max_rate_change": 7.4593109467e-15,
+        "optical_orders": [
+          56,
+          72
+        ]
+      }
+    }
+  },
+  "status": "Conditional internal and spatial sensitivity in the saved smooth branch.",
+  "turns": 1432
+}

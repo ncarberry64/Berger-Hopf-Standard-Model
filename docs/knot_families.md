@@ -44,6 +44,8 @@ This also gives a test of possible changes to the environment. Denote $L=R_eR_\t
 
 ## What Operation Muon adds
 
+[The new shared pressure comparison](BHSM_LEPTON_ENVIRONMENT.md) lets the radius and current respond together, checks two candidate energy references and compares the stored weak transitions.
+
 The [minimum Pauli readout](../theory/muon_minimum_pauli_readout_20260930.md) factors out charge. Its local tree result is $F_1(0)=1$, $F_2(0)=0$, $g=2$. The Pauli term is transverse, so charge conservation alone leaves it free. The 15 December 2026 Operation Muon calculation compared spin and orbital frequencies at the same nonzero speed in a uniform weak transverse field. On its projected branch, with Lorentz factor $\gamma_v$,
 
 $$

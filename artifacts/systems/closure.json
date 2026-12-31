@@ -1,0 +1,279 @@
+{
+  "checkpoint": "83ff6173e421091036238774ecfcd81ea7fedd00",
+  "formal_promotion": false,
+  "full_recovery_with_preserved_winding": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/cycle.json": "aaefa7448b5b72c46d48f4c0f52211ec54fb625a5d26ed05c838c9ec9457c44d",
+    "artifacts/systems/finite_surface.json": "058809429bcaf1a296972841016d79db13f0e7b3721a852c996d01d566ed2d4d",
+    "artifacts/systems/induction.json": "f939c41376d28abc86c29e3b5433edb30fc1886125ee0a72bc2f830285a2a141",
+    "artifacts/systems/parent_response.json": "0255ff8083407ea1a2bbe74e13ee8bf212ef42b0cc6ffc210d6b7a76e1c7b29e",
+    "artifacts/systems/recovery.json": "e48ab3d6c95c817a3a265d0e5e20fc9d9b187c35b06afc4027146135dfdf0bd8",
+    "artifacts/systems/redistribution.json": "45d581d51754b93153deb6bf401b3317ecd4b60c45bd93bccf164d0233e12636",
+    "artifacts/systems/restoration.json": "d9329c2c51944b45d97b13fd89b5506516be8e05a6d51d036c9df0d2f49c05c3"
+  },
+  "open": [
+    "local charged normal state with consistent longitudinal and transverse variations",
+    "moving depth modes, their material reaction and both endpoint stresses",
+    "endogenous field coefficients or additional action-derived charged degrees of freedom",
+    "winding and return relative to the moving reference with all charge and work accounted for"
+  ],
+  "parent_solved": false,
+  "physical_electron_derived": false,
+  "physical_prediction": false,
+  "reference_action": "BHSM-AE-4.0.0",
+  "results": {
+    "joint": {
+      "dipole_reset_requires_peak_total_RMS_current_above_on_same_history": "490000",
+      "full_recovery_in_any_tested_reduction": false,
+      "ordinary_current_RMS_below_in_sufficient_history": "347/100",
+      "polarization_current_is_additional_free_charge": false,
+      "projected_cap_enters_sufficient_history": false,
+      "sufficient_history_is_required_for_winding": false
+    },
+    "motion": {
+      "abs_s_at_most": "mu0/30",
+      "assumptions": [
+        "fixed launch, same two neutral directions with weights 6z and 10z",
+        "round angular projection, full spatial fields, no additional free carriers",
+        "positive differentiable coefficients, r and z start and end at one"
+      ],
+      "depth_constant_angular_potential": {
+        "actual_radial_mode_selected": false,
+        "assumes": "frozen material weight, K_F5 proportional to R_parent^5, electric launch normalized",
+        "evolution": {
+          "charge_pattern_returns": false,
+          "current_moment_at_one_below": "-201/250",
+          "electric_weight_closed": [
+            "93/100",
+            "117/100"
+          ],
+          "integrated_forcing_below": "2/125",
+          "log_radius_variation_at_most": "47/40",
+          "neutral_potentials_below": "3/400",
+          "radial_modulus_error_below": "1/2000",
+          "radius_closed": [
+            "57/100",
+            "1033/1000"
+          ],
+          "signed_dipole_at_one_below": "303/500",
+          "spatial_leg_error_below": "1/20",
+          "wave_growth_factor_at_most": "13/10",
+          "winding_decided_by_this_bound": false
+        },
+        "magnetic_over_electric_at_launch_open": [
+          "1.16986",
+          "1.16987"
+        ],
+        "scope": "one retained depth profile, not the full radial Gauss solution"
+      },
+      "empirical_reference": null,
+      "full_recovery": false,
+      "moderate_radius_and_variable_weight": {
+        "charge_pattern_returns": false,
+        "current_moment_at_one_below": "-383/500",
+        "electric_weight_closed": [
+          "1/2",
+          "2"
+        ],
+        "integrated_forcing_below": "4/125",
+        "log_radius_variation_at_most": "2/25",
+        "neutral_potentials_below": "1/200",
+        "radial_modulus_error_below": "3/125000",
+        "radius_closed": [
+          "967/1000",
+          "1033/1000"
+        ],
+        "signed_dipole_at_one_below": "673/1000",
+        "spatial_leg_error_below": "1/10",
+        "wave_growth_factor_at_most": "2",
+        "winding_decided_by_this_bound": false
+      },
+      "parent_law_selected": false,
+      "physical_prediction": false,
+      "radial_scaling_test": "z=(R_parent/R_parent_initial)^6, other dimensionless factors held",
+      "relative_error": null,
+      "scope": "unit conformal period of the local variable-weight comparison",
+      "taper_and_radial_scaling": {
+        "charge_pattern_returns": false,
+        "current_moment_at_one_below": "-811/1000",
+        "electric_weight_closed": [
+          "47/50",
+          "53/50"
+        ],
+        "integrated_forcing_below": "13/1000",
+        "log_radius_variation_at_most": "6/5",
+        "neutral_potentials_below": "13/2000",
+        "radial_modulus_error_below": "37/100000",
+        "radius_closed": [
+          "57/100",
+          "1033/1000"
+        ],
+        "signed_dipole_at_one_below": "593/1000",
+        "spatial_leg_error_below": "1/20",
+        "wave_growth_factor_at_most": "111/100",
+        "winding_decided_by_this_bound": false
+      }
+    },
+    "pressure": {
+      "assumptions": [
+        "round reflected caps with identity carrier and single common Maxwell field",
+        "first scalar harmonic, probability-weighted charge, electrostatic minimum at launch",
+        "transverse comparison at fixed geometry with inverse-length projection and its adjoint"
+      ],
+      "empirical_reference": null,
+      "if_same_launch_energy": {
+        "lambda_times_K_open": [
+          "1.690138",
+          "1.690142"
+        ],
+        "longitudinal_return_excluded_by_transverse_test": false,
+        "same_nonzero_transverse_return_with_only_projected_source": false,
+        "transverse_magnetic_including_radial_over_intrinsic_above_at_nonzero_amplitude": "1.013"
+      },
+      "launch": {
+        "K_times_parent_conformal_energy_over_squared_modal_charge_open": [
+          "0.2989436",
+          "0.2989441"
+        ],
+        "electrostatic_tip_force_balanced_by_smooth_join": false,
+        "independent_normal_inverse_square_supplied": false,
+        "material_force_exponent_open": [
+          "4.0827",
+          "4.0828"
+        ],
+        "radial_virial_over_cap_energy_open": [
+          "0.735",
+          "0.762"
+        ]
+      },
+      "moving_parent_solved": false,
+      "physical_normalization_selected": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "status": "conditional cap pressure and work test"
+    },
+    "reset": {
+      "abs_s_at_most": "mu0/30",
+      "assumptions": [
+        "same four launch legs, unitary propagation in the shared chart",
+        "energy corollaries use a round metric and initial temporal-gauge A=0",
+        "kinetic weight z(tau)>=1 with displacement D=-z A prime",
+        "extra electric current conserved with zero initial charge"
+      ],
+      "empirical_reference": null,
+      "mean_trace_cap_over_launch": "0.723",
+      "nonphoton_allowance_derived_for_arbitrary_material": false,
+      "nonphoton_allowance_for_energy_and_current": "0.0001",
+      "physical_prediction": false,
+      "pulse_only": {
+        "inverse_area_at_most": "1/8000",
+        "peak_times_inverse_area_at_most": "5/4",
+        "single_rise_and_fall": true
+      },
+      "relative_error": null,
+      "remaining_extra_dipole_above_if_A_also_returns_under_cap": "0.4558",
+      "remaining_extra_dipole_above_if_displacement_returns_under_cap": "0.452",
+      "scope": "necessary unit-time response for the signed four-leg observables",
+      "sufficient_for_return": false,
+      "targets": {
+        "current_moment": {
+          "mean_raw_field_energy_above": "81.4",
+          "mean_raw_field_energy_above_if_A_returns": "325",
+          "peak_displacement_energy_times_inverse_weight_integral_squared_above_if_A_returns": "108",
+          "peak_weighted_energy_times_inverse_weight_integral_above_if_A_returns": "325",
+          "projective_length_above": "0.41489",
+          "single_pulse_peak_total_RMS_current_above": "1670000",
+          "weighted_total_current_above_for_unit_kinetic_coefficient": "260.5"
+        },
+        "dipole": {
+          "mean_raw_field_energy_above": "6.97",
+          "mean_raw_field_energy_above_if_A_returns": "27.8",
+          "peak_displacement_energy_times_inverse_weight_integral_squared_above_if_A_returns": "9.29",
+          "peak_weighted_energy_times_inverse_weight_integral_above_if_A_returns": "27.8",
+          "projective_length_above": "0.12149",
+          "single_pulse_peak_total_RMS_current_above": "490000",
+          "weighted_total_current_above_for_unit_kinetic_coefficient": "75.4"
+        }
+      },
+      "time_closed": [
+        "0",
+        "1"
+      ],
+      "winding_determined": false
+    },
+    "response": {
+      "abs_s_at_most": "mu0/30",
+      "assumptions": [
+        "same launch and local weights 6z and 10z, no independent electric source",
+        "positive quartic and full aligned neutral and scalar equations",
+        "unit conformal period with prescribed round amplitude from 0 to 1/128",
+        "C1 weight rises from one, then falls to one, zero endpoint slopes"
+      ],
+      "coefficient_equation_derived": false,
+      "empirical_reference": null,
+      "example_only": {
+        "duration_of_each_ramp": "1/100000",
+        "peak": 10000
+      },
+      "field_return": false,
+      "if_only_added_radial_stress_is_explicit_weight_work": {
+        "absolute_logarithmic_radial_sensitivity_must_exceed_somewhere": 3000,
+        "requires_unchanged_angular_projection_and_previous_two_radial_terms": true
+      },
+      "integrated_conformal_gauge_energy_below": "0.000007",
+      "integrated_non_photon_free_leg_rms_forcing_below": "0.0000046",
+      "leg_error_below": "0.000020",
+      "minimum_physical_peak_selected": false,
+      "minimum_rest_block_singular_values_above": "0.0000025",
+      "neutral_potentials_below": "0.0000074",
+      "peak_at_least_in_this_sufficient_class": 8000,
+      "peak_times_reciprocal_integral_at_most": "5/4",
+      "photon_potential_below": "0.0000031",
+      "physical_prediction": false,
+      "polarization_charge_and_current_return": true,
+      "pressure_closed": false,
+      "reciprocal_integral_at_most": "1/8000",
+      "relative_degree_throughout": -1,
+      "relative_error": null,
+      "scope": "sufficient conditional evolution with a homogeneous common positive kinetic weight",
+      "signed_charge_total": 0,
+      "signed_legs_dipole_at_one_below": "0.542",
+      "time_closed": [
+        "0",
+        "1"
+      ]
+    },
+    "source": {
+      "additional_free_material_current_in_tested_sector": false,
+      "all_moving_cap_readings_excluded": false,
+      "assumptions": [
+        "same four legs and lower scalar component, no charged weak vectors or other carriers",
+        "normalized radial-gauge connection reading on reflected round angular orbits",
+        "regular tips, no independent face flux or gauge field mixing in the electric direction",
+        "positive instantaneous electric response, no magnetoelectric terms"
+      ],
+      "common_parent_electric_reversal_compatible": false,
+      "depth_flux_changes_integrated_dipole_by_itself": false,
+      "empirical_reference": null,
+      "local_dirac_lift_per_leg_with_tested_weights": false,
+      "parent_solved": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "electric variation and dipole test for the existing neutral truncation",
+      "signed_current_alone_subject_to_single_leg_speed_bound": false,
+      "tests": {
+        "distributed_stationary_field_cost_over_intrinsic_launch_above": 30,
+        "distributed_stationary_weighted_overlap_squared_below": "1.06",
+        "first_reversal_time": "1/(3n)",
+        "identity_stationary_field_cost_over_intrinsic_launch_above": 19,
+        "identity_stationary_overlap_squared_below": "1.0954",
+        "initial_dipole_above": "0.999999",
+        "necessary_power_with_unmodified_angular_weight_above": 3000,
+        "necessary_relative_angular_weight_at_power_eight_below": ".99228",
+        "remaining_dipole_fraction_above": ".88888",
+        "speed_squared_at_power_eight_above": "1.0156"
+      }
+    }
+  },
+  "scope": "separate conditional cap, moving projection and intrinsic response tests"
+}

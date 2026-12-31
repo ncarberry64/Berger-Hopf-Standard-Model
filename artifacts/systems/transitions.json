@@ -1,0 +1,588 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "checkpoint": "32e74675eeb455f7652bc067afb5aa7918d16801",
+  "empirical_reference": null,
+  "formal_promotion": false,
+  "inputs_sha256_lf": {
+    "artifacts/systems/weak.json": "594d5788a3564ef4e2c7eed888c8e9262f60363b889765bd9008b0f4522c0e67"
+  },
+  "open": [
+    "attached moving charged propagator and its state",
+    "formation history and energy transfer including the parent field",
+    "other channels, normalization, ultraviolet response and physical lifetime"
+  ],
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "crossing": {
+      "assumptions": [
+        "same positive cap normalization rule across both electron channels",
+        "common trace, nonzero charged scalar, away from transverse poles for exchange",
+        "free heavy and neutral external energies, incident positive spatial sign"
+      ],
+      "earlier_channel_population_derived": false,
+      "earlier_than_all_free_three_body_equalities": true,
+      "empirical_reference": null,
+      "heavy_longitudinal_crossing_vR_open": {
+        "mu": [
+          6660,
+          9810
+        ],
+        "tau": [
+          400,
+          589
+        ]
+      },
+      "normalized_suppression_mu_e_over_tau_e_open": {
+        "fixed_radius_v_varied": [
+          "0.0021",
+          "0.0062"
+        ],
+        "fixed_v_radius_varied_KF5_proportional_to_R5": [
+          "45000",
+          "131000"
+        ]
+      },
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "conditional family of frozen round caps, no real-time propagation"
+    },
+    "joint": {
+      "cap_response_inserted_as_constant_contact": false,
+      "common_normalization": "P_L pair C=2/v^2 in local contact only",
+      "pair_checks": {
+        "mu_e": {
+          "charged_band_precedes_free_equality": true,
+          "reference_below_charged_band": true,
+          "same_neutrino_count_can_reverse_loss_order": true
+        },
+        "tau_e": {
+          "charged_band_precedes_free_equality": true,
+          "reference_below_charged_band": true,
+          "same_neutrino_count_can_reverse_loss_order": true
+        },
+        "tau_mu": {
+          "charged_band_precedes_free_equality": true,
+          "reference_below_charged_band": true,
+          "same_neutrino_count_can_reverse_loss_order": true
+        }
+      },
+      "physical_prediction": false,
+      "universal_irreversible_decay_assumed": false
+    },
+    "kernel": {
+      "assumptions": [
+        "one shared trace, reflection, finite weighted energy",
+        "stationary linear lossless response, no other matter insertions",
+        "positive unspecified parent coefficient, away from a transverse pole"
+      ],
+      "channels": {
+        "mu_e": {
+          "c": "2078446790738030189110560727467210947457727929/230318168452028734422114900250000000000000000000000000000",
+          "d": "848784908441368107727783199461339233871246050767659201/3454772526780431016331723503750000000000000000000000000000000",
+          "four_over_vR_squared": "848660201633923825916436565817691201214398587091919201/20728635160682586097990341022500000000000000000000000000000000",
+          "minus_plus_amplitude_factor": "1",
+          "omega_R": "2763818021424344813065378803/921227551495244754502120399",
+          "plus_minus_amplitude_factor_open": [
+            "31176701861070452836658410912008164211865918935000/848784908441368107727783199461339233871246050767659201",
+            "1"
+          ],
+          "shooting_L_N": [
+            "-7.4234465",
+            "-3.7326728"
+          ],
+          "transverse_pole_parent_factor_open": [
+            "46063633690405746884422980050000000000000000000000000000000000/7637941814705314433247929092359220810929587283827272809",
+            "230318168452028734422114900250000000000000000000000000000000000/34795068266990876862573899198525339249790342070768687241"
+          ]
+        },
+        "tau_e": {
+          "c": "230366324249178828685270583892942290728073121/25526876832773796287961816960100000000000000000000000000",
+          "d": "65162155601876568588573331504935815043246847019869650499201/957257881229017360798568136003750000000000000000000000000000000",
+          "four_over_vR_squared": "65162121046927931211749028714348231101903237808901500499201/5743547287374104164791408816022500000000000000000000000000000000",
+          "minus_plus_amplitude_factor": "1",
+          "omega_R": "765806304983213888638854508803/255268723205425092696431830399",
+          "plus_minus_amplitude_factor_open": [
+            "8638737159344206075697646895985335902302742037500000/65162155601876568588573331504935815043246847019869650499201",
+            "1"
+          ],
+          "shooting_L_N": [
+            "-7.4465802",
+            "-3.7309852"
+          ],
+          "transverse_pole_parent_factor_open": [
+            "12763438416386898143980908480050000000000000000000000000000000000/586459089422351380905741258429134079917129140280113504492809",
+            "63817192081934490719904542400250000000000000000000000000000000000/2671646962924045179681710177288277475178032750164961520467241"
+          ]
+        },
+        "tau_mu": {
+          "c": "940665443175665021143810817072969625708283609/2561899958792332076341202900000000000000000000000000",
+          "d": "220345489033964534729538055547058888719675813313947/3202374948490415095426503625000000000000000000000000000",
+          "four_over_vR_squared": "71880720606028736541273000487231346863711465089649/6404749896980830190853007250000000000000000000000000000",
+          "minus_plus_amplitude_factor": "1",
+          "omega_R": "25618999587923320763412029/8478249855130994931397657",
+          "plus_minus_amplitude_factor_open": [
+            "1175831803969581276429763521341212032135354511250/220345489033964534729538055547058888719675813313947",
+            "1"
+          ],
+          "shooting_L_N": [
+            "-5.0661519",
+            "-3.9923784"
+          ],
+          "transverse_pole_parent_factor_open": [
+            "128094997939616603817060145000000000000000000000000000000/5822338369088327659843113039465739095960628672261569",
+            "640474989698083019085300725000000000000000000000000000000/26523985903624603783729737179788366992709530618080481"
+          ]
+        }
+      },
+      "empirical_reference": null,
+      "enclosure": {
+        "L_open": [
+          "-8",
+          "-4.7"
+        ],
+        "N_open": [
+          "-4.05",
+          "-3.69"
+        ],
+        "dressed_longitudinal_pole_q2_open": [
+          "3",
+          "8.8"
+        ],
+        "longitudinal_Dirichlet_zero_q2_open": [
+          "8.6",
+          "8.8"
+        ],
+        "omega_R_squared": [
+          "9",
+          "9.14"
+        ],
+        "subdivisions": [
+          4096,
+          8192
+        ],
+        "working_precision_bits": 86
+      },
+      "parent_factor_determined": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "conditional frozen round AE3 cap with intrinsic AE3.1 doublet and current",
+      "shooting_checks": {
+        "cutoffs": [
+          "0.001",
+          "0.0001"
+        ],
+        "max_steps": [
+          "0.025",
+          "0.01"
+        ],
+        "relative_discrepancy_below": "1e-8"
+      }
+    },
+    "medium": {
+      "all_channels_included": false,
+      "assumptions": [
+        "canonical external legs, unpolarized charged modes",
+        "incoherent factorized fermion occupations in weak flavor basis",
+        "prescribed memoryless bath for the two preparation test",
+        "reverse collision test uses only light neutrinos up to M/2"
+      ],
+      "empirical_reference": null,
+      "loss_ratios_to_spontaneous_channel": {
+        "mu_e": {
+          "filled_band_loss_ratio": [
+            "8751469/1250000",
+            "70011753/10000000"
+          ],
+          "highest_seventh_loss_ratio": [
+            "225797/200000",
+            "11289851/10000000"
+          ],
+          "lowest_seventh_loss_ratio": [
+            "1591191/2000000",
+            "1988989/2500000"
+          ],
+          "reverse_over_forward_cross_section_at_s_over_M2_2": "3394723942880307485807286271058364440174729984833339201/848701770060732806831543972151740861059760184100000000"
+        },
+        "tau_e": {
+          "filled_band_loss_ratio": [
+            "35000021/5000000",
+            "70000043/10000000"
+          ],
+          "highest_seventh_loss_ratio": [
+            "5643963/5000000",
+            "11287927/10000000"
+          ],
+          "lowest_seventh_loss_ratio": [
+            "7954681/10000000",
+            "3977341/5000000"
+          ],
+          "reverse_over_forward_cross_section_at_s_over_M2_2": "260648507224342622747539917360036672202788903280245450499201/65162132565243634664910774303072545249333400625000000000000"
+        },
+        "tau_mu": {
+          "filled_band_loss_ratio": [
+            "35859557/5000000",
+            "71719383/10000000"
+          ],
+          "highest_seventh_loss_ratio": [
+            "2892649/2500000",
+            "5785299/5000000"
+          ],
+          "lowest_seventh_loss_ratio": [
+            "65131/80000",
+            "4070701/5000000"
+          ],
+          "reverse_over_forward_cross_section_at_s_over_M2_2": "2597087135195689343713061179391893631124863786511841/651621325652436346649107743030725452493334006250000"
+        }
+      },
+      "physical_lifetime": false,
+      "physical_prediction": false,
+      "reaction_ledger": {
+        "changes_per_heavy_loss": {
+          "collision_mu_e": [
+            1,
+            -1,
+            0,
+            -1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "collision_tau_e": [
+            1,
+            0,
+            -1,
+            -1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "collision_tau_mu": [
+            0,
+            1,
+            -1,
+            0,
+            -1,
+            1,
+            0,
+            0
+          ],
+          "decay_mu_e": [
+            1,
+            -1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "decay_tau_e": [
+            1,
+            0,
+            -1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "decay_tau_mu": [
+            0,
+            1,
+            -1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "conserved": [
+          "electric charge",
+          "L_e",
+          "L_mu",
+          "L_tau"
+        ],
+        "rank": 4,
+        "species": [
+          "e",
+          "mu",
+          "tau",
+          "n_e",
+          "n_mu",
+          "n_tau",
+          "anti_e",
+          "anti_mu"
+        ]
+      },
+      "relative_error": null,
+      "scope": "selected leptonic channels, local continuum contact, conditional",
+      "turnover": {
+        "blocked_heavy_occupation_can_be_stationary_at_same_value": true,
+        "empty_and_full_endpoints": [
+          "1/4",
+          "3/4"
+        ],
+        "equilibrium_heavy_occupation": "1/9",
+        "sharp_survival_interval": [
+          "2/3",
+          "3/4"
+        ],
+        "thermal_cell_factors": {
+          "collision": {
+            "each_flux": "16/675",
+            "gain": "2/75",
+            "loss": "16/75"
+          },
+          "decay": {
+            "each_flux": "8/243",
+            "gain": "1/27",
+            "loss": "8/27"
+          }
+        }
+      }
+    },
+    "motion": {
+      "assumptions": [
+        "normal ordered canonical currents, unblocked distinct species",
+        "real common scalar for the sweep, unitary transported legs on saved path",
+        "free one-parent and lowest three-body states only"
+      ],
+      "center_cycle": {
+        "amplitude_error_below": "0.005",
+        "transfer_then_return_probability_each_above": "0.99997"
+      },
+      "centers": {
+        "mu_e": {
+          "+": {
+            "conformal_transfer_duration": "927554014",
+            "coupling_at_shifted_center": "1.69348232e-09",
+            "relative_center_shift": "-2.59260474e-10",
+            "single_pair_maximum_at_free_equality": "0.914290832",
+            "spectator": null,
+            "total_parent_coupling_at_center": "1.69348232e-09"
+          },
+          "-": {
+            "conformal_transfer_duration": "1.8743813e+11",
+            "coupling_at_shifted_center": "8.38034569e-12",
+            "relative_center_shift": "2.53962427e-14",
+            "single_pair_maximum_at_free_equality": "0.999963269",
+            "spectator": null,
+            "total_parent_coupling_at_center": "8.38034569e-12"
+          }
+        },
+        "tau_e": {
+          "+": {
+            "conformal_transfer_duration": "3347188.78",
+            "coupling_at_shifted_center": "4.69288239e-07",
+            "relative_center_shift": "-7.1844797e-08",
+            "single_pair_maximum_at_free_equality": "0.914285733",
+            "spectator": "mu",
+            "total_parent_coupling_at_center": "6.62500528e-07"
+          },
+          "-": {
+            "conformal_transfer_duration": "1.12589644e+10",
+            "coupling_at_shifted_center": "1.3951517e-10",
+            "relative_center_shift": "2.53991348e-14",
+            "single_pair_maximum_at_free_equality": "0.999999867",
+            "spectator": "mu",
+            "total_parent_coupling_at_center": "2.78929307e-08"
+          }
+        },
+        "tau_mu": {
+          "+": {
+            "conformal_transfer_duration": "3391719.04",
+            "coupling_at_shifted_center": "4.631269e-07",
+            "relative_center_shift": "-7.09003198e-08",
+            "single_pair_maximum_at_free_equality": "0.915032441",
+            "spectator": "e",
+            "total_parent_coupling_at_center": "6.56136864e-07"
+          },
+          "-": {
+            "conformal_transfer_duration": "56662338.3",
+            "coupling_at_shifted_center": "2.77220527e-08",
+            "relative_center_shift": "1.01981996e-09",
+            "single_pair_maximum_at_free_equality": "0.994666723",
+            "spectator": "e",
+            "total_parent_coupling_at_center": "2.77223995e-08"
+          }
+        }
+      },
+      "empirical_reference": null,
+      "lifetime_inferred": false,
+      "moving": {
+        "center_log_deviation_integral_at_most": "0.005",
+        "combined_wing_offdiagonal_norm_integral_at_most": "0.005",
+        "frozen_endpoints_escape_probability_below": "0.002",
+        "outer_log_half_width_over_total_coupling": 16,
+        "transfer_or_reverse_formation_probability_above": "0.998"
+      },
+      "omitted_channel_leakage_controlled": false,
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "projected charged contact on lowest modes, no other interactions",
+      "short_history": {
+        "amplitude_remainder_below": "2.88e-18",
+        "either_direction_probability_above": {
+          "mu_e": "3e-22",
+          "tau_e": "5e-20",
+          "tau_mu": "5e-20"
+        },
+        "incoming_parent_sign": "+",
+        "total_projected_parent_escape_probability_below": "2.6e-18"
+      }
+    },
+    "shells": {
+      "assumptions": [
+        "lowest incident charged state",
+        "all unblocked three-body levels",
+        "frozen round sphere, two distinct massless neutral species",
+        "same local current for every level, no radiative or medium correction"
+      ],
+      "axes": "MR then parent spatial signs + and -",
+      "channels": {
+        "mu_e": {
+          "finite_over_saved_continuum": {
+            "1024": [
+              "1.001622368",
+              "1.001623817"
+            ],
+            "256": [
+              "1.006420669",
+              "1.006450547"
+            ],
+            "4096": [
+              "1.000406654",
+              "1.000406655"
+            ],
+            "64": [
+              "1.024549320",
+              "1.025111491"
+            ]
+          },
+          "saved_width_over_M": "2.85068477128e-18"
+        },
+        "tau_e": {
+          "finite_over_saved_continuum": {
+            "1024": [
+              "1.001621913",
+              "1.001623838"
+            ],
+            "256": [
+              "1.006418810",
+              "1.006450592"
+            ],
+            "4096": [
+              "1.000406546",
+              "1.000406665"
+            ],
+            "64": [
+              "1.024541633",
+              "1.025111366"
+            ]
+          },
+          "saved_width_over_M": "2.18914299608e-13"
+        },
+        "tau_mu": {
+          "finite_over_saved_continuum": {
+            "1024": [
+              "1.001645445",
+              "1.001659049"
+            ],
+            "256": [
+              "1.006566172",
+              "1.006553729"
+            ],
+            "4096": [
+              "1.000415214",
+              "1.000413347"
+            ],
+            "64": [
+              "1.025507610",
+              "1.024974100"
+            ]
+          },
+          "saved_width_over_M": "2.12786576375e-13"
+        }
+      },
+      "continuum_over_saved_contact_width": "1",
+      "empirical_reference": null,
+      "lowest_spin_sums": [
+        0,
+        8,
+        2,
+        0
+      ],
+      "physical_prediction": false,
+      "recomputes_flat_phase_space": false,
+      "relative_error": null,
+      "scope": "conditional intrinsic S3 spinor contact spectral density, first weak order squared",
+      "window": "unit area triangle, half width 1/sqrt(MR) in units of M, centered on E_h/M"
+    },
+    "survival": {
+      "C_over_R_squared": "10210749830663261111521/225000000000000000000000000",
+      "assumptions": [
+        "only the indicated leptonic daughters through total level cutoff",
+        "contact off-diagonal coupling, unitary time evolution",
+        "daughter energy minus parent remains above half the free gap as a form"
+      ],
+      "axes": "total level cutoff, parent family, signs + then -",
+      "empirical_reference": null,
+      "infinite_cutoff_at_fixed_contact_authorized": false,
+      "inverse_of_summed_continuum_partial_widths_in_mass_units": {
+        "mu": "3.50792908e+17",
+        "tau": "2.31641874e+12"
+      },
+      "physical_prediction": false,
+      "relative_error": null,
+      "scope": "frozen reference projection, one occupied initial state per calculation",
+      "survival_prob_at_cutoff_64_above": "0.999895",
+      "uniform_upper_bound_loss_and_optimal_formation": {
+        "12": {
+          "mu": [
+            "478130223350132248853338990237341905791119595622447/8210440451713500000000000000000000000000000000000000000000",
+            "6453282588156390087046539592488035838381561034312723/147787928130843000000000000000000000000000000000000000000000"
+          ],
+          "tau": [
+            "478130223350132248853338990237341905791119595622447/4105220225856750000000000000000000000000000000000000000000",
+            "6453282588156390087046539592488035838381561034312723/73893964065421500000000000000000000000000000000000000000000"
+          ]
+        },
+        "32": {
+          "mu": [
+            "1520799731834021230007285381568709561874910355518195565660081/616891843598465843533125000000000000000000000000000000000000000000",
+            "80092645986638681225304701264641918021364286313036698293137/37013510615907950611987500000000000000000000000000000000000000000"
+          ],
+          "tau": [
+            "1520799731834021230007285381568709561874910355518195565660081/308445921799232921766562500000000000000000000000000000000000000000",
+            "80092645986638681225304701264641918021364286313036698293137/18506755307953975305993750000000000000000000000000000000000000000"
+          ]
+        },
+        "4": {
+          "mu": [
+            "35760978351805706704103032937526212832834170263/12303357320250000000000000000000000000000000000000000000",
+            "8027974732038015790717007394138537574717874957/4921342928100000000000000000000000000000000000000000000"
+          ],
+          "tau": [
+            "35760978351805706704103032937526212832834170263/6151678660125000000000000000000000000000000000000000000",
+            "8027974732038015790717007394138537574717874957/2460671464050000000000000000000000000000000000000000000"
+          ]
+        },
+        "64": {
+          "mu": [
+            "16482719542631643968664620642236913326754642878948365876834594582503292191/315665189301554181828789376983610078125000000000000000000000000000000000000000",
+            "147564206611018961973625478606299760120203174796500274563122545970634186889/3030385817294920145556378019042656750000000000000000000000000000000000000000000"
+          ],
+          "tau": [
+            "16482719542631643968664620642236913326754642878948365876834594582503292191/157832594650777090914394688491805039062500000000000000000000000000000000000000",
+            "147564206611018961973625478606299760120203174796500274563122545970634186889/1515192908647460072778189009521328375000000000000000000000000000000000000000000"
+          ]
+        }
+      }
+    }
+  },
+  "scope": "conditional AE3.1 contact and separate charged boundary calculation"
+}

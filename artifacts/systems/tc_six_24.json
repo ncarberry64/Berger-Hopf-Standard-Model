@@ -1,0 +1,1100 @@
+{
+  "FULL_BHSM_COMPLETE": false,
+  "assumptions": [
+    "One-axis response with three independently phased growing modes",
+    "Fixed enclosed fraction of the instantaneous proper volume",
+    "Slice-normal signed occupation and current along the positive unit angular tangent",
+    "Two adjacent intervals of volume-averaged normal proper time of length 2 pi",
+    "Two-interval bounds for each starting magnitude at most its reference divided by 16",
+    "Two-interval loss tests vary real and imaginary matrix entries by up to one percent",
+    "Extended comparison starts at up to one sixty-fourth per mode without entry variation",
+    "No external source, no extrapolation of the overlap release to this occupied state"
+  ],
+  "checkpoint": "97edf50f7aabfa1dac24ab6f60a6d8849a253c5c",
+  "empirical_reference": null,
+  "encapsulation_proved": false,
+  "formation_selected": false,
+  "full_nonlinear_solution": false,
+  "orders": [
+    24
+  ],
+  "physical_prediction": false,
+  "relative_error": null,
+  "results": {
+    "24": {
+      "extended_intervals": 195,
+      "fifth_sha256_lf": "206598e58120d516d6e9df06a6a78cbf794761bd5c3c1e27321403b2c661f49c",
+      "frequency": [
+        [
+          1.00008316078,
+          0.000215589697811
+        ],
+        [
+          -3.00012635649,
+          0.000162291958225
+        ],
+        [
+          -1.00027668397,
+          0.00112760035158
+        ]
+      ],
+      "grid": 62,
+      "lapse": 1.0,
+      "lapse_deviation_through_four": 9.48351124466e-14,
+      "launch": [
+        0.0598535418606,
+        0.000922188039554,
+        0.0107456959045
+      ],
+      "mean_sha256_lf": "f6260621b4d981e97f3a535874c1cef3c127a1f95c9aacecd3a0f50e0970cd63",
+      "narrow": {
+        "extended_losses": {
+          "charge": {
+            "combined": {
+              "excess_floor": 1.95494353624e-11,
+              "first_floor": 1.41067266148e-06,
+              "leaves": 1941,
+              "nominal_first": [
+                2.71203132478e-08,
+                -2.37635940235e-11,
+                3.4384397174e-14
+              ],
+              "nominal_last": [
+                1.13901096855e-07,
+                -3.08017715237e-10,
+                8.90907056203e-13
+              ],
+              "nominal_last_change": [
+                1.17677728201e-09,
+                -4.97886108668e-12,
+                1.82446484417e-14
+              ],
+              "nominal_minimum_increase": 0.00477340812901,
+              "pairs": 194
+            },
+            "high": {
+              "excess_floor": 4.90012979949e-12,
+              "first_floor": 1.98727066103e-06,
+              "leaves": 1761,
+              "nominal_first": [
+                1.50152625231e-08,
+                -1.33994586951e-11,
+                2.03735744298e-14
+              ],
+              "nominal_last": [
+                9.49042766516e-08,
+                -2.84598449919e-10,
+                8.46434595385e-13
+              ],
+              "nominal_last_change": [
+                1.14443109098e-09,
+                -4.94209307503e-12,
+                1.82656996394e-14
+              ],
+              "nominal_minimum_increase": 0.00651375607072,
+              "pairs": 194
+            }
+          },
+          "current": {
+            "combined": {
+              "excess_floor": 7.59115387863e-12,
+              "first_floor": 1.48141851208e-06,
+              "leaves": 1899,
+              "nominal_first": [
+                3.30835478833e-08,
+                -3.10368422561e-11,
+                4.518635536e-14
+              ],
+              "nominal_last": [
+                1.49503432643e-07,
+                -4.2039610916e-10,
+                1.22281462465e-12
+              ],
+              "nominal_last_change": [
+                1.59822037551e-09,
+                -6.85250529104e-12,
+                2.52026967018e-14
+              ],
+              "nominal_minimum_increase": 0.00504073252962,
+              "pairs": 194
+            },
+            "high": {
+              "excess_floor": 8.75202472231e-12,
+              "first_floor": 2.04169262844e-06,
+              "leaves": 1731,
+              "nominal_first": [
+                1.66175072832e-08,
+                -1.71685470315e-11,
+                2.68435983397e-14
+              ],
+              "nominal_last": [
+                1.23223234288e-07,
+                -3.87135334935e-10,
+                1.15749242587e-12
+              ],
+              "nominal_last_change": [
+                1.54734146358e-09,
+                -6.76454024083e-12,
+                2.50526221484e-14
+              ],
+              "nominal_minimum_increase": 0.00742475659731,
+              "pairs": 194
+            }
+          }
+        },
+        "high": {
+          "absolute_envelope_2": [
+            8.95841484763e-09,
+            3.81163565041e-06,
+            3.51521494299e-06
+          ],
+          "absolute_envelope_4": [
+            2.5725551478e-10,
+            9.95795962737e-08,
+            9.2246464921e-08
+          ],
+          "absolute_envelope_6": [
+            6.72853989606e-12,
+            2.50918042602e-09,
+            2.32823476308e-09
+          ],
+          "cases": {
+            "16": {
+              "2": {
+                "change": [
+                  6.41450675366e-11,
+                  -1.57765230624e-09,
+                  -1.98626665422e-09
+                ],
+                "first": [
+                  8.53869284656e-09,
+                  -2.41671494727e-07,
+                  -2.67183322997e-07
+                ]
+              },
+              "4": {
+                "change": [
+                  -2.89181718276e-12,
+                  4.97915465919e-11,
+                  6.64778853274e-11
+                ],
+                "first": [
+                  -2.43655731371e-10,
+                  3.56800182843e-09,
+                  4.55591159885e-09
+                ]
+              },
+              "6": {
+                "change": [
+                  1.00732943515e-13,
+                  -1.51048232881e-12,
+                  -2.02997299041e-12
+                ],
+                "first": [
+                  6.3092404441e-12,
+                  -8.73472841353e-11,
+                  -1.14414411677e-10
+                ]
+              },
+              "phase": [
+                0.4,
+                -0.7,
+                1.0
+              ]
+            },
+            "64": {
+              "2": {
+                "change": [
+                  4.00912649264e-12,
+                  -9.79051080752e-11,
+                  -1.23503465052e-10
+                ],
+                "first": [
+                  5.3367542593e-10,
+                  -1.50152625231e-08,
+                  -1.66175072832e-08
+                ]
+              },
+              "4": {
+                "change": [
+                  -1.11159604333e-14,
+                  1.86852158154e-13,
+                  2.50268350541e-13
+                ],
+                "first": [
+                  -9.42669118183e-13,
+                  1.33994586951e-11,
+                  1.71685470315e-11
+                ]
+              },
+              "6": {
+                "change": [
+                  2.42153901132e-17,
+                  -3.5339910804e-16,
+                  -4.77154732791e-16
+                ],
+                "first": [
+                  1.52316415665e-15,
+                  -2.03735744298e-14,
+                  -2.68435983397e-14
+                ]
+              },
+              "phase": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "continuity_6": 1.76940719143e-19,
+          "continuity_optical_envelope": 1.15902197439e-17,
+          "cut": 0.900052642116,
+          "extended_absolute_envelope": [
+            4.27559586535e-09,
+            1.15686445156e-06,
+            1.09291538686e-06
+          ],
+          "flux_6": 4.92614162224e-09,
+          "flux_optical_envelope": 7.68421688584e-06,
+          "projection_optical_difference": [
+            5.74156553394e-23,
+            1.70931507158e-21,
+            1.62988437605e-21
+          ],
+          "projection_stationary_difference": [
+            5.55111512313e-16,
+            3.33066907388e-16
+          ],
+          "stationary": [
+            0.468278083914,
+            0.457427955727
+          ],
+          "volume_fraction": 0.0999473578842
+        },
+        "loss_tests": {
+          "charge": {
+            "combined": {
+              "change_2+5*change_4+5*change_6": {
+                "floor": 1.77596246402e-09,
+                "leaves": 12
+              },
+              "change_2+5*change_4-5*change_6": {
+                "floor": 1.66846355261e-09,
+                "leaves": 12
+              },
+              "change_2-5*change_4+5*change_6": {
+                "floor": 1.95291196505e-09,
+                "leaves": 6
+              },
+              "change_2-5*change_4-5*change_6": {
+                "floor": 1.90709431354e-09,
+                "leaves": 6
+              },
+              "first_loss": {
+                "floor": 1.5962777836e-06,
+                "leaves": 6
+              },
+              "further_loss_above_one_per_mille_of_first": {
+                "floor": 3.47977077463e-10,
+                "leaves": 9
+              },
+              "higher_order_gain": {
+                "floor": 1.9607058725e-08,
+                "leaves": 12
+              }
+            },
+            "high": {
+              "change_2+5*change_4+5*change_6": {
+                "floor": 2.6492412342e-09,
+                "leaves": 12
+              },
+              "change_2+5*change_4-5*change_6": {
+                "floor": 2.5301498696e-09,
+                "leaves": 12
+              },
+              "change_2-5*change_4+5*change_6": {
+                "floor": 3.05440263588e-09,
+                "leaves": 6
+              },
+              "change_2-5*change_4-5*change_6": {
+                "floor": 3.05440263588e-09,
+                "leaves": 6
+              },
+              "first_loss": {
+                "floor": 1.06420620927e-06,
+                "leaves": 3
+              },
+              "further_loss_above_one_per_mille_of_first": {
+                "floor": 8.86116423801e-10,
+                "leaves": 9
+              },
+              "higher_order_gain": {
+                "floor": 2.71854085234e-09,
+                "leaves": 12
+              }
+            },
+            "low_pure_loss_2_4_6": [
+              [
+                5.35801882571e-10,
+                -1.5031827712e-11,
+                4.91005854387e-13
+              ],
+              [
+                -4.26773014055e-12,
+                1.7302068217e-13,
+                -4.23965830921e-15
+              ],
+              [
+                -2.46720900466e-11,
+                3.71524956082e-14,
+                -3.86828992267e-17
+              ]
+            ]
+          },
+          "current": {
+            "combined": {
+              "change_2+5*change_4+5*change_6": {
+                "floor": 1.63111404846e-09,
+                "leaves": 12
+              },
+              "change_2+5*change_4-5*change_6": {
+                "floor": 1.52051713933e-09,
+                "leaves": 12
+              },
+              "change_2-5*change_4+5*change_6": {
+                "floor": 2.24990355778e-09,
+                "leaves": 6
+              },
+              "change_2-5*change_4-5*change_6": {
+                "floor": 1.98626184085e-09,
+                "leaves": 6
+              },
+              "first_loss": {
+                "floor": 1.58634258573e-06,
+                "leaves": 6
+              },
+              "further_loss_above_one_per_mille_of_first": {
+                "floor": 2.33510096411e-10,
+                "leaves": 9
+              },
+              "higher_order_gain": {
+                "floor": 1.54946099037e-08,
+                "leaves": 12
+              }
+            },
+            "high": {
+              "change_2+5*change_4+5*change_6": {
+                "floor": 2.37216642074e-09,
+                "leaves": 12
+              },
+              "change_2+5*change_4-5*change_6": {
+                "floor": 1.63849972771e-09,
+                "leaves": 12
+              },
+              "change_2-5*change_4+5*change_6": {
+                "floor": 3.28808203163e-09,
+                "leaves": 6
+              },
+              "change_2-5*change_4-5*change_6": {
+                "floor": 3.23323933856e-09,
+                "leaves": 6
+              },
+              "first_loss": {
+                "floor": 8.79221380707e-07,
+                "leaves": 3
+              },
+              "further_loss_above_one_per_mille_of_first": {
+                "floor": 7.43741260156e-10,
+                "leaves": 9
+              },
+              "higher_order_gain": {
+                "floor": 4.03379008319e-08,
+                "leaves": 18
+              }
+            },
+            "low_pure_loss_2_4_6": [
+              [
+                7.25050353316e-10,
+                -1.99157456186e-11,
+                6.35928508482e-13
+              ],
+              [
+                -4.02192713008e-12,
+                1.62709410714e-13,
+                -3.98671335774e-15
+              ],
+              [
+                -2.61685565485e-11,
+                3.6277238458e-14,
+                -3.61427603871e-17
+              ]
+            ]
+          }
+        },
+        "low": {
+          "absolute_envelope_2": [
+            2.57383599812e-09,
+            2.23379927125e-07,
+            2.91025820918e-07
+          ],
+          "absolute_envelope_4": [
+            6.52557966379e-11,
+            3.48994878191e-09,
+            4.34451387543e-09
+          ],
+          "absolute_envelope_6": [
+            1.78667642666e-12,
+            8.62046851957e-11,
+            1.02241179439e-10
+          ],
+          "cases": {
+            "16": {
+              "2": {
+                "change": [
+                  3.0142190501e-12,
+                  5.06933820576e-10,
+                  -6.94922765911e-10
+                ],
+                "first": [
+                  -9.43382760811e-10,
+                  1.9369123995e-07,
+                  -2.63465945108e-07
+                ]
+              },
+              "4": {
+                "change": [
+                  -1.88431659939e-13,
+                  -1.3690065836e-11,
+                  1.85168919169e-11
+                ],
+                "first": [
+                  7.13590619973e-12,
+                  -2.65071811284e-09,
+                  3.54679407265e-09
+                ]
+              },
+              "6": {
+                "change": [
+                  7.47781925487e-15,
+                  4.45606584219e-13,
+                  -5.89258810387e-13
+                ],
+                "first": [
+                  -5.36364535646e-15,
+                  5.73176750161e-11,
+                  -7.50346632475e-11
+                ]
+              },
+              "phase": [
+                0.4,
+                -0.7,
+                1.0
+              ]
+            },
+            "64": {
+              "2": {
+                "change": [
+                  1.88388834671e-13,
+                  3.16780130503e-11,
+                  -4.3427879604e-11
+                ],
+                "first": [
+                  -5.89614041186e-11,
+                  1.21050507247e-08,
+                  -1.64660406001e-08
+                ]
+              },
+              "4": {
+                "change": [
+                  -7.12838806277e-16,
+                  -5.36770473284e-14,
+                  7.26025069112e-14
+                ],
+                "first": [
+                  2.90290433282e-14,
+                  -1.03641353284e-11,
+                  1.38682952246e-11
+                ]
+              },
+              "6": {
+                "change": [
+                  1.77431532016e-18,
+                  1.09196845084e-16,
+                  -1.44409562319e-16
+                ],
+                "first": [
+                  -3.61511781248e-18,
+                  1.40108227442e-14,
+                  -1.83427570203e-14
+                ]
+              },
+              "phase": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "continuity_6": 1.00823669171e-20,
+          "continuity_optical_envelope": 6.47367225767e-19,
+          "cut": 0.099947357884,
+          "extended_absolute_envelope": [
+            7.08312300508e-10,
+            2.92060097118e-08,
+            3.6008868494e-08
+          ],
+          "flux_6": 4.53473192581e-11,
+          "flux_optical_envelope": 4.67860300853e-08,
+          "projection_optical_difference": [
+            1.68124868074e-23,
+            4.73156670747e-22,
+            8.08879964114e-22
+          ],
+          "projection_stationary_difference": [
+            2.77555756156e-16,
+            0.0
+          ],
+          "stationary": [
+            -0.468278083914,
+            0.457427955727
+          ],
+          "volume_fraction": 0.0999473578842
+        }
+      },
+      "nodes": 112,
+      "settings": [
+        30,
+        38,
+        62,
+        104
+      ],
+      "total_signed_charge_defect": 6.96417818841e-15,
+      "volume_density_lower_nodes": 0.999999687384,
+      "wide": {
+        "extended_losses": {
+          "charge": {
+            "combined": {
+              "excess_floor": 1.3035156385e-12,
+              "first_floor": 3.9426625756e-07,
+              "leaves": 2685,
+              "nominal_first": [
+                3.89586876623e-08,
+                -3.69802779908e-11,
+                5.55152533587e-14
+              ],
+              "nominal_last": [
+                2.19420504709e-07,
+                -6.49222894925e-10,
+                1.9069377034e-12
+              ],
+              "nominal_last_change": [
+                2.55110204094e-09,
+                -1.10110563049e-11,
+                4.03775955756e-14
+              ],
+              "nominal_minimum_increase": 0.0059698659698,
+              "pairs": 194
+            },
+            "high": {
+              "excess_floor": 2.10642568641e-12,
+              "first_floor": 4.90210403564e-07,
+              "leaves": 2307,
+              "nominal_first": [
+                2.68865818041e-08,
+                -2.67644811111e-11,
+                4.18657386489e-14
+              ],
+              "nominal_last": [
+                1.98294295895e-07,
+                -6.18776328518e-10,
+                1.84312411239e-12
+              ],
+              "nominal_last_change": [
+                2.48515975069e-09,
+                -1.08357317103e-11,
+                3.99379950773e-14
+              ],
+              "nominal_minimum_increase": 0.00740918571825,
+              "pairs": 194
+            }
+          },
+          "current": {
+            "combined": {
+              "excess_floor": 5.32041358437e-12,
+              "first_floor": 3.29739487185e-08,
+              "leaves": 2583,
+              "nominal_first": [
+                4.56282202361e-08,
+                -4.72474920286e-11,
+                7.15688263359e-14
+              ],
+              "nominal_last": [
+                2.77934189067e-07,
+                -8.49007577165e-10,
+                2.50924808318e-12
+              ],
+              "nominal_last_change": [
+                3.31122111094e-09,
+                -1.44528597485e-11,
+                5.33090657959e-14
+              ],
+              "nominal_minimum_increase": 0.00635156876467,
+              "pairs": 194
+            },
+            "high": {
+              "excess_floor": 1.89200427005e-13,
+              "first_floor": 6.14022971668e-07,
+              "leaves": 2193,
+              "nominal_first": [
+                2.98685425236e-08,
+                -3.43094910969e-11,
+                5.49032523425e-14
+              ],
+              "nominal_last": [
+                2.54777304759e-07,
+                -8.25147275899e-10,
+                2.47190542654e-12
+              ],
+              "nominal_last_change": [
+                3.29337849661e-09,
+                -1.45075698863e-11,
+                5.3679451152e-14
+              ],
+              "nominal_minimum_increase": 0.00836823371894,
+              "pairs": 194
+            }
+          }
+        },
+        "high": {
+          "absolute_envelope_2": [
+            7.80053155791e-09,
+            3.60673958369e-06,
+            3.02876276841e-06
+          ],
+          "absolute_envelope_4": [
+            2.33514610789e-10,
+            9.66227608765e-08,
+            8.08771954747e-08
+          ],
+          "absolute_envelope_6": [
+            6.32652036925e-12,
+            2.46435089611e-09,
+            2.06681381725e-09
+          ],
+          "cases": {
+            "16": {
+              "2": {
+                "change": [
+                  5.94814488335e-11,
+                  -3.20197918628e-09,
+                  -4.01217493101e-09
+                ],
+                "first": [
+                  7.20760356336e-09,
+                  -4.31646783706e-07,
+                  -4.79069065992e-07
+                ]
+              },
+              "4": {
+                "change": [
+                  -2.73499466292e-12,
+                  1.05600029001e-10,
+                  1.39058307569e-10
+                ],
+                "first": [
+                  -2.20017102557e-10,
+                  7.08332152742e-09,
+                  9.05742821249e-09
+                ]
+              },
+              "6": {
+                "change": [
+                  9.70530046281e-14,
+                  -3.20916002745e-12,
+                  -4.25346685013e-12
+                ],
+                "first": [
+                  5.94438000929e-12,
+                  -1.77882453323e-10,
+                  -2.32292826611e-10
+                ]
+              },
+              "phase": [
+                0.4,
+                -0.7,
+                1.0
+              ]
+            },
+            "64": {
+              "2": {
+                "change": [
+                  3.71756128689e-12,
+                  -1.99407252375e-10,
+                  -2.50184970963e-10
+                ],
+                "first": [
+                  4.50472011063e-10,
+                  -2.68865818041e-08,
+                  -2.98685425236e-08
+                ]
+              },
+              "4": {
+                "change": [
+                  -1.04995731554e-14,
+                  3.98323110495e-13,
+                  5.25681851162e-13
+                ],
+                "first": [
+                  -8.49954638408e-13,
+                  2.67644811111e-11,
+                  3.43094910969e-11
+                ]
+              },
+              "6": {
+                "change": [
+                  2.33052342161e-17,
+                  -7.5583092314e-16,
+                  -1.00517346384e-15
+                ],
+                "first": [
+                  1.43321798824e-15,
+                  -4.18657386489e-14,
+                  -5.49032523425e-14
+                ]
+              },
+              "phase": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "continuity_6": 9.42105913929e-20,
+          "continuity_optical_envelope": 8.818517325e-18,
+          "cut": 0.800105284232,
+          "extended_absolute_envelope": [
+            4.02309382835e-09,
+            1.16968552576e-06,
+            1.03224889024e-06
+          ],
+          "flux_6": 4.58641151846e-09,
+          "flux_optical_envelope": 6.5574865346e-06,
+          "projection_optical_difference": [
+            8.15780212424e-23,
+            1.14330341366e-20,
+            1.26937160181e-20
+          ],
+          "projection_stationary_difference": [
+            0.0,
+            2.22044604925e-16
+          ],
+          "stationary": [
+            0.737492771458,
+            0.706442236977
+          ],
+          "volume_fraction": 0.199894715768
+        },
+        "loss_tests": {
+          "charge": {
+            "combined": {
+              "change_2+5*change_4+5*change_6": {
+                "floor": 1.14430499047e-10,
+                "leaves": 15
+              },
+              "change_2+5*change_4-5*change_6": {
+                "floor": 5.85179243386e-11,
+                "leaves": 15
+              },
+              "change_2-5*change_4+5*change_6": {
+                "floor": 3.44920386407e-10,
+                "leaves": 9
+              },
+              "change_2-5*change_4-5*change_6": {
+                "floor": 2.74730590703e-10,
+                "leaves": 9
+              },
+              "first_loss": {
+                "floor": 4.27733085303e-07,
+                "leaves": 9
+              },
+              "further_loss_above_one_per_mille_of_first": {
+                "floor": 2.89207620226e-10,
+                "leaves": 15
+              },
+              "higher_order_gain": {
+                "floor": 1.41482121053e-08,
+                "leaves": 21
+              }
+            },
+            "high": {
+              "change_2+5*change_4+5*change_6": {
+                "floor": 1.04540213842e-09,
+                "leaves": 15
+              },
+              "change_2+5*change_4-5*change_6": {
+                "floor": 9.77682967569e-10,
+                "leaves": 15
+              },
+              "change_2-5*change_4+5*change_6": {
+                "floor": 2.08479958216e-11,
+                "leaves": 6
+              },
+              "change_2-5*change_4-5*change_6": {
+                "floor": 1.50257990329e-09,
+                "leaves": 9
+              },
+              "first_loss": {
+                "floor": 5.23107448831e-07,
+                "leaves": 6
+              },
+              "further_loss_above_one_per_mille_of_first": {
+                "floor": 3.45742289922e-10,
+                "leaves": 12
+              },
+              "higher_order_gain": {
+                "floor": 6.0528920312e-09,
+                "leaves": 18
+              }
+            },
+            "low_pure_loss_2_4_6": [
+              [
+                5.27842312244e-10,
+                -1.43937006606e-11,
+                4.61355029826e-13
+              ],
+              [
+                -4.47286859834e-12,
+                1.84535757089e-13,
+                -4.6181198343e-15
+              ],
+              [
+                1.11028696961e-11,
+                9.72113833187e-15,
+                -2.90344715016e-17
+              ]
+            ]
+          },
+          "current": {
+            "combined": {
+              "change_2+5*change_4+5*change_6": {
+                "floor": 2.01034266965e-10,
+                "leaves": 15
+              },
+              "change_2+5*change_4-5*change_6": {
+                "floor": 1.50100803652e-10,
+                "leaves": 15
+              },
+              "change_2-5*change_4+5*change_6": {
+                "floor": 6.68348714981e-10,
+                "leaves": 9
+              },
+              "change_2-5*change_4-5*change_6": {
+                "floor": 5.0144659292e-10,
+                "leaves": 9
+              },
+              "first_loss": {
+                "floor": 4.82235200724e-07,
+                "leaves": 9
+              },
+              "further_loss_above_one_per_mille_of_first": {
+                "floor": 3.72339841473e-10,
+                "leaves": 15
+              },
+              "higher_order_gain": {
+                "floor": 1.11982697295e-08,
+                "leaves": 21
+              }
+            },
+            "high": {
+              "change_2+5*change_4+5*change_6": {
+                "floor": 1.65567312552e-10,
+                "leaves": 21
+              },
+              "change_2+5*change_4-5*change_6": {
+                "floor": 1.01437032652e-09,
+                "leaves": 24
+              },
+              "change_2-5*change_4+5*change_6": {
+                "floor": 4.48258328161e-10,
+                "leaves": 6
+              },
+              "change_2-5*change_4-5*change_6": {
+                "floor": 1.76094060509e-09,
+                "leaves": 9
+              },
+              "first_loss": {
+                "floor": 4.80027634435e-07,
+                "leaves": 6
+              },
+              "further_loss_above_one_per_mille_of_first": {
+                "floor": 3.50018638603e-10,
+                "leaves": 12
+              },
+              "higher_order_gain": {
+                "floor": 1.97623889963e-09,
+                "leaves": 21
+              }
+            },
+            "low_pure_loss_2_4_6": [
+              [
+                7.00669837712e-10,
+                -1.90274690907e-11,
+                5.96334425888e-13
+              ],
+              [
+                -4.22599357241e-12,
+                1.67017068046e-13,
+                -4.00523504377e-15
+              ],
+              [
+                -5.77816180318e-11,
+                6.36257161678e-14,
+                -4.96792878677e-17
+              ]
+            ]
+          }
+        },
+        "low": {
+          "absolute_envelope_2": [
+            2.81023585157e-09,
+            2.2454876569e-07,
+            2.77212401995e-07
+          ],
+          "absolute_envelope_4": [
+            8.16979306209e-11,
+            3.37822619961e-09,
+            4.17827967895e-09
+          ],
+          "absolute_envelope_6": [
+            2.34518371634e-12,
+            8.10395659013e-11,
+            9.63166846501e-11
+          ],
+          "cases": {
+            "16": {
+              "2": {
+                "change": [
+                  1.19562000706e-11,
+                  5.34581964857e-10,
+                  -6.38683874474e-10
+                ],
+                "first": [
+                  3.98866543978e-10,
+                  1.93167712752e-07,
+                  -2.52159559369e-07
+                ]
+              },
+              "4": {
+                "change": [
+                  -6.14579320738e-13,
+                  -1.44604036145e-11,
+                  1.63577056168e-11
+                ],
+                "first": [
+                  -3.17405220875e-11,
+                  -2.61626363581e-09,
+                  3.30583165851e-09
+                ]
+              },
+              "6": {
+                "change": [
+                  2.35903559205e-14,
+                  4.58935601875e-13,
+                  -5.10296969472e-13
+                ],
+                "first": [
+                  1.10441542394e-12,
+                  5.59349479403e-11,
+                  -6.80870762261e-11
+                ]
+              },
+              "phase": [
+                0.4,
+                -0.7,
+                1.0
+              ]
+            },
+            "64": {
+              "2": {
+                "change": [
+                  7.47262653362e-13,
+                  3.34043676591e-11,
+                  -3.99150699184e-11
+                ],
+                "first": [
+                  2.49291761183e-11,
+                  1.20721058582e-08,
+                  -1.57596777125e-08
+                ]
+              },
+              "4": {
+                "change": [
+                  -2.35499769656e-15,
+                  -5.6456945205e-14,
+                  6.43523742557e-14
+                ],
+                "first": [
+                  -1.21707010765e-13,
+                  -1.02157968797e-11,
+                  1.29380009317e-11
+                ]
+              },
+              "6": {
+                "change": [
+                  5.65743173863e-18,
+                  1.12009604433e-16,
+                  -1.25489609096e-16
+                ],
+                "first": [
+                  2.65029668625e-16,
+                  1.36495147098e-14,
+                  -1.66655739934e-14
+                ]
+              },
+              "phase": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "continuity_6": 4.0609958517e-21,
+          "continuity_optical_envelope": 2.13418230262e-18,
+          "cut": 0.199894715768,
+          "extended_absolute_envelope": [
+            1.14885608226e-09,
+            2.97060215036e-08,
+            3.51838599421e-08
+          ],
+          "flux_6": 4.61157026639e-11,
+          "flux_optical_envelope": 5.50271567931e-08,
+          "projection_optical_difference": [
+            5.67160324304e-23,
+            1.14649804023e-21,
+            1.78605636283e-21
+          ],
+          "projection_stationary_difference": [
+            1.11022302463e-16,
+            0.0
+          ],
+          "stationary": [
+            -0.737492771458,
+            0.706442236977
+          ],
+          "volume_fraction": 0.199894715768
+        }
+      }
+    }
+  },
+  "stability_proved": false,
+  "stationary_order": [
+    "signed charge",
+    "axial current"
+  ],
+  "status": "Conditional sixth-degree charged transport on the occupied retarded history",
+  "vector_order": [
+    "latitude shift",
+    "signed charge excess",
+    "axial current excess"
+  ]
+}
