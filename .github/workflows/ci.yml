@@ -123,6 +123,33 @@ jobs:
           tests/test_physical_first_midpoint_coordinate_error.py
           tests/test_n12_gate7_stored_causal_arithmetic_envelope.py
 
+  # The saved numerical ledgers use Windows wheels and binary64 solves.
+  # Reproduce their generating environment for the complete systems suite.
+  systems-reference:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.3"
+          cache: pip
+      - name: Install checkpoint dependencies
+        run: >-
+          python -m pip install -e ".[benchmark,rigorous]"
+          numpy==2.4.6 scipy==1.17.1 matplotlib==3.11.0
+          sympy==1.14.0 mpmath==1.3.0 pytest==9.0.3 threadpoolctl
+      - name: Record the numerical runtime
+        run: python -c "import numpy, scipy.linalg; numpy.show_runtime()"
+      - name: Test all systems against the archived results
+        shell: bash
+        run: python -m pytest -q tests/test_systems_*.py
+
   core-scientific-checkpoint:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -187,7 +214,7 @@ jobs:
       - name: Verify the BHSM system and its physical interfaces
         run: |
           python scripts/bhsm_system.py --check
-          python -m pytest -q tests/test_systems_*.py tests/test_ae4_mixed_event_response.py tests/test_ae4_mixed_terminal_hs.py tests/test_charged_lepton_pole_observable.py
+          python -m pytest -q tests/test_ae4_mixed_event_response.py tests/test_ae4_mixed_terminal_hs.py tests/test_charged_lepton_pole_observable.py
       - name: Public status and claim boundaries
         run: |
           python tools/audit_repository_navigation.py
