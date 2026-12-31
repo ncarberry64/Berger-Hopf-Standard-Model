@@ -3,6 +3,7 @@ import numpy as np
 from scipy.linalg import block_diag, eigh
 from scipy.special import eval_jacobi, gammaln
 
+from . import archive_frame
 from .circulation_moving import dot, tdot, basis
 from .gap_metric import require
 
@@ -109,6 +110,7 @@ class Spectrum:
             for side in (1, -1):
                 h = Sector(a, r+side*m, s, order+1, v, p, scale)
                 values, vecs = eigh(h.operator)
+                archive_frame.primary(vecs, len(self.sectors))
                 diag.extend(side*(values-weight*E))
                 signs.extend(np.full(len(values), weight*side))
                 cuts.append(cuts[-1]+len(values))

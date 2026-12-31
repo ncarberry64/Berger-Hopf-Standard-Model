@@ -5,7 +5,8 @@ import numpy as np
 import pytest
 from scipy.linalg import expm_frechet
 
-from bhsm.systems import timing_feedback as feedback, timing_kinetic as kin, timing_series as series
+from bhsm.systems import timing_charge, timing_feedback as feedback
+from bhsm.systems import timing_kinetic as kin, timing_series as series
 from scripts.bhsm_timing import inputs, ROOT
 
 
@@ -106,6 +107,10 @@ def test_restored_cubic_forcing_and_limits(launch):
     assert max(data["changes"].values()) < 1.e-7
     f = np.zeros((len(v), 1), complex)
     f[np.r_[:d.c, d.s:len(v)], 0] = np.array(fine["forcing"])@[1., 1j]
+    # The optical return has no direct charged or Maxwell source. Recompute
+    # these rows before the solve so a sign error cannot hide in the dipole.
+    matter = timing_charge.depletion(r, v)+timing_charge.second(r, v, z)
+    np.testing.assert_allclose(f[:d.c, 0], matter[:d.c], atol=1.e-11, rtol=0.)
     z3 = z+2j*z.imag
     w, adjoint = feedback.continuation(r, v, z, fine)
     delta = np.zeros_like(v)

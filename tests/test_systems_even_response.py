@@ -5,6 +5,7 @@ import json
 import numpy as np
 import pytest
 
+from bhsm.systems.record_replay import assert_replay
 from scripts import bhsm_even_loads as ref, bhsm_even_ratios as ratios
 from bhsm.systems import even_feedback as ef, triad
 
@@ -116,4 +117,16 @@ def test_phase_bound_against_original_vector_field():
             if v>=.935:
                 assert check>0.
     assert doc["old_orbit"]["minimum"]<.71
-    assert ratios.run()==ref.path("ratios.json").read_bytes().replace(b"\r\n",b"\n")
+    # _cycle integrates log amplitudes with DOP853 at rtol=2e-9, atol=2e-11.
+    # Compare the small return gap absolutely and the other orbit outputs
+    # relatively, at 1/10 and 1/100 of those respective solver tolerances.
+    def orbit_error(keys, value):
+        if keys == ("old_orbit", "gap"):
+            return 2e-12
+        if keys[0] == "old_orbit" and keys[1] in (
+                "min_amplitudes", "max_amplitudes", "minimum", "maximum", "period"):
+            return 2e-11*abs(value)
+
+    assert_replay(ref.path("ratios.json"),
+                  "85f527e0b1785c3e7e05aa9d2e6e7b411601b91e9d1b2fa1edfb7abae6cfa00d",
+                  ratios.run(), ratios.run(), orbit_error)

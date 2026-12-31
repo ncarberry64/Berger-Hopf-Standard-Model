@@ -1,6 +1,8 @@
 """Independent release against the archived three circuit marks and proper-time means."""
 import numpy as np
 import pytest
+from numpy.polynomial import legendre as leg
+from scipy.interpolate import BSpline, make_interp_spline
 from scripts import bhsm_exchange_audit as audit
 from bhsm.systems import live_exchange as le, live_matter as lm
 b=audit.b
@@ -11,6 +13,38 @@ def test_angular_derivative_and_metric_sign():
     np.testing.assert_allclose(lm.derivative(np.sin(3*theta)),3*np.cos(3*theta),atol=1.e-14)
     q=np.diag([.0005,-.001,.0005])
     np.testing.assert_allclose(lm.exp4(q),np.diag(np.exp(q.diagonal())),rtol=1.e-15)
+
+
+def _check_rates(series,cuts,profiles,count,degree,offset,archived,replayed):
+    """Only the moving-edge sweep depends on a BLAS-backed spline solve."""
+    np.testing.assert_array_equal(archived[:,:,0],replayed[:,:,0])
+    np.testing.assert_array_equal(archived[:,:,2:],replayed[:,:,2:])
+    np.testing.assert_array_equal(archived[:,4,1],replayed[:,4,1])
+    t=series[:,0]
+    b=cuts[:,:,0]
+    delta=b-b[0]
+    spline=make_interp_spline(t,delta,k=degree)
+    v=leg.legvander(2*b-1,count-1)
+    face=np.einsum("tcn,tnd->tcd",v,profiles[:,:count])[:,:,offset:offset+2]
+    edge=face*np.array([-1,1,-1,1])[None,:,None]
+    np.testing.assert_array_equal(replayed[:,:4,1],edge*spline.derivative()(t)[:,:,None])
+
+    # Independently solve A c = delta densely and differentiate the basis.
+    # For D = A' inv(A), the first-order speed perturbation is
+    # d(A') c + D (d(delta) - dA c). Scale each term by the rounding
+    # factor for the degree+1 nonzero basis functions at each knot.
+    basis=BSpline(spline.t,np.eye(len(t)),degree)
+    A=basis(t)
+    dA=basis(t,nu=1)
+    c=np.linalg.solve(A,delta)
+    D=np.linalg.solve(A.T,dA.T).T
+    reference=edge*(dA@c)[:,:,None]
+    scale=abs(dA)@abs(c)+abs(D)@(abs(A)@abs(c)+abs(delta))
+    eps=(degree+1)*np.finfo(float).eps
+    limit=eps/(1-eps)*abs(edge)*scale[:,:,None]
+    for rates in archived,replayed:
+        np.testing.assert_array_less(abs(rates[:,:4,1]-reference),
+                                     np.nextafter(limit,np.inf))
 
 
 @pytest.mark.parametrize("name",["live_exchange","live_matter"])
@@ -31,7 +65,8 @@ def test_raw_history_replay(name):
             np.testing.assert_allclose(A,info["impulses"],rtol=1.e-9,atol=1.e-19)
             np.testing.assert_allclose(C[:,0],C[:,1:].sum(axis=1),atol=1.e-20)
             if n in (32,96) and k==7:
-                np.testing.assert_array_equal(x[s+"rates"],R)
+                _check_rates(old["series"],old["cuts"],x["profiles"],n,k,
+                             8 if s=="maxwell_" else 0,x[s+"rates"],R)
                 np.testing.assert_array_equal(x[s+"storage"],S)
         if not name.endswith("matter"):
             assert -C[0,0,0]+C[1,0,1]<0<-C[2,0,0]+C[3,0,1]
@@ -46,6 +81,18 @@ def test_raw_history_replay(name):
             assert A[:,0,0,0].sum()>0
             np.testing.assert_array_equal(R[:,:,3],-m[2][:,:,3])
             assert np.max(abs(C[:2,-1]))<1.e-11
+
+
+def test_sweep_rounding_check_rejects_a_changed_rate():
+    old,_,_=b.read("finite_time",24)
+    x,_,_=b.read("live_exchange",24)
+    series,cuts,profiles=old["series"],old["cuts"],x["profiles"]
+    R=le.sample(series,cuts,profiles,32,7)[2]
+    for term in (0,1,2):
+        changed=x["rates"].copy()
+        changed[0,0,term,0]+=1.e-18
+        with pytest.raises(AssertionError):
+            _check_rates(series,cuts,profiles,32,7,0,changed,R)
 
 
 def test_same_three_slices_as_independent_fourier_reading():

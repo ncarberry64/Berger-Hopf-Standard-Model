@@ -4,12 +4,25 @@ import json
 import numpy as np
 import pytest
 
+from bhsm.systems.record_replay import assert_replay
 from scripts import bhsm_local_geometry as study
 
 
 def test_saved_endpoints_and_directional_totals():
     data = study.audit()
-    assert json.loads(study.OUTPUT.read_bytes()) == data
+    # The source reconstruction checks bulk energy to 1e-11. Keep the
+    # projection within 2e-12 relative and shares within the quadrature check.
+    def angular_error(keys, value):
+        if keys[0] == "angular":
+            if keys[-1] in ("normal_bulk", "flux_term"):
+                return 2e-12*abs(value)
+            if keys[-1] in ("plus_share", "minus_share"):
+                return 1e-13
+
+    raw = (json.dumps(data, sort_keys=True, indent=2, allow_nan=False)+"\n").encode()
+    assert_replay(study.OUTPUT,
+                  "4b20b3f3355902ad085a61644065a6b4a20f6ac7e36ab7f8e88008349dcb0843",
+                  raw, study.encode(), angular_error)
     assert not data["physical_prediction"] and not data["formal_promotion"]
     assert set(data["angular"]) == {"12", "13", "14"}
     # On a unit three-sphere x1²+x2² is uniform on [0,1]. Integrate the

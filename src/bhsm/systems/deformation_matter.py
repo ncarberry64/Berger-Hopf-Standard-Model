@@ -7,7 +7,7 @@ import numpy as np
 from scipy.linalg import eigh
 
 from . import deformation_spin as spin, deformation_fields as df
-from . import selection_modes as sm, coupled_exchange
+from . import selection_modes as sm, coupled_exchange, archive_frame
 from .gap_metric import require
 
 
@@ -51,6 +51,9 @@ def transitions(bg, key, z, count, original=None):
             if original is None:
                 sector = sm.Sector(a, *k, count, bg.V, p, bg.S)
                 ev, vec = eigh(sector.operator)
+                if hasattr(bg, "archive_order") and key in ((0, 0), (2, 0), (3, 0)):
+                    frame = archive_frame.frame(bg.archive_order)
+                    archive_frame.orient(vec, frame[f"axial_{key[0]}_{len(pairs)}"])
             else:
                 sector, vec = original.sectors[len(pairs)]
                 ev = np.diag(vec.T@sector.operator@vec)

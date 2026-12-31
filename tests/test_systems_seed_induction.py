@@ -7,6 +7,7 @@ from scipy.special import eval_jacobi
 from sympy import Matrix
 
 from bhsm.systems import seed_beats as b, seed_parent_modes as m
+from bhsm.systems.record_replay import assert_replay
 from scripts import bhsm_seed_induction as driver
 
 
@@ -26,7 +27,15 @@ def parent():
 
 
 def test_record(record):
-    assert driver.encode(record) == (driver.ROOT/driver.OUTPUT).read_bytes().replace(b"\r\n", b"\n")
+    # Only the fifth launch ratio (~-1.7e-9) changes. One last place in
+    # compact's eight significant digits is 1e-16, plus subtraction roundoff.
+    def peak_error(keys, value):
+        if keys[:3] == ("results", "forward", "launch") and keys[-2:] == ("peak_ratios", 4):
+            return 1e-16+np.spacing(abs(value))
+
+    assert_replay(driver.ROOT/driver.OUTPUT,
+                  "47857fc52ec6c96c0acf324a356779bd8e6253bd2e9d80bb1233faa4d2417b0e",
+                  driver.encode(record), driver.encode(driver.audit()), peak_error)
     assert record["checkpoint"].startswith("21ab912d")
     for key in ("physical_flow_derived", "physical_prediction", "formal_promotion",
                 "correction_selected", "FULL_BHSM_COMPLETE"):

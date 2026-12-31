@@ -7,6 +7,7 @@ from . import timing_charge as charge
 from . import timing_constraints, timing_orbits, timing_pressure
 from . import timing_kinetic as kin
 from . import timing_series as series
+from .archive_frame import archive_frame
 from .gap_metric import require
 from .timing_series import pair
 
@@ -15,7 +16,10 @@ def resume(previous):
     """Restore the common tangent without repeating the earlier spectral search."""
     row = previous["coupled_response"]["results"]["scan"][-1]
     a, state = cp.fp.ec.build(previous["electron"], previous["circulation"])
-    response = cp.Response(a, state, row["orders"])
+    # The timing and deformation archives store the charged forcing in this
+    # eigenbasis. Orient it before constructing the vertices and the pencil.
+    with archive_frame(row["orders"][0]):
+        response = cp.Response(a, state, row["orders"])
     z, column = cp.restore_leading(response, row)
     gradient = previous["joint_equilibrium"]["results"]["marker"]["charge_y_derivative"]
     marker = response.observable(gradient).sum(axis=0)

@@ -1,21 +1,78 @@
 """Independent checks of path closure, traction and current across a section."""
 from copy import deepcopy
 from fractions import Fraction as Q
+from hashlib import sha256
 from math import cos, pi, sin, sqrt
 
 import numpy as np
 import pytest
 from scipy.integrate import quad
 
+from bhsm.systems.record_replay import assert_replay
 from scripts import bhsm_spikes as study
 from bhsm.systems import spike_contact as contact, spike_period, spike_skin
 from bhsm.systems.redistribution_current import components
 from bhsm.systems.spike_flow import velocity
 
 
+def spike_error(keys, value):
+    # The dimensionless quadratures have unit scales, including components
+    # that vanish by symmetry. A central difference amplifies roundoff by 1/h.
+    eps = np.finfo(float).eps
+    if keys[0] != "results":
+        return None
+    section, field = keys[1:3]
+    if (section, field) == ("period", "max_virtual_work_error") or (
+            (section, field) == ("flow", "work") and keys[-1] in ("energy_da", "energy_db")):
+        return 4*eps/1e-5
+    if (section, field) in (("flow", "by_gap"), ("flow", "translation"), ("period", "cases")):
+        # Prescribed fluxes and periods stay exact. A regular tip has
+        # intensity proportional to the square of a vanishing difference.
+        if field == "cases":
+            if keys[-1] == "period" and keys[-2] in ("passive", "period_-1", "period_1"):
+                return None
+            if keys[-2:] == ("balanced_net_gap", "through"):
+                return None
+            if keys[-2:] in (("inner_regular", "inner_tip"), ("outer_regular", "outer_tip")):
+                return (16*eps)**2
+        if keys[-1] in ("C", "through", "around", "through_share", "excess_energy",
+                        "inner_tip", "outer_tip", "period", "circulation_cost"):
+            return 16*eps
+    if section == "flow" and keys[-1] in ("max_flux_error", "max_quadrature_change",
+                                         "max_relative_level_error", "tip_da", "tip_db"):
+        return 16*eps
+    if (section, field) == ("skin", "arcs") and (
+            keys[-2] == "resultant" or keys[-1] in ("scaled_normal_mean", "scaled_normal_min",
+                                                    "scaled_normal_max", "scaled_shear_peak")):
+        return 16*eps
+    if (section, field) == ("joint", "same_planar_cut") and keys[-1] in (
+            "around_share_without_period", "through_share_without_period"):
+        return 16*eps
+
+
+def test_replay_rejects_mutations(tmp_path):
+    path = tmp_path/"record.json"
+    raw = study.encode(dict(formal_promotion=False, results=dict(flow=dict(max_flux_error=0.))))
+    path.write_bytes(raw)
+    digest = sha256(raw).hexdigest()
+    close = study.encode(dict(formal_promotion=False, results=dict(flow=dict(max_flux_error=1e-16))))
+    assert_replay(path, digest, close, close, spike_error)
+    with pytest.raises(AssertionError, match="nondeterministic"):
+        assert_replay(path, digest, raw, close, spike_error)
+    for changed in (raw.replace(b"false", b"true"), raw.replace(b"false", b"0"),
+                    raw.replace(b"0.0", b"1e-10"), raw.replace(b"max_flux_error", b"other")):
+        with pytest.raises(AssertionError):
+            assert_replay(path, digest, changed, changed, spike_error)
+    path.write_bytes(close)
+    with pytest.raises(AssertionError, match="changed artifact"):
+        assert_replay(path, digest, close, close, spike_error)
+
+
 def test_build_and_adverse_controls(tmp_path):
     a = study.audit()
-    assert study.encode(a) == (study.ROOT/study.OUTPUT).read_bytes().replace(b"\r\n", b"\n")
+    assert_replay(study.ROOT/study.OUTPUT,
+                  "d3888a564033650d82d671eca0beacc3e85fd1e28b3b60a6ebcfd5e4d8bbe252",
+                  study.encode(a), study.encode(study.audit()), spike_error)
     assert not a["physical_electron_derived"] and not a["formal_promotion"]
     assert not a["results"]["joint"]["planar_flux_identified_as_charge"]
     source, _, closure = [study.load(study.ROOT, name) for name in study.INPUTS]

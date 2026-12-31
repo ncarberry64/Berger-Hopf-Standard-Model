@@ -6,6 +6,7 @@ from scipy.special import eval_jacobi
 
 from bhsm.systems import boundary_drag as drag, boundary_stream as beam
 from bhsm.systems import boundary_recovery as rec, transfer_rays
+from bhsm.systems.record_replay import assert_replay
 from scripts import bhsm_moving_boundary as driver
 
 
@@ -27,7 +28,15 @@ def small(bath):
 
 
 def test_record(data):
-    assert driver.encode(data) == (driver.ROOT/driver.OUTPUT).read_bytes().replace(b"\r\n", b"\n")
+    # Source quadrature rounded to ten decimals can return either signed
+    # zero for vanishing harmonics. Every nonzero sample must match exactly.
+    def signed_zero(keys, value):
+        if keys[:3] == ("results", "response", "source_cosines") and value == 0:
+            return 0.
+
+    assert_replay(driver.ROOT/driver.OUTPUT,
+                  "6628b4d958361d5e2eb9440d516c821efd54069fb1a7bc51335576bd63255bc2",
+                  driver.encode(data), driver.encode(driver.audit()), signed_zero)
     assert data["checkpoint"].startswith("8ecbcaae")
     assert not any(data[k] for k in ["physical_prediction", "formal_promotion",
                                      "FULL_BHSM_COMPLETE", "physical_seed_geometry_derived"])

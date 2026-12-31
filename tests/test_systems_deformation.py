@@ -97,6 +97,14 @@ def test_direct_and_transpose_dipole_check(record, start):
     rhs[np.r_[:d.c, d.s:len(rhs)]] = np.asarray(fine["third"]["condensed_rhs"])@[1., 1j]
     z3 = z+2j*z.imag
     x = timing_series.forced(d, z3, rhs[:, None])[:, 0]
+    # The physical Jacobi packets are independent of the signs chosen by
+    # the eigensolver. Negative sidebands store conjugate amplitudes.
+    mode = start.response.p.mode
+    for j, ((_, basis), packet) in enumerate(zip(mode.sectors, fine["third"]["spin"], strict=True)):
+        spin = basis@x[mode.cuts[j]:mode.cuts[j+1]]
+        physical = spin if packet["ket"] else spin.conj()
+        np.testing.assert_allclose(physical, np.asarray(packet["coefficients"])@[1., 1j],
+                                   rtol=1.e-10, atol=1.e-10)
     defect = timing_feedback.dipole(start.response, x, z3)+complex(*fine["third"]["direct_scale_dipole"])
     assert abs(defect) < 1.e-8
     assert abs(defect-complex(*fine["dipole"])) < 1.e-10

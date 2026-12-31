@@ -22,18 +22,17 @@ from bhsm.systems.gap_metric import require
 
 def inputs(n):
     raw = ref.old.inputs()
-    r = triad.start(raw,n,ref.original.SETTINGS[n])
-    d = r.response.d
-    r.jx = np.r_[d.r:d.r+d.m,d.q.start:d.q.stop,d.r+d.m:len(d.g)]
-    r.columns = np.array(r.ws)
-    r.k = triad.CENTERS
     msg = ref.path(f"loads_{n}.json").read_bytes().replace(b"\r\n",b"\n")
     info = json.loads(msg)
     src = ref.path(f"loads_{n}.npz")
     require(info["npz_sha256"]==sha256(src.read_bytes()).hexdigest(),"archived drives")
     with np.load(src,allow_pickle=False) as data:
         data = dict(data)
-    require(max(abs(r.zs-data["zs"]))<1.e-13,"archived eigenfrequencies")
+    r = triad.start(raw,n,ref.original.SETTINGS[n],archived_zs=data["zs"])
+    d = r.response.d
+    r.jx = np.r_[d.r:d.r+d.m,d.q.start:d.q.stop,d.r+d.m:len(d.g)]
+    r.columns = np.array(r.ws)
+    r.k = triad.CENTERS
     launch = raw["triad_analysis"]["results"][-1]["modes"]["charged"]["refined"]["initial"]
     return raw,r,info,data,np.array(launch),sha256(msg).hexdigest()
 

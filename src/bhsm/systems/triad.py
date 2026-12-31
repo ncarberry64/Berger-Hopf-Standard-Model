@@ -9,7 +9,7 @@ from . import association_mode as mode, deformation_basis as db, deformation_fie
 from . import deformation_gravity as gravity, deformation_maxwell as maxwell, deformation_spin as spin
 from . import deformation_solve as solve, deformation_matter as dm, deformation_optical as optics
 from . import deformation_momentum as momentum, deformation_return as ret
-from . import timing_feedback, timing_kinetic as kin, timing_series
+from . import timing_feedback, timing_kinetic as kin, timing_series, archive_frame
 from .gap_metric import require
 
 CENTERS = np.array([1, -3, -1])
@@ -27,14 +27,20 @@ def frequency(zs, key):
     return sum(zs[i-1] if i > 0 else -zs[-1-i].conjugate() for i in key)
 
 
-def start(raw, n, orders):
-    resp, v, z = mode.pole(raw, 1, n)
+def start(raw, n, orders, *, archived_zs=None):
+    if archived_zs is None:
+        resp, v, z = mode.pole(raw, 1, n)
+    else:
+        with archive_frame.archive_frame(n):
+            resp, v, z = mode.pole(raw, 1, n)
     d = resp.d
     prior = raw["reciprocal_flow"]["results"]["cases"]["saved"]["resolutions"]
     row = next(r for r in prior if r["orders"][0] == n)
     x = resp.initial(raw["evolving_flow"]["results"]["phase"]["refined"])
     ws, zs, fields = [], [], {}
     bg = df.background(resp)
+    if archived_zs is not None:
+        bg.archive_order = n
     check = 0.
     for i, label in enumerate((1, 2, 0), 1):
         r = row["modes"][label]
@@ -42,6 +48,10 @@ def start(raw, n, orders):
         if label != 1:
             z, v = mode.rf.residue(d, initial, x)
         w = v/v[np.argmax(abs(v[:d.n]))]
+        if archived_zs is not None:
+            physical = archive_frame.frame(n)["columns"][i-1]
+            w = archive_frame.restore(d, w, z, physical, archived_zs[i-1])
+            z = archived_zs[i-1]
         check = max(check, abs(z-initial), max(abs(d.h@w-z*(d.g@w))),
                     max(abs(resp.constraints@w[:d.r])), abs(timing_feedback.dipole(resp,w,z)))
         template = df.fundamental(bg, resp, z)
